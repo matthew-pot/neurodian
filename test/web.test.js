@@ -267,3 +267,8 @@ test('Collect the latest: the same news named by the model is told once', () => 
   assert.equal(g.length, 2);
   assert.deepEqual(g[0].also.map(x => x.outlet), ['B']);
 });
+
+test('Write code: the languages most people use are marked', () => {
+  const pop = ai.AI_CODE_LANGS.filter(v => v.popular).map(v => v.id).sort();
+  assert.deepEqual(pop, ['bash', 'c', 'cpp', 'csharp', 'go', 'java', 'javascript', 'kotlin', 'php', 'python', 'r', 'sql', 'typescript']);
+});

@@ -59,6 +59,13 @@ body, .theme-dark { --nd-accent: #7EC7D8; --nd-on-accent: #0E3A45; --nd-accent-r
 .cnc-dock.is-float .nd-row .cnc-icon.nd-ai-actions { width: 34px; height: 34px; color: var(--nd-accent); }
 .cnc-dock.is-float .nd-row .cnc-icon.nd-ai-actions svg { width: 21px; height: 21px; }
 .cnc-dock.is-float .nd-row .cnc-icon.nd-ai-actions:hover { background: color-mix(in srgb, var(--nd-accent) 14%, transparent); }
+/* The AI-actions icon fades very slowly in and out (one cycle in 6 s, far from any flashing), so it is easy to find.
+   Still while pointed at or focused, and not at all when the system asks for less motion. */
+@keyframes nd-ai-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cnc-icon.nd-ai-actions svg { animation: nd-ai-glow 6s ease-in-out infinite; }
+  .cnc-icon.nd-ai-actions:hover svg, .cnc-icon.nd-ai-actions:focus-visible svg { animation-play-state: paused; opacity: 1; }
+}
 .nd-row .cnc-model { width: 9.5em; min-width: 5em; flex: 0 1 auto; height: 26px; font-size: var(--font-ui-smaller); }
 .nd-row .cnc-note-pick {
   display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex: 0 1 auto; max-width: 14em; height: 26px;
@@ -616,3 +623,14 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-web-frame{aspect-ratio:4/3;width:100%}
 .nd-web-frame webview,.nd-web-frame iframe{display:flex;width:100%;height:100%;border:0}
 .nd-web-bad{padding:8px;color:var(--text-error)}
+
+/* 2.4.3: diagram colours that everyone can tell apart (Okabe–Ito, colour-universal design), the same in every theme.
+   Obsidian draws Mermaid with these series colours (branches of a mind map, slices of a pie, series of a chart). */
+body.nd-dg-cud, body.nd-dg-cud .mermaid {
+  --mermaid-color-1: #0072B2; --mermaid-color-2: #E69F00; --mermaid-color-3: #009E73; --mermaid-color-4: #D55E00;
+  --mermaid-color-5: #56B4E9; --mermaid-color-6: #CC79A7; --mermaid-color-7: #F0E442; --mermaid-color-8: #999999;
+  --pele-series-1: #0072B2; --pele-series-2: #E69F00; --pele-series-3: #009E73; --pele-series-4: #D55E00;
+  --pele-series-5: #56B4E9; --pele-series-6: #CC79A7; --pele-series-7: #F0E442; --pele-series-8: #999999;
+}
+/* Write code…: the languages most people use. */
+.cnc-lang-name.nd-popular { font-weight: var(--font-bold); }

@@ -863,9 +863,37 @@ test('Link card: a site-wide title gets the keywords in front of it', async () =
     assert.notEqual(d.kind, 'fallback');
     assert.match(d.markdown, /^> \[!link-card\] \[Supershy NewJeans\]\(http:\/\/127\.0\.0\.1:\d+\/artists\/babymonster\/main\)\n>\n> 127\.0\.0\.1/);
     // Inside a sentence it is an ordinary link, with a notice.
-    const e = await ai.aiLinkCard(url, true, { ...ctx, inline: true, keyword: 'Supershy NewJeans' });
+    const e = await ai.aiLinkCard(url, true, { ...ctx, settings: { linkFormat: 'card', linkInline: 'link' }, inline: true, keyword: 'Supershy NewJeans' });
     assert.equal(e.kind, 'fallback');
-    assert.match(e.markdown, /^\[Supershy NewJeans\]\(http/);
+    assert.match(e.markdown.replace, /^\[Supershy NewJeans\]\(http/);
+    assert.equal(e.markdown.append, null);
+    assert.equal(e.markdown.link, true);
+    // By default ("after the paragraph"): the link in place of the words, the card below their paragraph.
+    const f0 = await ai.aiLinkCard(url, true, { ...ctx, inline: true, keyword: 'Supershy NewJeans' });
+    assert.match(f0.markdown.append, /^> \[!link-card\] \[Supershy NewJeans\]/);
+    const f = await ai.aiLinkCard(url, true, { ...ctx, settings: { linkFormat: 'card', linkInline: 'below' }, inline: true, keyword: 'Supershy NewJeans' });
+    assert.equal(f.kind, 'write');
+    assert.match(f.markdown.replace, /^\[Supershy NewJeans\]\(http/);
+    assert.match(f.markdown.append, /^> \[!link-card\] \[Supershy NewJeans\]/);
+    html = '<html><head><title>YG</title><meta property="og:title" content="YG ENTERTAINMENT"></head></html>';
+    const g = await ai.aiLinkCard(url, true, { ...ctx, settings: { linkFormat: 'card', linkInline: 'below' }, inline: true, keyword: 'BABYMONSTER' });
+    assert.equal(g.markdown.replace.slice(0, 13), '[BABYMONSTER]');
+    assert.match(g.markdown.append, /^> \[!link-card\] \[BABYMONSTER – YG ENTERTAINMENT\]/);
+    const doc = 'I like BABYMONSTER a lot.\nSecond line.\n\nNext paragraph.\n';
+    const file = { path: 'n.md' };
+    const pl = { app: { vault: { data: doc, getAbstractFileByPath: () => file, process: async (f, fn) => { pl.app.vault.data = fn(pl.app.vault.data); } } } };
+    assert.equal(await ai.aiWrite(pl, { id: 'k', from: 7, to: 18, file, text: 'BABYMONSTER', mode: 'replace' }, g.markdown), 'ok');
+    assert.equal(pl.app.vault.data, 'I like ' + g.markdown.replace + ' a lot.\nSecond line.\n\n' + g.markdown.append + '\n\nNext paragraph.\n');
+    // The words are linked even when the action is set to insert its result below.
+    pl.app.vault.data = doc;
+    assert.equal(await ai.aiWrite(pl, { id: 'k', from: 7, to: 18, file, text: 'BABYMONSTER', mode: 'append' }, g.markdown), 'ok');
+    assert.equal(pl.app.vault.data, 'I like ' + g.markdown.replace + ' a lot.\nSecond line.\n\n' + g.markdown.append + '\n\nNext paragraph.\n');
+    // With "Link only", the words become the link and nothing is added below.
+    const h = await ai.aiLinkCard(url, true, { ...ctx, settings: { linkFormat: 'card', linkInline: 'link' }, inline: true, keyword: 'BABYMONSTER' });
+    assert.equal(h.markdown.append, null);
+    pl.app.vault.data = doc;
+    assert.equal(await ai.aiWrite(pl, { id: 'k', from: 7, to: 18, file, text: 'BABYMONSTER', mode: 'append' }, h.markdown), 'ok');
+    assert.equal(pl.app.vault.data, 'I like ' + h.markdown.replace + ' a lot.\nSecond line.\n\nNext paragraph.\n');
   } finally { srv.close(); global.DOMParser = had; }
 });
 

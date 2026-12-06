@@ -1,4 +1,4 @@
-# Neurodian 2.4.2
+# Neurodian 2.4.3
 
 Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
@@ -23,6 +23,13 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.4.3
+
+- **Make link card**: words inside a sentence become an ordinary link, and the card is put on the line after the end of their paragraph. The words always get the link, also when the action is set to Add below. A new setting, **Link card for words in a sentence** (Settings → AI actions), can keep the link only, as before.
+- **Write code…**: the list opens at the language chosen (Python by default), so pressing Enter keeps it. The languages most people use are in bold: Python, Java, C++, SQL, C#, JavaScript, TypeScript, C, ShellScript, Go, R, PHP and Kotlin.
+- **Diagram colours**: the colours of diagrams (branches of a mind map, slices of a pie, series of a chart) no longer change with the theme. They use the Okabe–Ito palette of colour-universal design, easy to tell apart also for colour-blind readers, in light and dark mode. Settings → AI actions → **Diagram colours** can return to the theme’s colours. It applies to every Mermaid diagram in the vault while Neurodian is on.
+- **The AI actions button** (✨ in the chat panel) fades very slowly in and out (one cycle in six seconds), so it is easy to find. It stays still while pointed at, and when the system is set to reduce motion.
 
 ## What’s new in 2.4.2
 
