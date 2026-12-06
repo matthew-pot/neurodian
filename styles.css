@@ -662,10 +662,20 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-tg-page.nd-tg-fixed { inline-size: calc(var(--nd-tg-line) * 1em); margin-block: 0; margin-inline: auto; }
 .nd-tg-page :is(h1, h2, h3, h4, h5, h6) { font-family: inherit; }
 .nd-tg-page :is(p, ul, ol, blockquote, .callout) { margin-block: 0 1em; }
-.nd-tg-page :is(pre, table, .math-block, mjx-container[display="true"], .block-language-mermaid, .mermaid, .internal-embed, iframe) { writing-mode: horizontal-tb; max-block-size: none; }
+.nd-tg-page :is(pre, table, .math-block, .block-language-mermaid, .mermaid, .internal-embed, iframe) { writing-mode: horizontal-tb; max-block-size: none; }
 .nd-tg-page img { max-inline-size: 100%; max-block-size: 60vw; }
 .nd-tg-page rt { font-size: .5em; }
 .nd-tg-tcy { text-combine-upright: all; }
 .nd-tg-upright { text-orientation: upright; }
 .nd-tg-dots { text-emphasis: sesame; -webkit-text-emphasis: sesame; }
 .nd-tg-empty { color: var(--text-muted); font-family: var(--font-interface); font-size: var(--font-ui-medium); }
+
+/* Diagrams in dark mode (2.5.3): Mermaid fills nodes, groups and cards with the note's own background or a shade
+   barely lighter, so on a dark background their edges vanish. Mixing in the text colour gives greys that stand
+   apart from the background, from each other and from their borders, in every dark theme. */
+.theme-dark .mermaid {
+  --pele-surface: color-mix(in srgb, var(--pele-fg) 18%, var(--pele-bg));
+  --pele-surface-alt: color-mix(in srgb, var(--pele-fg) 10%, var(--pele-bg));
+  --pele-border: color-mix(in srgb, var(--pele-fg) 40%, var(--pele-bg));
+}
+.theme-dark .mermaid .pele-card > rect { fill: color-mix(in srgb, var(--pele-fg) 28%, var(--pele-bg)); }

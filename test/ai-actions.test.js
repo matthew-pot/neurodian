@@ -1539,3 +1539,33 @@ test('Default models: the strongest where accuracy matters most', () => {
   assert.equal(m('ai-latest'), 'sonnet');
   assert.equal(m('ai-proofread'), 'haiku');
 });
+
+test('Summarize: the length is counted in characters or in words, after the text', async () => {
+  assert.equal(ai.aiSumUnit('今日は晴れです。'), 'chars');
+  assert.equal(ai.aiSumUnit('오늘은 날씨가 맑습니다.'), 'chars');
+  assert.equal(ai.aiSumUnit('今天天气很好。'), 'chars');
+  assert.equal(ai.aiSumUnit('วันนี้อากาศดี'), 'chars');
+  assert.equal(ai.aiSumUnit('The weather is fine today.'), 'words');
+  assert.equal(ai.aiSumUnit('Сегодня хорошая погода.'), 'words');
+  assert.equal(ai.aiSumUnit('Obsidianのプラグインを作る'), 'chars');
+  assert.equal(ai.aiSumCount('今日は 晴れ。\n明日も。', 'chars'), 10);
+  assert.equal(ai.aiSumCount('- The weather is fine — today.', 'words'), 5);
+  const p = { s: { ai: { sumMode: 'size', sumChars: 300, sumWords: 120 } } };
+  assert.deepEqual(ai.aiSumOption(p, '日本語の文章'), { unit: 'chars', n: 300 });
+  assert.deepEqual(ai.aiSumOption(p, 'An English text'), { unit: 'words', n: 120 });
+  p.s.ai.sumMode = 'bullets';
+  assert.deepEqual(ai.aiSumOption(p, 'An English text'), { unit: 'words', n: 0 });
+  assert.match(ai.aiSumPrompt('x', { unit: 'chars', n: 200 }).system, /about 200 characters \(between 180 and 220/);
+  assert.match(ai.aiSumPrompt('x', { unit: 'words', n: 100 }).system, /about 100 words/);
+  assert.match(ai.aiSumPrompt('x', { unit: 'words', n: 0 }).system, /3 to 5 Markdown bullet points/);
+  // A summary far off the length is asked once more, and the closer one is kept.
+  const calls = [], answers = ['あ'.repeat(400), 'い'.repeat(210)];
+  const ctx = { plugin: { s: { ai: {} } }, action: ai.aiAction('ai-summarize'), callCli: async req => { calls.push(req); return { text: answers[calls.length - 1] }; } };
+  const r = await ai.aiSumRun('本'.repeat(3000), ctx, { unit: 'chars', n: 200 });
+  assert.equal(calls.length, 2);
+  assert.match(calls[1].stdin, /The draft has 400 characters/);
+  assert.match(r.markdown, /い{210}/);
+  const S = { sumMode: 'x', sumChars: 3, sumWords: 'abc' };
+  ai.aiMigrate(S);
+  assert.deepEqual([S.sumMode, S.sumChars, S.sumWords], ['bullets', 200, 100]);
+});
