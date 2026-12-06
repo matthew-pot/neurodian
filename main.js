@@ -6347,9 +6347,12 @@ const AI_DOC_SHAPE={
 };
 const AI_DOC_SCHEMA=aiSchema({text:{type:'string'}});
 const AI_DOC_WEB_SCHEMA=aiSchema({parts:{type:'array',items:aiSchema({md:{type:'string'},claims:{type:'array',items:aiSchema({text:{type:'string'},sources:{type:'array',items:AI_SOURCE}})}})}});
+// Japanese and Korean documents are written in the plain form (2.6.6), whatever the material uses: Japanese 常体,
+// Korean 한다체 (the plain written style of reports and papers); only the narration of a video script stays polite.
+const AI_DOC_JA_PLAIN='Write in the plain written form, never in a polite form, even where the material uses one: if the document is in Japanese, every sentence in 常体 (だ・である調), never in 敬体 (です・ます調); if it is in Korean, every sentence in 한다체 (-다/-이다, as in reports and papers), never in 합니다체 or 해요체. This holds for headings, lists, table cells, and questions and answers too. The one exception is the narration of a video script, which is spoken to the audience: write it in the polite form (です・ます調 in Japanese, 합니다체 in Korean). ';
 function aiDocSystem(kind,web,lang){
   const shape=AI_DOC_SHAPE[kind]||AI_DOC_SHAPE.report;
-  const head='Write '+shape+', in Markdown, about the material. Write in the same language as the material'+(lang?' ('+lang+')':'')+'. Do not start with a top-level # title: the note\'s name is the title. ';
+  const head='Write '+shape+', in Markdown, about the material. Write in the same language as the material'+(lang?' ('+lang+')':'')+'. '+AI_DOC_JA_PLAIN+'Do not start with a top-level # title: the note\'s name is the title. ';
   if(!web)return head+'Use only what the material says: reorganize and rephrase it, and add nothing that is not in it. Put the document in "text". '+AI_RULES;
   return head+'Start from the material and use web search to add what it does not say, so that the document is complete and up to date. '+
     'Answer with "parts": the blocks of the document in order, each in "md" (one heading, one paragraph, one list, one table, or one line with only --- between slides). '+

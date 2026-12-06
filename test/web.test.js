@@ -104,6 +104,14 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('slides', true), /---/);
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
+  // Japanese and Korean documents in the plain form (常体, 한다체), with or without web research, for every kind.
+  for (const kind of ['report', 'handout', 'slides', 'table', 'faq', 'script']) for (const web of [false, true]) {
+    const sys = ai.aiDocSystem(kind, web);
+    assert.match(sys, /in Japanese, every sentence in 常体 \(だ・である調\), never in 敬体/, kind);
+    assert.match(sys, /in Korean, every sentence in 한다체 .*never in 합니다체 or 해요체/, kind);
+    // Narration, spoken to the audience, stays polite.
+    assert.match(sys, /exception is the narration of a video script.*polite form \(です・ます調 in Japanese, 합니다체 in Korean\)/, kind);
+  }
   const a = ai.AI_ACTIONS_V3.find(x => x.id === 'ai-document');
   assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: true } }), 600);
   assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: false } }), 300);
