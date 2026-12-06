@@ -1,6 +1,7 @@
 name: Tests
 
-# Runs the tests of the AI actions and of Enter a formula… (specification rev. E, 12) on every push and pull request.
+# Runs the tests of the AI actions, of Enter a formula… (specification rev. E, 12) and of Play a mini game… (the twelve
+# games' rules, records and AI requests; specification 対局機能 11) on every push and pull request.
 # They need nothing but Node: main.js is loaded with a stand-in for the obsidian module, and nothing goes to the network.
 on:
   push:
@@ -24,4 +25,4 @@ jobs:
       - name: Syntax of main.js
         run: node --check main.js
       - name: Tests
-        run: node --test test/ai-actions.test.js test/math.test.js test/web.test.js
+        run: node --test test/ai-actions.test.js test/math.test.js test/web.test.js test/games.test.js test/games/*.test.js

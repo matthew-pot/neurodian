@@ -698,3 +698,98 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-math.is-graph .nd-math-preview svg { display: block; max-width: 100%; height: auto; }
 .nd-math-tograph { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
 .nd-math-tograph svg { width: 14px; height: 14px; }
+/* ===== BEGIN mini games ===== */
+/* ---- 2.6: Play a mini game… (spec 5.3): colours from Obsidian's variables, light and dark ---- */
+.nd-gm-host{display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+.nd-gm-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.nd-gm-top h3{margin:0}
+.nd-gm-status{color:var(--text-muted)}
+.nd-gm-main{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.nd-gm-board{flex:1 1 420px;max-width:min(100%,720px);min-width:240px}
+.nd-gm-board-static{max-width:480px}
+.nd-gm-side{flex:1 1 240px;display:flex;flex-direction:column;gap:10px;min-width:220px;max-width:420px}
+.nd-gm-seats{display:flex;flex-direction:column;gap:4px}
+.nd-gm-seat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 6px;border-radius:var(--radius-s);border:1px solid transparent}
+.nd-gm-seat.is-turn{border-color:var(--interactive-accent)}
+.nd-gm-seat-name{font-weight:var(--font-semibold);min-width:4em}
+.nd-gm-seat input{width:9em}
+.nd-gm-ai{font-size:var(--font-ui-small)}
+.nd-gm-ai-label{color:var(--text-muted);font-size:var(--font-ui-smaller)}
+.nd-gm-ai-text{padding:4px 8px;border-left:3px solid var(--color-accent);background:var(--background-secondary);border-radius:var(--radius-s)}
+.nd-gm-fail{color:var(--text-error)}
+.nd-gm-fail-btns,.nd-gm-specials,.nd-gm-actions,.nd-gm-block-actions,.nd-gm-choose{display:flex;flex-wrap:wrap;gap:6px}
+.nd-gm-actions button{display:inline-flex;gap:4px;align-items:center}
+.nd-gm-typed input{width:100%}
+.nd-gm-moves{max-height:260px;overflow:auto;margin:0;padding-left:2.4em;font-family:var(--font-monospace);font-size:var(--font-ui-small)}
+.nd-gm-moves li.is-last{font-weight:var(--font-bold)}
+.nd-gm-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nd-gm-empty{color:var(--text-muted);padding:24px}
+.nd-gm-foot{font-size:var(--font-ui-smaller)}
+.nd-gm-svg{width:100%;height:auto;display:block;user-select:none;touch-action:manipulation}
+.nd-gm-block{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m)}
+.nd-gm-block-head{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--font-ui-small)}
+.nd-gm-block-title{font-weight:var(--font-semibold)}
+.nd-gm-block-result{color:var(--text-muted)}
+.nd-gm-block-comment{font-size:var(--font-ui-small);color:var(--text-muted)}
+.nd-gm-nav{display:flex;align-items:center;gap:4px}
+.nd-gm-count{font-size:var(--font-ui-small);color:var(--text-muted);margin-left:6px}
+.nd-gm-error{color:var(--text-error)}
+.nd-gm-setup{width:min(760px,95vw)}
+.nd-gm-setup .modal-content{display:flex;gap:16px;flex-wrap:wrap}
+.nd-gm-picker{flex:0 0 200px;max-height:60vh;overflow:auto;border-right:1px solid var(--background-modifier-border);padding-right:8px}
+.nd-gm-pick{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:var(--radius-s);cursor:pointer}
+.nd-gm-pick:hover,.nd-gm-pick:focus-visible{background:var(--background-modifier-hover)}
+.nd-gm-pick.is-selected{background:var(--background-modifier-active-hover);font-weight:var(--font-semibold)}
+.nd-gm-pick-name{flex:1}
+.nd-gm-pick-group{font-size:var(--font-ui-smaller);color:var(--text-faint)}
+.nd-gm-pin{opacity:.35}
+.nd-gm-pin.is-pinned,.nd-gm-pick:hover .nd-gm-pin{opacity:1}
+.nd-gm-form{flex:1 1 360px;min-width:300px}
+.nd-gm-model{width:10em}
+/* The board and pieces. --gm-fill is the body of a piece, --gm-ink its glyph or ring, --gm-edge its outline. */
+.gm-svg{--gm-wood:#dcb35c;--gm-wood-line:#5b4220}
+.theme-dark .gm-svg{--gm-wood:#9a7a3c;--gm-wood-line:#2b1d0a}
+.gm-board{fill:var(--gm-wood)}
+.gm-sq-light{fill:#ecd9b0}
+.gm-sq-dark{fill:#a87b4f}
+.theme-dark .gm-sq-light{fill:#cdb88f}
+.theme-dark .gm-sq-dark{fill:#8a6340}
+.gm-line{stroke:var(--gm-wood-line);stroke-width:1;fill:none}
+.gm-line-bold{stroke:var(--gm-wood-line);stroke-width:2.5;fill:none}
+.gm-star{fill:var(--gm-wood-line)}
+.gm-label{fill:var(--text-muted);font-size:11px;font-family:var(--font-interface)}
+.gm-pit{fill:color-mix(in srgb,var(--background-primary) 75%,transparent);stroke:var(--text-faint);stroke-width:1}
+.gm-count{fill:var(--text-normal);font-size:13px;font-weight:600;font-family:var(--font-interface)}
+.gm-black{--gm-fill:#1c1c1c;--gm-ink:#f2f2f2;--gm-edge:#000}
+.gm-white{--gm-fill:#f7f7f2;--gm-ink:#1c1c1c;--gm-edge:#555}
+.gm-red{--gm-fill:#d0342c;--gm-ink:#fff;--gm-edge:#7a1612}
+.gm-green{--gm-fill:#2e8b3e;--gm-ink:#fff;--gm-edge:#134a1d}
+.gm-yellow{--gm-fill:#f2c230;--gm-ink:#1c1c1c;--gm-edge:#86640a}
+.gm-blue{--gm-fill:#2f6fd0;--gm-ink:#fff;--gm-edge:#123b7a}
+.gm-zone-black{fill:#1c1c1c;fill-opacity:.15}.gm-zone-white{fill:#999;fill-opacity:.15}
+.gm-zone-red{fill:#d0342c;fill-opacity:.22}.gm-zone-green{fill:#2e8b3e;fill-opacity:.22}
+.gm-zone-yellow{fill:#f2c230;fill-opacity:.3}.gm-zone-blue{fill:#2f6fd0;fill-opacity:.22}
+.gm-stone{fill:var(--gm-fill);stroke:var(--gm-edge);stroke-width:1}
+.gm-ring{fill:none;stroke:var(--gm-ink);stroke-width:1.5;opacity:.7}
+.gm-dot{fill:var(--gm-ink)}
+.gm-glyph{fill:var(--gm-ink,var(--text-normal));font-family:var(--font-interface),"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif KR",serif}
+/* Shogi and janggi pieces are wooden for both sides; the kanji is dark, red when promoted. Chess glyphs keep their own colours. */
+.gm-piece{fill:#f0d9a0;stroke:#6b4d1a;stroke-width:1}
+.gm-red .gm-piece,.gm-blue .gm-piece,.gm-green .gm-piece{fill:#f4e7c8;stroke:var(--gm-edge);stroke-width:2}
+.gm-piece~.gm-glyph,.gm-piece+.gm-glyph{fill:var(--gm-edge)}
+.gm-black .gm-piece~.gm-glyph,.gm-white .gm-piece~.gm-glyph{fill:#1c1c1c}
+.gm-glyph.gm-promoted{fill:#c0281e}
+.gm-white .gm-glyph:not(.gm-promoted){stroke:none}
+/* Chess: White's white body under its outline glyph, Black's solid glyph with a light edge. */
+.gm-chess-under{fill:#fff}
+.gm-chess-piece{fill:#1c1c1c}
+.gm-black .gm-chess-piece{stroke:#f2f2f2;stroke-width:.6;paint-order:stroke}
+/* Highlights drawn by the plugin over the cells: last move, selection, sources and targets, dead stones, focus. */
+.gm-cell{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.gm-cell.is-last{fill:var(--color-yellow);fill-opacity:.28}
+.gm-cell.is-source{stroke:var(--interactive-accent);stroke-width:1.5;stroke-dasharray:3 3}
+.gm-cell.is-selected{fill:var(--interactive-accent);fill-opacity:.35}
+.gm-cell.is-target{fill:var(--interactive-accent);fill-opacity:.2;stroke:var(--interactive-accent);stroke-width:2}
+.gm-cell.is-dead{fill:var(--color-red);fill-opacity:.4}
+.gm-cell:focus-visible{stroke:var(--text-accent);stroke-width:3}
+/* ===== END mini games ===== */

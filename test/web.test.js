@@ -140,7 +140,8 @@ test('Make a document: checked sources, footnotes, marks and counts', async () =
 });
 
 test('Make a document and Collect the latest: menu, picker, notes target', () => {
-  assert.ok(ai.AI_MENU_DEFAULT.includes('ai-document') && ai.AI_MENU_DEFAULT.at(-1) === 'ai-latest');
+  // 2.6: Play a mini game… follows the last AI action, after a separator (spec 対局機能 5.1).
+  assert.ok(ai.AI_MENU_DEFAULT.includes('ai-document') && ai.AI_MENU_DEFAULT.slice(-3).join() === 'ai-latest,|,ai-minigame');
   const editor = (doc, a, b = a) => ({ getValue: () => doc, listSelections: () => [{ anchor: a, head: b }], posToOffset: o => o });
   const t1 = ai.aiNoteTarget(editor('---\nx: 1\n---\nLine one\n\nLine two', 20));
   assert.equal(t1.input, 'Line one\n\nLine two'); assert.equal(t1.text, 'Line one');

@@ -348,6 +348,19 @@ The plugin reads and writes these files outside your vault, for these reasons on
 
 Settings stay in the vault (`.obsidian/plugins/note-cli/data.json`); API keys are kept with Obsidian’s secret storage where available.
 
+## Play a mini game
+
+“Play a mini game…” at the bottom of the AI actions menu (and in the command palette) plays twelve board games against AI, listed by estimated number of players: Chess, Xiangqi, Ludo, Checkers, Reversi, Go (9×9), Backgammon, Four in a Row, Gomoku, Mancala, Shogi and Janggi.
+
+- **The plugin owns the rules.** It makes the legal moves, applies them, judges wins, draws and scores, and rolls the dice (`crypto.getRandomValues`). The AI only picks one move from a numbered list of legal moves (in Go and Gomoku it answers with a coordinate, which is checked). Nothing reads ahead or rates positions.
+- **Sent to the AI:** the board, whose turn it is, the legal moves, the last moves and the rule facts of each legal move (captures, check, discs turned, …). Never the note, so games also work in folders AI cannot access.
+- **Strength** has five levels — Beginner, Easy, Normal, Strong, Maximum — that change what the AI is told, how much history, the thinking effort and the model. Each AI seat has its own strength, provider and model. AIs can play each other while you watch, and people can play each other on one device. Ludo has 2 to 4 seats.
+- **Illegal or missing answers:** a move that is not in the list, or an answer of the wrong form, is asked again with the reason, twice. If there is still no legal move, or no answer in time (60 s by default), you choose: ask again, ask another model, or count it as a resignation. A forced move (only one legal move) is played without asking (can be changed in settings).
+- **Records** are written after every move into a `neurodian-game` code block in the note (PGN, KIF, SGF, PDN, or a readable notation for the others, dice included). The block shows the last position, steps through the moves, and has Resume game, Review the game and, for chess, checkers, go and shogi, Save as a file.
+- **Review:** the AI names the turning points and other moves; each other move is checked to be legal in its position before it is written as a callout below the block.
+- The board works with the keyboard (arrow keys, Enter, Esc), clicks and dragging, and moves can be typed in notation. Screen readers get the board as a grid and every move in words and notation.
+- Settings → AI actions → Mini games: provider for games (by default OpenRouter when it has a key, else the AI actions' provider), time for one move, the AI's word, pause between AI moves, folder for new game notes.
+
 ## Vertical preview
 
 **Open vertical preview** (command palette, or the menu of a note's tab or file) shows the note in vertical writing in a pane beside it, updated as you type. The editor stays horizontal: Obsidian's editor is not made for vertical writing, so only the preview is vertical.
