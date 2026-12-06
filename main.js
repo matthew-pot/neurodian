@@ -6590,7 +6590,7 @@ const AI_EMBED_V4=[
   {id:'ai-website',key:'website',labelKey:'website',icon:'globe',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'websearch',model:'haiku',routable:false,webSizePicker:true,
     outputSchema:aiSchema({url:{type:'string'}}),
     needsCli:input=>!aiIsUrl(input),
-    buildPrompt:(input)=>({system:'Use web search to find the official website for the keywords in the material and put the URL of its home page in "url" (the page of the website a person would open first; a particular page of it only if the keywords name that page). Only return a URL that appeared in the search results; never make one up. '+AI_RULES,stdin:aiMaterial(input)}),
+    buildPrompt:(input)=>({system:'Use web search to find the web page that the keywords in the material ask for, and put its URL in "url". When the keywords only name something (a company, a product, a service, a person, a place), that is the home page of its official website: the top page a person opens first, not a company profile, about or product detail page. When they also say what is wanted about it (for example a list of commands, a price list, opening hours, a manual, a guide), that is the page that shows this: on the official website (its documentation or help pages) if it has one, otherwise the most reliable page found; never the home page instead. When the website has the page in the language of the keywords, give that version. Only return a URL that appeared in the search results; never make one up. '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:async(out,ctx)=>{
       const P=ctx.plugin,url=out?String(out.url||'').trim():ctx.input.trim().replace(/^<|>$/g,''),fromUser=!out && ctx.userUrl;
       if(!aiHttpUrl(url))return aiFail(aiT(P,'badUrl',{url}));

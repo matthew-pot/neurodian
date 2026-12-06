@@ -1,4 +1,4 @@
-# Neurodian 2.4.6
+# Neurodian 2.4.7
 
 Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
@@ -23,6 +23,10 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.4.7
+
+- **Embed content… ▸ Website** with words: words that say what is wanted (for example “Claude Code list of commands”) now show that page, from the official documentation or help when there is one, instead of the home page of the official website. A name alone still shows the home page (not a profile or about page), and a page in the language of the words is preferred.
 
 ## What’s new in 2.4.6
 
@@ -248,7 +252,7 @@ Each provider has its own model per action. Left empty, Claude Code uses Sonnet 
 | Make a document… | A report, a handout, slides, a comparison table, an FAQ or a video script and storyboard, as a new note. By default researches on the web: every source is checked and each sentence is matched against its source page (see What’s new in 2.4.0) | A link below, the document in a new note |
 | Collect the latest… | Articles and videos of a period on the topic, each page checked (it responds, its publication date is in the period, the same news once, even under other titles or in other languages); can also subscribe | A link below, the items in `Neurodian Feed ✨/<topic>/` |
 | Embed content… | Choose Link, Website, Video, Image, Shopping, Map or Stock chart (Link is Make link card below; Video and Map are Embed video and Embed map) | — |
-| Website | Shows the website itself in the note, browsable (Back, Forward, Reload, Open in the browser). Takes a URL, or words (the official website is found with web search). Sizes: Fit the note (the default), Extra large, Large, Medium, Small. Written as a `neurodian-web` code block that Neurodian draws with a web view like Obsidian’s Web viewer | Replace |
+| Website | Shows the website itself in the note, browsable (Back, Forward, Reload, Open in the browser). Takes a URL, or words found with web search: a name alone gives the home page of the official website, and words that say what is wanted (“Claude Code list of commands”) give that page. Sizes: Fit the note (the default), Extra large, Large, Medium, Small. Written as a `neurodian-web` code block that Neurodian draws with a web view like Obsidian’s Web viewer | Replace |
 | Stock chart | Finds the symbol (a symbol written as `NASDAQ:AAPL` is used as it is), confirms it in TradingView’s symbol search and embeds a TradingView chart with a link to its page | Replace |
 | Image | Searches for the words and shows images to choose from, in **Wikimedia Commons** (the default), **Bing**, **360 Images** or **pages found by AI** (web search; for Simplified Chinese, sites reachable from mainland China first). The source last used is chosen next time; Simplified Chinese starts with 360 Images. When Commons does not respond (it is blocked in mainland China), Bing is searched instead. A **size** is chosen in the same window before clicking an image: Extra large (the note’s width), Large (800 px), Medium (480 px, the default) or Small (240 px); the size last used is kept. From Commons, the image is written with its file page, author and licence; from the others, with a link to the page it came from and a note that its rights are not known. Bing and 360 Images have no public API: the plugin reads the result lists their search pages use, which may change without notice | Below |
 | Shopping | Finds the product with web search on the shops of Obsidian’s language (or one shop, or another website you name) and shows the top results with image, name, price and shop; you choose one. Writes its image, a link to its page, the price with the date, and the shop. In Simplified Chinese only shops that open from mainland China, shown first | Below |
