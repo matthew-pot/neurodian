@@ -596,6 +596,9 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 
 /* 2.4: Make a document…, Collect the latest…, subscriptions, the image picker of Embed content… (specification rev. F) */
 .nd-doc .setting-item,.nd-latest .setting-item{padding:8px 0}
+.nd-doc .nd-doc-list{max-height:min(300px,34vh)}
+.nd-doc-req{margin-top:10px}
+.nd-doc-req textarea{width:100%;min-height:4.5em;resize:vertical}
 .nd-doc .nd-doc-name,.nd-latest .nd-latest-topic{width:min(320px,60vw)}
 .nd-latest-sub{margin-left:16px;border-left:2px solid var(--background-modifier-border);padding-left:12px}
 .nd-latest-calls{margin:8px 0 0}

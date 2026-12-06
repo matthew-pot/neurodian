@@ -133,6 +133,21 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: false } }), 300);
 });
 
+test('Make a document: the user’s request comes before the shape and the register (2.6.8)', async () => {
+  const sys = ai.aiDocSystem('report', false, undefined, '経営層向けに敬体で');
+  assert.match(sys, /wishes for this document are in <request>: follow them, even where they differ from the shape or the register above, but not where they conflict/);
+  assert.doesNotMatch(ai.aiDocSystem('report', false), /<request>/);
+  const calls = [];
+  const ctx = { plugin: { lang: 'ja', s: { ai: {} } }, phase: () => {}, callCli: async req => { calls.push(req); return { text: '本文' }; } };
+  await ai.aiDocExecute('素材の文', ctx, { kind: 'report', web: false, request: '  経営層向けに敬体で  ' });
+  assert.match(calls[0].stdin, /^<material>[\s\S]*素材の文[\s\S]*<\/material>\n<request>\n経営層向けに敬体で\n<\/request>$/);
+  assert.match(calls[0].system, /<request>/);
+  // Nothing written: no request at all.
+  calls.length = 0;
+  await ai.aiDocExecute('素材の文', ctx, { kind: 'report', web: false, request: '  ' });
+  assert.doesNotMatch(calls[0].stdin + calls[0].system, /<request>/);
+});
+
 test('Make a document: kinds by group, filter, pins, recent and the last one used', () => {
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
