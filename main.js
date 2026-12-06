@@ -14472,6 +14472,7 @@ function tgSetup(p){
 
 
 
+
 /* ===== BEGIN mini games ===== */
 /* ===== 2.6: Play a mini game… (specification "Neurodian 対局機能 開発仕様書", 4th edition) =====
    The plugin keeps the board, makes the legal moves, applies them, judges the end and rolls the dice; the AI only picks
@@ -14730,6 +14731,19 @@ function gmFindBlock(text,rid){
   }
   return null;
 }
+// Changes a note: through its editor when it is open in one, so that the file never changes under an editor
+// (which makes Obsidian ask which version to keep); only the part that differs is replaced, so the cursor and the
+// rest of the note stay as they are. Through the vault when the note is not open in an editor.
+async function gmEditFile(p,file,fn){
+  const view=p.app.workspace.getLeavesOfType('markdown').map(l=>l.view).find(v=>v?.file?.path===file.path && v.editor && v.getMode?.()!=='preview');
+  if(!view)return p.app.vault.process(file,fn);
+  const ed=view.editor,old=ed.getValue(),neu=fn(old);
+  if(neu===old)return neu;
+  let a=0;while(a<old.length && a<neu.length && old[a]===neu[a])a++;
+  let z=0;while(z<old.length-a && z<neu.length-a && old[old.length-1-z]===neu[neu.length-1-z])z++;
+  ed.replaceRange(neu.slice(a,neu.length-z),ed.offsetToPos(a),ed.offsetToPos(old.length-z));
+  return neu;
+}
 // Writes the record into its code block after every move (6.1). Writes are chained so they never overlap.
 function gmSave(m){
   const p=m.p;
@@ -14737,7 +14751,7 @@ function gmSave(m){
     const f=p.app.vault.getAbstractFileByPath(m.file);
     if(!(f instanceof TFile)){if(!m.lost){m.lost=true;new Notice(gmT(p,'recLost'));}return;}
     const text=gmRecordText(m);let found=true;
-    await p.app.vault.process(f,doc=>{
+    await gmEditFile(p,f,doc=>{
       const b=gmFindBlock(doc,m.rid);
       if(!b){found=false;return doc;}
       const body=text.split('\n').map(l=>b.indent+l).join('\n')+'\n';
@@ -15448,7 +15462,7 @@ async function gmResume(p,src,file,sectionInfo){
 async function gmRewriteBlock(p,file,info,text){
   if(!info){new Notice(gmT(p,'recLost'));return false;}
   let ok=false;
-  await p.app.vault.process(file,doc=>{
+  await gmEditFile(p,file,doc=>{
     const lines=doc.split('\n');
     if(!/neurodian-game/.test(lines[info.lineStart]||''))return doc;
     ok=true;
@@ -15471,7 +15485,7 @@ async function gmReviewRun(p,src,file,info){
     const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),Math.max(120,gmSettingsOf(p).timeout*3)*1000);
     let rv;try{rv=await gmReview(m,ctrl.signal);}finally{clearTimeout(t);}
     const call=gmReviewCallout(p,m,rv);
-    await p.app.vault.process(file,doc=>{
+    await gmEditFile(p,file,doc=>{
       const lines=doc.split('\n');
       let end=info?.lineEnd;
       if(end==null){const b=gmFindBlock(doc,m.rid);if(!b)return doc+'\n\n'+call+'\n';end=doc.slice(0,b.to).split('\n').length;}
