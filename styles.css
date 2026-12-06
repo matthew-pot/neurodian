@@ -794,4 +794,16 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .gm-cell.is-target{fill:var(--interactive-accent);fill-opacity:.2;stroke:var(--interactive-accent);stroke-width:2}
 .gm-cell.is-dead{fill:var(--color-red);fill-opacity:.4}
 .gm-cell:focus-visible{stroke:var(--text-accent);stroke-width:3}
+/* The end of a game (2.6.3): the result stands out in the view, the winner's seat has a trophy, and a dialog shows it. */
+.nd-gm-status.is-over{color:var(--text-normal);font-weight:var(--font-semibold);padding:2px 10px;border-radius:var(--radius-s);background:var(--background-modifier-hover)}
+.nd-gm-seat.is-winner{border-color:var(--color-yellow);background:color-mix(in srgb,var(--color-yellow) 12%,transparent)}
+.nd-gm-trophy{display:inline-flex;color:var(--color-yellow)}
+.nd-gm-result-head{display:flex;align-items:center;gap:10px;font-size:1.6em;font-weight:var(--font-bold);margin:4px 0 8px}
+.nd-gm-result-icon{display:inline-flex}
+.nd-gm-result-icon svg{width:1.2em;height:1.2em}
+.nd-gm-result-head.is-win .nd-gm-result-icon{color:var(--color-yellow)}
+.nd-gm-result-head.is-loss .nd-gm-result-icon{color:var(--text-muted)}
+.nd-gm-result-head.is-draw .nd-gm-result-icon{color:var(--color-blue)}
+.nd-gm-result-detail{color:var(--text-muted);margin-bottom:4px}
+.nd-gm-result-modal .nd-gm-choose{margin-top:14px}
 /* ===== END mini games ===== */

@@ -242,3 +242,22 @@ test('Text in every language for the screens of the games (10.4)', () => {
     }
   }
 });
+
+test('The result headline: from the person’s side against AI, the winner’s name otherwise (2.6.3)', () => {
+  const mate = seats => {
+    const m = new g.GmMatch(plugin(), 'chess', { seats });
+    for (const n of ['f3', 'e5', 'g4', 'Qh4#']) m.play(m.moves().find(x => x.n === n));
+    return m;
+  };
+  const H = { kind: 'human', level: 'normal' }, A = { kind: 'ai', level: 'normal' };
+  let m = mate([H, A]);
+  assert.equal(m.result().winner, 1);
+  assert.equal(g.gmOutcomeHead(plugin(), m, m.result()), 'You lose');
+  m = mate([A, H]);
+  assert.equal(g.gmOutcomeHead(plugin({ lang: 'ja' }), m, m.result()), 'あなたの勝ち！');
+  m = mate([H, H]);
+  assert.match(g.gmOutcomeHead(plugin(), m, m.result()), /wins/);
+  m = new g.GmMatch(plugin(), 'chess', { seats: [H, A] });
+  m.end({ winner: -1, reason: 'agreement' });
+  assert.equal(g.gmOutcomeHead(plugin(), m, m.result()), 'Draw');
+});
