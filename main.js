@@ -2545,7 +2545,7 @@ const AI_PROVIDER_NAMES={claude:'Claude Code',codex:'Codex',openrouter:'OpenRout
 const AI_MODEL_KEYS={claude:'models',codex:'codexModels',openrouter:'routerModels'};
 // Every action names one of Claude's aliases: a quick model (haiku) for short, simple tasks; a stronger one (sonnet)
 // for translation, meanings, diagrams, rewriting and checks; the strongest (opus, 2.5.2) where accuracy matters most:
-// code, explanations, sources, checking the content and documents with web research. Codex and OpenRouter keep the model chosen for them
+// code, explanations, sources, checking the content, collecting the latest and documents with web research. Codex and OpenRouter keep the model chosen for them
 // and get the reasoning effort that matches instead: low, medium or high.
 const AI_TIER_EFFORT={haiku:'low',sonnet:'medium',opus:'high'};
 const AI_ROUTER_URL='https://openrouter.ai/api/v1/chat/completions';
@@ -6594,7 +6594,7 @@ const AI_ACTIONS_V3=[
   {id:'ai-document',key:'document',labelKey:'document',icon:'file-plus-2',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',routable:false,model:'opus',docPicker:true,
     timeoutSec:(p,job)=>Math.max(30,Number(p.s.ai.docTimeout)||aiDefaults.docTimeout)*(job.option?.web?2:1),
     execute:(input,ctx,opt)=>aiDocExecute(opt.input,ctx,opt)},
-  {id:'ai-latest',key:'latest',labelKey:'latest',icon:'newspaper',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',routable:false,latestPicker:true,
+  {id:'ai-latest',key:'latest',labelKey:'latest',icon:'newspaper',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'opus',routable:false,latestPicker:true,
     timeoutSec:p=>Math.max(60,Number(p.s.ai.timeout)||aiDefaults.timeout)*2,
     execute:(input,ctx,opt)=>aiLatestExecute(opt.input,ctx,opt)}
 ];

@@ -1534,9 +1534,8 @@ test('Vertical preview: direction from the text, and saved settings checked', ()
 
 test('Default models: the strongest where accuracy matters most', () => {
   const m = id => ai.aiAction(id).model;
-  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-document']) assert.equal(m(id), 'opus', id);
+  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
   for (const id of ['ai-translate', 'ai-define']) assert.equal(m(id), 'sonnet', id);
-  assert.equal(m('ai-latest'), 'sonnet');
   assert.equal(m('ai-proofread'), 'haiku');
 });
 
