@@ -712,26 +712,26 @@ test('Quick target check for the command palette agrees with the full one', () =
 
 // ---------- 1.7.2: target languages, link cards, markers ----------
 const TABLE = ['国連公用語', ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '英語（カナダ）', '中国語（中国大陸）', '中国語（台湾）', '中国語（香港）', '中国語（ピンイン）', 'スペイン語（ラテンアメリカ）', 'スペイン語（ヨーロッパ）', 'アラビア語', 'アラビア語（ラテン）', 'フランス語', 'ロシア語', 'ロシア語（ラテン）'],
-  '東アジア', ['日本語', '日本語（ローマ字）', '韓国語（韓国）', '韓国語（北朝鮮）', '韓国語（ローマ字）', '広東語（粤語）', 'チベット語', 'モンゴル語'],
+  '東アジア', ['日本語', '日本語（常体）', '日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（俗語）', '日本語（ローマ字）', '韓国語（韓国）', '韓国語（ヘラ体）', '韓国語（ヘヨ体）', '韓国語（ハムニダ体）', '韓国語（パンマル）', '韓国語（北朝鮮）', '韓国語（ローマ字）', '広東語（粤語）', 'チベット語', 'モンゴル語'],
   '東南アジア', ['インドネシア語', 'ベトナム語', 'タガログ語', 'タイ語', 'ジャワ語', 'ビルマ語', 'スンダ語', 'セブアノ語', 'マレー語', 'クメール語', 'イロカノ語', 'ヒリガイノン語', 'ミナンカバウ語', 'ラーオ語', 'ビコール語', 'アチェ語', 'バリ語', 'テトゥン語'],
   '南アジア', ['ヒンディー語', 'ベンガル語', 'ウルドゥー語', 'マラーティー語', 'テルグ語', 'タミル語', '西パンジャーブ語', 'グジャラート語', 'カンナダ語', '東パンジャーブ語', 'オリヤー語', 'マラヤーラム語', 'マイティリー語', 'シンド語', 'パシュトー語', 'ネパール語', 'シンハラ語', 'アッサム語', 'バローチー語', 'サンターリー語', 'カシミール語', 'コンカニ語'],
   '西アジア・中央アジア', ['トルコ語', 'ペルシャ語', 'ウズベク語', 'アゼルバイジャン語', 'クルド語（クルマンジー）', 'カザフ語', 'ウイグル語', 'ヘブライ語', 'タジク語', 'トルクメン語', 'クルド語（ソラニー）', 'キルギス語', 'アルメニア語', 'ジョージア語'],
   'アフリカ', ['スワヒリ語', 'ハウサ語', 'アムハラ語', 'ヨルバ語', 'リンガラ語', 'オロモ語', 'イボ語', 'ズールー語', 'マダガスカル語', 'フラニ語', 'ソマリ語', 'コーサ語', 'アフリカーンス語', 'キニヤルワンダ語', 'バンバラ語', 'チェワ語', 'ルンディ語', 'セソト語', 'ガンダ語', 'ウォロフ語', 'アカン語', 'ショナ語', 'ツワナ語', 'ティグリニャ語', 'ペディ語', 'ギクユ語', 'コンゴ語', 'チルバ語', 'カビール語', 'タシルハイト語', 'ツォンガ語', 'ベンバ語', 'エウェ語', 'ヤオ語（アフリカ）', 'ルオ語', 'スワジ語', 'ヴェンダ語', '南ンデベレ語'],
   '欧米', ['ポルトガル語（ブラジル）', 'ポルトガル語（ヨーロッパ）', 'ドイツ語（標準ドイツ語）', 'ドイツ語（スイス）', 'イタリア語', 'ポーランド語', 'ウクライナ語', 'オランダ語', 'ルーマニア語', 'セルビア語（キリル）', 'セルビア語（ラテン）', 'ギリシャ語', 'ハンガリー語', 'スウェーデン語', 'チェコ語', 'ハイチ・クレオール語', 'カタルーニャ語', 'ケチュア語', 'ブルガリア語', 'グアラニー語', 'アルバニア語', 'ベラルーシ語', 'デンマーク語', 'フィンランド語', 'クロアチア語', 'スロバキア語', 'ノルウェー語', 'シチリア語', 'ロンバルド語', 'リトアニア語', 'ボスニア語', 'ラトビア語', 'アイルランド語', 'エストニア語', 'イディッシュ語', 'ルクセンブルク語', 'マルタ語', 'アイスランド語', 'オック語', 'エスペラント語', 'ロマンシュ語'],
-  '古典語', ['文言文', '日本語（古文）', '日本語（書き下し文）', '韓国語（古典）', 'サンスクリット語（デーヴァナーガリー）', 'サンスクリット語（ラテン）', 'パーリ語', 'アラビア語（古典）', 'ペルシャ語（古典）', 'ヘブライ語（聖書）', 'ギリシャ語（古典）', 'ラテン語（古典）', 'ラテン語（教会）', '古代教会スラブ語', '教会スラブ語', '中英語']];
+  '古典語', ['文言文', '日本語（古文）', '日本語（書き下し文）', '韓国語（古典）', 'サンスクリット語（デーヴァナーガリー）', 'サンスクリット語（ラテン）', 'パーリ語', 'アラビア語（古典）', 'ペルシャ語（古典）', 'ヘブライ語（聖書）', 'ギリシャ語（古典）', 'ラテン語（古典）', 'ラテン語（教会）', '俗ラテン語', '古代教会スラブ語', '教会スラブ語', '中英語']];
 const MAJOR = ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '中国語（中国大陸）', 'スペイン語（ラテンアメリカ）', 'アラビア語', 'フランス語', 'ロシア語', '日本語', '韓国語（韓国）', '広東語（粤語）',
   'インドネシア語', 'ベトナム語', 'タガログ語', 'タイ語', 'ジャワ語', 'ヒンディー語', 'ベンガル語', 'ウルドゥー語', 'マラーティー語', 'テルグ語', 'タミル語', '西パンジャーブ語',
   'トルコ語', 'ペルシャ語', 'スワヒリ語', 'ハウサ語', 'ポルトガル語（ブラジル）', 'ドイツ語（標準ドイツ語）', 'イタリア語'];
 const jaP = (s = {}) => ({ lang: 'ja', locale: 'ja', save() {}, s: { ai: { autoSource: '', autoTarget: '', langPinned: [], langRecent: [], ...s } } });
 
-test('Target languages: the 173 languages of the table, in its order and categories', () => {
+test('Target languages: the 182 languages of the table, in its order and categories', () => {
   const L = ai.AI_LANGUAGES;
   const expected = [];
   for (let i = 0; i < TABLE.length; i += 2) for (const label of TABLE[i + 1]) expected.push([TABLE[i], label]);
-  assert.equal(L.length, 173);
+  assert.equal(L.length, 182);
   const cat = Object.fromEntries(ai.AI_LANG_CATEGORIES.map(([id, ja]) => [id, ja]));
   assert.deepEqual(L.map(l => [cat[l.category], l.label]), expected);
-  assert.equal(new Set(L.map(l => l.id)).size, 173);
+  assert.equal(new Set(L.map(l => l.id)).size, 182);
   for (const l of L) { assert.ok(l.en && l.promptName && l.id, l.label); assert.doesNotThrow(() => Intl.getCanonicalLocales(l.dn), l.dn); }
   assert.deepEqual(L.filter(l => l.major).map(l => l.label), MAJOR);
 });
@@ -763,7 +763,7 @@ test('Target languages: names given to the model say region, script and variety'
   assert.equal(ai.aiLangLabel({ lang: 'fr', locale: 'fr' }, 'ar-x-classic'), 'Classical Arabic');
   assert.equal(ai.aiPairKey('ar-x-classic'), 'ar-x-classic');
   // Old Church Slavonic and Church Slavonic close the classical languages, after the two kinds of Latin.
-  assert.deepEqual(cl.slice(-5), ['la', 'la-x-eccles', 'cu-x-old', 'cu', 'enm']);
+  assert.deepEqual(cl.slice(-6), ['la', 'la-x-eccles', 'la-x-vulgar', 'cu-x-old', 'cu', 'enm']);
   assert.match(name('cu-x-old'), /^Old Church Slavonic \(.*early Cyrillic script/);
   assert.match(name('cu'), /^Church Slavonic \(.*Synodal recension/);
   assert.equal(ai.aiLangLabel(jaP(), 'cu-x-old'), '古代教会スラブ語');
@@ -795,7 +795,7 @@ test('Target languages: search by Japanese name, English name or code', () => {
   assert.equal(ids('ＪＡ')[0], 'ja');
   assert.ok(ids('cantonese').includes('yue'));
   assert.ok(ids('クルド').length === 2);
-  assert.equal(ai.aiLangSearch(p, '').length, 173);
+  assert.equal(ai.aiLangSearch(p, '').length, 182);
   assert.equal(ai.aiFold('せるびあＡ').length, 'せるびあＡ'.length);
 });
 
@@ -803,8 +803,8 @@ test('Target languages: names in every interface language are unique', () => {
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
     const m = ai.aiLangLabels({ lang, locale: lang });
     const names = [...m.values()];
-    assert.equal(names.length, 173, lang);
-    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 173, lang);
+    assert.equal(names.length, 182, lang);
+    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 182, lang);
     for (const l of ai.AI_LANGUAGES) { const n = m.get(l.id); assert.ok(n && (n === l.en || n === l.label || n.toLowerCase() !== l.dn.toLowerCase()), lang + ': ' + n); }
   }
   assert.equal(ai.aiLangLabel(jaP(), 'de-CH'), 'ドイツ語（スイス）');
@@ -1028,6 +1028,38 @@ test('Translate: material that comes back unchanged is asked for once more', asy
   const same = { ...ctx, callCli: async req => { calls.push(req.model); return { text: '昨日' }; } };
   assert.equal((await a.finalize({ text: '昨日' }, same)).kind, 'fail');
   assert.deepEqual(calls, ['opus']);
+});
+
+test('Target languages: styles of Japanese and Korean, and Vulgar Latin (2.6.7)', async () => {
+  const L = ai.AI_LANGUAGES, ids = L.map(l => l.id), at = id => ids.indexOf(id);
+  assert.deepEqual(ids.slice(at('ja'), at('ja') + 6), ['ja', 'ja-x-plain', 'ja-x-polite', 'ja-x-formal', 'ja-x-slang', 'ja-Latn']);
+  assert.deepEqual(ids.slice(at('ko-KR'), at('ko-KR') + 6), ['ko-KR', 'ko-x-haera', 'ko-x-haeyo', 'ko-x-hamnida', 'ko-x-banmal', 'ko-KP']);
+  assert.deepEqual(ids.slice(at('la-x-eccles'), at('la-x-eccles') + 2), ['la-x-eccles', 'la-x-vulgar']);
+  const label = id => ai.aiLangLabel(jaP(), id);
+  assert.deepEqual(['ja-x-polite', 'ja-x-formal', 'ja-x-plain', 'ja-x-slang', 'ko-x-haeyo', 'ko-x-hamnida', 'ko-x-haera', 'ko-x-banmal', 'la-x-vulgar'].map(label),
+    ['日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（常体）', '日本語（俗語）', '韓国語（ヘヨ体）', '韓国語（ハムニダ体）', '韓国語（ヘラ体）', '韓国語（パンマル）', '俗ラテン語']);
+  const name = id => ai.aiLangPrompt(id);
+  assert.match(name('ja-x-polite'), /丁寧体: です・ます調/);
+  assert.match(name('ja-x-formal'), /特別丁寧体: でございます/);
+  assert.match(name('ja-x-plain'), /常体: だ・である調/);
+  assert.match(name('ko-x-haeyo'), /해요체/);
+  assert.match(name('ko-x-hamnida'), /합쇼체/);
+  assert.match(name('ko-x-haera'), /해라체/);
+  assert.match(name('ko-x-banmal'), /반말/);
+  assert.match(name('la-x-vulgar'), /^Vulgar Latin/);
+  // A style rewrites material already in the language, and an unchanged answer is kept without asking again.
+  const a = ai.aiAction('ai-translate');
+  assert.match(a.buildPrompt('x', { plugin: jaP() }, 'ja-x-polite').system, /already written in this language, rewrite it in this style/);
+  assert.doesNotMatch(a.buildPrompt('x', { plugin: jaP() }, 'en-GB').system, /rewrite it in this style/);
+  // Translations into Korean without a style follow the baseline for polite Korean; a chosen style decides alone.
+  for (const l of ['ko-KR', 'ko-KP']) assert.match(a.buildPrompt('x', { plugin: jaP() }, l).system, /baseline is 합쇼체 .*해요체/, l);
+  for (const l of ['ko-x-banmal', 'ja', 'en-GB']) assert.doesNotMatch(a.buildPrompt('x', { plugin: jaP() }, l).system, /baseline is 합쇼체/, l);
+  const calls = [];
+  const ctx = { plugin: jaP(), input: '晴れです。', option: 'ja-x-polite', action: a, callCli: async req => { calls.push(req); return { text: 'x' }; } };
+  assert.equal((await a.finalize({ text: '晴れです。' }, ctx)).markdown, '> [!quote]\n> 晴れです。');
+  assert.equal(calls.length, 0);
+  // No braille, Morse code or spelling alphabet for the styles.
+  for (const id of ['ja-x-polite', 'ko-x-banmal']) for (const e of ['braille', 'morse', 'spelling']) assert.equal(L.find(l => l.id === id)[e], undefined, id);
 });
 
 // ---------- Encodings ----------

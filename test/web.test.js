@@ -104,17 +104,70 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('slides', true), /---/);
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
-  // Japanese and Korean documents in the plain form (常体, 한다체), with or without web research, for every kind.
-  for (const kind of ['report', 'handout', 'slides', 'table', 'faq', 'script']) for (const web of [false, true]) {
+  // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
+  assert.equal(ai.AI_DOC_KINDS.length, 42);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 42);
+  for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
-    assert.match(sys, /in Japanese, every sentence in 常体 \(だ・である調\), never in 敬体/, kind);
-    assert.match(sys, /in Korean, every sentence in 한다체 .*never in 합니다체 or 해요체/, kind);
-    // Narration, spoken to the audience, stays polite.
-    assert.match(sys, /exception is the narration of a video script.*polite form \(です・ます調 in Japanese, 합니다체 in Korean\)/, kind);
+    assert.match(sys, /^Write \S/, kind);
+    assert.match(sys, /Register, even where the material uses another/, kind);
   }
+  const reg = k => ai.aiDocRegister(k);
+  // No note in the table: the plain written form.
+  for (const k of ['business-plan', 'spec', 'contract', 'terms', 'paper', 'summary', 'novel', 'handout'])
+    assert.match(reg(k), /in Japanese, write in 常体 \(だ・である調\), never 敬体.*in Korean, write in 해라체 .*never 합쇼체 or 해요체/, k);
+  assert.doesNotMatch(reg('contract'), /judge it from the material/);
+  assert.match(reg('manual'), /judge it from the material/);
+  assert.match(reg('minutes'), /体言止め.*개조식.*-함 and -임/);
+  assert.match(reg('report'), /常体 .* as a rule, but 敬体 .*client or a superior.*개조식/);
+  assert.match(reg('manual'), /敬体 .*for users.*합쇼체 .*printed instruction manual.*해요체 .*app or on the web/);
+  for (const k of ['business-letter', 'notice', 'faq', 'speech']) assert.match(reg(k), /Japanese, write in 敬体 \(です・ます調\);.*합쇼체.*해요체/, k);
+  // Polite Korean: 합쇼체 for formal, official and general readers, 해요체 for friendly, digital and individual ones.
+  for (const k of ['manual', 'business-letter', 'notice', 'faq', 'speech', 'script'])
+    assert.match(reg(k), /baseline is 합쇼체 .*formal and official writing and for a general, unspecified readership, and 해요체 .*friendly tone, for digital media, and for a reader addressed in person/, k);
+  for (const k of ['contract', 'minutes', 'report', 'press-release', 'novel']) assert.doesNotMatch(reg(k), /baseline is 합쇼체/, k);
+  assert.match(reg('press-release'), /Japanese, write in 敬体 \(です・ます調\); if it is in Korean, write in 해라체/);
+  assert.match(reg('script'), /stage directions in the plain form in the present tense.*dialogue in the style that fits each character.*explanatory narration in the polite form.*합쇼체 .*corporate and public promotional videos.*해요체 .*ads and social media.*story or a documentary may use the plain form/);
   const a = ai.AI_ACTIONS_V3.find(x => x.id === 'ai-document');
   assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: true } }), 600);
   assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: false } }), 300);
+});
+
+test('Make a document: kinds by group, filter, pins, recent and the last one used', () => {
+  const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
+  const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
+  const heads = rows => rows.filter(r => r.type === 'head').map(r => r.text);
+  // Eleven groups in the order of the table, the general formats last.
+  let rows = ai.aiDocRows(p, '');
+  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 申請と応募', '8. 教育', '9. 学術', '10. 創作', '11. 汎用']);
+  assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
+  assert.equal(ids(rows).length, 42);
+  // Used kinds come first, newest first, and the last one is the default.
+  ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
+  assert.equal(p.s.ai.docKind, 'minutes');
+  rows = ai.aiDocRows(p, '');
+  assert.deepEqual(heads(rows).slice(0, 2), ['最近使った', '1. 企画']);
+  assert.deepEqual(ids(rows).slice(0, 2), ['minutes', 'contract']);
+  // Pins come before the recent ones and leave them.
+  assert.ok(ai.aiDocTogglePin(p, 'contract'));
+  rows = ai.aiDocRows(p, '');
+  assert.deepEqual(heads(rows).slice(0, 3), ['ピン留め', '最近使った', '1. 企画']);
+  assert.deepEqual(ids(rows).slice(0, 2), ['contract', 'minutes']);
+  for (const k of ai.AI_DOC_KINDS.filter(k => k !== 'contract').slice(0, 9)) ai.aiDocTogglePin(p, k);
+  assert.equal(p.s.ai.docPinned.length, 10);
+  assert.equal(ai.aiDocTogglePin(p, 'novel'), false);
+  assert.ok(ai.aiDocTogglePin(p, 'contract'));
+  assert.ok(!p.s.ai.docPinned.includes('contract'));
+  // The filter: Japanese, English, id, and the group's name.
+  assert.equal(ai.aiDocSearch(p, '議事')[0], 'minutes');
+  assert.equal(ai.aiDocSearch(p, 'press')[0], 'press-release');
+  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'script', 'speech', 'novel']);
+  assert.deepEqual(ids(ai.aiDocRows(p, 'zzzz')), []);
+  // Saved settings are cleaned on load; the kinds of 2.4 are kept.
+  const S = { docKind: 'gone', docPinned: ['faq', 'x', 'faq'], docRecent: ['script', 5, 'table'] };
+  ai.aiMigrate(S);
+  assert.equal(S.docKind, undefined);
+  assert.deepEqual([S.docPinned, S.docRecent], [['faq'], ['script', 'table']]);
 });
 
 test('Make a document: checked sources, footnotes, marks and counts', async () => {
@@ -145,6 +198,26 @@ test('Make a document: checked sources, footnotes, marks and counts', async () =
   assert.equal(o.counts.omitted, 1);
   assert.doesNotMatch(o.body, /500 billion/);
   assert.equal(o.notes.length, 2);
+});
+
+test('Footnotes in Japanese and Simplified Chinese go before the closing punctuation (2.6.7)', async () => {
+  const put = t => { const i = ai.aiFootAt(t, ai.aiFootBefore(t)); return t.slice(0, i) + '[^1]' + t.slice(i); };
+  assert.equal(put('人口は約1億人である。'), '人口は約1億人である[^1]。');
+  assert.equal(put('東京は首都です！'), '東京は首都です[^1]！');
+  assert.equal(put('这个城市的人口约为一千万。'), '这个城市的人口约为一千万[^1]。');
+  // Traditional Chinese and other languages: after the punctuation, as before.
+  assert.equal(put('這個城市的人口約為一千萬。'), '這個城市的人口約為一千萬。[^1]');
+  assert.equal(put('The population is 10 million.'), 'The population is 10 million.[^1]');
+  // A sentence in Latin letters inside a Japanese text keeps it after.
+  assert.equal(ai.aiFootAt('It opened in 1998.', true), 'It opened in 1998.'.length);
+  // Make a document with web research: the footnotes of a Japanese document.
+  const P = { lang: 'ja', s: { ai: {} } };
+  const out = { parts: [{ md: '明石海峡大橋は1998年に開通した。全長は3,911 mである。', claims: [
+    { text: '明石海峡大橋は1998年に開通した。', sources: [{ kind: 'book', title: '日本の橋', authors: ['著者'], year: '2001', isbn: '9780000000002', doi: '', url: '' }] },
+    { text: '全長は3,911 mである。', sources: [{ kind: 'book', title: '日本の橋', authors: ['著者'], year: '2001', isbn: '9780000000002', doi: '', url: '' }] }] }] };
+  const r = await ai.aiDocWeb(out, { plugin: P, settings: {}, signal: new AbortController().signal, phase: () => {}, getPage: async () => null,
+    checkSource: async s => ({ authors: s.authors, title: s.title, publisher: '', year: s.year, url: 'https://openlibrary.org/x' }) });
+  assert.match(r.body, /開通した\[\^1\]。全長は3,911 mである\[\^2\]。/);
 });
 
 test('Make a document and Collect the latest: menu, picker, notes target', () => {
