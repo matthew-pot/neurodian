@@ -252,7 +252,7 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
 });
 
 test('Command IDs are fixed', () => {
-  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-summarize', 'ai-define', 'ai-diagram', 'ai-code', 'ai-video', 'ai-map', 'ai-link-card']);
+  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-summarize', 'ai-define', 'ai-diagram', 'ai-code', 'ai-video', 'ai-map', 'ai-link-card']);
   // The IDs of the new actions are not decided yet: they get no command.
   assert.deepEqual(ai.AI_ACTIONS_V2.map(a => !!a.noCommand), ai.AI_ACTIONS_V2.map(() => true));
 });
@@ -1433,4 +1433,79 @@ test('Make an image: Codex image generation is turned on only for it, and its pi
     assert.equal(ai.aiCodexImageFile(home, 'none'), null);
     assert.equal(ai.aiCodexImageFile(home, '../x'), null);
   } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+// ---------- 2.3: Proofread ----------
+const pfPlugin = (ai2 = {}) => {
+  const S = { ...ai.aiDefaults, ...ai2 }; ai.aiMigrate(S);
+  return { lang: 'ja', s: { ai: S }, save() {} };
+};
+
+test('Proofread: one menu item, its actions inside it, types of document in groups', () => {
+  const p = { s: { ai: {} } };
+  const shown = ai.aiMenuShown(p);
+  assert.ok(shown.includes('ai-proofread'));
+  for (const id of ['ai-notation', 'ai-review', 'ai-rewrite']) assert.ok(!shown.includes(id), id);
+  assert.deepEqual(ai.AI_PF_GENRES.map(g => g.id), ['casual', 'general', 'business', 'press', 'technical', 'academic', 'official', 'legal', 'creative']);
+  assert.deepEqual([...new Set(ai.AI_PF_GENRES.map(g => g.cat))], ['daily', 'work', 'formal', 'creative']);
+  assert.ok(ai.AI_PF_BY.get('legal').strict && ai.AI_PF_BY.get('creative').noNotation);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'pfGenreItem', { name: 'ビジネス' }), '文書の種類：ビジネス');
+});
+
+test('Proofread: saved settings are checked; notation is off for fiction unless turned on', () => {
+  const p = pfPlugin({ proofGenre: 'gone', proofGenrePinned: ['legal', 'x', 'legal'], proofGenreRecent: 5, proofGuides: { press: 'A', x: 'B', legal: 3 }, proofNotation: { creative: true, business: 'no' }, proofChecks: ['logic', 'x'], proofLevel: 'huge' });
+  const S = p.s.ai;
+  assert.equal(S.proofGenre, 'general');
+  assert.deepEqual(S.proofGenrePinned, ['legal']);
+  assert.deepEqual(S.proofGenreRecent, []);
+  assert.deepEqual(S.proofGuides, { press: 'A' });
+  assert.deepEqual(S.proofNotation, { creative: true });
+  assert.deepEqual(S.proofChecks, ['logic']);
+  assert.equal(S.proofLevel, 'light');
+  assert.notEqual(S.proofGuides, ai.aiDefaults.proofGuides);
+  assert.equal(ai.aiPfNotationOn(p, ai.AI_PF_BY.get('creative')), true);
+  assert.equal(ai.aiPfNotationOn(pfPlugin(), ai.AI_PF_BY.get('creative')), false);
+  assert.equal(ai.aiPfNotationOn(pfPlugin(), ai.AI_PF_BY.get('business')), true);
+});
+
+test('Proofread: the custom dictionary', () => {
+  assert.deepEqual(ai.aiPfDict('# comment\nサーバ → サーバー\n\nObsidian\nuser -> ユーザー\na\tb'), [
+    { from: 'サーバ', to: 'サーバー' }, { to: 'Obsidian' }, { from: 'user', to: 'ユーザー' }, { from: 'a', to: 'b' }]);
+});
+
+test('Proofread: prompts follow the type of document, guide, readers and dictionary', () => {
+  const p = pfPlugin({ proofGenre: 'press', proofAudience: '中学生', proofDict: 'サーバ → サーバー', proofGuides: { official: '独自ガイド' } });
+  const ctx = { plugin: p };
+  const n = ai.aiPfPrompt('notation', '本文', ctx, { genre: 'press' });
+  assert.match(n.system, /news article/); assert.match(n.system, /記者ハンドブック/);
+  assert.match(n.stdin, /<readers>\n中学生/); assert.match(n.stdin, /<dictionary>\nサーバ → サーバー/);
+  const o = ai.aiPfPrompt('notation', '本文', ctx, { genre: 'official' });
+  assert.match(o.stdin, /<guide>\n独自ガイド/);
+  const t = ai.aiPfPrompt('typos', '本文', ctx, { genre: 'press' });
+  assert.doesNotMatch(t.system, /style guide/); assert.match(t.stdin, /<dictionary>/);
+  const r = ai.aiPfPrompt('review', '本文', { ...ctx, web: true }, { genre: 'press', checks: ['numbers'] });
+  assert.match(r.system, /"numbers"/); assert.doesNotMatch(r.system, /"facts"/); assert.match(r.system, /web search/); assert.doesNotMatch(r.stdin, /<dictionary>/);
+  const l = ai.aiPfPrompt('rewrite', '本文', ctx, { genre: 'legal', level: 'concise', request: 'やわらかく' });
+  assert.match(l.system, /legal effect/); assert.match(l.system, /concisely/); assert.match(l.stdin, /<request>\nやわらかく/);
+  assert.doesNotMatch(ai.aiPfPrompt('rewrite', '本文', ctx, { genre: 'business' }).system, /legal effect/);
+});
+
+test('Proofread: results', async () => {
+  const p = pfPlugin(), ctx = { plugin: p, input: '今日は晴れです。\n' };
+  assert.equal(ai.aiPfFix({ text: '今日は晴れです。' }, ctx, 'pfNoChange').markdown, null);
+  assert.equal(ai.aiPfFix({ text: '今日は晴れでした。' }, ctx, 'pfNoChange').markdown, '今日は晴れでした。');
+  assert.equal(ai.aiPfFix({ text: ' ' }, ctx, 'pfNoChange').kind, 'fail');
+  // Check the content…: only comments on words found in the text; nothing rewritten.
+  const rv = ai.aiPfReviewFinalize({ issues: [
+    { quote: '晴れ', check: 'facts', comment: '天気予報と合いません。', suggestion: '曇り' },
+    { quote: '雨', check: 'facts', comment: '本文にない語', suggestion: '' },
+    { quote: '晴れ', check: 'facts', comment: '天気予報と合いません。', suggestion: '' }] }, { plugin: p, input: '今日は 晴れです。' });
+  assert.equal(rv.markdown, '> [!warning] 内容の確認 ' + ai.aiT(p, 'aiMark') + '\n> - **事実関係** 「晴れ」\n>   天気予報と合いません。\n>   → 曇り');
+  assert.equal(ai.aiPfReviewFinalize({ issues: [] }, { plugin: p, input: 'x' }).markdown, null);
+  // Suggest a rewrite…: the changes are confirmed, always for legal documents.
+  const legal = ai.aiPfRewriteFinalize({ text: '新しい文' }, { plugin: pfPlugin({ proofDiff: false }), input: '古い文', option: { genre: 'legal' } });
+  assert.equal(typeof legal.confirm, 'function');
+  const direct = ai.aiPfRewriteFinalize({ text: '新しい文' }, { plugin: pfPlugin({ proofDiff: false }), input: '古い文', option: { genre: 'business' } });
+  assert.equal(direct.markdown, '新しい文');
+  assert.equal(typeof ai.aiPfRewriteFinalize({ text: '新しい文' }, { plugin: pfPlugin(), input: '古い文', option: { genre: 'business' } }).confirm, 'function');
 });

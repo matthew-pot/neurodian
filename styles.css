@@ -642,3 +642,10 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-shop-title{font-size:var(--font-ui-small);line-height:1.3;text-align:start;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nd-shop-price{font-weight:var(--font-semibold);text-align:start}
 .nd-shop .nd-commons-cap{text-align:start}
+
+/* 2.3: Proofread windows */
+.nd-pf-modal .nd-pf-genre { flex: 0 1 16em; min-width: 12em; }
+.nd-pf-warn:empty { display: none; }
+.nd-pf-warn { margin-bottom: var(--size-4-2); }
+.nd-confirm-warn.nd-pf-strong { background: rgba(var(--color-red-rgb), .12); border-left-color: var(--color-red); font-weight: var(--font-semibold); }
+.nd-pf-dict textarea { width: 100%; min-width: 14em; font-family: var(--font-monospace); }
