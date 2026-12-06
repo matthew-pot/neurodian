@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 42);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 42);
+  assert.equal(ai.AI_DOC_KINDS.length, 44);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 44);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -114,7 +114,7 @@ test('Make a document: the prompt, web research on and off', () => {
   }
   const reg = k => ai.aiDocRegister(k);
   // No note in the table: the plain written form.
-  for (const k of ['business-plan', 'spec', 'contract', 'terms', 'paper', 'summary', 'novel', 'handout'])
+  for (const k of ['business-plan', 'spec', 'contract', 'terms', 'paper', 'summary', 'novel', 'handout', 'essay', 'encyclopedia'])
     assert.match(reg(k), /in Japanese, write in 常体 \(だ・である調\), never 敬体.*in Korean, write in 해라체 .*never 합쇼체 or 해요체/, k);
   assert.doesNotMatch(reg('contract'), /judge it from the material/);
   assert.match(reg('manual'), /judge it from the material/);
@@ -148,6 +148,42 @@ test('Make a document: the user’s request comes before the shape and the regis
   assert.doesNotMatch(calls[0].stdin + calls[0].system, /<request>/);
 });
 
+test('Make a document: essay, encyclopedia article, only the structure and the register (2.6.9)', async () => {
+  const p = { lang: 'ja', locale: 'ja', s: { ai: {} } };
+  const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
+  const rows = ai.aiDocRows(p, '');
+  assert.deepEqual(ids(rows).filter(id => ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel'].includes(id)),
+    ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel']);
+  assert.equal(ai.aiDocSearch(p, 'エッセイ')[0], 'essay');
+  assert.equal(ai.aiDocSearch(p, '百科')[0], 'encyclopedia');
+  assert.match(ai.aiDocSystem('essay', false), /^Write a personal essay: a first-person piece/);
+  assert.match(ai.aiDocSystem('encyclopedia', false), /^Write an encyclopedia article: a lead paragraph that defines the subject.*neutral, impersonal tone/);
+  // Only the structure: headings and the points of each part, never web research.
+  const o = ai.aiDocSystem('report', true, undefined, '', { outline: true });
+  assert.match(o, /^Plan a report.*Write only the structure of this document, not its text: the ## headings .*2 to 5 short bullet points/);
+  assert.doesNotMatch(o, /web search/);
+  assert.doesNotMatch(ai.aiDocSystem('report', false), /only the structure/);
+  // The register: Japanese choices in the Japanese interface, Korean ones in the Korean interface, none elsewhere.
+  assert.deepEqual(ai.aiDocStylesFor('ja'), ['ja-plain', 'ja-polite', 'ja-formal']);
+  assert.deepEqual(ai.aiDocStylesFor('ko'), ['ko-haera', 'ko-gaejo', 'ko-haeyo', 'ko-hasipsio']);
+  assert.deepEqual(ai.aiDocStylesFor('en'), []);
+  assert.match(ai.aiDocSystem('report', false, undefined, '', { style: 'ja-formal' }), /user chose the register: if the document is in Japanese, write all of it in 特別丁寧体.*in place of the register above/);
+  assert.match(ai.aiDocSystem('minutes', false, undefined, '', { style: 'ko-hasipsio' }), /if the document is in Korean, write all of it in 합쇼체/);
+  assert.match(ai.aiDocSystem('minutes', false, undefined, '', { style: 'ko-gaejo' }), /Korean, write all of it in 개조식/);
+  assert.doesNotMatch(ai.aiDocSystem('report', false), /user chose the register/);
+  for (const id of ['ja-plain', 'ja-polite', 'ja-formal']) assert.ok(ai.aiT(p, 'docStyle_' + id) && !/docStyle_/.test(ai.aiT(p, 'docStyle_' + id)), id);
+  // From the dialog to the model: an unknown register is dropped, the structure turns web research off.
+  const calls = [];
+  const ctx = { plugin: { lang: 'ja', s: { ai: {} } }, phase: () => {}, callCli: async req => { calls.push(req); return { text: '## 構成' }; } };
+  await ai.aiDocExecute('素材', ctx, { kind: 'report', web: true, outline: true, style: 'ja-polite' });
+  assert.equal(calls[0].tools, 'none');
+  assert.match(calls[0].system, /Write only the structure.*丁寧体/);
+  await ai.aiDocExecute('素材', ctx, { kind: 'report', web: false, style: 'xx' });
+  assert.doesNotMatch(calls[1].system, /user chose the register/);
+  const a = ai.AI_ACTIONS_V3.find(x => x.id === 'ai-document');
+  assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: true, outline: true } }), 300);
+});
+
 test('Make a document: kinds by group, filter, pins, recent and the last one used', () => {
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
@@ -156,7 +192,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   let rows = ai.aiDocRows(p, '');
   assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 申請と応募', '8. 教育', '9. 学術', '10. 創作', '11. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
-  assert.equal(ids(rows).length, 42);
+  assert.equal(ids(rows).length, 44);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -176,7 +212,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   // The filter: Japanese, English, id, and the group's name.
   assert.equal(ai.aiDocSearch(p, '議事')[0], 'minutes');
   assert.equal(ai.aiDocSearch(p, 'press')[0], 'press-release');
-  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'script', 'speech', 'novel']);
+  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'script', 'speech', 'essay', 'novel']);
   assert.deepEqual(ids(ai.aiDocRows(p, 'zzzz')), []);
   // Saved settings are cleaned on load; the kinds of 2.4 are kept.
   const S = { docKind: 'gone', docPinned: ['faq', 'x', 'faq'], docRecent: ['script', 5, 'table'] };

@@ -712,7 +712,7 @@ test('Quick target check for the command palette agrees with the full one', () =
 
 // ---------- 1.7.2: target languages, link cards, markers ----------
 const TABLE = ['国連公用語', ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '英語（カナダ）', '中国語（中国大陸）', '中国語（台湾）', '中国語（香港）', '中国語（ピンイン）', 'スペイン語（ラテンアメリカ）', 'スペイン語（ヨーロッパ）', 'アラビア語', 'アラビア語（ラテン）', 'フランス語', 'ロシア語', 'ロシア語（ラテン）'],
-  '東アジア', ['日本語', '日本語（常体）', '日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（俗語）', '日本語（ローマ字）', '韓国語（韓国）', '韓国語（ヘラ体）', '韓国語（ヘヨ体）', '韓国語（ハムニダ体）', '韓国語（パンマル）', '韓国語（北朝鮮）', '韓国語（ローマ字）', '広東語（粤語）', 'チベット語', 'モンゴル語'],
+  '東アジア', ['日本語', '日本語（常体）', '日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（俗語）', '日本語（ローマ字）', '韓国語（韓国）', '韓国語（ヘラ体）', '韓国語（ヘヨ体）', '韓国語（ハシプシオ体）', '韓国語（パンマル）', '韓国語（北朝鮮）', '韓国語（ローマ字）', '広東語（粤語）', 'チベット語', 'モンゴル語'],
   '東南アジア', ['インドネシア語', 'ベトナム語', 'タガログ語', 'タイ語', 'ジャワ語', 'ビルマ語', 'スンダ語', 'セブアノ語', 'マレー語', 'クメール語', 'イロカノ語', 'ヒリガイノン語', 'ミナンカバウ語', 'ラーオ語', 'ビコール語', 'アチェ語', 'バリ語', 'テトゥン語'],
   '南アジア', ['ヒンディー語', 'ベンガル語', 'ウルドゥー語', 'マラーティー語', 'テルグ語', 'タミル語', '西パンジャーブ語', 'グジャラート語', 'カンナダ語', '東パンジャーブ語', 'オリヤー語', 'マラヤーラム語', 'マイティリー語', 'シンド語', 'パシュトー語', 'ネパール語', 'シンハラ語', 'アッサム語', 'バローチー語', 'サンターリー語', 'カシミール語', 'コンカニ語'],
   '西アジア・中央アジア', ['トルコ語', 'ペルシャ語', 'ウズベク語', 'アゼルバイジャン語', 'クルド語（クルマンジー）', 'カザフ語', 'ウイグル語', 'ヘブライ語', 'タジク語', 'トルクメン語', 'クルド語（ソラニー）', 'キルギス語', 'アルメニア語', 'ジョージア語'],
@@ -1030,20 +1030,32 @@ test('Translate: material that comes back unchanged is asked for once more', asy
   assert.deepEqual(calls, ['opus']);
 });
 
+test('Settings: the id ko-x-hamnida of 2.6.7 becomes ko-x-hasipsio (2.6.9)', () => {
+  const S = { langPinned: ['ko-x-hamnida', 'ja'], langRecent: ['ko-x-hamnida'], autoTarget: 'ko-x-hamnida', trPairs: { 'ko-x-hamnida': 'ja', ja: 'ko-x-hamnida' } };
+  ai.aiMigrate(S);
+  assert.deepEqual(S.langPinned, ['ko-x-hasipsio', 'ja']);
+  assert.deepEqual(S.langRecent, ['ko-x-hasipsio']);
+  assert.equal(S.autoTarget, 'ko-x-hasipsio');
+  assert.equal(S.trPairs.ja, 'ko-x-hasipsio');
+  assert.equal(S.trPairs['ko-x-hasipsio'], 'ja');
+  assert.ok(!('ko-x-hamnida' in S.trPairs));
+  assert.ok(!ai.AI_LANGUAGES.some(l => /hamnida/.test(l.id)));
+});
+
 test('Target languages: styles of Japanese and Korean, and Vulgar Latin (2.6.7)', async () => {
   const L = ai.AI_LANGUAGES, ids = L.map(l => l.id), at = id => ids.indexOf(id);
   assert.deepEqual(ids.slice(at('ja'), at('ja') + 6), ['ja', 'ja-x-plain', 'ja-x-polite', 'ja-x-formal', 'ja-x-slang', 'ja-Latn']);
-  assert.deepEqual(ids.slice(at('ko-KR'), at('ko-KR') + 6), ['ko-KR', 'ko-x-haera', 'ko-x-haeyo', 'ko-x-hamnida', 'ko-x-banmal', 'ko-KP']);
+  assert.deepEqual(ids.slice(at('ko-KR'), at('ko-KR') + 6), ['ko-KR', 'ko-x-haera', 'ko-x-haeyo', 'ko-x-hasipsio', 'ko-x-banmal', 'ko-KP']);
   assert.deepEqual(ids.slice(at('la-x-eccles'), at('la-x-eccles') + 2), ['la-x-eccles', 'la-x-vulgar']);
   const label = id => ai.aiLangLabel(jaP(), id);
-  assert.deepEqual(['ja-x-polite', 'ja-x-formal', 'ja-x-plain', 'ja-x-slang', 'ko-x-haeyo', 'ko-x-hamnida', 'ko-x-haera', 'ko-x-banmal', 'la-x-vulgar'].map(label),
-    ['日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（常体）', '日本語（俗語）', '韓国語（ヘヨ体）', '韓国語（ハムニダ体）', '韓国語（ヘラ体）', '韓国語（パンマル）', '俗ラテン語']);
+  assert.deepEqual(['ja-x-polite', 'ja-x-formal', 'ja-x-plain', 'ja-x-slang', 'ko-x-haeyo', 'ko-x-hasipsio', 'ko-x-haera', 'ko-x-banmal', 'la-x-vulgar'].map(label),
+    ['日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（常体）', '日本語（俗語）', '韓国語（ヘヨ体）', '韓国語（ハシプシオ体）', '韓国語（ヘラ体）', '韓国語（パンマル）', '俗ラテン語']);
   const name = id => ai.aiLangPrompt(id);
   assert.match(name('ja-x-polite'), /丁寧体: です・ます調/);
   assert.match(name('ja-x-formal'), /特別丁寧体: でございます/);
   assert.match(name('ja-x-plain'), /常体: だ・である調/);
   assert.match(name('ko-x-haeyo'), /해요체/);
-  assert.match(name('ko-x-hamnida'), /합쇼체/);
+  assert.match(name('ko-x-hasipsio'), /합쇼체/);
   assert.match(name('ko-x-haera'), /해라체/);
   assert.match(name('ko-x-banmal'), /반말/);
   assert.match(name('la-x-vulgar'), /^Vulgar Latin/);
