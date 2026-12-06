@@ -2801,10 +2801,15 @@ const AI_LANG_CATEGORIES=[
     ['sa-Deva','サンスクリット語（デーヴァナーガリー）','Sanskrit (Devanagari)','Sanskrit in Devanagari script'],
     ['sa-Latn','サンスクリット語（ラテン）','Sanskrit (Latin)','Sanskrit in IAST romanization'],
     ['pi','パーリ語','Pali','Pali in Latin script with standard scholarly diacritics'],
+    ['ar-x-classic','アラビア語（古典）','Classical Arabic','Classical Arabic (the literary Arabic of the Qur’an and of classical Arabic literature), in Arabic script with full vowel marks (tashkīl)'],
+    ['fa-x-classic','ペルシャ語（古典）','Classical Persian','Classical Persian (the literary Persian of Ferdowsi, Rumi, Saadi and Hafez), in Perso-Arabic script'],
     ['hbo','ヘブライ語（聖書）','Biblical Hebrew','Biblical Hebrew, with vowel points (niqqud), without cantillation marks'],
     ['grc','ギリシャ語（古典）','Ancient Greek','Ancient Greek (Attic), in polytonic orthography'],
     ['la','ラテン語（古典）','Latin (Classical)','Classical Latin (the literary Latin of Cicero and Caesar), with classical spelling',0,'la-x-classic'],
-    ['la-x-eccles','ラテン語（教会）','Latin (Ecclesiastical)','Ecclesiastical Latin (the Latin of the Catholic Church, as in the Vulgate and the Roman liturgy), with ecclesiastical spelling']]]
+    ['la-x-eccles','ラテン語（教会）','Latin (Ecclesiastical)','Ecclesiastical Latin (the Latin of the Catholic Church, as in the Vulgate and the Roman liturgy), with ecclesiastical spelling'],
+    ['cu-x-old','古代教会スラブ語','Old Church Slavonic','Old Church Slavonic (the literary language of the 9th to 11th century, as in the canonical manuscripts of the tradition of Cyril and Methodius), in early Cyrillic script, with the jers (ъ, ь) and the nasal vowels (ѫ, ѧ)'],
+    ['cu','教会スラブ語','Church Slavonic','Church Slavonic (the liturgical language of the Orthodox Church in its Synodal recension, as in the Elizabeth Bible), in Church Slavonic Cyrillic script with stress marks, breathings and titla'],
+    ['enm','中英語','Middle English','Middle English (the English of about 1100 to 1500, as in the London English of Chaucer), with Middle English spelling, including þ and ȝ where they were used']]]
 ];
 // ---- Encodings: braille, Morse code and spelling alphabets ----
 // The model only translates (and, for Japanese, writes the reading in kana); every code below is applied by the

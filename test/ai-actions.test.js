@@ -718,20 +718,20 @@ const TABLE = ['国連公用語', ['英語（アメリカ）', '英語（イギ�
   '西アジア・中央アジア', ['トルコ語', 'ペルシャ語', 'ウズベク語', 'アゼルバイジャン語', 'クルド語（クルマンジー）', 'カザフ語', 'ウイグル語', 'ヘブライ語', 'タジク語', 'トルクメン語', 'クルド語（ソラニー）', 'キルギス語', 'アルメニア語', 'ジョージア語'],
   'アフリカ', ['スワヒリ語', 'ハウサ語', 'アムハラ語', 'ヨルバ語', 'リンガラ語', 'オロモ語', 'イボ語', 'ズールー語', 'マダガスカル語', 'フラニ語', 'ソマリ語', 'コーサ語', 'アフリカーンス語', 'キニヤルワンダ語', 'バンバラ語', 'チェワ語', 'ルンディ語', 'セソト語', 'ガンダ語', 'ウォロフ語', 'アカン語', 'ショナ語', 'ツワナ語', 'ティグリニャ語', 'ペディ語', 'ギクユ語', 'コンゴ語', 'チルバ語', 'カビール語', 'タシルハイト語', 'ツォンガ語', 'ベンバ語', 'エウェ語', 'ヤオ語（アフリカ）', 'ルオ語', 'スワジ語', 'ヴェンダ語', '南ンデベレ語'],
   '欧米', ['ポルトガル語（ブラジル）', 'ポルトガル語（ヨーロッパ）', 'ドイツ語（標準ドイツ語）', 'ドイツ語（スイス）', 'イタリア語', 'ポーランド語', 'ウクライナ語', 'オランダ語', 'ルーマニア語', 'セルビア語（キリル）', 'セルビア語（ラテン）', 'ギリシャ語', 'ハンガリー語', 'スウェーデン語', 'チェコ語', 'ハイチ・クレオール語', 'カタルーニャ語', 'ケチュア語', 'ブルガリア語', 'グアラニー語', 'アルバニア語', 'ベラルーシ語', 'デンマーク語', 'フィンランド語', 'クロアチア語', 'スロバキア語', 'ノルウェー語', 'シチリア語', 'ロンバルド語', 'リトアニア語', 'ボスニア語', 'ラトビア語', 'アイルランド語', 'エストニア語', 'イディッシュ語', 'ルクセンブルク語', 'マルタ語', 'アイスランド語', 'オック語', 'エスペラント語', 'ロマンシュ語'],
-  '古典語', ['文言文', '日本語（古文）', '日本語（書き下し文）', '韓国語（古典）', 'サンスクリット語（デーヴァナーガリー）', 'サンスクリット語（ラテン）', 'パーリ語', 'ヘブライ語（聖書）', 'ギリシャ語（古典）', 'ラテン語（古典）', 'ラテン語（教会）']];
+  '古典語', ['文言文', '日本語（古文）', '日本語（書き下し文）', '韓国語（古典）', 'サンスクリット語（デーヴァナーガリー）', 'サンスクリット語（ラテン）', 'パーリ語', 'アラビア語（古典）', 'ペルシャ語（古典）', 'ヘブライ語（聖書）', 'ギリシャ語（古典）', 'ラテン語（古典）', 'ラテン語（教会）', '古代教会スラブ語', '教会スラブ語', '中英語']];
 const MAJOR = ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '中国語（中国大陸）', 'スペイン語（ラテンアメリカ）', 'アラビア語', 'フランス語', 'ロシア語', '日本語', '韓国語（韓国）', '広東語（粤語）',
   'インドネシア語', 'ベトナム語', 'タガログ語', 'タイ語', 'ジャワ語', 'ヒンディー語', 'ベンガル語', 'ウルドゥー語', 'マラーティー語', 'テルグ語', 'タミル語', '西パンジャーブ語',
   'トルコ語', 'ペルシャ語', 'スワヒリ語', 'ハウサ語', 'ポルトガル語（ブラジル）', 'ドイツ語（標準ドイツ語）', 'イタリア語'];
 const jaP = (s = {}) => ({ lang: 'ja', locale: 'ja', save() {}, s: { ai: { autoSource: '', autoTarget: '', langPinned: [], langRecent: [], ...s } } });
 
-test('Target languages: the 168 languages of the table, in its order and categories', () => {
+test('Target languages: the 173 languages of the table, in its order and categories', () => {
   const L = ai.AI_LANGUAGES;
   const expected = [];
   for (let i = 0; i < TABLE.length; i += 2) for (const label of TABLE[i + 1]) expected.push([TABLE[i], label]);
-  assert.equal(L.length, 168);
+  assert.equal(L.length, 173);
   const cat = Object.fromEntries(ai.AI_LANG_CATEGORIES.map(([id, ja]) => [id, ja]));
   assert.deepEqual(L.map(l => [cat[l.category], l.label]), expected);
-  assert.equal(new Set(L.map(l => l.id)).size, 168);
+  assert.equal(new Set(L.map(l => l.id)).size, 173);
   for (const l of L) { assert.ok(l.en && l.promptName && l.id, l.label); assert.doesNotThrow(() => Intl.getCanonicalLocales(l.dn), l.dn); }
   assert.deepEqual(L.filter(l => l.major).map(l => l.label), MAJOR);
 });
@@ -755,6 +755,31 @@ test('Target languages: names given to the model say region, script and variety'
   assert.equal(ai.aiLangLabel({ lang: 'ko', locale: 'ko' }, 'ko-Latn'), '한국어(로마자)');
   assert.equal(name('grc'), 'Ancient Greek (Attic), in polytonic orthography');
   assert.equal(name('hbo'), 'Biblical Hebrew, with vowel points (niqqud), without cantillation marks');
+  assert.equal(name('ar-x-classic'), 'Classical Arabic (the literary Arabic of the Qur’an and of classical Arabic literature), in Arabic script with full vowel marks (tashkīl)');
+  // Classical Arabic sits between Pali and Biblical Hebrew, named in English outside Japanese.
+  const cl = ai.AI_LANGUAGES.filter(l => l.category === 'classical').map(l => l.id);
+  assert.deepEqual(cl.slice(cl.indexOf('pi'), cl.indexOf('pi') + 4), ['pi', 'ar-x-classic', 'fa-x-classic', 'hbo']);
+  assert.equal(ai.aiLangLabel(jaP(), 'ar-x-classic'), 'アラビア語（古典）');
+  assert.equal(ai.aiLangLabel({ lang: 'fr', locale: 'fr' }, 'ar-x-classic'), 'Classical Arabic');
+  assert.equal(ai.aiPairKey('ar-x-classic'), 'ar-x-classic');
+  // Old Church Slavonic and Church Slavonic close the classical languages, after the two kinds of Latin.
+  assert.deepEqual(cl.slice(-5), ['la', 'la-x-eccles', 'cu-x-old', 'cu', 'enm']);
+  assert.match(name('cu-x-old'), /^Old Church Slavonic \(.*early Cyrillic script/);
+  assert.match(name('cu'), /^Church Slavonic \(.*Synodal recension/);
+  assert.equal(ai.aiLangLabel(jaP(), 'cu-x-old'), '古代教会スラブ語');
+  assert.equal(ai.aiLangLabel(jaP(), 'cu'), '教会スラブ語');
+  assert.equal(ai.aiLangLabel({ lang: 'en', locale: 'en' }, 'cu'), 'Church Slavonic');
+  assert.equal(ai.aiLangLabel({ lang: 'fr', locale: 'fr' }, 'cu-x-old'), 'Old Church Slavonic');
+  assert.notEqual(ai.aiPairKey('cu-x-old'), ai.aiPairKey('cu'));
+  // Classical Persian after Classical Arabic; Middle English last.
+  assert.match(name('fa-x-classic'), /^Classical Persian \(.*Perso-Arabic script/);
+  assert.match(name('enm'), /^Middle English \(/);
+  assert.equal(ai.aiLangLabel(jaP(), 'fa-x-classic'), 'ペルシャ語（古典）');
+  assert.equal(ai.aiLangLabel(jaP(), 'enm'), '中英語');
+  assert.equal(ai.aiLangLabel({ lang: 'en', locale: 'en' }, 'enm'), 'Middle English');
+  assert.equal(ai.aiLangLabel({ lang: 'de', locale: 'de' }, 'fa-x-classic'), 'Classical Persian');
+  assert.notEqual(ai.aiPairKey('fa-x-classic'), ai.aiPairKey('fa'));
+  assert.notEqual(ai.aiPairKey('enm'), ai.aiPairKey('en'));
   assert.equal(name('custom:津軽弁'), 'the language the user named "津軽弁"');
   const sys = ai.aiAction('ai-translate').buildPrompt('x', { plugin: jaP() }, 'en-GB').system;
   assert.match(sys, /^Translate the material into British English\. Follow the region, script/);
@@ -770,7 +795,7 @@ test('Target languages: search by Japanese name, English name or code', () => {
   assert.equal(ids('ＪＡ')[0], 'ja');
   assert.ok(ids('cantonese').includes('yue'));
   assert.ok(ids('クルド').length === 2);
-  assert.equal(ai.aiLangSearch(p, '').length, 168);
+  assert.equal(ai.aiLangSearch(p, '').length, 173);
   assert.equal(ai.aiFold('せるびあＡ').length, 'せるびあＡ'.length);
 });
 
@@ -778,8 +803,8 @@ test('Target languages: names in every interface language are unique', () => {
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
     const m = ai.aiLangLabels({ lang, locale: lang });
     const names = [...m.values()];
-    assert.equal(names.length, 168, lang);
-    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 168, lang);
+    assert.equal(names.length, 173, lang);
+    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 173, lang);
     for (const l of ai.AI_LANGUAGES) { const n = m.get(l.id); assert.ok(n && (n === l.en || n === l.label || n.toLowerCase() !== l.dn.toLowerCase()), lang + ': ' + n); }
   }
   assert.equal(ai.aiLangLabel(jaP(), 'de-CH'), 'ドイツ語（スイス）');
