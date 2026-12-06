@@ -688,7 +688,9 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 /* Graph tab of Enter a formula… (2.5.7): the functions as chips, the ranges, and the drawing in the preview. */
 .nd-math-graphwrap { display: flex; flex-direction: column; gap: var(--size-4-2); margin-top: var(--size-4-2); }
 .nd-graph-fns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
-.nd-graph-list { display: contents; }
+/* The chips wrap in a flex box of their own, so the list keeps its role="list" (2.6.1). */
+.nd-graph-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.nd-graph-list:empty { display: none; }
 .nd-graph-chip { display: inline-flex; align-items: center; gap: var(--size-4-1); padding: 2px 4px 2px 8px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); background: var(--background-secondary); }
 .nd-graph-swatch { width: 14px; height: 4px; border-radius: 2px; flex: none; }
 .nd-graph-edit { background: none; box-shadow: none; padding: 0 4px; height: auto; font-size: var(--font-ui-small); }
