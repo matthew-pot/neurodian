@@ -115,7 +115,9 @@ test('Header: seats, variants and results', () => {
 });
 
 test('Resignation and agreed draws survive the record', () => {
-  const m = randomMatch('chess', 10);
+  // Fixed moves: random ones could end the game by the rules first (resigning is only possible while it goes on).
+  const m = new g.GmMatch(plugin(), 'chess', {});
+  for (const n of ['e4', 'e5', 'Nf3', 'Nc6']) m.play(m.moves().find(x => x.n === n));
   m.end({ winner: 1, reason: 'resign', resigned: 0 });
   const back = g.gmFromRecord(plugin(), g.gmRecordText(m), 'x.md');
   assert.equal(back.result().reason, 'resign');
