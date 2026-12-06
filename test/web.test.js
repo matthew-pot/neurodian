@@ -300,3 +300,15 @@ test('Embed shopping: shops by language, mainland China first, the product read 
   assert.match(md, /^!\[Kettle\|240\]\(https:\/\/img\.example\.com\/k\.jpg\)\n\[Kettle\]\(https:\/\/shop\.example\.com\/p\/1\) · ￥3,980（2026\/12\/06 時点） · Example$/);
   assert.equal(ai.aiShopMarkdown({ lang: 'en' }, { url: 'https://s.example.com/', title: 'T', shop: 'S' }, ''), '[T](https://s.example.com/) · S');
 });
+
+test('Embed shopping is turned off: in no menu and never run; what it wrote is plain Markdown', () => {
+  const fs = require('fs'), path = require('path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  assert.match(src, /\{id:'ai-shop',[^\n]*disabled:true,/);
+  assert.ok(!ai.aiMenuShown({ s: { ai: {} } }).includes('ai-shop'));
+  // A saved menu that still names it does not bring it back.
+  assert.ok(!ai.aiMenuShown({ s: { ai: { menu: ['ai-shop', 'ai-translate'] } } }).includes('ai-shop'));
+  assert.match(src, /const kinds=AI_EMBED_KINDS\.map\(aiAction\)\.filter\(k=>k\.stage<=AI_STAGE && !k\.disabled\)/);
+  assert.match(src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 200), /if\(a\.disabled\)return;/);
+  assert.match(src.slice(src.indexOf('async function aiRun('), src.indexOf('async function aiRun(') + 200), /a\.disabled\)return;/);
+});

@@ -1400,3 +1400,37 @@ test('Answers in notes: the place of the answer is found after it is written', (
   const from = note.lastIndexOf('=====\n\n**', done);
   assert.ok(from > 0 && note.slice(from, done).includes('\n\nA\n\n'));
 });
+
+test('Make an image: after Diagram or table in the menu; numbers not in the text are found', () => {
+  const d = ai.AI_MENU_DEFAULT;
+  assert.equal(d.indexOf('ai-make-image'), d.indexOf('ai-diagram') + 1);
+  assert.deepEqual(ai.aiMiNumbers('１２,３４５円と 21.7% と 2022年度'), ['12345', '21.7', '2022']);
+  // Step numbers up to 10 are allowed; others must be in the material.
+  assert.deepEqual(ai.aiMiStray('Step 1\n2\n21.7%\n36〜38%\n50%', '21.7% から 36〜38% へ'), ['50']);
+  assert.deepEqual(ai.aiMiStray('10.0%', '10.0%'), []);
+  assert.equal(ai.aiMiFileName('a/b: c?*', 'svg'), 'a b c.svg');
+  assert.equal(ai.aiMiFileName('', 'png'), 'image.png');
+  assert.ok(ai.aiMiStdin('x', 'warm').endsWith('<request>\nwarm\n</request>'));
+  assert.ok(!ai.aiMiStdin('x', '').includes('<request>'));
+  assert.ok(ai.aiMiSystem('again').includes('again'));
+});
+
+test('Make an image: Codex image generation is turned on only for it, and its picture is found', () => {
+  const on = ai.aiCodexArgs({ system: 's', schema: {}, tools: 'none', imageGen: true }, 'f.json').join(' ');
+  const off = ai.aiCodexArgs({ system: 's', schema: {}, tools: 'none' }, 'f.json').join(' ');
+  assert.ok(on.includes('features.image_generation=true') && !on.includes('features.image_generation=false'));
+  assert.ok(off.includes('features.image_generation=false') && !off.includes('features.image_generation=true'));
+  assert.equal(ai.aiCodexThread('{"type":"thread.started","thread_id":"01ab-cd"}\n{"type":"turn.started"}'), '01ab-cd');
+  assert.equal(ai.aiCodexThread('nothing'), '');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-codex-'));
+  try {
+    const dir = path.join(home, 'generated_images', 't1');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'a.png'), 'x'); fs.writeFileSync(path.join(dir, 'note.txt'), 'x');
+    const later = path.join(dir, 'b.png'); fs.writeFileSync(later, 'x');
+    fs.utimesSync(later, new Date(), new Date(Date.now() + 5000));
+    assert.equal(ai.aiCodexImageFile(home, 't1').file, later);
+    assert.equal(ai.aiCodexImageFile(home, 'none'), null);
+    assert.equal(ai.aiCodexImageFile(home, '../x'), null);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});

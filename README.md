@@ -1,4 +1,4 @@
-# Neurodian 2.4.7
+# Neurodian 2.4.8
 
 Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
@@ -23,6 +23,11 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.4.8
+
+- **Make an image…** (in the AI actions menu, after Diagram or table…): **Infographic**, with every provider: the AI chooses the visual that shows the text best (a timeline, steps, a comparison, key figures with icons, a chart…) and draws it as an SVG, cleaned of anything that runs or loads from outside; numbers that are not in the text are drawn again, or reported. **Image**, with Codex only: a picture made with Codex’s image generation. An optional field takes instructions (layout, style, colours, language). The image is saved where Obsidian puts the note’s attachments and embedded below the text, in one of four sizes.
+- **Embed content… ▸ Shopping** is turned off: it is no longer offered, as its results were not good enough. Shopping already embedded in notes is plain Markdown and still shows as before.
 
 ## What’s new in 2.4.7
 
@@ -231,7 +236,7 @@ Run AI on the selected text (or the line with the cursor; the whole note for Add
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
 - **OpenRouter** sends one request per call with the OpenRouter API key saved in the settings.
 
-Each provider has its own model per action. Left empty, Claude Code uses Sonnet for Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Write code…, Make a document… and Collect the latest… (and for a retried translation), and Haiku for the other actions; Codex uses its default model with medium reasoning effort for the same actions and low effort for the others; and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`. The model field in the settings shows, greyed out, what is used when it is empty.
+Each provider has its own model per action. Left empty, Claude Code uses Sonnet for Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Make an image…, Write code…, Make a document… and Collect the latest… (and for a retried translation), and Haiku for the other actions; Codex uses its default model with medium reasoning effort for the same actions and low effort for the others; and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`. The model field in the settings shows, greyed out, what is used when it is empty.
 
 | Action | What it does | Writes by default |
 | --- | --- | --- |
@@ -248,14 +253,14 @@ Each provider has its own model per action. Left empty, Claude Code uses Sonnet 
 | Show related sources | Books, papers and pages on the topic, checked the same way | Below, as `> [!quote]` |
 | Structure the note | Reorganizes the text with headings, paragraphs and lists, keeping every fact. A window shows the text before and after, and warns when less than 80% of its words and numbers are kept. Headings start below the headings around it | Replace (one undo) |
 | Diagram or table… | 63 formats in 9 groups, or Automatic, from a picker with a filter, pins, recent formats and a request field. Numbers and dates must be in the text; totals, shares and critical paths are computed by the plugin. Mermaid is checked; what can’t be drawn becomes a list | Below |
+| Make an image… | **Infographic** (every provider): the AI chooses the visual that shows the text best (timeline, steps, comparison, key figures with icons, chart…) and draws it as an SVG; numbers not in the text are drawn again or reported. **Image** (Codex only): a picture made with Codex’s image generation. An optional field takes instructions (layout, style, colours, language). Saved in the attachment folder of the note; four sizes | Below |
 | Write code… | A piece of code in the language you choose (54 languages and data formats in ten groups, chosen like a video site): a regular expression, a query, a shell command, a configuration file, a function | Replace |
 | Make a document… | A report, a handout, slides, a comparison table, an FAQ or a video script and storyboard, as a new note. By default researches on the web: every source is checked and each sentence is matched against its source page (see What’s new in 2.4.0) | A link below, the document in a new note |
 | Collect the latest… | Articles and videos of a period on the topic, each page checked (it responds, its publication date is in the period, the same news once, even under other titles or in other languages); can also subscribe | A link below, the items in `Neurodian Feed ✨/<topic>/` |
-| Embed content… | Choose Link, Website, Video, Image, Shopping, Map or Stock chart (Link is Make link card below; Video and Map are Embed video and Embed map) | — |
+| Embed content… | Choose Link, Website, Video, Image, Map or Stock chart (Link is Make link card below; Video and Map are Embed video and Embed map) | — |
 | Website | Shows the website itself in the note, browsable (Back, Forward, Reload, Open in the browser). Takes a URL, or words found with web search: a name alone gives the home page of the official website, and words that say what is wanted (“Claude Code list of commands”) give that page. Sizes: Fit the note (the default), Extra large, Large, Medium, Small. Written as a `neurodian-web` code block that Neurodian draws with a web view like Obsidian’s Web viewer | Replace |
 | Stock chart | Finds the symbol (a symbol written as `NASDAQ:AAPL` is used as it is), confirms it in TradingView’s symbol search and embeds a TradingView chart with a link to its page | Replace |
 | Image | Searches for the words and shows images to choose from, in **Wikimedia Commons** (the default), **Bing**, **360 Images** or **pages found by AI** (web search; for Simplified Chinese, sites reachable from mainland China first). The source last used is chosen next time; Simplified Chinese starts with 360 Images. When Commons does not respond (it is blocked in mainland China), Bing is searched instead. A **size** is chosen in the same window before clicking an image: Extra large (the note’s width), Large (800 px), Medium (480 px, the default) or Small (240 px); the size last used is kept. From Commons, the image is written with its file page, author and licence; from the others, with a link to the page it came from and a note that its rights are not known. Bing and 360 Images have no public API: the plugin reads the result lists their search pages use, which may change without notice | Below |
-| Shopping | Finds the product with web search on the shops of Obsidian’s language (or one shop, or another website you name) and shows the top results with image, name, price and shop; you choose one. Writes its image, a link to its page, the price with the date, and the shop. In Simplified Chinese only shops that open from mainland China, shown first | Below |
 | Embed video | Choose the video site from a drop-down list (pinned and recent sites first; the site last used is chosen next time): YouTube, international sites (Facebook, Instagram, TikTok, X, Dailymotion, Vimeo, Twitch, Kick, Rumble), mainland China (Douyin, Kuaishou, iQIYI, Tencent Video, bilibili, RED, Youku, Mango TV), Russia (VK Video, Dzen, RUTUBE, OK.ru, Mail.ru Video), Japan (niconico, TwitCasting, SHOWROOM, OPENREC) and South Korea (NAVER Clip, CHZZK, SOOP). Finds a video there with web search, checks that it responds and embeds its player; a site without an embeddable player gets a link card | Replace |
 | Embed map | Choose the map service from a drop-down list, as in Embed video (Google Maps by default; the service last used is chosen next time): Baidu Maps, Google Maps, KakaoMap, Waze, Yahoo! MAP, Yandex Maps, 2GIS. Embeds the map of the place with a link to open it in that service. Waze needs coordinates: when they are not known, only the link is written | Replace |
 | Make link card | First choose what to link to: the official website (the default), Wikipedia in Obsidian’s language (English when there is no article), Encyclopædia Britannica, or the official account on Facebook, Instagram, YouTube, TikTok, WeChat, Telegram, Snapchat, Douyin, Kuaishou, X (Twitter), Weibo, QQ, Twitch, Medium, note or Bluesky, or an article of Baidu Baike, Fandom, Namuwiki, Kotobank or NAVER Knowledge Encyclopedia, or an entry of Wiktionary (in Obsidian’s language) or Urban Dictionary (the menu lists them in order of estimated users; only accounts of companies, organizations and public figures, never of private people; the page found must be on that service). For the official website: finds the official site for keywords (or takes a URL); for a song or a video, the video on the video site last used in Embed video, embedded as that action does (the official site when it is not there). Checks that it responds and makes a card with the page’s title, description and image (a page without them gets a card titled with the keywords). A line of its own becomes a card, with a blank line kept below it; words inside a sentence become an ordinary link | Replace |
@@ -296,7 +301,6 @@ Each provider has its own model per action. Left empty, Claude Code uses Sonnet 
 | The URLs of the articles and videos found | Those URLs’ servers | Collect the latest… and subscriptions (checking that they respond, reading the date) |
 | The words of a stock chart (or the candidate symbols) | The chosen provider; TradingView (`symbol-search.tradingview.com`) | Stock chart |
 | The words of an image search | The source chosen: Wikimedia Commons (`commons.wikimedia.org`), Bing (`www.bing.com`), 360 Images (`image.so.com`), or the chosen provider (web search) and the pages it finds | Image (when you search) |
-| The words of a product search, and the shop or website chosen | The chosen provider (web search runs at the provider) | Shopping |
 
 **Network requests.** The plugin connects to the network only for something you start, and only to these hosts:
 
@@ -312,7 +316,6 @@ Each provider has its own model per action. Left empty, Claude Code uses Sonnet 
 | `symbol-search.tradingview.com` | Stock chart: confirming the symbol |
 | `commons.wikimedia.org`, `www.bing.com` (`cn.bing.com` in mainland China), `image.so.com` | Image: searching, and getting the image’s address, author and licence (Commons). The thumbnails shown to choose from load from those services and from the sites the images are on |
 | The address of the chosen image | Image: checking that it answers as an image |
-| The product pages found, and the chosen product’s image | Shopping: reading the name, image and price, and checking that the image answers |
 | The website’s address | Website: checking that it responds |
 
 Claude Code and Codex are separate programs on your computer; they make their own connections to their providers. Maps, video players, stock charts (`s.tradingview.com`), images (`upload.wikimedia.org`) and embedded websites written into a note load from their services when the note is shown; an embedded website runs as in a browser (its own scripts, cookies and connections), apart from Obsidian and the vault. Formulas are drawn by the MathJax that comes with Obsidian, without a connection. The plugin has no telemetry.
