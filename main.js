@@ -1260,7 +1260,7 @@ const voiceLabels={
   'zh-TW':['語音辨識方式','語音語言','等候麥克風','錄音中','轉錄中','未辨識到語音。','請在 macOS 的「隱私權與安全性」中允許語音辨識。','此語言無法使用裝置端辨識。','語音辨識逾時。']
 };
 
-const {Plugin,PluginSettingTab,Setting,Modal,FuzzySuggestModal,SuggestModal,AbstractInputSuggest,TFolder,normalizePath,TFile,Notice,getLanguage,setIcon,ToggleComponent,MarkdownRenderer,ItemView,Menu,requestUrl}=require('obsidian');
+const {Plugin,PluginSettingTab,Setting,Modal,FuzzySuggestModal,SuggestModal,AbstractInputSuggest,TFolder,normalizePath,TFile,Notice,getLanguage,setIcon,ToggleComponent,MarkdownRenderer,ItemView,MarkdownView,Component,Menu,requestUrl}=require('obsidian');
 const crypto=require('crypto');
 const APP='Neurodian';
 const names={claude:'Claude Code',codex:'Codex',openrouter:'OpenRouter'};
@@ -1670,6 +1670,7 @@ class ClaudeNoteCli extends Plugin{
     if(migrate||migrate20)this.save();
     this.addSettingTab(new Preferences(this));
     aiSetup(this);
+    tgSetup(this);
     this.registerView(VIEW_TYPE,leaf=>new ChatView(leaf,this));
     try{this.registerEditorExtension(ndFlashExtension(this));}catch{this.flashEffect=null;}
     const root=this.root=el(this.app.workspace.containerEl,'section',null,'cnc-dock');
@@ -5072,6 +5073,22 @@ const aiTextPf={"en":{"pfTypos":"Check typos","pfNotation":"Make notation consis
 "zh-CN":{"pfTypos":"检查错别字","pfNotation":"统一写法","pfNotationOff":"统一写法（{name}中已关闭）","pfNotationOffNotice":"“{name}”中已关闭统一写法。可在更多设置…中开启。","pfReview":"检查内容…","pfRewrite":"建议改写…","pfGenreItem":"文档类型：{name}","pfSettings":"更多设置…","pfSettingsTitle":"校对设置","pfRecent":"最近使用","pfcat_daily":"日常","pfcat_work":"工作","pfcat_formal":"专业与公务","pfcat_creative":"创作","pfg_casual":"随意","pfg_general":"大众","pfg_business":"商务","pfg_press":"新闻与公关","pfg_technical":"技术文档","pfg_academic":"学术","pfg_official":"公文","pfg_legal":"法律","pfg_creative":"文学创作","pfAuto":"根据正文自动判断","pfPickMore":"搜索并固定…","pfGenreField":"文档类型","pfGenreSearch":"搜索文档类型","pfGenreRun":"使用此类型","pfGenreChange":"更改…","pfDetecting":"正在判断文档类型…","pfDetected":"正文看起来是“{name}”。使用此文档类型吗？","pfDetectOther":"选择其他类型…","pfGenreSet":"文档类型：{name}","pfNoChange":"未发现需要修改之处。","pfNoNotation":"未发现需要统一的写法。","pfGuide":"遵循的规范","pfGuideDesc":"用于“{name}”。留空时，将遵循正文语言中该类文档常用的规范。","pfGuidePh":"例如：《出版物上数字用法》《标点符号用法》","pfAudience":"目标读者","pfAudienceDesc":"适用于所有文档类型。留空时由文档类型决定。","pfAudiencePh":"例如：公司内部工程师、初中生","pfDict":"自定义词典","pfDictDesc":"每行一条。“错 → 对”会替换该写法；只写一个词则始终采用该写法。","pfNotationOn":"此类型统一写法","pfNotationOnDesc":"文学创作中写法往往是风格的一部分，因此默认关闭。","pfDiffAlways":"应用改写前先查看改动","pfDiffAlwaysDesc":"法律文档始终显示改动。","pfHotkey":"快捷键","pfHotkeyDesc":"为“检查错别字”设置的快捷键。","pfHotkeyBtn":"设置快捷键","pfClose":"关闭","pfReviewTitle":"检查内容","pfReviewNote":"不会修改正文，意见将添加在正文下方。","pfChecks":"检查项目","pfc_facts":"事实","pfc_numbers":"数字、日期和专有名词","pfc_logic":"逻辑与矛盾","pfc_sensitive":"不当或歧视性表述","pfSearch":"在网上核实事实","pfReviewRun":"检查","pfReviewHead":"内容检查","pfReviewNone":"未发现需要指出的问题。","pfRewriteTitle":"建议改写","pfLevel":"改写程度","pfl_light":"轻度润色","pfl_full":"大幅改写","pfl_concise":"精简","pfRequest":"要求（可选）","pfRequestPh":"例如：语气更柔和些","pfRewriteRun":"生成建议","pfRewriteRunLegal":"我已了解，生成建议","pfWarnLegal":"在法律文档中，措辞的细微变化都可能改变权利和义务。请逐一核对所有改动，并在使用前请专业人士确认。","pfWarnFormal":"在“{name}”中，措辞的改动可能影响含义或准确性。请先核对改动再应用。","pfDiffTitle":"改写建议","pfSame":"建议与原文相同。"},
 "zh-TW":{"pfTypos":"檢查錯字","pfNotation":"統一寫法","pfNotationOff":"統一寫法（{name}中已關閉）","pfNotationOffNotice":"「{name}」已關閉統一寫法。可在更多設定…中開啟。","pfReview":"檢查內容…","pfRewrite":"建議改寫…","pfGenreItem":"文件類型：{name}","pfSettings":"更多設定…","pfSettingsTitle":"校對設定","pfRecent":"最近使用","pfcat_daily":"日常","pfcat_work":"工作","pfcat_formal":"專業與公務","pfcat_creative":"創作","pfg_casual":"輕鬆","pfg_general":"一般大眾","pfg_business":"商務","pfg_press":"新聞與公關","pfg_technical":"技術文件","pfg_academic":"學術","pfg_official":"公文","pfg_legal":"法律","pfg_creative":"文學創作","pfAuto":"依內文自動判斷","pfPickMore":"搜尋並釘選…","pfGenreField":"文件類型","pfGenreSearch":"搜尋文件類型","pfGenreRun":"使用此類型","pfGenreChange":"變更…","pfDetecting":"正在判斷文件類型…","pfDetected":"內文看起來是「{name}」。要使用此文件類型嗎？","pfDetectOther":"選擇其他類型…","pfGenreSet":"文件類型：{name}","pfNoChange":"沒有找到需要修改的地方。","pfNoNotation":"沒有找到需要統一的寫法。","pfGuide":"遵循的規範","pfGuideDesc":"用於「{name}」。留空時，將遵循內文語言中此類文件常用的規範。","pfGuidePh":"例如：《重訂標點符號手冊》、教育部《國語辭典》","pfAudience":"目標讀者","pfAudienceDesc":"適用於所有文件類型。留空時依文件類型決定。","pfAudiencePh":"例如：公司內部工程師、國中生","pfDict":"自訂詞典","pfDictDesc":"每行一筆。「錯 → 對」會替換該寫法；只寫一個詞則一律採用該寫法。","pfNotationOn":"此類型統一寫法","pfNotationOnDesc":"文學創作中寫法常是風格的一部分，因此預設關閉。","pfDiffAlways":"套用改寫前先檢視變更","pfDiffAlwaysDesc":"法律文件一律顯示變更。","pfHotkey":"快速鍵","pfHotkeyDesc":"指定給「檢查錯字」的快速鍵。","pfHotkeyBtn":"設定快速鍵","pfClose":"關閉","pfReviewTitle":"檢查內容","pfReviewNote":"不會修改內文，意見將加在內文下方。","pfChecks":"檢查項目","pfc_facts":"事實","pfc_numbers":"數字、日期與專有名詞","pfc_logic":"邏輯與矛盾","pfc_sensitive":"不當或歧視性用語","pfSearch":"上網查證事實","pfReviewRun":"檢查","pfReviewHead":"內容檢查","pfReviewNone":"沒有找到需要指出的問題。","pfRewriteTitle":"建議改寫","pfLevel":"改寫程度","pfl_light":"輕度潤飾","pfl_full":"大幅改寫","pfl_concise":"精簡","pfRequest":"需求（選填）","pfRequestPh":"例如：語氣柔和一點","pfRewriteRun":"產生建議","pfRewriteRunLegal":"我已了解，產生建議","pfWarnLegal":"在法律文件中，用字的細微差異都可能改變權利與義務的意涵。請逐一確認所有變更，並在使用前請專業人士確認。","pfWarnFormal":"在「{name}」中，改動用字可能影響意思或準確性。請先確認變更再套用。","pfDiffTitle":"改寫建議","pfSame":"建議與原文相同。"}};
 for(const [lang,t] of Object.entries(aiTextPf))Object.assign(aiText[lang],t);
+// 2.5: Vertical preview.
+const aiTextTg={"en":{"tgOpen":"Open vertical preview","tgTitle":"Vertical preview","tgFont":"Typeface","tgSerif":"Serif (Mincho)","tgSans":"Sans-serif (Gothic)","tgSmaller":"Smaller text","tgLarger":"Larger text","tgLine":"Characters per line","tgLineAuto":"Fit to pane","tgLineN":"{n} per line","tgDir":"Direction of lines","tgDir_auto":"Automatic","tgDir_rl":"Right to left (Japanese, Chinese)","tgDir_lr":"Left to right (Mongolian script)","tgStart":"Back to the beginning","tgCount":"{n} characters (about {m} manuscript pages of 400)","tgCountPlain":"{n} characters","tgEmpty":"Open a Markdown note to see it here in vertical writing."},
+"ja":{"tgOpen":"縦書きプレビューを開く","tgTitle":"縦書きプレビュー","tgFont":"書体","tgSerif":"明朝","tgSans":"ゴシック","tgSmaller":"文字を小さく","tgLarger":"文字を大きく","tgLine":"1行の字数","tgLineAuto":"画面に合わせる","tgLineN":"1行{n}字","tgDir":"行の進む向き","tgDir_auto":"自動","tgDir_rl":"右から左（日本語・中国語）","tgDir_lr":"左から右（モンゴル文字）","tgStart":"先頭に戻る","tgCount":"{n}字（400字詰め原稿用紙 約{m}枚）","tgCountPlain":"{n}字","tgEmpty":"Markdown ノートを開くと、ここに縦書きで表示します。"},
+"de":{"tgOpen":"Vertikale Vorschau öffnen","tgTitle":"Vertikale Vorschau","tgFont":"Schriftart","tgSerif":"Serifenschrift (Mincho)","tgSans":"Serifenlos (Gothic)","tgSmaller":"Kleinere Schrift","tgLarger":"Größere Schrift","tgLine":"Zeichen pro Zeile","tgLineAuto":"An den Bereich anpassen","tgLineN":"{n} pro Zeile","tgDir":"Richtung der Zeilen","tgDir_auto":"Automatisch","tgDir_rl":"Von rechts nach links (Japanisch, Chinesisch)","tgDir_lr":"Von links nach rechts (mongolische Schrift)","tgStart":"Zurück zum Anfang","tgCount":"{n} Zeichen (etwa {m} Manuskriptseiten zu 400)","tgCountPlain":"{n} Zeichen","tgEmpty":"Öffne eine Markdown-Notiz, um sie hier in vertikaler Schrift zu sehen."},
+"es":{"tgOpen":"Abrir vista previa vertical","tgTitle":"Vista previa vertical","tgFont":"Tipo de letra","tgSerif":"Con serifa (Mincho)","tgSans":"Sin serifa (Gothic)","tgSmaller":"Texto más pequeño","tgLarger":"Texto más grande","tgLine":"Caracteres por línea","tgLineAuto":"Ajustar al panel","tgLineN":"{n} por línea","tgDir":"Dirección de las líneas","tgDir_auto":"Automática","tgDir_rl":"De derecha a izquierda (japonés, chino)","tgDir_lr":"De izquierda a derecha (escritura mongola)","tgStart":"Volver al principio","tgCount":"{n} caracteres (unas {m} hojas de manuscrito de 400)","tgCountPlain":"{n} caracteres","tgEmpty":"Abre una nota Markdown para verla aquí en escritura vertical."},
+"fr":{"tgOpen":"Ouvrir l’aperçu vertical","tgTitle":"Aperçu vertical","tgFont":"Police","tgSerif":"Avec empattements (Mincho)","tgSans":"Sans empattements (Gothic)","tgSmaller":"Texte plus petit","tgLarger":"Texte plus grand","tgLine":"Caractères par ligne","tgLineAuto":"Adapter au panneau","tgLineN":"{n} par ligne","tgDir":"Sens des lignes","tgDir_auto":"Automatique","tgDir_rl":"De droite à gauche (japonais, chinois)","tgDir_lr":"De gauche à droite (écriture mongole)","tgStart":"Revenir au début","tgCount":"{n} caractères (environ {m} pages de manuscrit de 400)","tgCountPlain":"{n} caractères","tgEmpty":"Ouvrez une note Markdown pour la voir ici en écriture verticale."},
+"id":{"tgOpen":"Buka pratinjau vertikal","tgTitle":"Pratinjau vertikal","tgFont":"Jenis huruf","tgSerif":"Serif (Mincho)","tgSans":"Sans-serif (Gothic)","tgSmaller":"Perkecil teks","tgLarger":"Perbesar teks","tgLine":"Karakter per baris","tgLineAuto":"Sesuaikan dengan panel","tgLineN":"{n} per baris","tgDir":"Arah baris","tgDir_auto":"Otomatis","tgDir_rl":"Kanan ke kiri (Jepang, Tionghoa)","tgDir_lr":"Kiri ke kanan (aksara Mongol)","tgStart":"Kembali ke awal","tgCount":"{n} karakter (sekitar {m} lembar naskah 400 karakter)","tgCountPlain":"{n} karakter","tgEmpty":"Buka catatan Markdown untuk melihatnya di sini dalam tulisan vertikal."},
+"it":{"tgOpen":"Apri anteprima verticale","tgTitle":"Anteprima verticale","tgFont":"Carattere","tgSerif":"Con grazie (Mincho)","tgSans":"Senza grazie (Gothic)","tgSmaller":"Testo più piccolo","tgLarger":"Testo più grande","tgLine":"Caratteri per riga","tgLineAuto":"Adatta al riquadro","tgLineN":"{n} per riga","tgDir":"Direzione delle righe","tgDir_auto":"Automatica","tgDir_rl":"Da destra a sinistra (giapponese, cinese)","tgDir_lr":"Da sinistra a destra (scrittura mongola)","tgStart":"Torna all’inizio","tgCount":"{n} caratteri (circa {m} fogli di manoscritto da 400)","tgCountPlain":"{n} caratteri","tgEmpty":"Apri una nota Markdown per vederla qui in scrittura verticale."},
+"ko":{"tgOpen":"세로쓰기 미리보기 열기","tgTitle":"세로쓰기 미리보기","tgFont":"글꼴","tgSerif":"명조","tgSans":"고딕","tgSmaller":"글자 작게","tgLarger":"글자 크게","tgLine":"한 줄 글자 수","tgLineAuto":"화면에 맞춤","tgLineN":"한 줄 {n}자","tgDir":"줄 진행 방향","tgDir_auto":"자동","tgDir_rl":"오른쪽에서 왼쪽(일본어·중국어)","tgDir_lr":"왼쪽에서 오른쪽(몽골 문자)","tgStart":"처음으로","tgCount":"{n}자(400자 원고지 약 {m}매)","tgCountPlain":"{n}자","tgEmpty":"Markdown 노트를 열면 여기에 세로쓰기로 표시합니다."},
+"pt-BR":{"tgOpen":"Abrir visualização vertical","tgTitle":"Visualização vertical","tgFont":"Fonte","tgSerif":"Com serifa (Mincho)","tgSans":"Sem serifa (Gothic)","tgSmaller":"Texto menor","tgLarger":"Texto maior","tgLine":"Caracteres por linha","tgLineAuto":"Ajustar ao painel","tgLineN":"{n} por linha","tgDir":"Direção das linhas","tgDir_auto":"Automática","tgDir_rl":"Da direita para a esquerda (japonês, chinês)","tgDir_lr":"Da esquerda para a direita (escrita mongol)","tgStart":"Voltar ao início","tgCount":"{n} caracteres (cerca de {m} folhas de manuscrito de 400)","tgCountPlain":"{n} caracteres","tgEmpty":"Abra uma nota Markdown para vê-la aqui em escrita vertical."},
+"tr":{"tgOpen":"Dikey önizlemeyi aç","tgTitle":"Dikey önizleme","tgFont":"Yazı tipi","tgSerif":"Tırnaklı (Mincho)","tgSans":"Tırnaksız (Gothic)","tgSmaller":"Metni küçült","tgLarger":"Metni büyüt","tgLine":"Satır başına karakter","tgLineAuto":"Bölmeye sığdır","tgLineN":"Satırda {n}","tgDir":"Satırların yönü","tgDir_auto":"Otomatik","tgDir_rl":"Sağdan sola (Japonca, Çince)","tgDir_lr":"Soldan sağa (Moğol yazısı)","tgStart":"Başa dön","tgCount":"{n} karakter (yaklaşık {m} adet 400’lük müsvedde sayfası)","tgCountPlain":"{n} karakter","tgEmpty":"Burada dikey yazıyla görmek için bir Markdown notu açın."},
+"uk":{"tgOpen":"Відкрити вертикальний перегляд","tgTitle":"Вертикальний перегляд","tgFont":"Шрифт","tgSerif":"Із засічками (Mincho)","tgSans":"Без засічок (Gothic)","tgSmaller":"Менший текст","tgLarger":"Більший текст","tgLine":"Символів у рядку","tgLineAuto":"За розміром панелі","tgLineN":"{n} у рядку","tgDir":"Напрямок рядків","tgDir_auto":"Автоматично","tgDir_rl":"Справа наліво (японська, китайська)","tgDir_lr":"Зліва направо (монгольське письмо)","tgStart":"На початок","tgCount":"{n} символів (близько {m} рукописних аркушів по 400)","tgCountPlain":"{n} символів","tgEmpty":"Відкрийте нотатку Markdown, щоб побачити її тут у вертикальному письмі."},
+"vi":{"tgOpen":"Mở bản xem trước chữ dọc","tgTitle":"Xem trước chữ dọc","tgFont":"Kiểu chữ","tgSerif":"Có chân (Mincho)","tgSans":"Không chân (Gothic)","tgSmaller":"Chữ nhỏ hơn","tgLarger":"Chữ lớn hơn","tgLine":"Số ký tự mỗi dòng","tgLineAuto":"Vừa với khung","tgLineN":"{n} ký tự mỗi dòng","tgDir":"Hướng của các dòng","tgDir_auto":"Tự động","tgDir_rl":"Phải sang trái (tiếng Nhật, tiếng Trung)","tgDir_lr":"Trái sang phải (chữ Mông Cổ)","tgStart":"Về đầu","tgCount":"{n} ký tự (khoảng {m} trang bản thảo 400 ô)","tgCountPlain":"{n} ký tự","tgEmpty":"Mở một ghi chú Markdown để xem ở đây theo chữ dọc."},
+"zh-CN":{"tgOpen":"打开竖排预览","tgTitle":"竖排预览","tgFont":"字体","tgSerif":"宋体","tgSans":"黑体","tgSmaller":"缩小文字","tgLarger":"放大文字","tgLine":"每行字数","tgLineAuto":"适应窗格","tgLineN":"每行{n}字","tgDir":"行的方向","tgDir_auto":"自动","tgDir_rl":"从右到左（日文、中文）","tgDir_lr":"从左到右（蒙古文）","tgStart":"回到开头","tgCount":"{n}字（约{m}张400字稿纸）","tgCountPlain":"{n}字","tgEmpty":"打开一篇 Markdown 笔记，即可在此以竖排显示。"},
+"zh-TW":{"tgOpen":"開啟直書預覽","tgTitle":"直書預覽","tgFont":"字體","tgSerif":"明體","tgSans":"黑體","tgSmaller":"縮小文字","tgLarger":"放大文字","tgLine":"每行字數","tgLineAuto":"配合窗格","tgLineN":"每行{n}字","tgDir":"行的方向","tgDir_auto":"自動","tgDir_rl":"由右至左（日文、中文）","tgDir_lr":"由左至右（蒙古文）","tgStart":"回到開頭","tgCount":"{n}字（約{m}張400字稿紙）","tgCountPlain":"{n}字","tgEmpty":"開啟 Markdown 筆記，即可在此以直書顯示。"}};
+for(const [lang,t] of Object.entries(aiTextTg))Object.assign(aiText[lang],t);
 
 // ---- Checks shared by the actions (specification 6.3) ----
 // A tag as Obsidian writes it: letters, digits, _ - and /, no spaces, not only digits.
@@ -13730,7 +13747,188 @@ return module.exports;}
 // </mathlive>
 
 // Pure helpers of the AI actions, for the tests in test/.
-ClaudeNoteCli.aiInternals={aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
+/* ===== 2.5: Vertical preview =====
+   The note being edited, shown in vertical writing (top to bottom, lines from right to left) in a pane of its own,
+   updated as it is typed. The editor stays horizontal: CodeMirror is not made for vertical writing (cursor, selection
+   and the IME window go wrong), so only the preview is vertical. Numbers of up to three digits and !? pairs are set
+   upright in one character's width (tate-chū-yoko); ruby written |漢字《かんじ》, |漢字(かんじ) or 漢字《かんじ》 and
+   emphasis dots 《《傍点》》 are drawn. Code, tables, formulas and diagrams stay horizontal.
+   Traditional Mongolian script is written in columns from left to right (vertical-lr): the direction is chosen from
+   the text (automatic) or set by hand. */
+const TG_VIEW='neurodian-vertical';
+const TG_LINES=[0,20,30,40];
+const TG_DIRS=['auto','rl','lr'];
+const TG_FONTS={
+  serif:'"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP","Noto Serif TC","Noto Serif CJK TC","PMingLiU","MingLiU","Noto Serif Mongolian","Noto Sans Mongolian","Mongolian Baiti",serif',
+  sans:'"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP","Source Han Sans JP","Noto Sans TC","Microsoft JhengHei","Noto Sans Mongolian","Mongolian Baiti",sans-serif'
+};
+const tgSettings=p=>{
+  const t=p.s.ai.tategaki;
+  if(!t||typeof t!=='object'||Array.isArray(t))return p.s.ai.tategaki={font:'serif',size:18,line:0,dir:'auto'};
+  if(t.font!=='sans')t.font='serif';
+  t.size=clamp(Math.round(Number(t.size)||18),12,40);
+  if(!TG_LINES.includes(t.line))t.line=0;
+  if(!TG_DIRS.includes(t.dir))t.dir='auto';
+  return t;
+};
+// The direction of the lines: left to right when most letters of the text are Mongolian script (unit tested).
+function tgDir(text,dir){
+  if(dir==='rl'||dir==='lr')return dir;
+  let mn=0,other=0;
+  for(const ch of String(text).slice(0,20000)){
+    if(/[\u1800-\u18AF\u{11660}-\u{1167F}]/u.test(ch))mn++;
+    else if(/\p{L}/u.test(ch))other++;
+  }
+  return mn>0 && mn>=other?'lr':'rl';
+}
+// Ruby, emphasis dots, upright numbers and !? pairs, found in a piece of text (unit tested).
+const TG_RE=/《《([^》\n]+)》》|[|｜]([^|｜《(（\n]{1,30})(?:《([^》\n]{1,30})》|[(（]([^)）\n]{1,30})[)）])|([\p{Script=Han}々〆ヶ]{1,20})《([^》\n]{1,30})》|(?<![0-9.,])([0-9]{1,3})(?![0-9]|[.,][0-9])|([!?！？]{2})|([!?])/gu;
+function tgParts(text){
+  const out=[];let at=0;
+  for(const m of String(text).matchAll(TG_RE)){
+    if(m.index>at)out.push({t:'text',s:text.slice(at,m.index)});
+    if(m[1]!=null)out.push({t:'dots',s:m[1]});
+    else if(m[2]!=null)out.push({t:'ruby',s:m[2],r:m[3]??m[4]});
+    else if(m[5]!=null)out.push({t:'ruby',s:m[5],r:m[6]});
+    else if(m[7]!=null||m[8]!=null)out.push({t:'tcy',s:m[7]??m[8]});
+    else out.push({t:'upright',s:m[9]});
+    at=m.index+m[0].length;
+  }
+  if(at<text.length)out.push({t:'text',s:text.slice(at)});
+  return out;
+}
+// The rendered note, with tgParts applied to its text outside code, formulas, diagrams and existing ruby.
+function tgDecorate(root){
+  const doc=root.ownerDocument,walker=doc.createTreeWalker(root,4),nodes=[];
+  for(let n=walker.nextNode();n;n=walker.nextNode())
+    if(!n.parentElement?.closest('pre,code,.math,mjx-container,.mermaid,svg,ruby,.nd-tg-tcy'))nodes.push(n);
+  for(const n of nodes){
+    const parts=tgParts(n.nodeValue);
+    if(parts.length===1 && parts[0].t==='text')continue;
+    const frag=doc.createDocumentFragment();
+    for(const x of parts){
+      if(x.t==='text'){frag.appendChild(doc.createTextNode(x.s));continue;}
+      if(x.t==='ruby'){const r=doc.createElement('ruby');r.appendChild(doc.createTextNode(x.s));const rt=doc.createElement('rt');rt.textContent=x.r;r.appendChild(rt);frag.appendChild(r);continue;}
+      const s=doc.createElement('span');s.className={dots:'nd-tg-dots',tcy:'nd-tg-tcy',upright:'nd-tg-upright'}[x.t];s.textContent=x.s;frag.appendChild(s);
+    }
+    n.replaceWith(frag);
+  }
+}
+// Characters (no spaces or line breaks; ruby text not counted) and the 400-character manuscript pages they fill.
+function tgCount(root){
+  const c=root.cloneNode(true);c.querySelectorAll('rt,.nd-tg-skip').forEach(e=>e.remove());
+  return Array.from((c.textContent||'').replace(/\s+/g,'')).length;
+}
+class TategakiView extends ItemView{
+  constructor(leaf,p){super(leaf);this.p=p;this.file=null;this.timer=0;this.seq=0;this.comp=null;this.navigation=false;}
+  getViewType(){return TG_VIEW;}
+  getDisplayText(){return aiT(this.p,'tgTitle')+(this.file?': '+this.file.basename:'');}
+  getIcon(){return 'scroll-text';}
+  async onOpen(){
+    const p=this.p,c=this.contentEl,T=(k,v)=>aiT(p,k,v);
+    c.empty();c.addClass('nd-tg-host');
+    const bar=c.createDiv({cls:'nd-tg-bar'});
+    const sel=(label,opts,val,on)=>{const s=bar.createEl('select',{cls:'dropdown',attr:{'aria-label':label,title:label}});for(const [v,t] of opts)s.createEl('option',{value:String(v),text:t});s.value=String(val);s.addEventListener('change',()=>on(s.value));return s;};
+    const S=tgSettings(p);
+    sel(T('tgFont'),[['serif',T('tgSerif')],['sans',T('tgSans')]],S.font,v=>{S.font=v;p.save();this.style();});
+    const size=(d)=>{S.size=clamp(S.size+d,12,40);p.save();this.style();};
+    const btn=(icon,label,fn)=>{const b=bar.createEl('button',{cls:'clickable-icon',attr:{'aria-label':label,title:label}});setIcon(b,icon);b.addEventListener('click',fn);return b;};
+    btn('a-arrow-down',T('tgSmaller'),()=>size(-2));btn('a-arrow-up',T('tgLarger'),()=>size(2));
+    sel(T('tgLine'),TG_LINES.map(n=>[n,n?T('tgLineN',{n}):T('tgLineAuto')]),S.line,v=>{S.line=Number(v);p.save();this.style();});
+    sel(T('tgDir'),TG_DIRS.map(d=>[d,T('tgDir_'+d)]),S.dir,v=>{S.dir=v;p.save();this.render(true);});
+    this.startBtn=btn('arrow-right-to-line',T('tgStart'),()=>this.scroller.scrollTo({left:0,behavior:'smooth'}));
+    this.count=bar.createSpan({cls:'nd-tg-count'});
+    this.scroller=c.createDiv({cls:'nd-tg-scroll',attr:{tabindex:'0'}});
+    this.page=this.scroller.createDiv({cls:'nd-tg-page markdown-rendered'});
+    // The wheel moves along the lines: down goes forward (to the left, or to the right for Mongolian script).
+    this.registerDomEvent(this.scroller,'wheel',e=>{
+      if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      e.preventDefault();this.scroller.scrollLeft+=this.sign()*e.deltaY*(e.deltaMode===1?16:1);
+    },{passive:false});
+    this.registerDomEvent(this.scroller,'keydown',e=>{
+      const k={PageDown:1,PageUp:-1,ArrowDown:0.1,ArrowUp:-0.1}[e.key];
+      if(k==null)return;e.preventDefault();this.scroller.scrollBy({left:this.sign()*k*this.scroller.clientWidth*0.9});
+    });
+    const ws=this.app.workspace;
+    this.registerEvent(ws.on('active-leaf-change',()=>this.follow()));
+    this.registerEvent(ws.on('file-open',()=>this.follow()));
+    this.registerEvent(ws.on('editor-change',(editor,info)=>{if(info?.file && info.file===this.file)this.soon();}));
+    this.registerEvent(this.app.vault.on('modify',f=>{if(f===this.file)this.soon();}));
+    this.registerEvent(this.app.vault.on('rename',f=>{if(f===this.file)this.leaf.updateHeader?.();}));
+    this.registerEvent(this.app.vault.on('delete',f=>{if(f===this.file){this.file=null;this.render();}}));
+    this.style();
+    this.follow(true);
+  }
+  // The note shown: the Markdown note last made active (the preview itself does not change it).
+  follow(force){
+    const v=this.app.workspace.getActiveViewOfType(MarkdownView);
+    const f=v?.file||(force?this.app.workspace.getActiveFile():null);
+    if(!f||f.extension!=='md'||(f===this.file && !force))return;
+    // When the note changes the editor still holds the previous note for a moment: the text is read a little later.
+    this.file=f;this.leaf.updateHeader?.();this.later(true);
+  }
+  setFile(f){if(f instanceof TFile && f.extension==='md'){this.file=f;this.leaf.updateHeader?.();this.later(true);}}
+  later(reset){window.clearTimeout(this.timer);this.pending=true;this.timer=window.setTimeout(()=>{this.pending=false;this.render(reset);},150);}
+  sign(){return this.dir==='lr'?1:-1;}
+  soon(){if(this.pending)return;window.clearTimeout(this.timer);this.timer=window.setTimeout(()=>this.render(),300);}
+  style(){
+    const S=tgSettings(this.p),pg=this.page;if(!pg)return;
+    pg.style.setProperty('--nd-tg-font',TG_FONTS[S.font]);
+    pg.style.setProperty('--nd-tg-size',S.size+'px');
+    pg.toggleClass('nd-tg-fixed',!!S.line);
+    pg.style.setProperty('--nd-tg-line',String(S.line||0));
+  }
+  // The text open in an editor (with what is not saved yet), otherwise the file.
+  async text(){
+    for(const l of this.app.workspace.getLeavesOfType('markdown'))if(l.view?.file===this.file && l.view.editor)return l.view.editor.getValue();
+    return this.app.vault.cachedRead(this.file);
+  }
+  async render(reset){
+    const p=this.p,pg=this.page;if(!pg)return;
+    const n=++this.seq;
+    if(!this.file){pg.empty();pg.createDiv({cls:'nd-tg-empty',text:aiT(p,'tgEmpty')});this.count.setText('');return;}
+    let md;try{md=await this.text();}catch{return;}
+    if(n!==this.seq)return;
+    md=md.slice(aiFrontmatterEnd(md));
+    const dir=tgDir(md,tgSettings(p).dir);
+    if(dir!==this.dir){
+      this.dir=dir;reset=true;
+      this.scroller.toggleClass('nd-tg-lr',dir==='lr');
+      setIcon(this.startBtn,dir==='lr'?'arrow-left-to-line':'arrow-right-to-line');
+    }
+    const keep=reset?0:this.scroller.scrollLeft,next=createDiv();
+    const comp=new Component();this.addChild(comp);
+    try{await MarkdownRenderer.render(this.app,md,next,this.file.path,comp);}catch(e){console.error('[Neurodian] vertical preview',e);}
+    if(n!==this.seq){this.removeChild(comp);return;}
+    tgDecorate(next);
+    if(this.comp)this.removeChild(this.comp);
+    this.comp=comp;
+    pg.empty();while(next.firstChild)pg.appendChild(next.firstChild);
+    this.scroller.scrollLeft=keep;
+    const chars=tgCount(pg);
+    const n2=chars.toLocaleString(p.locale||undefined);
+    this.count.setText(dir==='lr'?aiT(p,'tgCountPlain',{n:n2}):aiT(p,'tgCount',{n:n2,m:(Math.ceil(chars/40)/10).toFixed(1)}));
+  }
+  async onClose(){window.clearTimeout(this.timer);this.contentEl.empty();}
+}
+// Opens the preview beside the note (or shows it again), for the given note or the active one.
+async function tgOpen(p,file){
+  const ws=p.app.workspace;
+  let leaf=ws.getLeavesOfType(TG_VIEW)[0];
+  if(!leaf){leaf=ws.getLeaf('split','vertical');await leaf.setViewState({type:TG_VIEW,active:false});}
+  ws.revealLeaf?.(leaf);
+  if(file)leaf.view?.setFile?.(file);
+}
+function tgSetup(p){
+  tgSettings(p);
+  p.registerView(TG_VIEW,leaf=>new TategakiView(leaf,p));
+  p.addCommand({id:'vertical-preview',name:aiT(p,'tgOpen'),icon:'scroll-text',callback:()=>tgOpen(p,p.app.workspace.getActiveFile())});
+  p.registerEvent(p.app.workspace.on('file-menu',(menu,file)=>{
+    if(file instanceof TFile && file.extension==='md')menu.addItem(i=>i.setTitle(aiT(p,'tgOpen')).setIcon('scroll-text').onClick(()=>tgOpen(p,file)));
+  }));
+}
+
+ClaudeNoteCli.aiInternals={tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 ClaudeNoteCli.mathInternals={M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 ClaudeNoteCli.patchTurn=patchTurn;
 module.exports=ClaudeNoteCli;

@@ -348,6 +348,17 @@ The plugin reads and writes these files outside your vault, for these reasons on
 
 Settings stay in the vault (`.obsidian/plugins/note-cli/data.json`); API keys are kept with Obsidian’s secret storage where available.
 
+## Vertical preview
+
+**Open vertical preview** (command palette, or the menu of a note's tab or file) shows the note in vertical writing in a pane beside it, updated as you type. The editor stays horizontal: Obsidian's editor is not made for vertical writing, so only the preview is vertical.
+
+- Lines run top to bottom, from right to left, as in Japanese and Chinese. **Traditional Mongolian script** is written in columns from left to right: with **Direction of lines** set to Automatic, the preview follows the script of the note, or you can choose either direction.
+- Numbers of up to three digits and pairs such as !? are set upright in one character's width (tate-chū-yoko); longer numbers and words in Latin letters run sideways.
+- Ruby written `|漢字《かんじ》`, `|漢字(かんじ)` or `漢字《かんじ》`, and emphasis dots written `《《傍点》》`, are drawn (the notations of web-novel sites and Aozora Bunko).
+- Code, tables, formulas and diagrams stay horizontal.
+- Serif (Mincho) or sans-serif (Gothic), text size, and characters per line (fit to pane, 20, 30 or 40). The mouse wheel and Page Up/Down move along the lines.
+- The number of characters, and for right-to-left text the number of 400-character manuscript pages it would fill (roughly: characters ÷ 400).
+
 ## Enter a formula
 
 **Enter a formula…** opens a panel at the bottom right of the editor (drag it by its handle, or move it with the arrow keys; Home puts it back). With the cursor on a formula of the note (`$…$`, a `$$` block or `\ce{…}`), the panel opens with that formula, and **Insert** replaces it; a selection that is not a formula is searched in the Words tab.

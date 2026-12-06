@@ -1509,3 +1509,23 @@ test('Proofread: results', async () => {
   assert.equal(direct.markdown, '新しい文');
   assert.equal(typeof ai.aiPfRewriteFinalize({ text: '新しい文' }, { plugin: pfPlugin(), input: '古い文', option: { genre: 'business' } }).confirm, 'function');
 });
+
+// ---------- 2.5: Vertical preview ----------
+test('Vertical preview: ruby, emphasis dots, upright numbers and !? pairs', () => {
+  const pick = s => ai.tgParts(s).map(x => x.t === 'text' ? x.s : x.t + ':' + x.s + (x.r ? '/' + x.r : ''));
+  assert.deepEqual(pick('｜東京《とうきょう》と|大阪(おおさか)'), ['ruby:東京/とうきょう', 'と', 'ruby:大阪/おおさか']);
+  assert.deepEqual(pick('漢字《かんじ》を《《強調》》'), ['ruby:漢字/かんじ', 'を', 'dots:強調']);
+  assert.deepEqual(pick('第12話は2026年！？'), ['第', 'tcy:12', '話は2026年', 'tcy:！？']);
+  assert.deepEqual(pick('3.14と5!'), ['3.14と', 'tcy:5', 'upright:!']);
+  assert.deepEqual(pick('ふつうの文'), ['ふつうの文']);
+});
+
+test('Vertical preview: direction from the text, and saved settings checked', () => {
+  assert.equal(ai.tgDir('ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ', 'auto'), 'lr');
+  assert.equal(ai.tgDir('モンゴル文字は ᠮᠣᠩᠭᠣᠯ と書きます。', 'auto'), 'rl');
+  assert.equal(ai.tgDir('ᠮᠣᠩᠭᠣᠯ', 'rl'), 'rl');
+  assert.equal(ai.tgDir('', 'auto'), 'rl');
+  const p = { s: { ai: { tategaki: { font: 'x', size: 99, line: 25, dir: 'up' } } } };
+  assert.deepEqual(ai.tgSettings(p), { font: 'serif', size: 40, line: 0, dir: 'auto' });
+  assert.deepEqual(ai.tgSettings({ s: { ai: {} } }), { font: 'serif', size: 18, line: 0, dir: 'auto' });
+});

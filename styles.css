@@ -649,3 +649,23 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-pf-warn { margin-bottom: var(--size-4-2); }
 .nd-confirm-warn.nd-pf-strong { background: rgba(var(--color-red-rgb), .12); border-left-color: var(--color-red); font-weight: var(--font-semibold); }
 .nd-pf-dict textarea { width: 100%; min-width: 14em; font-family: var(--font-monospace); }
+
+/* 2.5: Vertical preview. Lines run top to bottom, from right to left (left to right for Mongolian script);
+   code, tables, formulas and diagrams stay horizontal. */
+.workspace-leaf-content[data-type="neurodian-vertical"] .view-content { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.nd-tg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-1); padding: var(--size-4-1) var(--size-4-2); border-bottom: 1px solid var(--background-modifier-border); }
+.nd-tg-bar .dropdown { font-size: var(--font-ui-smaller); }
+.nd-tg-count { margin-inline-start: auto; color: var(--text-muted); font-size: var(--font-ui-smaller); white-space: nowrap; }
+.nd-tg-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; writing-mode: vertical-rl; padding: var(--size-4-6) var(--size-4-8); outline: none; }
+.nd-tg-scroll.nd-tg-lr { writing-mode: vertical-lr; }
+.nd-tg-page { font-family: var(--nd-tg-font); font-size: var(--nd-tg-size); line-height: 1.9; text-orientation: mixed; }
+.nd-tg-page.nd-tg-fixed { inline-size: calc(var(--nd-tg-line) * 1em); margin-block: 0; margin-inline: auto; }
+.nd-tg-page :is(h1, h2, h3, h4, h5, h6) { font-family: inherit; }
+.nd-tg-page :is(p, ul, ol, blockquote, .callout) { margin-block: 0 1em; }
+.nd-tg-page :is(pre, table, .math-block, mjx-container[display="true"], .block-language-mermaid, .mermaid, .internal-embed, iframe) { writing-mode: horizontal-tb; max-block-size: none; }
+.nd-tg-page img { max-inline-size: 100%; max-block-size: 60vw; }
+.nd-tg-page rt { font-size: .5em; }
+.nd-tg-tcy { text-combine-upright: all; }
+.nd-tg-upright { text-orientation: upright; }
+.nd-tg-dots { text-emphasis: sesame; -webkit-text-emphasis: sesame; }
+.nd-tg-empty { color: var(--text-muted); font-family: var(--font-interface); font-size: var(--font-ui-medium); }
