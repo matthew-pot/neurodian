@@ -1,4 +1,4 @@
-# Neurodian 2.4.5
+# Neurodian 2.4.6
 
 Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
@@ -23,6 +23,12 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.4.6
+
+- **AI actions: a model for every action.** Actions without their own model used to run on Claude Code’s default model (Opus or Fable for many accounts, slow for short tasks). Now Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Write code… and Collect the latest… use Sonnet (Make a document… already did), and the other actions use Haiku. On Codex the same actions use its default model with medium reasoning effort, and the others with low effort. A model you set in the settings is kept. The model field shows, greyed out, what is used when it is empty (on Codex, the reasoning effort).
+- **Codex thinking effort in the panel**: Low, Medium, High, Extra high and Maximum. Minimal, which current Codex models refuse, is gone; a saved Minimal goes back to the default.
+- **Use Obsidian’s accent color**: the description no longer calls Neurodian’s colour orange.
 
 ## What’s new in 2.4.5
 
@@ -221,7 +227,7 @@ Run AI on the selected text (or the line with the cursor; the whole note for Add
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
 - **OpenRouter** sends one request per call with the OpenRouter API key saved in the settings.
 
-Each provider has its own model per action. Left empty, Claude Code uses Haiku (Sonnet for a retried translation), Codex uses its default model with low reasoning effort (medium for a retried translation), and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`.
+Each provider has its own model per action. Left empty, Claude Code uses Sonnet for Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Write code…, Make a document… and Collect the latest… (and for a retried translation), and Haiku for the other actions; Codex uses its default model with medium reasoning effort for the same actions and low effort for the others; and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`. The model field in the settings shows, greyed out, what is used when it is empty.
 
 | Action | What it does | Writes by default |
 | --- | --- | --- |
