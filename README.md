@@ -1,4 +1,4 @@
-# Neurodian 2.4.4
+# Neurodian 2.4.5
 
 Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
@@ -23,6 +23,11 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.4.5
+
+- **`/reset`** in the panel works like `/clear` (it is sent as `/clear`) and is listed with the same description.
+- **Write code…**: CSV, JSON, XML and YAML are shown in bold, like the languages most people use.
 
 ## What’s new in 2.4.4
 
