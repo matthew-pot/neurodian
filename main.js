@@ -2543,10 +2543,11 @@ const AI_TURNS={none:3,websearch:8,research:20};
 const AI_PROVIDERS=['claude','codex','openrouter'];
 const AI_PROVIDER_NAMES={claude:'Claude Code',codex:'Codex',openrouter:'OpenRouter'};
 const AI_MODEL_KEYS={claude:'models',codex:'codexModels',openrouter:'routerModels'};
-// Every action names one of Claude's aliases: a quick model (haiku) for short answers and lookups, and a stronger
-// one (sonnet) for code, diagrams, rewriting a whole note, explanations and checked sources. Codex and OpenRouter
-// keep their default model and get the reasoning effort that matches instead.
-const AI_TIER_EFFORT={haiku:'low',sonnet:'medium'};
+// Every action names one of Claude's aliases: a quick model (haiku) for short, simple tasks; a stronger one (sonnet)
+// for translation, meanings, diagrams, rewriting and checks; the strongest (opus, 2.5.2) where accuracy matters most:
+// code, explanations, sources, checking the content and documents with web research. Codex and OpenRouter keep the model chosen for them
+// and get the reasoning effort that matches instead: low, medium or high.
+const AI_TIER_EFFORT={haiku:'low',sonnet:'medium',opus:'high'};
 const AI_ROUTER_URL='https://openrouter.ai/api/v1/chat/completions';
 // Features of Codex that an action never needs: commands, apps, plugins, browsers, images, hooks. Set with
 // -c features.<name>=false, which a Codex version without the feature ignores (--disable would refuse it).
@@ -4863,7 +4864,7 @@ const AI_ACTIONS=[
     finalize:async(out,ctx)=>out.text.trim()?aiOk(out.text.trim()):aiFail(aiT(ctx.plugin,'empty'))},
   {id:'ai-run-instruction',key:'run',labelKey:'run',icon:'play',category:'general',stage:1,applyMode:'append',tools:'none',model:'haiku',route:true,routable:false},
   {id:'ai-run-instruction-replace',key:'run-replace',labelKey:'runReplace',icon:'replace',category:'general',stage:1,applyMode:'replace',tools:'none',model:'haiku',route:true,routable:false,modelOf:'ai-run-instruction',fixedMode:true},
-  {id:'ai-translate',key:'translate',labelKey:'translate',icon:'languages',category:'text',stage:1,applyMode:'append',tools:'none',model:'haiku',routable:true,
+  {id:'ai-translate',key:'translate',labelKey:'translate',icon:'languages',category:'text',stage:1,applyMode:'append',tools:'none',model:'sonnet',routable:true,
     langPicker:true,
     routeHint:'"translate": the instruction asks for a translation. Put the translation in "text" and the target language in "option".',
     outputSchema:option=>{
@@ -4907,7 +4908,7 @@ const AI_ACTIONS=[
       if(!ctx.routed && text.trim()===ctx.input.trim()){
         const {system,stdin}=ctx.action.buildPrompt(ctx.input,ctx,ctx.option);
         const chosen=aiUserModels(ctx.plugin)['ai-translate'];
-        text=(await ctx.callCli({...(chosen?{}:{model:'sonnet'}),system:system+' The material is not written in the target language yet, even where it shares characters with it: translate every sentence.',stdin,schema:AI_TEXT})).text;
+        text=(await ctx.callCli({...(chosen?{}:{model:'opus'}),system:system+' The material is not written in the target language yet, even where it shares characters with it: translate every sentence.',stdin,schema:AI_TEXT})).text;
         if(text.trim()===ctx.input.trim())return aiFail(aiT(ctx.plugin,'untranslated'));
       }
       return text.trim()?aiOk(aiCallout('quote','',text)):aiFail(aiT(ctx.plugin,'empty'));
@@ -4923,7 +4924,7 @@ const AI_ACTIONS=[
     buildPrompt:input=>({system:'Summarize the main points of the material as 3 to 5 Markdown bullet points ("- "), one line each. Write in the same language as the material. Put only the bullet points in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     fromRoute:r=>({text:r.text}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('summary','',out.text)):aiFail(aiT(ctx.plugin,'empty'))},
-  {id:'ai-define',key:'define',labelKey:'define',icon:'book-open',category:'text',stage:2,applyMode:'append',tools:'none',model:'haiku',routable:false,outputSchema:AI_TEXT,searchSetting:'defineSearch',
+  {id:'ai-define',key:'define',labelKey:'define',icon:'book-open',category:'text',stage:2,applyMode:'append',tools:'none',model:'sonnet',routable:false,outputSchema:AI_TEXT,searchSetting:'defineSearch',
     buildPrompt:(input,ctx)=>({system:'Explain the term or phrase in the material: a short definition (1 to 3 sentences) and one or two short examples of its use. '+AI_FORMULA+' Write in the same language as the material, in Markdown. If you are not sure, say so.'+(ctx.web?' Use web search to check the definition.':'')+' Put the explanation in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('info',aiEscTitle(Array.from(ctx.input.trim()).slice(0,60).join(''))+' — '+aiT(ctx.plugin,'aiGenerated'),out.text)):aiFail(aiT(ctx.plugin,'empty'))},
   {id:'ai-diagram',key:'diagram',labelKey:'diagram',icon:'workflow',category:'text',stage:2,applyMode:'append',tools:'none',model:'sonnet',routable:true,diagramPicker:true,
@@ -4934,7 +4935,7 @@ const AI_ACTIONS=[
     execute:(input,ctx,option)=>aiDgRun(input,ctx,option),
     routeRun:(input,ctx,r)=>aiDgRun(input,ctx,{format:AI_DG_BY.has(r.option)?r.option:'auto',request:String(r.text||'').slice(0,200)}),
     finalize:async(out,ctx)=>aiFail(aiT(ctx.plugin,'empty'))},
-  {id:'ai-code',key:'code',labelKey:'code',icon:'code',category:'text',stage:2,applyMode:'replace',tools:'none',model:'sonnet',routable:false,
+  {id:'ai-code',key:'code',labelKey:'code',icon:'code',category:'text',stage:2,applyMode:'replace',tools:'none',model:'opus',routable:false,
     sitePicker:'code',outputSchema:aiSchema({code:{type:'string'}}),
     // Data formats (2.4.4) are written as data: the data in the material, or data with the structure it describes.
     buildPrompt:(input,ctx,option)=>AI_CODE_BY_ID.get(option)?.data?({system:'Write the data in the material, or data with the structure the material describes, as '+(AI_CODE_BY_ID.get(option).prompt||AI_CODE_BY_ID.get(option).name)+'. It must be valid '+AI_CODE_BY_ID.get(option).name+' that a parser accepts. Put only the text, without a code fence, in "code". '+AI_RULES,stdin:aiMaterial(input)}):({system:'Write '+(AI_CODE_BY_ID.get(option)?.prompt||AI_CODE_BY_ID.get(option)?.name||option)+' code that implements the specification in the material: a piece of code such as a regular expression, a query, a one-line shell command, a configuration file or a single function, as short as the specification allows. Put only the code, without a code fence, in "code". Write comments in the same language as the material. '+AI_RULES,stdin:aiMaterial(input)}),
@@ -5444,7 +5445,7 @@ const AI_ACTIONS_V2=[
   // 2.2: Enter a formula… opens a panel; computing and the collection send nothing (7.1 exception), see MathPanel.
   {id:'ai-math-input',key:'math-input',labelKey:'mathInput',icon:'sigma',category:'text',stage:1,noCommand:true,panel:true,applyMode:'append',fixedMode:true,tools:'none',model:'haiku',routable:false,outputSchema:AI_TEXT,
     buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')},
-  {id:'ai-explain',key:'explain',labelKey:'explain',icon:'book-open-text',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'websearch',model:'sonnet',routable:false,outputSchema:AI_TEXT,
+  {id:'ai-explain',key:'explain',labelKey:'explain',icon:'book-open-text',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'websearch',model:'opus',routable:false,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx)=>({system:'Explain the material in detail for someone who does not know it: what it is, its background, how it works, and one or two concrete examples. Use short paragraphs and, where they help, bullet points, in Markdown, without headings. '+AI_FORMULA+' Write in the same language as the material. Use web search and base the explanation on what you find, not on memory alone. If you are not sure of something, say so.'+' Put the explanation in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('info',aiEscTitle(Array.from(ctx.input.trim()).slice(0,60).join(''))+' — '+aiT(ctx.plugin,'aiGenerated'),out.text)):aiFail(aiT(ctx.plugin,'empty'))},
   {id:'ai-structure',key:'structure',labelKey:'structure',icon:'heading',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',routable:false,wholeNote:true,outputSchema:AI_TEXT,
@@ -5459,11 +5460,11 @@ const AI_ACTIONS_V2=[
         stdin:aiMaterial(input)+'\n<tags>\n'+c.tags.join('\n')+'\n</tags>\n<notes>\n'+notes+'\n</notes>'};
     },
     finalize:aiTagsLinksFinalize},
-  {id:'ai-cite',key:'cite',labelKey:'cite',icon:'quote',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'websearch',model:'sonnet',routable:false,
+  {id:'ai-cite',key:'cite',labelKey:'cite',icon:'quote',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'websearch',model:'opus',routable:false,
     outputSchema:aiSchema({claims:{type:'array',items:aiSchema({quote:{type:'string'},sources:{type:'array',items:AI_SOURCE}})}}),
     buildPrompt:input=>({system:'Use web search to find sources that support the factual claims in the material. For each claim worth a source (at most 8), put in "quote" the words of the material that make the claim, copied exactly, character for character, and in "sources" up to 3 candidate sources that support it, best first. '+AI_SOURCE_RULES+' '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:aiCiteFinalize},
-  {id:'ai-sources',key:'sources',labelKey:'sources',icon:'library',category:'organize',stage:2,noCommand:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',routable:false,
+  {id:'ai-sources',key:'sources',labelKey:'sources',icon:'library',category:'organize',stage:2,noCommand:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'opus',routable:false,
     outputSchema:aiSchema({sources:{type:'array',items:AI_SOURCE}}),
     buildPrompt:input=>({system:'Use web search to find up to 6 sources on the topic of the material that are worth reading next: books, papers and reputable web pages, best first, in "sources". '+AI_SOURCE_RULES+' '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:aiSourcesFinalize},
@@ -5578,7 +5579,7 @@ function aiPfRewriteFinalize(out,ctx){
 const AI_ACTIONS_PF=[
   {id:'ai-notation',key:'notation',labelKey:'pfNotation',icon:'case-sensitive',category:'text',stage:1,inProof:true,applyMode:'replace',tools:'none',model:'haiku',routable:false,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx,option)=>aiPfPrompt('notation',input,ctx,option),finalize:(out,ctx)=>aiPfFix(out,ctx,'pfNoNotation')},
-  {id:'ai-review',key:'review',labelKey:'pfReview',icon:'file-search',category:'text',stage:1,inProof:true,proofDialog:'review',applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',routable:false,searchSetting:'proofSearch',
+  {id:'ai-review',key:'review',labelKey:'pfReview',icon:'file-search',category:'text',stage:1,inProof:true,proofDialog:'review',applyMode:'append',fixedMode:true,tools:'none',model:'opus',routable:false,searchSetting:'proofSearch',
     outputSchema:aiSchema({issues:{type:'array',items:aiSchema({quote:{type:'string'},check:{enum:AI_PF_CHECKS},comment:{type:'string'},suggestion:{type:'string'}})}}),
     buildPrompt:(input,ctx,option)=>aiPfPrompt('review',input,ctx,option),finalize:aiPfReviewFinalize},
   {id:'ai-rewrite',key:'rewrite',labelKey:'pfRewrite',icon:'pen-line',category:'text',stage:1,inProof:true,proofDialog:'rewrite',applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',routable:false,outputSchema:AI_TEXT,
@@ -6503,7 +6504,7 @@ class AIConfirmModal extends Modal{
 }
 
 const AI_ACTIONS_V3=[
-  {id:'ai-document',key:'document',labelKey:'document',icon:'file-plus-2',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',routable:false,model:'sonnet',docPicker:true,
+  {id:'ai-document',key:'document',labelKey:'document',icon:'file-plus-2',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',routable:false,model:'opus',docPicker:true,
     timeoutSec:(p,job)=>Math.max(30,Number(p.s.ai.docTimeout)||aiDefaults.docTimeout)*(job.option?.web?2:1),
     execute:(input,ctx,opt)=>aiDocExecute(opt.input,ctx,opt)},
   {id:'ai-latest',key:'latest',labelKey:'latest',icon:'newspaper',category:'organize',stage:3,noCommand:true,noteInput:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',routable:false,latestPicker:true,

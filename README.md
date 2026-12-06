@@ -236,7 +236,7 @@ Run AI on the selected text (or the line with the cursor; the whole note for Add
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
 - **OpenRouter** sends one request per call with the OpenRouter API key saved in the settings.
 
-Each provider has its own model per action. Left empty, Claude Code uses Sonnet for Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Make an image…, Write code…, Make a document… and Collect the latest… (and for a retried translation), and Haiku for the other actions; Codex uses its default model with medium reasoning effort for the same actions and low effort for the others; and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`. The model field in the settings shows, greyed out, what is used when it is empty.
+Each provider has its own model per action. Left empty, Claude Code uses **Opus** where accuracy matters most: Write code…, Explain in detail, Add sources, Show related sources, Check the content… and Make a document… (and a retried translation); **Sonnet** for Translate, Look up meaning, Structure the note, Diagram or table…, Make an image…, Collect the latest… and Suggest a rewrite…; and **Haiku** for the other actions. Codex keeps its default model (or the one set for the action) with high, medium or low reasoning effort for these three groups, and OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`, with the same efforts. The model field in the settings shows, greyed out, what is used when it is empty.
 
 | Action | What it does | Writes by default |
 | --- | --- | --- |

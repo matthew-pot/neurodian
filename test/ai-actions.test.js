@@ -999,7 +999,7 @@ test('Translate: material that comes back unchanged is asked for once more', asy
   assert.equal(calls.length, 0);
   const same = { ...ctx, callCli: async req => { calls.push(req.model); return { text: '昨日' }; } };
   assert.equal((await a.finalize({ text: '昨日' }, same)).kind, 'fail');
-  assert.deepEqual(calls, ['sonnet']);
+  assert.deepEqual(calls, ['opus']);
 });
 
 // ---------- Encodings ----------
@@ -1140,13 +1140,15 @@ test('Models per provider: Claude aliases become reasoning effort elsewhere', ()
   assert.deepEqual(ai.aiModelFor(p, 'claude', 'haiku'), { model: 'haiku', effort: '' });
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'haiku'), { model: '', effort: 'low' });
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet'), { model: '', effort: 'medium' });
+  assert.deepEqual(ai.aiModelFor(p, 'codex', 'opus'), { model: '', effort: 'high' });
+  assert.deepEqual(ai.aiModelFor(p, 'claude', 'opus'), { model: 'opus', effort: '' });
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'gpt-x'), { model: 'gpt-x', effort: '' });
   assert.deepEqual(ai.aiModelFor(p, 'openrouter', 'haiku'), { model: 'vendor/chat', effort: 'low' });
   assert.deepEqual(ai.aiModelFor({ s: { ai: {} } }, 'openrouter', ''), { model: 'openrouter/auto', effort: '' });
   // Each provider keeps its own models per action; a Claude model never reaches Codex.
   const a = ai.aiAction('ai-translate');
   const q = { s: { ai: { provider: 'codex', models: { 'ai-translate': 'opus' }, codexModels: {} } } };
-  assert.equal(ai.aiModel(q, a), 'haiku');
+  assert.equal(ai.aiModel(q, a), 'sonnet');
   q.s.ai.codexModels['ai-translate'] = 'gpt-y';
   assert.equal(ai.aiModel(q, a), 'gpt-y');
   q.s.ai.provider = 'nonsense';
@@ -1528,4 +1530,12 @@ test('Vertical preview: direction from the text, and saved settings checked', ()
   const p = { s: { ai: { tategaki: { font: 'x', size: 99, line: 25, dir: 'up' } } } };
   assert.deepEqual(ai.tgSettings(p), { font: 'serif', size: 40, line: 0, dir: 'auto' });
   assert.deepEqual(ai.tgSettings({ s: { ai: {} } }), { font: 'serif', size: 18, line: 0, dir: 'auto' });
+});
+
+test('Default models: the strongest where accuracy matters most', () => {
+  const m = id => ai.aiAction(id).model;
+  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-document']) assert.equal(m(id), 'opus', id);
+  for (const id of ['ai-translate', 'ai-define']) assert.equal(m(id), 'sonnet', id);
+  assert.equal(m('ai-latest'), 'sonnet');
+  assert.equal(m('ai-proofread'), 'haiku');
 });
