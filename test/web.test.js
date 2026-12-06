@@ -212,9 +212,9 @@ test('Matching: a name in a script the page does not use is not counted', () => 
 });
 
 test('Embed…: the menu order and names; websites, their sizes and sites that refuse frames', () => {
-  assert.deepEqual(ai.AI_EMBED_KINDS, ['ai-link-card', 'ai-website', 'ai-video', 'ai-image', 'ai-map', 'ai-stock']);
+  assert.deepEqual(ai.AI_EMBED_KINDS, ['ai-link-card', 'ai-website', 'ai-video', 'ai-image', 'ai-shop', 'ai-map', 'ai-stock']);
   const P = { lang: 'ja', s: { ai: {} } };
-  assert.deepEqual(ai.AI_EMBED_KINDS.map(id => ai.aiT(P, ai.AI_EMBED_LABELS[id])), ['リンク', 'ウェブサイト', '動画', '画像', '地図', '株価チャート']);
+  assert.deepEqual(ai.AI_EMBED_KINDS.map(id => ai.aiT(P, ai.AI_EMBED_LABELS[id])), ['リンク', 'ウェブサイト', '動画', '画像', '買い物', '地図', '株価チャート']);
   assert.deepEqual(Object.keys(ai.AI_WEB_SIZES), ['fit', 'xl', 'l', 'm', 's']);
   // The note gets a code block that Neurodian draws as a web view.
   assert.equal(ai.aiWebsiteMarkdown('https://obsidian.md/', 'fit'), '```neurodian-web\nhttps://obsidian.md/\nsize: fit\n```');
@@ -237,20 +237,27 @@ test('Settings: no limit on AI actions at the same time by default; the feed fol
   assert.equal(U.feedFolder, 'Neurodian Feed ✨');
 });
 
-test('Write code: languages in nine groups, chosen from a list like video sites', () => {
+test('Write code: languages and data formats in ten groups, chosen from a list like video sites', () => {
   const ids = ai.AI_CODE_LANGS.map(v => v.id);
-  for (const id of ['verilog', 'vhdl', 'cpp', 'c', 'go', 'rust', 'asm', 'java', 'csharp', 'vbnet', 'groovy', 'cobol', 'delphi', 'smalltalk', 'javascript', 'python', 'typescript', 'bash', 'php', 'ruby', 'lua', 'perl', 'kotlin', 'dart', 'swift', 'objectivec', 'r', 'matlab', 'julia', 'fortran', 'sql', 'prolog', 'datalog', 'scala', 'elixir', 'haskell', 'lisp', 'erlang', 'ocaml', 'lean', 'rocq', 'agda'])
+  for (const id of ['verilog', 'vhdl', 'cpp', 'c', 'go', 'rust', 'asm', 'java', 'csharp', 'vbnet', 'groovy', 'cobol', 'delphi', 'smalltalk', 'javascript', 'python', 'typescript', 'bash', 'php', 'ruby', 'lua', 'perl', 'kotlin', 'dart', 'swift', 'objectivec', 'r', 'matlab', 'julia', 'fortran', 'sql', 'prolog', 'datalog', 'json', 'csv', 'xml', 'yaml', 'toml', 'tsv', 'ndjson', 'protobuf', 'parquet', 'scala', 'elixir', 'haskell', 'lisp', 'erlang', 'ocaml', 'lean', 'rocq', 'agda'])
     assert.ok(ids.includes(id), id);
   assert.equal(new Set(ids).size, ids.length);
   const cats = [...new Set(ai.AI_CODE_LANGS.map(v => v.cat))];
-  assert.deepEqual(cats, ['hdl', 'system', 'enterprise', 'web', 'mobile', 'science', 'data', 'functional', 'proof']);
+  assert.deepEqual(cats, ['hdl', 'system', 'enterprise', 'web', 'mobile', 'science', 'data', 'format', 'functional', 'proof']);
+  assert.deepEqual(ai.AI_CODE_LANGS.filter(v => v.cat === 'format').map(v => v.id), ['json', 'csv', 'xml', 'yaml', 'toml', 'tsv', 'ndjson', 'protobuf', 'parquet']);
   const a = ai.aiAction('ai-code');
   assert.equal(a.sitePicker, 'code');
   assert.match(a.buildPrompt('x', {}, 'rocq').system, /^Write Rocq \(formerly Coq\) code/);
   const p = { s: { ai: { lang: 'ja', codeLang: 'python', codePinned: ['rust'], codeRecent: ['go'] } }, save() {} };
   const items = ai.aiSiteItems(p, 'code', '');
   assert.deepEqual(items.slice(0, 2).map(x => [x.id, x.section]), [['rust', 'pinned'], ['go', 'recent']]);
-  assert.equal(items.filter(x => x.group).length, 8);
+  assert.equal(items.filter(x => x.group).length, 9);
+  // Data formats are written as data; Parquet, a binary format, as a program that writes the file.
+  assert.match(a.buildPrompt('x', {}, 'csv').system, /^Write the data in the material.*as CSV \(comma-separated values/);
+  assert.match(a.buildPrompt('x', {}, 'protobuf').system, /^Write Protocol Buffers \(a \.proto file/);
+  assert.match(a.buildPrompt('x', {}, 'parquet').system, /^Write Python \(with pyarrow/);
+  assert.equal(ai.AI_CODE_BY_ID.get('ndjson').fence, 'json');
+  assert.equal(ai.aiT({ lang: 'ja' }, 'ccat_format'), 'データ形式・シリアライズ');
   assert.equal(ai.aiSiteItems(p, 'code', 'coq')[0].id, 'rocq');
   assert.equal(ai.aiSiteItems(p, 'code', 'C言語')[0].id, 'c');
   assert.equal(ai.aiT({ lang: 'ja' }, 'ccat_proof'), '定理証明支援系');
@@ -271,4 +278,25 @@ test('Collect the latest: the same news named by the model is told once', () => 
 test('Write code: the languages most people use are marked', () => {
   const pop = ai.AI_CODE_LANGS.filter(v => v.popular).map(v => v.id).sort();
   assert.deepEqual(pop, ['bash', 'c', 'cpp', 'csharp', 'go', 'java', 'javascript', 'kotlin', 'php', 'python', 'r', 'sql', 'typescript']);
+});
+
+test('Embed shopping: shops by language, mainland China first, the product read from its page', () => {
+  assert.equal(ai.aiShopRegion({ lang: 'ja' }), 'ja');
+  assert.equal(ai.aiShopRegion({ lang: 'en', locale: 'en-GB' }), 'en-GB');
+  assert.equal(ai.aiShopRegion({ lang: 'en', locale: 'en' }), 'en');
+  for (const [k, list] of Object.entries(ai.AI_SHOPS)) assert.ok(list.length >= 4, k);
+  assert.equal(ai.AI_SHOPS['zh-CN'][0].host, 'jd.com');
+  const items = [{ url: 'https://www.amazon.com/dp/1' }, { url: 'https://item.jd.com/2.html' }, { url: 'https://detail.tmall.com/3' }, { url: 'https://shop.example.cn/4' }];
+  assert.deepEqual(ai.aiShopOrder({ lang: 'zh-CN' }, items).map(x => x.url.slice(8, 20)), ['item.jd.com/', 'detail.tmall', 'shop.example', 'www.amazon.c']);
+  assert.deepEqual(ai.aiShopOrder({ lang: 'ja' }, items), items);
+  const html = '<html><head><meta property="og:image" content="/og.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Kettle &amp; Co","image":["https://img.example.com/k.jpg"],"offers":{"@type":"Offer","price":"3980","priceCurrency":"JPY"}}]}</script></head></html>';
+  const info = ai.aiProductInfo(html, 'https://shop.example.com/p/1');
+  assert.deepEqual(info, { name: 'Kettle &amp; Co', image: 'https://img.example.com/k.jpg', price: '3980', currency: 'JPY' });
+  const meta = ai.aiProductInfo('<meta property="product:price:amount" content="12.50"><meta property="product:price:currency" content="USD"><meta property="og:image" content="/a.png">', 'https://s.example.com/x');
+  assert.deepEqual([meta.price, meta.currency, meta.image], ['12.50', 'USD', 'https://s.example.com/a.png']);
+  assert.equal(ai.aiShopPrice({ locale: 'ja' }, '3980', 'JPY'), '￥3,980');
+  assert.equal(ai.aiShopPrice({ locale: 'en' }, '12.50', 'USD'), '$12.50');
+  const md = ai.aiShopMarkdown({ lang: 'ja', locale: 'ja' }, { url: 'https://shop.example.com/p/1', title: 'Kettle', price: '￥3,980', shop: 'Example', size: 's' }, 'https://img.example.com/k.jpg', new Date(2026, 11, 6));
+  assert.match(md, /^!\[Kettle\|240\]\(https:\/\/img\.example\.com\/k\.jpg\)\n\[Kettle\]\(https:\/\/shop\.example\.com\/p\/1\) · ￥3,980（2026\/12\/06 時点） · Example$/);
+  assert.equal(ai.aiShopMarkdown({ lang: 'en' }, { url: 'https://s.example.com/', title: 'T', shop: 'S' }, ''), '[T](https://s.example.com/) · S');
 });
