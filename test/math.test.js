@@ -298,3 +298,35 @@ test('MathLive is bundled, started only when the panel opens, and fetches nothin
   assert.ok(!/url\(fonts\//.test(css), 'fonts are data: URIs');
   assert.match(css, /--ML__static-fonts:true/);
 });
+
+// ---- Graph (2.5.7) ----
+test('graph: forms of a function', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  assert.ok(M.gFnOf(M.mFromTex('y=x^{2}', o)).expr);
+  assert.ok(M.gFnOf(M.mFromTex('f(x)=\\sin x', o)).expr);
+  assert.ok(M.gFnOf(M.mFromTex('x^{2}-1', o)).expr);
+  assert.ok('vertical' in M.gFnOf(M.mFromTex('x=2', o)));
+  assert.throws(() => M.gFnOf(M.mFromTex('x^{2}+y^{2}=1', o)), e => e.kind === 'graphForm');
+});
+test('graph: plot, missing values, ranges, and the source kept in the SVG', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  const src = { fns: ['y=\\sin x', 'y=\\frac{1}{x}'], x: ['-2\\pi', '2\\pi'], y: ['', ''] };
+  const r = M.gPlot(src, {}, o);
+  assert.match(r.svg, /^<svg/);
+  assert.match(r.svg, /π/);
+  assert.deepEqual(M.gSourceOf(r.svg), src);
+  assert.throws(() => M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, {}, o), e => e.kind === 'graphValues' && /a/.test(e.detail));
+  assert.ok(M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, { a: 2 }, o).svg);
+  assert.throws(() => M.gPlot({ fns: ['y=x'], x: ['3', '1'], y: ['', ''] }, {}, o), e => e.kind === 'graphRange');
+  assert.equal(M.gSourceOf('<svg></svg>'), null);
+});
+test('graph: ticks, π labels and the legend', () => {
+  const t = M.gTicks(-10, 10, 10, false);
+  assert.ok(t.list.includes(0) && t.list.includes(10));
+  assert.equal(M.gLabel('y=\\frac{1}{2}x^{2}-3'), 'y = (1/2)x²−3');
+  assert.equal(M.gNumber('-2\\pi', {}), -2 * Math.PI);
+});
+test('graph: every text in every language', () => {
+  for (const k of ['mDom_graph', 'mStartGraph', 'gAdd', 'gFromMath', 'gWithFormula', 'gUpdated', 'mErr_graphForm', 'mErr_graphRange', 'mErr_graphValues'])
+    for (const lang of Object.keys(ai.aiText || {})) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
+});

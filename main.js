@@ -5255,6 +5255,10 @@ const aiTextTune={"en":{"tuneDefault":"Default ({name})","runNow":"Run","runAndR
 for(const [lang,t] of Object.entries(aiTextTune))Object.assign(aiText[lang],t);
 const aiTextFit={"en":{"stSizeTitle":"Size of the chart"},"ja":{"stSizeTitle":"チャートのサイズ"},"de":{"stSizeTitle":"Größe des Diagramms"},"es":{"stSizeTitle":"Tamaño del gráfico"},"fr":{"stSizeTitle":"Taille du graphique"},"id":{"stSizeTitle":"Ukuran grafik"},"it":{"stSizeTitle":"Dimensione del grafico"},"ko":{"stSizeTitle":"차트 크기"},"pt-BR":{"stSizeTitle":"Tamanho do gráfico"},"tr":{"stSizeTitle":"Grafiğin boyutu"},"uk":{"stSizeTitle":"Розмір графіка"},"vi":{"stSizeTitle":"Kích thước biểu đồ"},"zh-CN":{"stSizeTitle":"图表大小"},"zh-TW":{"stSizeTitle":"圖表大小"}};
 for(const [lang,t] of Object.entries(aiTextFit))Object.assign(aiText[lang],t);
+const aiTextGraph={"en":{"mDom_graph":"Graph","mStartGraph":"Enter a function of x, such as y = \\sin x, f(x) = x^2 or x = 2.","gAdd":"Add","gAddHint":"Add this function and enter another (up to 6).","gList":"Functions","gEdit":"Edit this function","gRemove":"Remove","gXRange":"x","gXMin":"x from","gXMax":"x to","gYRange":"y","gYMin":"y from","gYMax":"y to","gAuto":"Auto","gHint":"Ranges take numbers or formulas such as -2\\pi. y left empty fits the curves.","gUpdated":"Graph updated.","gFile":"Graph","mErr_graphForm":"Write it as y = … or f(x) = … (a function of x), or x = c.","mErr_graphRange":"The range is not valid: from must be less than to.","mErr_graphValues":"Give a value to {x} with Values…."},"ja":{"mDom_graph":"グラフ","mStartGraph":"y = \\sin x、f(x) = x^2、x = 2 のような x の関数を入力してください。","gAdd":"追加","gAddHint":"この関数を加えて、次の関数を入力します（6 つまで）。","gList":"関数","gEdit":"この関数を編集","gRemove":"削除","gXRange":"x","gXMin":"x 最小","gXMax":"x 最大","gYRange":"y","gYMin":"y 最小","gYMax":"y 最大","gAuto":"自動","gHint":"範囲には数のほか -2\\pi のような式も使えます。y を空欄にすると曲線に合わせます。","gUpdated":"グラフを更新しました。","gFile":"グラフ","mErr_graphForm":"y = … や f(x) = …（x の関数）、または x = c の形で入力してください。","mErr_graphRange":"範囲が正しくありません。最小は最大より小さくしてください。","mErr_graphValues":"「値…」で {x} に値を入れてください。"},"de":{"mDom_graph":"Graph","mStartGraph":"Gib eine Funktion von x ein, etwa y = \\sin x, f(x) = x^2 oder x = 2.","gAdd":"Hinzufügen","gAddHint":"Diese Funktion hinzufügen und eine weitere eingeben (bis zu 6).","gList":"Funktionen","gEdit":"Diese Funktion bearbeiten","gRemove":"Entfernen","gXRange":"x","gXMin":"x von","gXMax":"x bis","gYRange":"y","gYMin":"y von","gYMax":"y bis","gAuto":"Auto","gHint":"Bereiche nehmen Zahlen oder Formeln wie -2\\pi. Leeres y passt sich den Kurven an.","gUpdated":"Graph aktualisiert.","gFile":"Graph","mErr_graphForm":"Schreibe y = … oder f(x) = … (eine Funktion von x) oder x = c.","mErr_graphRange":"Der Bereich ist ungültig: „von“ muss kleiner als „bis“ sein.","mErr_graphValues":"Gib {x} unter „Werte…“ einen Wert."},"es":{"mDom_graph":"Gráfica","mStartGraph":"Escribe una función de x, como y = \\sin x, f(x) = x^2 o x = 2.","gAdd":"Añadir","gAddHint":"Añadir esta función y escribir otra (hasta 6).","gList":"Funciones","gEdit":"Editar esta función","gRemove":"Quitar","gXRange":"x","gXMin":"x desde","gXMax":"x hasta","gYRange":"y","gYMin":"y desde","gYMax":"y hasta","gAuto":"Auto","gHint":"Los rangos admiten números o fórmulas como -2\\pi. Con y vacío se ajusta a las curvas.","gUpdated":"Gráfica actualizada.","gFile":"Gráfica","mErr_graphForm":"Escríbela como y = … o f(x) = … (una función de x), o x = c.","mErr_graphRange":"El rango no es válido: «desde» debe ser menor que «hasta».","mErr_graphValues":"Da un valor a {x} en «Valores…»."},"fr":{"mDom_graph":"Graphe","mStartGraph":"Saisissez une fonction de x, comme y = \\sin x, f(x) = x^2 ou x = 2.","gAdd":"Ajouter","gAddHint":"Ajouter cette fonction et en saisir une autre (jusqu’à 6).","gList":"Fonctions","gEdit":"Modifier cette fonction","gRemove":"Retirer","gXRange":"x","gXMin":"x de","gXMax":"x à","gYRange":"y","gYMin":"y de","gYMax":"y à","gAuto":"Auto","gHint":"Les bornes acceptent des nombres ou des formules comme -2\\pi. Laissé vide, y s’ajuste aux courbes.","gUpdated":"Graphe mis à jour.","gFile":"Graphe","mErr_graphForm":"Écrivez-la sous la forme y = … ou f(x) = … (une fonction de x), ou x = c.","mErr_graphRange":"Intervalle non valide : « de » doit être inférieur à « à ».","mErr_graphValues":"Donnez une valeur à {x} dans « Valeurs… »."},"id":{"mDom_graph":"Grafik","mStartGraph":"Masukkan fungsi x, misalnya y = \\sin x, f(x) = x^2, atau x = 2.","gAdd":"Tambah","gAddHint":"Tambahkan fungsi ini dan masukkan yang lain (hingga 6).","gList":"Fungsi","gEdit":"Edit fungsi ini","gRemove":"Hapus","gXRange":"x","gXMin":"x dari","gXMax":"x sampai","gYRange":"y","gYMin":"y dari","gYMax":"y sampai","gAuto":"Otomatis","gHint":"Rentang menerima angka atau rumus seperti -2\\pi. y yang kosong menyesuaikan kurva.","gUpdated":"Grafik diperbarui.","gFile":"Grafik","mErr_graphForm":"Tulis sebagai y = … atau f(x) = … (fungsi x), atau x = c.","mErr_graphRange":"Rentang tidak valid: “dari” harus lebih kecil dari “sampai”.","mErr_graphValues":"Beri nilai untuk {x} di “Nilai…”."},"it":{"mDom_graph":"Grafico","mStartGraph":"Inserisci una funzione di x, come y = \\sin x, f(x) = x^2 o x = 2.","gAdd":"Aggiungi","gAddHint":"Aggiungi questa funzione e inseriscine un’altra (fino a 6).","gList":"Funzioni","gEdit":"Modifica questa funzione","gRemove":"Rimuovi","gXRange":"x","gXMin":"x da","gXMax":"x a","gYRange":"y","gYMin":"y da","gYMax":"y a","gAuto":"Auto","gHint":"Gli intervalli accettano numeri o formule come -2\\pi. Con y vuoto si adatta alle curve.","gUpdated":"Grafico aggiornato.","gFile":"Grafico","mErr_graphForm":"Scrivila come y = … o f(x) = … (una funzione di x), oppure x = c.","mErr_graphRange":"Intervallo non valido: «da» deve essere minore di «a».","mErr_graphValues":"Dai un valore a {x} in «Valori…»."},"ko":{"mDom_graph":"그래프","mStartGraph":"y = \\sin x, f(x) = x^2, x = 2 같은 x의 함수를 입력하세요.","gAdd":"추가","gAddHint":"이 함수를 추가하고 다음 함수를 입력합니다(최대 6개).","gList":"함수","gEdit":"이 함수 편집","gRemove":"삭제","gXRange":"x","gXMin":"x 최소","gXMax":"x 최대","gYRange":"y","gYMin":"y 최소","gYMax":"y 최대","gAuto":"자동","gHint":"범위에는 숫자나 -2\\pi 같은 식을 쓸 수 있습니다. y를 비우면 곡선에 맞춥니다.","gUpdated":"그래프를 업데이트했습니다.","gFile":"그래프","mErr_graphForm":"y = … 또는 f(x) = …(x의 함수), 또는 x = c 형태로 입력하세요.","mErr_graphRange":"범위가 올바르지 않습니다. 최소는 최대보다 작아야 합니다.","mErr_graphValues":"‘값…’에서 {x}에 값을 넣으세요."},"pt-BR":{"mDom_graph":"Gráfico","mStartGraph":"Digite uma função de x, como y = \\sin x, f(x) = x^2 ou x = 2.","gAdd":"Adicionar","gAddHint":"Adicionar esta função e digitar outra (até 6).","gList":"Funções","gEdit":"Editar esta função","gRemove":"Remover","gXRange":"x","gXMin":"x de","gXMax":"x até","gYRange":"y","gYMin":"y de","gYMax":"y até","gAuto":"Auto","gHint":"Os intervalos aceitam números ou fórmulas como -2\\pi. Com y vazio, ajusta-se às curvas.","gUpdated":"Gráfico atualizado.","gFile":"Gráfico","mErr_graphForm":"Escreva como y = … ou f(x) = … (uma função de x), ou x = c.","mErr_graphRange":"Intervalo inválido: “de” deve ser menor que “até”.","mErr_graphValues":"Dê um valor a {x} em “Valores…”."},"tr":{"mDom_graph":"Grafik","mStartGraph":"y = \\sin x, f(x) = x^2 ya da x = 2 gibi bir x fonksiyonu girin.","gAdd":"Ekle","gAddHint":"Bu fonksiyonu ekleyip bir sonrakini girin (en çok 6).","gList":"Fonksiyonlar","gEdit":"Bu fonksiyonu düzenle","gRemove":"Kaldır","gXRange":"x","gXMin":"x en az","gXMax":"x en çok","gYRange":"y","gYMin":"y en az","gYMax":"y en çok","gAuto":"Otomatik","gHint":"Aralıklara sayı ya da -2\\pi gibi formüller yazılabilir. y boş bırakılırsa eğrilere uyar.","gUpdated":"Grafik güncellendi.","gFile":"Grafik","mErr_graphForm":"y = … ya da f(x) = … (x’in fonksiyonu) ya da x = c biçiminde yazın.","mErr_graphRange":"Aralık geçersiz: en az, en çoktan küçük olmalı.","mErr_graphValues":"“Değerler…” bölümünde {x} için bir değer girin."},"uk":{"mDom_graph":"Графік","mStartGraph":"Введіть функцію від x, наприклад y = \\sin x, f(x) = x^2 або x = 2.","gAdd":"Додати","gAddHint":"Додати цю функцію й ввести наступну (до 6).","gList":"Функції","gEdit":"Змінити цю функцію","gRemove":"Вилучити","gXRange":"x","gXMin":"x від","gXMax":"x до","gYRange":"y","gYMin":"y від","gYMax":"y до","gAuto":"Авто","gHint":"Межі приймають числа або формули на кшталт -2\\pi. Порожній y підлаштовується під криві.","gUpdated":"Графік оновлено.","gFile":"Графік","mErr_graphForm":"Запишіть як y = … або f(x) = … (функція від x), або x = c.","mErr_graphRange":"Неправильний діапазон: «від» має бути менше за «до».","mErr_graphValues":"Задайте значення {x} у «Значення…»."},"vi":{"mDom_graph":"Đồ thị","mStartGraph":"Nhập một hàm số của x, ví dụ y = \\sin x, f(x) = x^2 hoặc x = 2.","gAdd":"Thêm","gAddHint":"Thêm hàm này và nhập hàm tiếp theo (tối đa 6).","gList":"Hàm số","gEdit":"Sửa hàm này","gRemove":"Xóa","gXRange":"x","gXMin":"x từ","gXMax":"x đến","gYRange":"y","gYMin":"y từ","gYMax":"y đến","gAuto":"Tự động","gHint":"Khoảng nhận số hoặc công thức như -2\\pi. Để trống y sẽ khớp với các đường cong.","gUpdated":"Đã cập nhật đồ thị.","gFile":"Đồ thị","mErr_graphForm":"Hãy viết dưới dạng y = … hoặc f(x) = … (hàm của x), hoặc x = c.","mErr_graphRange":"Khoảng không hợp lệ: “từ” phải nhỏ hơn “đến”.","mErr_graphValues":"Hãy cho {x} một giá trị trong “Giá trị…”."},"zh-CN":{"mDom_graph":"图像","mStartGraph":"输入 x 的函数，例如 y = \\sin x、f(x) = x^2 或 x = 2。","gAdd":"添加","gAddHint":"添加这个函数并输入下一个（最多 6 个）。","gList":"函数","gEdit":"编辑这个函数","gRemove":"删除","gXRange":"x","gXMin":"x 最小","gXMax":"x 最大","gYRange":"y","gYMin":"y 最小","gYMax":"y 最大","gAuto":"自动","gHint":"范围可以填数字，也可以填 -2\\pi 这样的式子。y 留空时按曲线自动调整。","gUpdated":"图像已更新。","gFile":"图像","mErr_graphForm":"请写成 y = … 或 f(x) = …（x 的函数），或 x = c。","mErr_graphRange":"范围无效：最小值必须小于最大值。","mErr_graphValues":"请在“数值…”中给 {x} 一个值。"},"zh-TW":{"mDom_graph":"圖形","mStartGraph":"輸入 x 的函數，例如 y = \\sin x、f(x) = x^2 或 x = 2。","gAdd":"新增","gAddHint":"新增這個函數並輸入下一個（最多 6 個）。","gList":"函數","gEdit":"編輯這個函數","gRemove":"刪除","gXRange":"x","gXMin":"x 最小","gXMax":"x 最大","gYRange":"y","gYMin":"y 最小","gYMax":"y 最大","gAuto":"自動","gHint":"範圍可以填數字，也可以填 -2\\pi 這樣的式子。y 留空時依曲線自動調整。","gUpdated":"圖形已更新。","gFile":"圖形","mErr_graphForm":"請寫成 y = … 或 f(x) = …（x 的函數），或 x = c。","mErr_graphRange":"範圍無效：最小值必須小於最大值。","mErr_graphValues":"請在「數值…」中給 {x} 一個值。"}};
+for(const [lang,t] of Object.entries(aiTextGraph))Object.assign(aiText[lang],t);
+const aiTextGraph2={"en":{"gFromMath":"Enter as a graph","gFromMathHint":"Draw this formula as a graph. The formula and the graph go into the note apart.","gWithFormula":"Insert the formulas too"},"ja":{"gFromMath":"グラフを入力する","gFromMathHint":"この数式のグラフを描きます。数式とグラフは別々にノートに入ります。","gWithFormula":"数式も挿入する"},"de":{"gFromMath":"Als Graph eingeben","gFromMathHint":"Diese Formel als Graph zeichnen. Formel und Graph kommen getrennt in die Notiz.","gWithFormula":"Formeln mit einfügen"},"es":{"gFromMath":"Introducir como gráfica","gFromMathHint":"Dibuja esta fórmula como gráfica. La fórmula y la gráfica van por separado a la nota.","gWithFormula":"Insertar también las fórmulas"},"fr":{"gFromMath":"Saisir comme graphe","gFromMathHint":"Tracer cette formule. La formule et le graphe vont séparément dans la note.","gWithFormula":"Insérer aussi les formules"},"id":{"gFromMath":"Masukkan sebagai grafik","gFromMathHint":"Gambar rumus ini sebagai grafik. Rumus dan grafik masuk ke catatan secara terpisah.","gWithFormula":"Sisipkan juga rumusnya"},"it":{"gFromMath":"Inserisci come grafico","gFromMathHint":"Disegna questa formula come grafico. Formula e grafico vanno nella nota separatamente.","gWithFormula":"Inserisci anche le formule"},"ko":{"gFromMath":"그래프로 입력","gFromMathHint":"이 수식의 그래프를 그립니다. 수식과 그래프는 노트에 따로 들어갑니다.","gWithFormula":"수식도 삽입"},"pt-BR":{"gFromMath":"Inserir como gráfico","gFromMathHint":"Desenha esta fórmula como gráfico. A fórmula e o gráfico entram na nota separadamente.","gWithFormula":"Inserir também as fórmulas"},"tr":{"gFromMath":"Grafik olarak gir","gFromMathHint":"Bu formülün grafiğini çizer. Formül ve grafik nota ayrı ayrı girer.","gWithFormula":"Formülleri de ekle"},"uk":{"gFromMath":"Ввести як графік","gFromMathHint":"Побудувати графік цієї формули. Формула й графік потрапляють у нотатку окремо.","gWithFormula":"Вставити й формули"},"vi":{"gFromMath":"Nhập dưới dạng đồ thị","gFromMathHint":"Vẽ đồ thị của công thức này. Công thức và đồ thị được chèn vào ghi chú riêng.","gWithFormula":"Chèn cả công thức"},"zh-CN":{"gFromMath":"输入图像","gFromMathHint":"绘制这个公式的图像。公式和图像分别插入笔记。","gWithFormula":"同时插入公式"},"zh-TW":{"gFromMath":"輸入圖形","gFromMathHint":"繪製這個公式的圖形。公式和圖形分別插入筆記。","gWithFormula":"同時插入公式"}};
+for(const [lang,t] of Object.entries(aiTextGraph2))Object.assign(aiText[lang],t);
 // 2.5: Vertical preview.
 const aiTextTg={"en":{"tgOpen":"Open vertical preview","tgTitle":"Vertical preview","tgFont":"Typeface","tgSerif":"Serif (Mincho)","tgSans":"Sans-serif (Gothic)","tgSmaller":"Smaller text","tgLarger":"Larger text","tgLine":"Characters per line","tgLineAuto":"Fit to pane","tgLineN":"{n} per line","tgDir":"Direction of lines","tgDir_auto":"Automatic","tgDir_rl":"Right to left (Japanese, Chinese)","tgDir_lr":"Left to right (Mongolian script)","tgStart":"Back to the beginning","tgCount":"{n} characters (about {m} manuscript pages of 400)","tgCountPlain":"{n} characters","tgEmpty":"Open a Markdown note to see it here in vertical writing."},
 "ja":{"tgOpen":"縦書きプレビューを開く","tgTitle":"縦書きプレビュー","tgFont":"書体","tgSerif":"明朝","tgSans":"ゴシック","tgSmaller":"文字を小さく","tgLarger":"文字を大きく","tgLine":"1行の字数","tgLineAuto":"画面に合わせる","tgLineN":"1行{n}字","tgDir":"行の進む向き","tgDir_auto":"自動","tgDir_rl":"右から左（日本語・中国語）","tgDir_lr":"左から右（モンゴル文字）","tgStart":"先頭に戻る","tgCount":"{n}字（400字詰め原稿用紙 約{m}枚）","tgCountPlain":"{n}字","tgEmpty":"Markdown ノートを開くと、ここに縦書きで表示します。"},
@@ -10018,10 +10022,192 @@ function mMathLive(p){
 }
 
 // ---- The panel ----
+// ---- Graph (2.5.7): functions of x drawn by the plugin, written into the note as an SVG file ----
+// The Graph tab of Enter a formula… takes y = …, f(x) = … or an expression in x (and x = c for a vertical line), with
+// letters other than x given in Values for the letters. The SVG keeps the functions and the ranges in its <desc>, so
+// the panel opened on the embed edits the same file again. Nothing is sent anywhere: the plugin computes every point.
+const G_W=720,G_H=440,G_PAD={l:56,r:16,t:16,b:36},G_SAMPLES=720;
+// Colour-universal (Okabe–Ito) colours that read on light and dark notes alike; the darkest blue comes last.
+const G_COLORS=['#E69F00','#56B4E9','#009E73','#CC79A7','#D55E00','#0072B2'];
+const G_INK='#8a8a8a',G_MARK='neurodian-graph';
+// What a formula draws: {expr} (y as a function of x) or {vertical} (x = c); throws MathErr('graphForm') otherwise.
+function gFnOf(tree){
+  const has=(n,v)=>mVars(n).includes(v);
+  if(tree.k!=='rel')return has(tree,'y')?(()=>{throw new MathErr('graphForm');})():{expr:tree};
+  if(tree.xs.length!==2||tree.ops[0]!=='=')throw new MathErr('graphForm');
+  const [a,b]=tree.xs,na=mLhsName(a),nb=mLhsName(b);
+  if((na==='y'||/\(\)$/.test(na||'')) && !has(b,'y'))return {expr:b};
+  if((nb==='y'||/\(\)$/.test(nb||'')) && !has(a,'y'))return {expr:a};
+  if(na==='x' && !has(b,'x') && !has(b,'y'))return {vertical:b};
+  if(nb==='x' && !has(a,'x') && !has(a,'y'))return {vertical:a};
+  throw new MathErr('graphForm');
+}
+// The letters besides x that need a value.
+function gParams(fn){return mVars(fn.expr||fn.vertical).filter(v=>v!=='x' && v!=='y');}
+// A number of a range field: a plain number or a formula without letters (2\pi, -\frac{\pi}{2}, 2π).
+function gNumber(text,o){
+  const t=String(text??'').trim().replace(/π/g,'\\pi ').replace(/−/g,'-');
+  if(!t)return null;
+  const v=mNum(mEval(mFromTex(t,o),{},o));
+  if(!Number.isFinite(v))throw new MathErr('graphRange');
+  return v;
+}
+// y at G_SAMPLES+1 points from x0 to x1 (null where it has no real value). A letter without a value stops it.
+function gSample(fn,env,o,x0,x1,n=G_SAMPLES){
+  const pts=[];
+  for(let i=0;i<=n;i++){
+    const x=x0+(x1-x0)*i/n;let y=null;
+    try{const v=mNum(mEval(fn.expr,{...env,x:mF(x)},o));if(Number.isFinite(v))y=v;}
+    catch(e){if(e instanceof MathErr && e.kind==='vars')throw e;}
+    pts.push([x,y]);
+  }
+  return pts;
+}
+// The range of y shown when it is automatic: all values, unless a few very large ones (tan x, 1/x) would flatten the
+// rest; then the middle 96 %, with a margin.
+function gAutoY(series){
+  const ys=series.flat().map(p=>p[1]).filter(v=>v!=null).sort((a,b)=>a-b);
+  if(!ys.length)return [-1,1];
+  const q=f=>ys[Math.min(ys.length-1,Math.max(0,Math.round(f*(ys.length-1))))];
+  let lo=ys[0],hi=ys[ys.length-1];
+  const mid=q(0.98)-q(0.02);
+  if(mid>0 && hi-lo>8*mid){lo=q(0.02);hi=q(0.98);}
+  if(hi-lo<1e-12){const c=lo;return [c-1,c+1];}
+  const pad=(hi-lo)*0.08;
+  return [lo-pad,hi+pad];
+}
+// Tick marks: steps of 1, 2 or 5 × 10^k, or of π/4, π/2, π… when both ends of x are multiples of π/4 (and not plain numbers).
+function gTicks(lo,hi,want,pi){
+  const span=hi-lo;
+  if(pi){
+    for(const k of [0.25,0.5,1,2,4,8,16]){
+      const st=k*Math.PI;
+      if(span/st<=want+2)return {step:st,pi:k,list:gRange(lo,hi,st)};
+    }
+  }
+  const raw=span/want,mag=10**Math.floor(Math.log10(raw)),f=raw/mag;
+  const step=(f<1.5?1:f<3.5?2:f<7.5?5:10)*mag;
+  return {step,list:gRange(lo,hi,step)};
+}
+function gRange(lo,hi,step){const out=[];for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+step*1e-9;v+=step)out.push(Math.abs(v)<step*1e-9?0:v);return out;}
+function gPiEnds(a,b){
+  const m=v=>{const r=v/(Math.PI/4);return Math.abs(r-Math.round(r))<1e-9;};
+  return m(a) && m(b) && !(Number.isInteger(a) && Number.isInteger(b));
+}
+function gTickText(v,t,mark){
+  const minus=s=>s.replace(/^-/,'−');
+  if(t.pi){
+    const n=Math.round(v/(Math.PI/4));if(!n)return '0';
+    let num=n,den=4;const g=(a,b)=>b?g(b,a%b):a;const d=g(Math.abs(num),den);num/=d;den/=d;
+    const k=Math.abs(num)===1?'':String(Math.abs(num));
+    return (num<0?'−':'')+k+'π'+(den===1?'':'/'+den);
+  }
+  const dec=Math.max(0,-Math.floor(Math.log10(t.step)+1e-9));
+  return minus(Number(v.toFixed(dec)).toString()).replace('.',mark||'.');
+}
+// A short plain-text form of a formula, for the legend inside the SVG (which cannot draw LaTeX).
+function gLabel(tex){
+  let s=String(tex||'');
+  const sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'⁺','n':'ⁿ'};
+  s=s.replace(/\\(left|right)(?![A-Za-z])/g,'').replace(/\\(mleft|mright)/g,'');
+  for(let i=0;i<8;i++){
+    const t=s;
+    s=s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>'('+(/^[\w.]+$/.test(a)?a:'('+a+')')+'/'+(/^[\w.]+$/.test(b)?b:'('+b+')')+')');
+    s=s.replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,'$1√($2)').replace(/\\sqrt\{([^{}]*)\}/g,(m,a)=>'√'+(/^\w+$/.test(a)?a:'('+a+')'));
+    s=s.replace(/\^\{([^{}]*)\}/g,(m,a)=>[...a].every(c=>sup[c])?[...a].map(c=>sup[c]).join(''):'^('+a+')');
+    s=s.replace(/\\(operatorname|mathrm|text)\{([^{}]*)\}/g,'$2');
+    if(s===t)break;
+  }
+  s=s.replace(/\^([0-9n])/g,(m,c)=>sup[c]);
+  s=s.replace(/\\([A-Za-z]+)/g,(m,nm)=>M_GREEK_BY_NAME[nm]||({cdot:'·',times:'×',div:'÷',pm:'±',infty:'∞',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',exponentialE:'e',mathrm:''}[nm]??nm));
+  s=s.replace(/\\[,;: !]/g,' ').replace(/[{}]/g,'').replace(/-/g,'−').replace(/\s*([=<>≤≥≠])\s*/g,' $1 ');
+  return s.replace(/\s+/g,' ').trim();
+}
+const gEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// The SVG: frame, grid, axes through 0, ticks, the curves clipped to the frame, the legend under it, and the source.
+function gSvg(view,curves,source,mark){
+  const {x0,x1,y0,y1}=view,rows=Math.ceil(curves.length/2),H=G_H+(curves.length?rows*22+6:0);
+  const L=G_PAD.l,R=G_W-G_PAD.r,T=G_PAD.t,B=G_H-G_PAD.b,PW=R-L,PH=B-T;
+  const X=x=>L+(x-x0)/(x1-x0)*PW,Y=y=>B-(y-y0)/(y1-y0)*PH,f=v=>Math.round(v*100)/100;
+  const tx=gTicks(x0,x1,8,gPiEnds(x0,x1)),ty=gTicks(y0,y1,6,false);
+  const o=[];
+  o.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+G_W+'" height="'+H+'" viewBox="0 0 '+G_W+' '+H+'" font-family="-apple-system, \'Segoe UI\', \'Helvetica Neue\', \'Hiragino Sans\', \'Noto Sans CJK JP\', sans-serif" font-size="13">');
+  o.push('<desc>'+gEsc(G_MARK+' '+JSON.stringify(source))+'</desc>');
+  o.push('<defs><clipPath id="nd-g-clip"><rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>');
+  o.push('<g stroke="'+G_INK+'" stroke-opacity="0.22" stroke-width="1">');
+  for(const v of tx.list)o.push('<line x1="'+f(X(v))+'" y1="'+T+'" x2="'+f(X(v))+'" y2="'+B+'"/>');
+  for(const v of ty.list)o.push('<line x1="'+L+'" y1="'+f(Y(v))+'" x2="'+R+'" y2="'+f(Y(v))+'"/>');
+  o.push('</g>');
+  o.push('<rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'" fill="none" stroke="'+G_INK+'" stroke-opacity="0.45"/>');
+  o.push('<g stroke="'+G_INK+'" stroke-width="1.4">');
+  if(x0<0 && x1>0)o.push('<line x1="'+f(X(0))+'" y1="'+T+'" x2="'+f(X(0))+'" y2="'+B+'"/>');
+  if(y0<0 && y1>0)o.push('<line x1="'+L+'" y1="'+f(Y(0))+'" x2="'+R+'" y2="'+f(Y(0))+'"/>');
+  o.push('</g>');
+  o.push('<g fill="'+G_INK+'">');
+  for(const v of tx.list)o.push('<text x="'+f(X(v))+'" y="'+(B+20)+'" text-anchor="middle">'+gEsc(gTickText(v,tx,mark))+'</text>');
+  for(const v of ty.list)o.push('<text x="'+(L-8)+'" y="'+f(Y(v)+4)+'" text-anchor="end">'+gEsc(gTickText(v,ty,mark))+'</text>');
+  o.push('</g>');
+  o.push('<g clip-path="url(#nd-g-clip)" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">');
+  const lim=v=>Math.max(-1e4,Math.min(1e4,v)),jump=(y1-y0)*1.5;
+  for(const c of curves){
+    if(c.vertical!=null){if(c.vertical>=x0 && c.vertical<=x1)o.push('<line x1="'+f(X(c.vertical))+'" y1="'+T+'" x2="'+f(X(c.vertical))+'" y2="'+B+'" stroke="'+c.color+'"/>');continue;}
+    let d='',prev=null;
+    for(const [x,y] of c.pts){
+      if(y==null){prev=null;continue;}
+      const brk=prev==null||Math.abs(y-prev)>jump;
+      d+=(brk?'M':'L')+f(X(x))+' '+f(lim(Y(y)));
+      prev=y;
+    }
+    if(d)o.push('<path d="'+d+'" stroke="'+c.color+'"/>');
+  }
+  o.push('</g>');
+  curves.forEach((c,i)=>{
+    const cx=L+(i%2)*(PW/2),cy=G_H+Math.floor(i/2)*22+8;
+    o.push('<line x1="'+cx+'" y1="'+(cy+6)+'" x2="'+(cx+24)+'" y2="'+(cy+6)+'" stroke="'+c.color+'" stroke-width="3" stroke-linecap="round"/>');
+    o.push('<text x="'+(cx+32)+'" y="'+(cy+11)+'" fill="'+G_INK+'">'+gEsc(c.label)+'</text>');
+  });
+  o.push('</svg>');
+  return o.join('\n');
+}
+// The source kept in an SVG made here, or null.
+function gSourceOf(svg){
+  const m=new RegExp('<desc>'+G_MARK+' ([\\s\\S]*?)</desc>').exec(String(svg||''));
+  if(!m)return null;
+  try{
+    const j=JSON.parse(m[1].replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&'));
+    if(!Array.isArray(j.fns)||!j.fns.every(x=>typeof x==='string'))return null;
+    const str=v=>typeof v==='string'?v:'';
+    return {fns:j.fns.slice(0,G_COLORS.length),x:[str(j.x?.[0]),str(j.x?.[1])],y:[str(j.y?.[0]),str(j.y?.[1])]};
+  }catch{return null;}
+}
+// Everything the panel shows for a set of functions and ranges: the curves, the view, the SVG, or the reason it cannot.
+function gPlot(src,env,o){
+  const x0=gNumber(src.x[0],o),x1=gNumber(src.x[1],o);
+  if(x0==null||x1==null||!(x1>x0))throw new MathErr('graphRange');
+  const yA=gNumber(src.y?.[0],o),yB=gNumber(src.y?.[1],o);
+  if((yA==null)!==(yB==null)||(yA!=null && !(yB>yA)))throw new MathErr('graphRange');
+  const curves=[],missing=new Set();
+  src.fns.forEach((tex,i)=>{
+    const fn=gFnOf(mFromTex(tex,o));
+    for(const v of gParams(fn))if(!Object.hasOwn(env,v))missing.add(v);
+    if(missing.size)return;
+    const c={color:G_COLORS[i%G_COLORS.length],label:gLabel(tex)};
+    if(fn.vertical){c.vertical=mNum(mEval(fn.vertical,env,o));}
+    else c.pts=gSample(fn,env,o,x0,x1);
+    curves.push(c);
+  });
+  if(missing.size)throw new MathErr('graphValues',[...missing].join(', '));
+  const [y0,y1]=yA!=null?[yA,yB]:gAutoY(curves.filter(c=>c.pts).map(c=>c.pts));
+  const view={x0,x1,y0,y1};
+  return {view,curves,svg:gSvg(view,curves,src,o.mark)};
+}
 class MathPanel{
   constructor(p,ctx){
     this.p=p;this.ctx=ctx;this.domain='math';this.mode='type';this.src='';
     this.env={};this.meta=null;this.candidates=null;this.busy=null;this.seq=0;this.latexSeq=0;this.palTab='symbols';
+    // Graph: the functions added to the list (the formula field holds one more), and the ranges as typed.
+    const g=p.s.ai.mathGraph||{};
+    this.gFns=[];this.gX=[g.x?.[0]??'-10',g.x?.[1]??'10'];this.gY=['',''];this.gFile=null;
   }
   T(k,v){return aiT(this.p,k,v);}
   get blocked(){return aiBlockedFolder(this.p,this.ctx.file);}
@@ -10040,14 +10226,16 @@ class MathPanel{
     const bar=root.createDiv({cls:'nd-math-bar'});
     const tabs=bar.createDiv({cls:'nd-math-tabs',attr:{role:'tablist','aria-label':this.T('mDomain')}});
     this.domEls={};
-    for(const d of ['math','chem','logic']){const b=tabs.createEl('button',{text:this.T('mDom_'+d),attr:{role:'tab'}});b.onclick=()=>this.setDomain(d);this.domEls[d]=b;}
-    tabs.addEventListener('keydown',e=>{const ks=['math','chem','logic'],i=ks.indexOf(this.domain),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();this.setDomain(ks[(i+d+3)%3]);this.domEls[this.domain].focus();}});
+    const doms=['math','chem','logic','graph'];
+    for(const d of doms){const b=tabs.createEl('button',{text:this.T('mDom_'+d),attr:{role:'tab'}});b.onclick=()=>this.setDomain(d);this.domEls[d]=b;}
+    tabs.addEventListener('keydown',e=>{const i=doms.indexOf(this.domain),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();this.setDomain(doms[(i+d+doms.length)%doms.length]);this.domEls[this.domain].focus();}});
     const modes=bar.createDiv({cls:'nd-math-modes',attr:{role:'radiogroup','aria-label':this.T('mMode')}});
     this.modeEls={};
     for(const m of ['type','words']){const b=modes.createEl('button',{text:this.T(m==='type'?'mMode_type':'mTab_words'),attr:{role:'radio'}});b.onclick=()=>this.setMode(m);this.modeEls[m]=b;}
     // 3. The fields.
     this.body=root.createDiv({cls:'nd-math-body'});
     this.buildMath(this.body.createDiv({cls:'nd-math-texwrap'}));
+    this.buildGraph(this.body.createDiv({cls:'nd-math-graphwrap'}));
     this.buildChem(this.body.createDiv({cls:'nd-math-chemwrap'}));
     this.wordsEl=this.body.createDiv({cls:'nd-math-words'});
     this.buildWords();
@@ -10106,6 +10294,8 @@ class MathPanel{
     for(const [k,b] of Object.entries(this.domEls)){b.toggleClass('is-active',k===d);b.setAttribute('aria-selected',String(k===d));b.tabIndex=k===d?0:-1;}
     this.texWrap.toggleClass('cnc-hidden',this.mode!=='type'||d==='chem');
     this.chemWrap.toggleClass('cnc-hidden',this.mode!=='type'||d!=='chem');
+    this.graphWrap.toggleClass('cnc-hidden',this.mode!=='type'||d!=='graph');
+    this.root.toggleClass('is-graph',d==='graph');
     this.paintMathPalette();
     this.update();
     if(this.mode==='type')this.autoHelp();
@@ -10121,6 +10311,7 @@ class MathPanel{
   // What the panel starts with (5.6.1, 5.6.10): a formula of the note to edit again, words, or nothing.
   load(init){
     let dom='math',mode='type';
+    if(init?.graph){this.loadGraph(init.graph);return;}
     if(init?.ce){dom='chem';this.chemInput.value=String(init.ce).replace(/^\\ce\{([\s\S]*)\}$/,'$1').trim();}
     else if(init?.tex){
       let tex=init.tex;
@@ -10149,6 +10340,11 @@ class MathPanel{
     this.helpBtnMath=this.helpButton(top);
     // The places to fill (the boxes of a fraction, an exponent…) can also be reached with the mouse: click one, or
     // use these buttons.
+    // Enter as a graph (2.5.7): the formula moves to the Graph tab; formula and graph then go into the note apart.
+    this.toGraphBtn=top.createEl('button',{cls:'nd-math-key nd-math-tograph',attr:{title:this.T('gFromMathHint')}});
+    setIcon(this.toGraphBtn.createSpan(),'line-chart');this.toGraphBtn.createSpan({text:this.T('gFromMath')});
+    this.toGraphBtn.addEventListener('pointerdown',e=>e.preventDefault());
+    this.toGraphBtn.onclick=()=>{if(this.graphable()){this.setDomain('graph');this.focusField();}};
     const nav=top.createDiv({cls:'nd-math-slotnav'});
     for(const [k,cmd] of [['mPrevSlot','moveToPreviousPlaceholder'],['mNextSlot','moveToNextPlaceholder']]){
       const b=nav.createEl('button',{cls:'nd-math-key nd-math-slotbtn',text:this.T(k),attr:{'aria-label':this.T(k),title:this.T(k)}});
@@ -10327,7 +10523,7 @@ class MathPanel{
     const x=hd.createEl('button',{cls:'clickable-icon',attr:{'aria-label':this.T('mClose')}});setIcon(x,'x');x.onclick=()=>this.closeHelp();
     const tb=h.createEl('table');
     const th=tb.createEl('tr');th.createEl('th',{text:this.T(dom==='chem'?'mHelpType':'mHelpKey')});th.createEl('th',{text:this.T('mHelpDoes')});
-    for(const [k,d] of M_HELP[dom]){const tr=tb.createEl('tr');tr.createEl('td').createEl('code',{text:k.startsWith('@')?this.T(k.slice(1)):k});tr.createEl('td',{text:this.T(d)});}
+    for(const [k,d] of M_HELP[dom==='graph'?'math':dom]){const tr=tb.createEl('tr');tr.createEl('td').createEl('code',{text:k.startsWith('@')?this.T(k.slice(1)):k});tr.createEl('td',{text:this.T(d)});}
     h.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();this.closeHelp(true);}});
     x.focus();
   }
@@ -10353,6 +10549,7 @@ class MathPanel{
   // ---- What is shown (5.6.1): the drawing, the answer or the checks under it ----
   async update(){
     if(!this.result)return;
+    if(this.domain==='graph'){this.seq++;this.updateGraph();return;}
     const o=mOpts(this.p),dom=this.domain,seq=++this.seq;
     let tex='',text='',state=null;
     if(dom==='chem'){
@@ -10400,7 +10597,7 @@ class MathPanel{
     const tree=this.state?.kind==='math'?this.state.tree:null;
     const vars=tree?mVars(tree):[];
     const lhs=tree?.k==='rel'?mLhsName(tree.xs[0]):null;
-    const shown=vars.filter(v=>v!==lhs);
+    const shown=this.state?.kind==='graph'?this.state.params:vars.filter(v=>v!==lhs);
     if(!this.showValues||!shown.length){h.empty();h.addClass('cnc-hidden');return;}
     const key=shown.join(',');if(this.valuesKey===key && h.childElementCount)return;
     this.valuesKey=key;h.empty();h.removeClass('cnc-hidden');
@@ -10464,7 +10661,7 @@ class MathPanel{
     this.cands.empty();this.env={};
     if(it.kind==='chem'){this.chemInput.value=it.text;this.domain='chem';this.meta=null;this.showValues=false;}
     else{
-      this.domain=mTexDomain(it.tex);this.setSource(it.tex);
+      this.domain=this.domain==='graph'?'graph':mTexDomain(it.tex);this.setSource(it.tex);
       this.meta={source:it.kind,id:it.f?.id||it.id,symbols:it.f?.symbols||it.symbols||null,cond:it.f?.cond||''};
       this.showValues=true;
     }
@@ -10529,7 +10726,7 @@ class MathPanel{
     const input=this.tidyInput();
     if(!input||this.busy)return;
     if(this.blocked){new Notice(this.p.t('aiBlocked').replace('{folder}',this.blocked));return;}
-    const dom={math:'math',chem:'chemistry',logic:'logic'}[this.domain];
+    const dom={math:'math',chem:'chemistry',logic:'logic',graph:'math'}[this.domain];
     let out=null,cands=[];
     // A candidate that cannot be drawn is asked for again once (5.6.10).
     for(let attempt=0;attempt<2 && !cands.length;attempt++){
@@ -10569,11 +10766,120 @@ class MathPanel{
   pickCandidate(cd){
     this.cands.empty();
     if(cd.kind==='chem'){this.chemInput.value=cd.text;this.domain='chem';}
-    else{this.domain=cd.kind==='logic'?'logic':'math';this.setSource(cd.tex);}
+    else{this.domain=this.domain==='graph' && cd.kind!=='logic'?'graph':cd.kind==='logic'?'logic':'math';this.setSource(cd.tex);}
     const symbols=Object.fromEntries((cd.c.symbols||[]).filter(x=>x.symbol && x.meaning).map(x=>[x.symbol,x.meaning]));
     // Tidying reads the user's own input again: no (AI) mark (5.6.10).
     this.meta={source:'restore',symbols};
     this.setMode('type');
+  }
+  // ---- Graph (2.5.7): the functions, the ranges, the drawing, and the SVG file in the note ----
+  buildGraph(w){
+    this.graphWrap=w;
+    const row=w.createDiv({cls:'nd-graph-fns'});
+    this.gList=row.createDiv({cls:'nd-graph-list',attr:{role:'list','aria-label':this.T('gList')}});
+    this.gAddBtn=row.createEl('button',{cls:'nd-math-key',text:this.T('gAdd'),attr:{title:this.T('gAddHint')}});
+    this.gAddBtn.onclick=()=>this.graphAdd();
+    const ranges=w.createDiv({cls:'nd-graph-ranges'});
+    const field=(label,arr,i,ph)=>{
+      const inp=ranges.createEl('input',{type:'text',cls:'nd-graph-num',attr:{'aria-label':label,placeholder:ph,spellcheck:'false',autocomplete:'off'}});
+      inp.value=arr[i];inp.addEventListener('input',()=>{arr[i]=inp.value;this.update();});
+      return inp;
+    };
+    const span=t=>ranges.createSpan({cls:'nd-math-label',text:t});
+    span(this.T('gXRange'));this.gXEls=[field(this.T('gXMin'),this.gX,0,''),null];span('–');this.gXEls[1]=field(this.T('gXMax'),this.gX,1,'');
+    span(this.T('gYRange'));this.gYEls=[field(this.T('gYMin'),this.gY,0,this.T('gAuto')),null];span('–');this.gYEls[1]=field(this.T('gYMax'),this.gY,1,this.T('gAuto'));
+    w.createDiv({cls:'nd-math-info',text:this.T('gHint')});
+  }
+  buildGraphWith(h){
+    const s=this.p.s.ai,l=this.gWithEl=h.createEl('label',{cls:'nd-math-opt cnc-hidden'});
+    const c=l.createEl('input',{type:'checkbox'});c.checked=s.mathGraphFormula!==false;
+    c.onchange=()=>{s.mathGraphFormula=c.checked;this.p.save();};
+    l.createSpan({text:this.T('gWithFormula')});
+  }
+  // The formula of Mathematics can be drawn: a function of x (y = …, f(x) = …, an expression) or x = c.
+  graphable(){
+    const st=this.state;
+    if(st?.kind!=='math'||st.incomplete)return false;
+    try{const fn=gFnOf(st.tree);return !!fn.vertical||mVars(fn.expr).includes('x');}catch{return false;}
+  }
+  // The functions drawn: those of the list, then the one in the formula field when it can be drawn.
+  graphSource(withField=true){
+    const fns=[...this.gFns];
+    if(withField && this.src.trim() && !this.rawIncomplete && !mTexIncomplete(this.src))fns.push(this.src);
+    return {fns,x:[...this.gX],y:[...this.gY]};
+  }
+  paintGraphList(){
+    const h=this.gList;h.empty();
+    this.gFns.forEach((tex,i)=>{
+      const chip=h.createDiv({cls:'nd-graph-chip',attr:{role:'listitem'}});
+      chip.createSpan({cls:'nd-graph-swatch'}).style.background=G_COLORS[i%G_COLORS.length];
+      const b=chip.createEl('button',{cls:'nd-graph-edit',text:gLabel(tex),attr:{title:this.T('gEdit')}});
+      b.onclick=()=>{const cur=this.src.trim();this.gFns.splice(i,1);if(cur)this.gFns.push(cur);this.setSource(tex);this.paintGraphList();this.update();this.focusField();};
+      const x=chip.createEl('button',{cls:'clickable-icon nd-graph-del',attr:{'aria-label':this.T('gRemove')+': '+gLabel(tex)}});setIcon(x,'x');
+      x.onclick=()=>{this.gFns.splice(i,1);this.paintGraphList();this.update();};
+    });
+    this.gAddBtn.disabled=this.gFns.length>=G_COLORS.length-1;
+  }
+  // Add: the function in the field joins the list, and the field is cleared for the next one.
+  graphAdd(){
+    const t=this.src.trim();
+    if(!t||this.state?.kind!=='graph'||this.state.fieldBad){this.focusField();return;}
+    this.gFns.push(t);this.setSource('');this.paintGraphList();this.update();this.focusField();
+  }
+  updateGraph(){
+    const o=mOpts(this.p),src=this.graphSource();
+    const show=svg=>{this.preview.empty();if(!svg)return;const d=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;d.setAttribute('width','100%');d.removeAttribute('height');this.preview.append(activeDocument.importNode(d,true));};
+    let text='',st={kind:'graph',ok:false,params:[]};
+    // Letters to give a value to, from every function that can be read.
+    for(const tex of src.fns){try{for(const v of gParams(gFnOf(mFromTex(tex,o))))if(!st.params.includes(v))st.params.push(v);}catch{}}
+    // The field alone first: a function that cannot be drawn is pointed out, and the list is still drawn.
+    if(this.src.trim() && !this.rawIncomplete && !mTexIncomplete(this.src)){
+      try{gFnOf(mFromTex(this.src,o));}catch(e){st.fieldBad=true;src.fns.pop();text=e instanceof MathErr?mErrText(this.p,e.kind,e.detail):String(e?.message||e);}
+    }
+    if(!src.fns.length){show('');text=text||this.T('mStartGraph');}
+    else{
+      try{const r=gPlot(src,this.env,o);show(r.svg);st={...st,ok:true,svg:r.svg,src};}
+      catch(e){show('');text=(text?text+'\n':'')+(e instanceof MathErr?mErrText(this.p,e.kind,e.detail):String(e?.message||e));}
+    }
+    this.state=st;
+    this.result.setText(text);
+    this.renderValues();
+    this.refreshButtons();
+  }
+  // A graph made here: its functions and ranges come back from the file.
+  async loadGraph(g){
+    this.domain='graph';this.setMode('type');
+    try{
+      const svg=await this.p.app.vault.read(g.file),src=gSourceOf(svg);
+      if(!src)throw new Error('not ours');
+      this.gFile=g.file;this.gFns=src.fns.slice(0,-1);this.gX=src.x;this.gY=src.y;
+      this.gXEls.forEach((el,i)=>el.value=this.gX[i]);this.gYEls.forEach((el,i)=>el.value=this.gY[i]);
+      this.paintGraphList();this.setSource(src.fns[src.fns.length-1]||'');this.update();
+    }catch{this.gFile=null;this.paintGraphList();this.update();}
+  }
+  // Insert: a new SVG next to the note's attachments and its embed at the cursor, or the same file written again.
+  async insertGraph(){
+    const st=this.state,p=this.p,app=p.app,ctx=this.ctx;
+    p.s.ai.mathGraph={x:[...this.gX]};p.save();
+    try{
+      if(this.gFile && app.vault.getAbstractFileByPath(this.gFile.path)){
+        await app.vault.modify(this.gFile,st.svg);
+        // Reading views keep the old picture until they are drawn again.
+        for(const l of app.workspace.getLeavesOfType('markdown'))l.view?.previewMode?.rerender?.(true);
+        new Notice(this.T('gUpdated'));
+      }else{
+        const d=new Date(),z=n=>String(n).padStart(2,'0');
+        const name=this.T('gFile')+' '+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.svg';
+        const path=await app.fileManager.getAvailablePathForAttachment(name,ctx.file?.path||'');
+        const file=await app.vault.create(path,st.svg);
+        let link=app.fileManager.generateMarkdownLink(file,ctx.file?.path||'');
+        if(!link.startsWith('!'))link='!'+link;
+        // With Insert the formulas too: each function as a formula of its own, then the graph under them.
+        const o=mOpts(p),fs=p.s.ai.mathGraphFormula!==false?st.src.fns.map(t=>'$$'+mTexNormalize(t,o)+'$$'):[];
+        mInsertIntoNote(p,ctx,[...fs,link].join('\n\n'),true,null);
+      }
+      this.close();
+    }catch(e){new Notice(String(e?.message||e));}
   }
   // ---- Actions ----
   buildActions(h){
@@ -10586,9 +10892,10 @@ class MathPanel{
     const paintAng=()=>ang.setText(s.mathAngle==='deg'?this.T('mDeg'):this.T('mRad'));paintAng();
     ang.onclick=()=>{s.mathAngle=s.mathAngle==='deg'?'rad':'deg';save();paintAng();this.update();};
     const opt=(key,label)=>{const l=h.createEl('label',{cls:'nd-math-opt'});const c=l.createEl('input',{type:'checkbox'});c.checked=!!s[key];c.onchange=()=>{s[key]=c.checked;save();};l.createSpan({text:this.T(label)});return c;};
-    opt('mathAnswer','mWithAnswer');
-    opt('mathMeanings','mWithMeanings');
+    this.formulaOpts=[opt('mathAnswer','mWithAnswer').parentElement,opt('mathMeanings','mWithMeanings').parentElement];
     const disp=h.createEl('select',{cls:'dropdown',attr:{'aria-label':this.T('mPlacement')}});
+    this.formulaOpts.push(disp);
+    this.buildGraphWith(h);
     disp.createEl('option',{value:'display',text:this.T('mDisplay')});disp.createEl('option',{value:'inline',text:this.T('mInline')});
     disp.value=s.mathDisplay==='inline'?'inline':'display';disp.onchange=()=>{s.mathDisplay=disp.value;save();};
     this.insertBtn=h.createEl('button',{text:this.T('mInsertBtn'),cls:'mod-cta'});this.insertBtn.onclick=()=>this.insert();
@@ -10600,19 +10907,26 @@ class MathPanel{
     this.tidyBtn.title=blocked?this.p.t('aiBlocked').replace('{folder}',blocked):this.T('mTidyHint');
     this.insertBtn.disabled=!this.canInsert();
     const tree=st?.kind==='math'?st.tree:null;
-    this.valuesBtn.toggleClass('cnc-hidden',!(tree && mVars(tree).length));
-    this.angBtn.toggleClass('cnc-hidden',this.domain!=='math');
+    this.valuesBtn.toggleClass('cnc-hidden',!(tree && mVars(tree).length) && !(st?.kind==='graph' && st.params.length));
+    this.angBtn.toggleClass('cnc-hidden',this.domain!=='math' && this.domain!=='graph');
     const b=st?.kind==='chem'?st.c.balance:null;
     this.coefBtn.toggleClass('cnc-hidden',!(b?.kind==='unique' && !st.c.balanced));
+    for(const el of this.formulaOpts||[])el.toggleClass('cnc-hidden',this.domain==='graph');
+    this.toGraphBtn?.toggleClass('cnc-hidden',this.domain!=='math');
+    if(this.toGraphBtn)this.toGraphBtn.disabled=!this.graphable();
+    this.gWithEl?.toggleClass('cnc-hidden',this.domain!=='graph');
+    this.tidyBtn.toggleClass('cnc-hidden',this.domain==='graph');
   }
   canInsert(){
     const st=this.state;
+    if(st?.kind==='graph')return !!st.ok;
     if(!st||st.kind==='chemBad'||st.renders===false||st.incomplete||this.latexBad!=null)return false;
     return !!st.tex;
   }
   // ---- Writing into the note (5.6.10) ----
   insert(){
     const st=this.state;if(!this.canInsert()){new Notice(this.T('mNothingToInsert'));return;}
+    if(st.kind==='graph'){this.insertGraph();return;}
     const s=this.p.s.ai,o=mOpts(this.p),display=s.mathDisplay!=='inline';
     let tex=st.kind==='chem'?st.tex:mTexNormalize(st.tex,o);
     if(st.kind==='math' && s.mathAnswer){
@@ -10688,8 +11002,19 @@ function mFormulaAt(editor){
   }
   return {from,to:from};
 }
+// The embed of a graph made here on the cursor's line (![[….svg]] or ![](….svg)), as {file}, or null.
+function mGraphAt(p,editor,info){
+  const line=editor.getLine(editor.getCursor().line);
+  const m=/!\[\[([^\]|#]+\.svg)(?:[|#][^\]]*)?\]\]/i.exec(line)||/!\[[^\]]*\]\(<?([^)>]+\.svg)>?\)/i.exec(line);
+  if(!m)return null;
+  let link=m[1];try{link=decodeURIComponent(link);}catch{}
+  const file=p.app.metadataCache.getFirstLinkpathDest(link,info?.file?.path||'');
+  return file?{file}:null;
+}
 function mOpen(p,editor,info){
   if(!editor){new Notice(aiT(p,'aiNoEditor'));return;}
+  const g=editor.getSelection().trim()?null:mGraphAt(p,editor,info);
+  if(g){const c=editor.posToOffset(editor.getCursor());new MathPanel(p,{editor,info,file:info?.file,from:c,to:c,initial:{graph:g},text:''}).open();return;}
   const at=mFormulaAt(editor);
   new MathPanel(p,{editor,info,file:info?.file,from:at.from,to:at.to,after:!!at.after,replace:!!(at.tex||at.ce),display:at.display,initial:at.tex||at.ce||at.words?at:null,text:editor.getValue().slice(at.from,at.to)}).open();
 }
@@ -14131,6 +14456,6 @@ function tgSetup(p){
 }
 
 ClaudeNoteCli.aiInternals={aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
-ClaudeNoteCli.mathInternals={M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
+ClaudeNoteCli.mathInternals={gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 ClaudeNoteCli.patchTurn=patchTurn;
 module.exports=ClaudeNoteCli;

@@ -684,3 +684,17 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-ai-tune { display: flex; flex-wrap: wrap; gap: var(--size-4-2) var(--size-4-4); margin-top: var(--size-4-3); }
 .nd-ai-tune-item { display: flex; align-items: center; gap: var(--size-4-2); font-size: var(--font-ui-small); color: var(--text-muted); }
 .nd-ai-tune-item select { max-width: 16em; }
+
+/* Graph tab of Enter a formula… (2.5.7): the functions as chips, the ranges, and the drawing in the preview. */
+.nd-math-graphwrap { display: flex; flex-direction: column; gap: var(--size-4-2); margin-top: var(--size-4-2); }
+.nd-graph-fns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.nd-graph-list { display: contents; }
+.nd-graph-chip { display: inline-flex; align-items: center; gap: var(--size-4-1); padding: 2px 4px 2px 8px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); background: var(--background-secondary); }
+.nd-graph-swatch { width: 14px; height: 4px; border-radius: 2px; flex: none; }
+.nd-graph-edit { background: none; box-shadow: none; padding: 0 4px; height: auto; font-size: var(--font-ui-small); }
+.nd-graph-del { padding: 2px; }
+.nd-graph-ranges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.nd-graph-num { width: 6em; }
+.nd-math.is-graph .nd-math-preview svg { display: block; max-width: 100%; height: auto; }
+.nd-math-tograph { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.nd-math-tograph svg { width: 14px; height: 14px; }
