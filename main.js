@@ -2544,8 +2544,10 @@ const AI_PROVIDERS=['claude','codex','openrouter'];
 const AI_PROVIDER_NAMES={claude:'Claude Code',codex:'Codex',openrouter:'OpenRouter'};
 const AI_MODEL_KEYS={claude:'models',codex:'codexModels',openrouter:'routerModels'};
 // Every action names one of Claude's aliases: a quick model (haiku) for short, simple tasks; a stronger one (sonnet)
-// for translation, meanings, diagrams, rewriting and checks; the strongest (opus, 2.5.2) where accuracy matters most:
-// code, explanations, sources, checking the content, collecting the latest and documents with web research. Codex and OpenRouter keep the model chosen for them
+// for instructions, translation, summaries, meanings, tags and links, diagrams and checks; the strongest (opus, 2.5.2)
+// where accuracy matters most: code, explanations, sources, checking the content, rewriting, images, collecting the
+// latest and documents with web research. Run with instruction…, Run selected instruction and Translate… also offer
+// the model and the thinking effort in their own window or menu (2.5.5). Codex and OpenRouter keep the model chosen for them
 // and get the reasoning effort that matches instead: low, medium or high.
 const AI_TIER_EFFORT={haiku:'low',sonnet:'medium',opus:'high'};
 const AI_ROUTER_URL='https://openrouter.ai/api/v1/chat/completions';
@@ -2556,12 +2558,17 @@ const AI_CODEX_OFF=['shell_tool','unified_exec','apps','plugins','browser_use','
 function aiProvider(p){const v=p.s.ai?.provider;return AI_PROVIDERS.includes(v)?v:'claude';}
 function aiUserModels(p){return p.s.ai?.[AI_MODEL_KEYS[aiProvider(p)]]||{};}
 // The model and reasoning effort sent to a provider, from the model an action asks for.
-function aiModelFor(p,provider,model){
-  if(provider==='claude')return {model:model||'',effort:''};
-  const effort=AI_TIER_EFFORT[model];
-  if(!effort && model)return {model,effort:''};
+function aiModelFor(p,provider,model,chosen=''){
+  if(provider==='claude')return {model:model||'',effort:chosen||''};
+  const effort=chosen||AI_TIER_EFFORT[model];
+  if(!AI_TIER_EFFORT[model] && model)return {model,effort:chosen||''};
   if(provider==='openrouter')return {model:p.s.models?.openrouter||'openrouter/auto',effort:effort||''};
   return {model:'',effort:effort||''};
+}
+// The thinking effort chosen for an action with the current provider (2.5.5), or "" to keep the default.
+function aiEffort(p,a){
+  const prov=aiProvider(p),v=p.s.ai?.actionEfforts?.[prov]?.[a.modelOf||a.id];
+  return efforts[prov].includes(v)?v:'';
 }
 // ---- Target languages of "Translate" (data definition) ----
 // The order of the categories and of the languages in each category is the display order; do not sort it.
@@ -2782,7 +2789,7 @@ const AI_LANG_BY_ID=new Map(AI_LANGUAGES.map(l=>[l.id,l]));
 const AI_CUSTOM='custom:';
 // Languages kept by version 1.7 (target language and translation pair) under their old ids.
 const AI_LANG_OLD={en:'en-US',ko:'ko-KR',de:'de-DE',es:'es-ES'};
-const aiDefaults={miKind:'infographic',miSize:'xl',autoSource:'',autoTarget:'',trPairs:{},linkFormat:'card',linkInline:'below',dgPalette:'cud',langPinned:[],langRecent:[],videoSite:'youtube',videoPinned:[],videoRecent:[],mapSite:'google',mapPinned:[],mapRecent:[],diagramPinned:[],diagramRecent:[],diagramRequests:[],diagramProbe:null,linkSite:'official',linkPinned:[],linkRecent:[],proofGenre:'general',proofGenrePinned:[],proofGenreRecent:[],proofGuides:{},proofNotation:{},proofAudience:'',proofDict:'',proofChecks:['facts','numbers','logic','sensitive'],proofSearch:true,proofLevel:'light',proofDiff:true,sumMode:'bullets',sumChars:200,sumWords:100,applyModes:{},provider:'claude',models:{},codexModels:{},routerModels:{},modifier:'alt',defineSearch:true,explainSearch:false,newLimit:2,menu:null,menuHidden:[],contextLimit:50000,concurrency:0,timeout:120,mapHeight:300,debug:false,docWeb:true,docUnmatched:'mark',docFolder:'',docKind:'report',docTimeout:300,imageSrc:'',imageSize:'m',shopSite:'',feedFolder:'Neurodian Feed ✨',codeLang:'python',codePinned:[],codeRecent:[],latestGroup:true,subs:[],latestRecent:[]};
+const aiDefaults={miKind:'infographic',miSize:'xl',autoSource:'',autoTarget:'',trPairs:{},linkFormat:'card',linkInline:'below',dgPalette:'cud',langPinned:[],langRecent:[],videoSite:'youtube',videoPinned:[],videoRecent:[],mapSite:'google',mapPinned:[],mapRecent:[],diagramPinned:[],diagramRecent:[],diagramRequests:[],diagramProbe:null,linkSite:'official',linkPinned:[],linkRecent:[],proofGenre:'general',proofGenrePinned:[],proofGenreRecent:[],proofGuides:{},proofNotation:{},proofAudience:'',proofDict:'',proofChecks:['facts','numbers','logic','sensitive'],proofSearch:true,proofLevel:'light',proofDiff:true,sumMode:'bullets',sumChars:200,sumWords:100,applyModes:{},provider:'claude',models:{},actionEfforts:{},codexModels:{},routerModels:{},modifier:'alt',defineSearch:true,explainSearch:false,newLimit:2,menu:null,menuHidden:[],contextLimit:50000,concurrency:0,timeout:120,mapHeight:300,debug:false,docWeb:true,docUnmatched:'mark',docFolder:'',docKind:'report',docTimeout:300,imageSrc:'',imageSize:'m',shopSite:'',feedFolder:'Neurodian Feed ✨',codeLang:'python',codePinned:[],codeRecent:[],latestGroup:true,subs:[],latestRecent:[]};
 // The languages of Turn into code…, in groups as in the menu (2.4.2). id: the setting; fence: the code block's language
 // (the id unless given); prompt: how the language is named to the model (the name unless given).
 const AI_CODE_LANGS=[{"id": "verilog", "cat": "hdl", "hosts": [], "name": "Verilog"}, {"id": "vhdl", "cat": "hdl", "hosts": [], "name": "VHDL"}, {"id": "cpp", "cat": "system", "hosts": [], "name": "C++", "alias": ["c++", "cplusplus"]}, {"id": "c", "cat": "system", "hosts": [], "nameKey": "cl_c", "name": "C", "alias": ["c言語", "clang"], "prompt": "C"}, {"id": "go", "cat": "system", "hosts": [], "name": "Go", "alias": ["golang"]}, {"id": "rust", "cat": "system", "hosts": [], "name": "Rust"}, {"id": "asm", "cat": "system", "hosts": [], "nameKey": "cl_asm", "name": "Assembly", "alias": ["assembly", "assembler", "asm", "x86", "arm"], "prompt": "assembly language (x86-64 unless the material names another architecture)"}, {"id": "java", "cat": "enterprise", "hosts": [], "name": "Java"}, {"id": "csharp", "cat": "enterprise", "hosts": [], "name": "C#", "alias": ["csharp", "c sharp", "dotnet"]}, {"id": "vbnet", "cat": "enterprise", "hosts": [], "name": "Visual Basic", "alias": ["vb", "vb.net", "vba"]}, {"id": "groovy", "cat": "enterprise", "hosts": [], "name": "Groovy"}, {"id": "cobol", "cat": "enterprise", "hosts": [], "name": "COBOL"}, {"id": "delphi", "cat": "enterprise", "hosts": [], "name": "Delphi", "alias": ["object pascal", "pascal"]}, {"id": "smalltalk", "cat": "enterprise", "hosts": [], "name": "Smalltalk"}, {"id": "javascript", "cat": "web", "hosts": [], "name": "JavaScript", "alias": ["js", "node"]}, {"id": "python", "cat": "web", "hosts": [], "name": "Python", "alias": ["py"]}, {"id": "typescript", "cat": "web", "hosts": [], "name": "TypeScript", "alias": ["ts"]}, {"id": "bash", "cat": "web", "hosts": [], "name": "ShellScript", "alias": ["shell", "sh", "bash", "zsh", "シェル"], "prompt": "shell script (POSIX sh or bash)"}, {"id": "php", "cat": "web", "hosts": [], "name": "PHP"}, {"id": "ruby", "cat": "web", "hosts": [], "name": "Ruby", "alias": ["rb"]}, {"id": "lua", "cat": "web", "hosts": [], "name": "Lua"}, {"id": "perl", "cat": "web", "hosts": [], "name": "Perl"}, {"id": "powershell", "cat": "web", "hosts": [], "name": "PowerShell", "alias": ["ps1"]}, {"id": "html", "cat": "web", "hosts": [], "name": "HTML"}, {"id": "css", "cat": "web", "hosts": [], "name": "CSS"}, {"id": "kotlin", "cat": "mobile", "hosts": [], "name": "Kotlin"}, {"id": "dart", "cat": "mobile", "hosts": [], "name": "Dart", "alias": ["flutter"]}, {"id": "swift", "cat": "mobile", "hosts": [], "name": "Swift"}, {"id": "objectivec", "cat": "mobile", "hosts": [], "name": "Objective-C", "alias": ["objc", "obj-c"]}, {"id": "r", "cat": "science", "hosts": [], "nameKey": "cl_r", "name": "R", "alias": ["r言語", "rlang"], "prompt": "R"}, {"id": "matlab", "cat": "science", "hosts": [], "name": "MATLAB"}, {"id": "julia", "cat": "science", "hosts": [], "name": "Julia"}, {"id": "fortran", "cat": "science", "hosts": [], "name": "Fortran"}, {"id": "sql", "cat": "data", "hosts": [], "name": "SQL"}, {"id": "prolog", "cat": "data", "hosts": [], "name": "Prolog"}, {"id": "datalog", "cat": "data", "hosts": [], "name": "Datalog"}, {"id": "json", "cat": "format", "hosts": [], "name": "JSON", "data": true}, {"id": "csv", "cat": "format", "hosts": [], "name": "CSV", "data": true, "prompt": "CSV (comma-separated values, with a header row)"}, {"id": "xml", "cat": "format", "hosts": [], "name": "XML", "data": true}, {"id": "yaml", "cat": "format", "hosts": [], "name": "YAML", "alias": ["yml"], "data": true}, {"id": "toml", "cat": "format", "hosts": [], "name": "TOML", "data": true}, {"id": "tsv", "cat": "format", "hosts": [], "name": "TSV", "data": true, "prompt": "TSV (tab-separated values, with a header row and real tab characters between the fields)"}, {"id": "ndjson", "cat": "format", "hosts": [], "name": "NDJSON", "alias": ["jsonl", "json lines"], "data": true, "prompt": "NDJSON (newline-delimited JSON: one JSON object per line)", "fence": "json"}, {"id": "protobuf", "cat": "format", "hosts": [], "name": "Protocol Buffers", "alias": ["protobuf", "proto"], "prompt": "Protocol Buffers (a .proto file in proto3 syntax)"}, {"id": "parquet", "cat": "format", "hosts": [], "name": "Apache Parquet", "alias": ["parquet"], "prompt": "Python (with pyarrow: Apache Parquet is a binary format, so write a program that builds the table and writes it to a .parquet file)", "fence": "python"}, {"id": "scala", "cat": "functional", "hosts": [], "name": "Scala"}, {"id": "elixir", "cat": "functional", "hosts": [], "name": "Elixir"}, {"id": "haskell", "cat": "functional", "hosts": [], "name": "Haskell"}, {"id": "lisp", "cat": "functional", "hosts": [], "name": "Lisp", "alias": ["common lisp", "scheme", "clojure"], "prompt": "Lisp (Common Lisp unless the material names another dialect)"}, {"id": "erlang", "cat": "functional", "hosts": [], "name": "Erlang"}, {"id": "ocaml", "cat": "functional", "hosts": [], "name": "OCaml"}, {"id": "lean", "cat": "proof", "hosts": [], "name": "Lean", "alias": ["lean4"], "prompt": "Lean 4"}, {"id": "rocq", "cat": "proof", "hosts": [], "name": "Rocq", "alias": ["coq"], "prompt": "Rocq (formerly Coq)", "fence": "coq"}, {"id": "agda", "cat": "proof", "hosts": [], "name": "Agda"}];
@@ -3542,6 +3549,7 @@ function aiArgs(req){
   if(web)args.push('--allowedTools','WebSearch');
   args.push('--disallowedTools','mcp__*','--strict-mcp-config','--disable-slash-commands','--no-session-persistence','--max-turns',String(req.turns||AI_TURNS[web?'websearch':'none']));
   if(req.model)args.push('--model',req.model);
+  if(req.effort)args.push('--effort',req.effort);
   args.push('--system-prompt',req.system);
   return args;
 }
@@ -4859,11 +4867,11 @@ class AIDiagramModal extends Modal{
   onClose(){this.contentEl.empty();}
 }
 const AI_ACTIONS=[
-  {id:'ai-prompt',key:'prompt',labelKey:'prompt',icon:'message-square',category:'general',stage:1,applyMode:'append',tools:'none',model:'haiku',routable:false,askPrompt:true,outputSchema:AI_TEXT,
+  {id:'ai-prompt',key:'prompt',labelKey:'prompt',icon:'message-square',category:'general',stage:1,applyMode:'append',tools:'none',model:'sonnet',routable:false,askPrompt:true,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx,instruction)=>({system:'Carry out the user’s instruction (in <instruction>) on the material. Put only the result, in Markdown, in "text". Unless the instruction says otherwise, write in the same language as the material. '+AI_RULES,stdin:'<instruction>\n'+instruction+'\n</instruction>\n'+aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(out.text.trim()):aiFail(aiT(ctx.plugin,'empty'))},
-  {id:'ai-run-instruction',key:'run',labelKey:'run',icon:'play',category:'general',stage:1,applyMode:'append',tools:'none',model:'haiku',route:true,routable:false},
-  {id:'ai-run-instruction-replace',key:'run-replace',labelKey:'runReplace',icon:'replace',category:'general',stage:1,applyMode:'replace',tools:'none',model:'haiku',route:true,routable:false,modelOf:'ai-run-instruction',fixedMode:true},
+  {id:'ai-run-instruction',key:'run',labelKey:'run',icon:'play',category:'general',stage:1,applyMode:'append',tools:'none',model:'sonnet',route:true,routable:false},
+  {id:'ai-run-instruction-replace',key:'run-replace',labelKey:'runReplace',icon:'replace',category:'general',stage:1,applyMode:'replace',tools:'none',model:'sonnet',route:true,routable:false,modelOf:'ai-run-instruction',fixedMode:true},
   {id:'ai-translate',key:'translate',labelKey:'translate',icon:'languages',category:'text',stage:1,applyMode:'append',tools:'none',model:'sonnet',routable:true,
     langPicker:true,
     routeHint:'"translate": the instruction asks for a translation. Put the translation in "text" and the target language in "option".',
@@ -4919,7 +4927,7 @@ const AI_ACTIONS=[
     buildPrompt:(input,ctx,option)=>aiPfPrompt('typos',input,ctx,option),
     fromRoute:r=>({text:r.text}),
     finalize:(out,ctx)=>aiPfFix(out,ctx,'pfNoChange')},
-  {id:'ai-summarize',key:'summarize',labelKey:'summarize',sumMenu:true,icon:'list',category:'text',stage:1,applyMode:'append',tools:'none',model:'haiku',routable:true,outputSchema:AI_TEXT,
+  {id:'ai-summarize',key:'summarize',labelKey:'summarize',sumMenu:true,icon:'list',category:'text',stage:1,applyMode:'append',tools:'none',model:'sonnet',routable:true,outputSchema:AI_TEXT,
     routeHint:'"summarize": the instruction asks for a summary. Put 3 to 5 Markdown bullet points in "text", or, when the instruction gives a length, a summary of about that length.',
     buildPrompt:(input,ctx,option)=>aiSumPrompt(input,option||{n:0}),
     execute:(input,ctx,option)=>aiSumRun(input,ctx,option||aiSumOption(ctx.plugin,input)),
@@ -5161,6 +5169,71 @@ class AISumModal extends Modal{
 }
 const aiTextSum={"en":{"sumBullets":"Bullet points (3 to 5)","sumChars":"About {n} characters","sumWords":"About {n} words","sumCustom":"Set the length…","sumTitle":"Length of the summary","sumFieldChars":"Number of characters","sumFieldWords":"Number of words","sumRangeDesc":"From {min} to {max}. Japanese, Chinese, Korean, Thai and other text written without spaces between words is counted in characters; other text in words.","sumRun":"Summarize"},"ja":{"sumBullets":"箇条書き（3〜5点）","sumChars":"約{n}字","sumWords":"約{n}語","sumCustom":"長さを指定…","sumTitle":"要約の長さ","sumFieldChars":"文字数","sumFieldWords":"語数","sumRangeDesc":"{min}〜{max}。日本語・中国語・韓国語・タイ語など、単語をスペースで区切らない文章は文字数で、ほかの文章は語数で数えます。","sumRun":"要約する"},"de":{"sumBullets":"Stichpunkte (3 bis 5)","sumChars":"Etwa {n} Zeichen","sumWords":"Etwa {n} Wörter","sumCustom":"Länge festlegen…","sumTitle":"Länge der Zusammenfassung","sumFieldChars":"Anzahl der Zeichen","sumFieldWords":"Anzahl der Wörter","sumRangeDesc":"Von {min} bis {max}. Japanisch, Chinesisch, Koreanisch, Thai und andere Texte ohne Leerzeichen zwischen den Wörtern werden in Zeichen gezählt, andere Texte in Wörtern.","sumRun":"Zusammenfassen"},"es":{"sumBullets":"Viñetas (3 a 5)","sumChars":"Unos {n} caracteres","sumWords":"Unas {n} palabras","sumCustom":"Indicar la longitud…","sumTitle":"Longitud del resumen","sumFieldChars":"Número de caracteres","sumFieldWords":"Número de palabras","sumRangeDesc":"De {min} a {max}. El japonés, el chino, el coreano, el tailandés y otros textos sin espacios entre palabras se cuentan en caracteres; los demás, en palabras.","sumRun":"Resumir"},"fr":{"sumBullets":"Liste à puces (3 à 5)","sumChars":"Environ {n} caractères","sumWords":"Environ {n} mots","sumCustom":"Choisir la longueur…","sumTitle":"Longueur du résumé","sumFieldChars":"Nombre de caractères","sumFieldWords":"Nombre de mots","sumRangeDesc":"De {min} à {max}. Le japonais, le chinois, le coréen, le thaï et les autres textes sans espaces entre les mots se comptent en caractères ; les autres, en mots.","sumRun":"Résumer"},"id":{"sumBullets":"Poin-poin (3 sampai 5)","sumChars":"Sekitar {n} karakter","sumWords":"Sekitar {n} kata","sumCustom":"Atur panjang…","sumTitle":"Panjang ringkasan","sumFieldChars":"Jumlah karakter","sumFieldWords":"Jumlah kata","sumRangeDesc":"Dari {min} sampai {max}. Teks bahasa Jepang, Tionghoa, Korea, Thai, dan teks lain tanpa spasi antarkata dihitung dalam karakter; teks lain dalam kata.","sumRun":"Ringkas"},"it":{"sumBullets":"Elenco puntato (da 3 a 5)","sumChars":"Circa {n} caratteri","sumWords":"Circa {n} parole","sumCustom":"Imposta la lunghezza…","sumTitle":"Lunghezza del riassunto","sumFieldChars":"Numero di caratteri","sumFieldWords":"Numero di parole","sumRangeDesc":"Da {min} a {max}. Giapponese, cinese, coreano, thailandese e altri testi senza spazi tra le parole si contano in caratteri; gli altri in parole.","sumRun":"Riassumi"},"ko":{"sumBullets":"글머리 기호 (3~5개)","sumChars":"약 {n}자","sumWords":"약 {n}단어","sumCustom":"길이 지정…","sumTitle":"요약 길이","sumFieldChars":"글자 수","sumFieldWords":"단어 수","sumRangeDesc":"{min}~{max}. 한국어·일본어·중국어·태국어 등은 글자 수로, 다른 언어는 단어 수로 셉니다.","sumRun":"요약"},"pt-BR":{"sumBullets":"Tópicos (3 a 5)","sumChars":"Cerca de {n} caracteres","sumWords":"Cerca de {n} palavras","sumCustom":"Definir o tamanho…","sumTitle":"Tamanho do resumo","sumFieldChars":"Número de caracteres","sumFieldWords":"Número de palavras","sumRangeDesc":"De {min} a {max}. Japonês, chinês, coreano, tailandês e outros textos sem espaços entre as palavras são contados em caracteres; os demais, em palavras.","sumRun":"Resumir"},"tr":{"sumBullets":"Madde işaretleri (3–5)","sumChars":"Yaklaşık {n} karakter","sumWords":"Yaklaşık {n} sözcük","sumCustom":"Uzunluğu belirle…","sumTitle":"Özetin uzunluğu","sumFieldChars":"Karakter sayısı","sumFieldWords":"Sözcük sayısı","sumRangeDesc":"{min} ile {max} arası. Japonca, Çince, Korece, Tayca ve sözcükleri boşlukla ayrılmayan diğer metinler karakterle, diğer metinler sözcükle sayılır.","sumRun":"Özetle"},"uk":{"sumBullets":"Маркований список (3–5)","sumChars":"Приблизно {n} символів","sumWords":"Приблизно {n} слів","sumCustom":"Задати довжину…","sumTitle":"Довжина підсумку","sumFieldChars":"Кількість символів","sumFieldWords":"Кількість слів","sumRangeDesc":"Від {min} до {max}. Японський, китайський, корейський, тайський та інші тексти без пробілів між словами рахуються в символах, інші — у словах.","sumRun":"Підсумувати"},"vi":{"sumBullets":"Gạch đầu dòng (3–5 ý)","sumChars":"Khoảng {n} ký tự","sumWords":"Khoảng {n} từ","sumCustom":"Đặt độ dài…","sumTitle":"Độ dài bản tóm tắt","sumFieldChars":"Số ký tự","sumFieldWords":"Số từ","sumRangeDesc":"Từ {min} đến {max}. Tiếng Nhật, tiếng Trung, tiếng Hàn, tiếng Thái và các văn bản không có khoảng trắng giữa các từ được đếm theo ký tự; văn bản khác được đếm theo từ.","sumRun":"Tóm tắt"},"zh-CN":{"sumBullets":"要点列表（3～5 条）","sumChars":"约 {n} 字","sumWords":"约 {n} 个词","sumCustom":"指定长度…","sumTitle":"摘要长度","sumFieldChars":"字数","sumFieldWords":"词数","sumRangeDesc":"{min}～{max}。中文、日文、韩文、泰文等词与词之间不用空格的文字按字数计算，其他文字按词数计算。","sumRun":"总结"},"zh-TW":{"sumBullets":"條列（3～5 點）","sumChars":"約 {n} 字","sumWords":"約 {n} 個詞","sumCustom":"指定長度…","sumTitle":"摘要長度","sumFieldChars":"字數","sumFieldWords":"詞數","sumRangeDesc":"{min}～{max}。中文、日文、韓文、泰文等詞與詞之間不用空格的文字以字數計算，其他文字以詞數計算。","sumRun":"摘要"}};
 for(const [lang,t] of Object.entries(aiTextSum))Object.assign(aiText[lang],t);
+
+// ---- Model and thinking effort of an action (2.5.5), in the window of Run with instruction… and Translate…, and in
+// the submenu of Run selected instruction. They are the same values as the model field of More settings, kept per
+// provider; the effort goes to Claude Code as --effort and to Codex and OpenRouter in place of the default effort.
+function aiModelChoices(p,cur){
+  const prov=aiProvider(p);
+  try{p.refreshCatalog?.(prov);}catch{}
+  return [...new Set([...(p.modelChoices?.[prov]||options[prov]||[]),cur].filter(Boolean))];
+}
+// Claude's aliases by the name Claude Code gave them, or capitalized ("sonnet" → "Sonnet") before it has.
+const aiModelShown=(p,v)=>{if(aiProvider(p)!=='claude')return v;const n=modelName(p,'claude',v);return n===v && options.claude.includes(v)?v[0].toUpperCase()+v.slice(1):n;};
+// What runs when nothing is chosen: the action's model, and for Codex and OpenRouter the effort of its tier.
+function aiTuneDefaults(p,a){
+  const prov=aiProvider(p),d=aiModelFor(p,prov,a.model);
+  return {model:prov==='claude'?aiModelShown(p,a.model):prov==='openrouter'?d.model:AI_PROVIDER_NAMES[prov],effort:effortName(p,prov==='claude'?'':d.effort)};
+}
+function aiTuneSet(p,id,kind,v){
+  const prov=aiProvider(p),s=p.s.ai;
+  if(kind==='model'){const m=s[AI_MODEL_KEYS[prov]];if(v)m[id]=v;else delete m[id];}
+  else{s.actionEfforts??={};const m=s.actionEfforts[prov]??={};if(v)m[id]=v;else delete m[id];}
+  p.save();
+}
+// Two drop-downs in a window.
+function aiTuneRow(p,parent,id){
+  const a=aiAction(id),prov=aiProvider(p),d=aiTuneDefaults(p,a),row=parent.createDiv({cls:'nd-ai-tune'});
+  const sel=(label,list,cur,kind)=>{
+    const box=row.createEl('label',{cls:'nd-ai-tune-item'});box.createSpan({text:label});
+    const x=box.createEl('select',{cls:'dropdown'});
+    for(const [v,t] of list){const o=x.createEl('option',{text:t});o.value=v;}
+    x.value=cur;x.addEventListener('change',()=>aiTuneSet(p,id,kind,x.value));
+    return x;
+  };
+  const cur=aiUserModels(p)[id]||'';
+  sel(p.t('model'),[['',aiT(p,'tuneDefault',{name:d.model})],...aiModelChoices(p,cur).map(v=>[v,aiModelShown(p,v)])],cur,'model');
+  sel(p.t('effort'),[['',aiT(p,'tuneDefault',{name:d.effort})],...efforts[prov].map(v=>[v,effortName(p,v)])],aiEffort(p,a),'effort');
+  return row;
+}
+// The same two choices as submenus.
+function aiTuneMenus(p,m,id){
+  const a=aiAction(id),prov=aiProvider(p),d=aiTuneDefaults(p,a),cur=aiUserModels(p)[id]||'',eff=aiEffort(p,a);
+  const sub=(title,icon,fill)=>m.addItem(i=>{i.setTitle(title).setIcon(icon);const s=typeof i.setSubmenu==='function'?i.setSubmenu():null;if(s)fill(s);});
+  sub(aiT(p,'tuneModel',{name:cur?aiModelShown(p,cur):aiT(p,'tuneDefault',{name:d.model})}),'cpu',s=>{
+    s.addItem(i=>i.setTitle(aiT(p,'tuneDefault',{name:d.model})).setChecked(!cur).onClick(()=>aiTuneSet(p,id,'model','')));
+    for(const v of aiModelChoices(p,cur))s.addItem(i=>i.setTitle(aiModelShown(p,v)).setChecked(v===cur).onClick(()=>aiTuneSet(p,id,'model',v)));
+  });
+  sub(aiT(p,'tuneEffort',{name:eff?effortName(p,eff):aiT(p,'tuneDefault',{name:d.effort})}),EFFORT_ICONS[eff]||'gauge',s=>{
+    s.addItem(i=>i.setTitle(aiT(p,'tuneDefault',{name:d.effort})).setChecked(!eff).onClick(()=>aiTuneSet(p,id,'effort','')));
+    for(const v of efforts[prov])s.addItem(i=>i.setTitle(effortName(p,v)).setIcon(EFFORT_ICONS[v]).setChecked(v===eff).onClick(()=>aiTuneSet(p,id,'effort',v)));
+  });
+}
+// Run selected instruction: Run (the modifier key still replaces), Run and replace, then the model and the effort.
+function aiRunMenu(p,item,editor,info,tg,disabled){
+  const sub=typeof item.setSubmenu==='function'?item.setSubmenu():null;
+  const go=(evt,replace)=>{
+    const mod=p.s.ai.modifier,held=mod==='shift'?evt?.shiftKey:mod==='mod'?(evt?.metaKey||evt?.ctrlKey):evt?.altKey;
+    aiStart(p,aiAction(replace||held?'ai-run-instruction-replace':'ai-run-instruction'),editor,info,tg);
+  };
+  if(!sub){item.setDisabled(disabled).onClick(evt=>go(evt,false));return;}
+  sub.addItem(i=>i.setTitle(aiT(p,'runNow')).setIcon('play').setDisabled(disabled).onClick(evt=>go(evt,false)));
+  sub.addItem(i=>i.setTitle(aiT(p,'runAndReplace')).setIcon('replace').setDisabled(disabled).onClick(evt=>go(evt,true)));
+  sub.addSeparator();
+  aiTuneMenus(p,sub,'ai-run-instruction');
+}
+const aiTextTune={"en":{"tuneDefault":"Default ({name})","runNow":"Run","runAndReplace":"Run and replace","tuneModel":"Model: {name}","tuneEffort":"Thinking effort: {name}"},"ja":{"tuneDefault":"既定（{name}）","runNow":"実行する","runAndReplace":"実行して置き換える","tuneModel":"モデル：{name}","tuneEffort":"思考量：{name}"},"de":{"tuneDefault":"Standard ({name})","runNow":"Ausführen","runAndReplace":"Ausführen und ersetzen","tuneModel":"Modell: {name}","tuneEffort":"Denkaufwand: {name}"},"es":{"tuneDefault":"Predeterminado ({name})","runNow":"Ejecutar","runAndReplace":"Ejecutar y reemplazar","tuneModel":"Modelo: {name}","tuneEffort":"Esfuerzo de razonamiento: {name}"},"fr":{"tuneDefault":"Par défaut ({name})","runNow":"Exécuter","runAndReplace":"Exécuter et remplacer","tuneModel":"Modèle : {name}","tuneEffort":"Effort de réflexion : {name}"},"id":{"tuneDefault":"Bawaan ({name})","runNow":"Jalankan","runAndReplace":"Jalankan dan ganti","tuneModel":"Model: {name}","tuneEffort":"Upaya berpikir: {name}"},"it":{"tuneDefault":"Predefinito ({name})","runNow":"Esegui","runAndReplace":"Esegui e sostituisci","tuneModel":"Modello: {name}","tuneEffort":"Impegno di ragionamento: {name}"},"ko":{"tuneDefault":"기본값 ({name})","runNow":"실행","runAndReplace":"실행하고 바꾸기","tuneModel":"모델: {name}","tuneEffort":"사고 수준: {name}"},"pt-BR":{"tuneDefault":"Padrão ({name})","runNow":"Executar","runAndReplace":"Executar e substituir","tuneModel":"Modelo: {name}","tuneEffort":"Esforço de raciocínio: {name}"},"tr":{"tuneDefault":"Varsayılan ({name})","runNow":"Çalıştır","runAndReplace":"Çalıştır ve değiştir","tuneModel":"Model: {name}","tuneEffort":"Düşünme düzeyi: {name}"},"uk":{"tuneDefault":"За замовчуванням ({name})","runNow":"Виконати","runAndReplace":"Виконати й замінити","tuneModel":"Модель: {name}","tuneEffort":"Рівень міркування: {name}"},"vi":{"tuneDefault":"Mặc định ({name})","runNow":"Chạy","runAndReplace":"Chạy và thay thế","tuneModel":"Mô hình: {name}","tuneEffort":"Mức suy nghĩ: {name}"},"zh-CN":{"tuneDefault":"默认（{name}）","runNow":"运行","runAndReplace":"运行并替换","tuneModel":"模型：{name}","tuneEffort":"思考强度：{name}"},"zh-TW":{"tuneDefault":"預設（{name}）","runNow":"執行","runAndReplace":"執行並取代","tuneModel":"模型：{name}","tuneEffort":"思考強度：{name}"}};
+for(const [lang,t] of Object.entries(aiTextTune))Object.assign(aiText[lang],t);
 // 2.5: Vertical preview.
 const aiTextTg={"en":{"tgOpen":"Open vertical preview","tgTitle":"Vertical preview","tgFont":"Typeface","tgSerif":"Serif (Mincho)","tgSans":"Sans-serif (Gothic)","tgSmaller":"Smaller text","tgLarger":"Larger text","tgLine":"Characters per line","tgLineAuto":"Fit to pane","tgLineN":"{n} per line","tgDir":"Direction of lines","tgDir_auto":"Automatic","tgDir_rl":"Right to left (Japanese, Chinese)","tgDir_lr":"Left to right (Mongolian script)","tgStart":"Back to the beginning","tgCount":"{n} characters (about {m} manuscript pages of 400)","tgCountPlain":"{n} characters","tgEmpty":"Open a Markdown note to see it here in vertical writing."},
 "ja":{"tgOpen":"縦書きプレビューを開く","tgTitle":"縦書きプレビュー","tgFont":"書体","tgSerif":"明朝","tgSans":"ゴシック","tgSmaller":"文字を小さく","tgLarger":"文字を大きく","tgLine":"1行の字数","tgLineAuto":"画面に合わせる","tgLineN":"1行{n}字","tgDir":"行の進む向き","tgDir_auto":"自動","tgDir_rl":"右から左（日本語・中国語）","tgDir_lr":"左から右（モンゴル文字）","tgStart":"先頭に戻る","tgCount":"{n}字（400字詰め原稿用紙 約{m}枚）","tgCountPlain":"{n}字","tgEmpty":"Markdown ノートを開くと、ここに縦書きで表示します。"},
@@ -5538,7 +5611,7 @@ const AI_ACTIONS_V2=[
   {id:'ai-structure',key:'structure',labelKey:'structure',icon:'heading',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',routable:false,wholeNote:true,outputSchema:AI_TEXT,
     buildPrompt:input=>({system:'Reorganize the material logically with Markdown headings, paragraphs and bullet points. Keep every fact, name, number, link and piece of code; do not add new content, do not summarize, do not translate. Keep the language and the wording as far as possible: move and group sentences rather than rewrite them. Put only the reorganized text in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:aiStructureFinalize},
-  {id:'ai-tags-links',key:'tags-links',labelKey:'tagsLinks',icon:'tags',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'haiku',routable:false,wholeNote:true,
+  {id:'ai-tags-links',key:'tags-links',labelKey:'tagsLinks',icon:'tags',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',routable:false,wholeNote:true,
     outputSchema:aiSchema({tags:{type:'array',items:aiSchema({name:{type:'string'},isNew:{type:'boolean'}})},links:{type:'array',items:aiSchema({text:{type:'string'},target:{type:'string'},isNew:{type:'boolean'}})}}),
     buildPrompt:(input,ctx)=>{
       const c=ctx.candidates=aiTagLinkCandidates(ctx.plugin,ctx.file,input),n=clamp(Math.round(Number(ctx.settings.newLimit)||2),0,20);
@@ -5669,7 +5742,7 @@ const AI_ACTIONS_PF=[
   {id:'ai-review',key:'review',labelKey:'pfReview',icon:'file-search',category:'text',stage:1,inProof:true,proofDialog:'review',applyMode:'append',fixedMode:true,tools:'none',model:'opus',routable:false,searchSetting:'proofSearch',
     outputSchema:aiSchema({issues:{type:'array',items:aiSchema({quote:{type:'string'},check:{enum:AI_PF_CHECKS},comment:{type:'string'},suggestion:{type:'string'}})}}),
     buildPrompt:(input,ctx,option)=>aiPfPrompt('review',input,ctx,option),finalize:aiPfReviewFinalize},
-  {id:'ai-rewrite',key:'rewrite',labelKey:'pfRewrite',icon:'pen-line',category:'text',stage:1,inProof:true,proofDialog:'rewrite',applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',routable:false,outputSchema:AI_TEXT,
+  {id:'ai-rewrite',key:'rewrite',labelKey:'pfRewrite',icon:'pen-line',category:'text',stage:1,inProof:true,proofDialog:'rewrite',applyMode:'replace',fixedMode:true,tools:'none',model:'opus',routable:false,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx,option)=>aiPfPrompt('rewrite',input,ctx,option),finalize:aiPfRewriteFinalize}
 ];
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-proofread')+1,0,...AI_ACTIONS_PF);
@@ -6489,7 +6562,7 @@ async function aiFeedRun(P,sub){
   let acquired=false;
   try{
     await A.queue.acquire(ctrl.signal);acquired=true;
-    const callCli=req=>aiCallCli(P,{model:aiModel(P,aiAction('ai-latest')),tools:'none',...req},ctrl.signal);
+    const callCli=req=>aiCallCli(P,{model:aiModel(P,aiAction('ai-latest')),effort:aiEffort(P,aiAction('ai-latest')),tools:'none',...req},ctrl.signal);
     const o={topic:sub.topic,kinds:sub.kinds,count:sub.count,periodLabel:aiT(P,'ltSince',{d:aiDateText(P,since)})};
     const r=await aiLatestCollect(P,o,{signal:ctrl.signal,callCli,since,now,seen:new Set(sub.seen||[]),stories:sub.stories||[]});
     const cur=(s.subs||[]).find(x=>x.id===sub.id);
@@ -7209,7 +7282,7 @@ class AIMakeImageModal extends Modal{
   }
   onClose(){this.contentEl.empty();}
 }
-AI_ACTIONS.push({id:'ai-make-image',key:'make-image',labelKey:'makeImage',icon:'image-plus',category:'text',stage:3,noCommand:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',routable:false,makeImagePicker:true,
+AI_ACTIONS.push({id:'ai-make-image',key:'make-image',labelKey:'makeImage',icon:'image-plus',category:'text',stage:3,noCommand:true,applyMode:'append',fixedMode:true,tools:'none',model:'opus',routable:false,makeImagePicker:true,
   // The image of Codex takes about half a minute, an infographic with a second try up to two calls.
   timeoutSec:(p,job)=>Math.max(Number(p.s.ai.timeout)||aiDefaults.timeout,job.option?.kind==='image'?300:240),
   execute:(input,ctx,option)=>aiMiRun(input,ctx,option),
@@ -7454,14 +7527,14 @@ async function aiSpawnCodex(p,req,signal){
   const file=path.join(p.ai.dir,'schema-'+crypto.randomUUID()+'.json');
   try{
     try{aiEnsureDir(p.ai);fs.writeFileSync(file,JSON.stringify(aiStrictSchema(req.schema)),{mode:0o600});}catch(e){return {error:e};}
-    return await aiProc(p,executable('codex',p.s.codex),aiCodexArgs(req,file,aiModelFor(p,'codex',req.model)),()=>aiCodexEnv(p),req.stdin,signal);
+    return await aiProc(p,executable('codex',p.s.codex),aiCodexArgs(req,file,aiModelFor(p,'codex',req.model,req.effort)),()=>aiCodexEnv(p),req.stdin,signal);
   }finally{try{fs.rmSync(file,{force:true});}catch{}}
 }
 // One chat completion with a JSON schema. The schema is also in the instructions, for models that ignore response_format.
 async function aiCallRouter(p,req,signal){
   const key=aiRouterKey(p);
   if(!key)throw new AIError('noKey');
-  const {model,effort}=aiModelFor(p,'openrouter',req.model),schema=aiStrictSchema(req.schema);
+  const {model,effort}=aiModelFor(p,'openrouter',req.model,req.effort),schema=aiStrictSchema(req.schema);
   const body={model,messages:[
     {role:'system',content:req.system+'\nAnswer with one JSON object that matches this JSON Schema, and nothing else: '+JSON.stringify(schema)},
     {role:'user',content:req.stdin}],
@@ -7907,7 +7980,7 @@ async function aiCurrentText(p,job){
 }
 function aiContextFor(p,job){
   return {plugin:p,app:p.app,file:job.file,input:job.text,from:job.from,to:job.to,inline:job.inline,noteText:job.noteText||'',settings:p.s.ai,signal:job.ctrl.signal,action:job.action,option:job.option,
-    callCli:req=>aiCallCli(p,{model:aiModel(p,job.action),tools:'none',...req},job.ctrl.signal),
+    callCli:req=>aiCallCli(p,{model:aiModel(p,job.action),effort:aiEffort(p,job.action),tools:'none',...req},job.ctrl.signal),
     phase:k=>{job.phase=k;aiTick(p);}};
 }
 async function aiExecute(p,job){
@@ -7931,7 +8004,8 @@ async function aiRoute(p,job,ctx){
   const a=acts.find(x=>x.key===r.action);
   if(!a)return aiFail(aiT(p,'unknownAction'));
   const input=String(r.query||'').trim()||job.text;
-  const sub={...ctx,input,option:r.option||'',action:a,inline:false,routed:true,callCli:req=>aiCallCli(p,{model:aiModel(p,a),tools:'none',...req},job.ctrl.signal)};
+  const ra=job.action,um=aiUserModels(p)[ra.modelOf||ra.id];
+  const sub={...ctx,input,option:r.option||'',action:a,inline:false,routed:true,callCli:req=>aiCallCli(p,{model:um||aiModel(p,a),effort:aiEffort(p,ra)||aiEffort(p,a),tools:'none',...req},job.ctrl.signal)};
   if(a.tools==='websearch'){
     if(a.needsCli && !a.needsCli(input))return a.finalize(null,{...sub,userUrl:false});
     const {system,stdin}=a.buildPrompt(input,sub,r.option);
@@ -8140,6 +8214,7 @@ class AITranslateModal extends Modal{
       b.addEventListener('click',ev=>{ev.preventDefault();if(!b.disabled){this.enc=e;this.paint();}});
       return b;
     });
+    aiTuneRow(p,c,'ai-translate');
     const foot=c.createDiv({cls:'modal-button-container'});
     this.runBtn=foot.createEl('button',{cls:'mod-cta',text:aiT(p,'trRun')});
     this.runBtn.addEventListener('click',()=>this.run());
@@ -8331,6 +8406,7 @@ class AIPromptModal extends Modal{
     const area=el(this.contentEl,'textarea',null,'cnc-ai-prompt');area.rows=4;area.placeholder=aiT(p,'promptPlaceholder');
     const run=()=>{const v=area.value.trim();if(!v)return;this.close();this.onRun(v);};
     area.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.shiftKey && !e.isComposing){e.preventDefault();run();}});
+    aiTuneRow(p,this.contentEl,'ai-prompt');
     const row=el(this.contentEl,'div',null,'modal-button-container');
     const b=button(row,aiT(p,'runButton'),run);b.classList.add('mod-cta');
     setTimeout(()=>area.focus(),0);
@@ -8384,6 +8460,9 @@ function aiMigrate(S){
   S.proofChecks=Array.isArray(S.proofChecks)?AI_PF_CHECKS.filter(x=>S.proofChecks.includes(x)):[...AI_PF_CHECKS];
   if(!AI_PF_LEVELS.includes(S.proofLevel))S.proofLevel='light';
   if(!['bullets','size'].includes(S.sumMode))S.sumMode='bullets';
+  const ae=S.actionEfforts&&typeof S.actionEfforts==='object'&&!Array.isArray(S.actionEfforts)?S.actionEfforts:{};
+  S.actionEfforts={};
+  for(const pv of AI_PROVIDERS){const m=ae[pv]&&typeof ae[pv]==='object'?ae[pv]:{},o={};for(const [k,v] of Object.entries(m))if(efforts[pv].includes(v))o[k]=v;if(Object.keys(o).length)S.actionEfforts[pv]=o;}
   for(const u of ['chars','words']){const k=u==='chars'?'sumChars':'sumWords',n=Math.round(Number(S[k]));S[k]=n>=AI_SUM_RANGE[u][0] && n<=AI_SUM_RANGE[u][1]?n:aiDefaults[k];}
   for(const k of ['proofAudience','proofDict'])if(typeof S[k]!=='string')S[k]='';
   for(const [k,v] of Object.entries(S.trPairs))if(!ok(v))delete S.trPairs[k];
@@ -8518,6 +8597,7 @@ function aiMenuActions(p,target,editor,info,tg,blocked){
     if(x==='|'){target.addSeparator();continue;}
     const a=aiAction(x);
     if(a.proofMenu){target.addItem(i=>{i.setTitle(aiT(p,a.menuLabelKey)).setIcon(a.icon).setDisabled(!!blocked);if(!blocked)aiPfMenu(p,i,editor,info,tg);});continue;}
+    if(a.id==='ai-run-instruction'){target.addItem(i=>{i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon);aiRunMenu(p,i,editor,info,tg,!tg.ok||!!blocked);});continue;}
     if(a.sumMenu){target.addItem(i=>{i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiSumMenu(p,i,editor,info,tg);});continue;}
     target.addItem(i=>i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(a.panel?false:!(a.noteInput?aiNoteTarget(editor):a.wholeNote?aiWholeNote(editor,tg):tg).ok||!!blocked).onClick(evt=>{
       const mod=p.s.ai.modifier,held=mod==='shift'?evt?.shiftKey:mod==='mod'?(evt?.metaKey||evt?.ctrlKey):evt?.altKey;
@@ -14020,7 +14100,7 @@ function tgSetup(p){
   }));
 }
 
-ClaudeNoteCli.aiInternals={aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
+ClaudeNoteCli.aiInternals={aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 ClaudeNoteCli.mathInternals={M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 ClaudeNoteCli.patchTurn=patchTurn;
 module.exports=ClaudeNoteCli;

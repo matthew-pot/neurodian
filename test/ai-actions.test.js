@@ -1534,8 +1534,8 @@ test('Vertical preview: direction from the text, and saved settings checked', ()
 
 test('Default models: the strongest where accuracy matters most', () => {
   const m = id => ai.aiAction(id).model;
-  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
-  for (const id of ['ai-translate', 'ai-define']) assert.equal(m(id), 'sonnet', id);
+  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-rewrite', 'ai-make-image', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
+  for (const id of ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-summarize', 'ai-define', 'ai-tags-links']) assert.equal(m(id), 'sonnet', id);
   assert.equal(m('ai-proofread'), 'haiku');
 });
 
@@ -1567,4 +1567,35 @@ test('Summarize: the length is counted in characters or in words, after the text
   const S = { sumMode: 'x', sumChars: 3, sumWords: 'abc' };
   ai.aiMigrate(S);
   assert.deepEqual([S.sumMode, S.sumChars, S.sumWords], ['bullets', 200, 100]);
+});
+
+test('Model and thinking effort chosen for an action reach every provider', () => {
+  const p = { s: { ai: { provider: 'claude', models: {}, codexModels: {}, routerModels: {}, actionEfforts: {} }, models: {} }, save() {} };
+  const a = ai.aiAction('ai-translate');
+  assert.equal(ai.aiEffort(p, a), '');
+  ai.aiTuneSet(p, 'ai-translate', 'effort', 'high');
+  ai.aiTuneSet(p, 'ai-translate', 'model', 'opus');
+  assert.equal(ai.aiEffort(p, a), 'high');
+  assert.equal(ai.aiModel(p, a), 'opus');
+  // Claude Code gets --effort.
+  const args = ai.aiArgs({ schema: {}, tools: 'none', model: 'opus', effort: 'high', system: 'S' });
+  assert.deepEqual(args.slice(args.indexOf('--model'), args.indexOf('--model') + 4), ['--model', 'opus', '--effort', 'high']);
+  // Codex and OpenRouter: their own choices, kept apart; a chosen effort replaces the tier's.
+  p.s.ai.provider = 'codex';
+  assert.equal(ai.aiEffort(p, a), '');
+  assert.equal(ai.aiModel(p, a), 'sonnet');
+  assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet', ''), { model: '', effort: 'medium' });
+  ai.aiTuneSet(p, 'ai-translate', 'effort', 'xhigh');
+  assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet', ai.aiEffort(p, a)), { model: '', effort: 'xhigh' });
+  ai.aiTuneSet(p, 'ai-translate', 'model', 'gpt-x');
+  assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), { model: 'gpt-x', effort: 'xhigh' });
+  p.s.ai.provider = 'openrouter';
+  assert.deepEqual(ai.aiModelFor(p, 'openrouter', 'opus', ''), { model: 'openrouter/auto', effort: 'high' });
+  // Clearing goes back to the default; unknown efforts are dropped on load.
+  p.s.ai.provider = 'claude';
+  ai.aiTuneSet(p, 'ai-translate', 'effort', '');
+  assert.equal(ai.aiEffort(p, a), '');
+  const S = { actionEfforts: { claude: { 'ai-prompt': 'high', 'ai-x': 'nonsense' }, codex: 'bad' } };
+  ai.aiMigrate(S);
+  assert.deepEqual(S.actionEfforts, { claude: { 'ai-prompt': 'high' } });
 });

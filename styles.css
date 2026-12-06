@@ -679,3 +679,8 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
   --pele-border: color-mix(in srgb, var(--pele-fg) 40%, var(--pele-bg));
 }
 .theme-dark .mermaid .pele-card > rect { fill: color-mix(in srgb, var(--pele-fg) 28%, var(--pele-bg)); }
+
+/* Model and thinking effort in the windows of Run with instruction… and Translate… (2.5.5). */
+.nd-ai-tune { display: flex; flex-wrap: wrap; gap: var(--size-4-2) var(--size-4-4); margin-top: var(--size-4-3); }
+.nd-ai-tune-item { display: flex; align-items: center; gap: var(--size-4-2); font-size: var(--font-ui-small); color: var(--text-muted); }
+.nd-ai-tune-item select { max-width: 16em; }
