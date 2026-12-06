@@ -100,25 +100,26 @@ test('Target: selection, cursor line, empty, front matter', () => {
 });
 
 test('Map URLs: spaces, symbols, quotes and Japanese', () => {
-  const md = ai.aiMapMarkdown('東京駅 "丸の内" (北口) & 1', 300, 'Open “x” [y]');
+  const md = ai.aiMapMarkdown('東京駅 "丸の内" (北口) & 1', 'fit', 'Open “x” [y]');
   assert.match(md, /src="https:\/\/maps\.google\.com\/maps\?q=%E6%9D%B1[^"]*%22[^"]*&amp;output=embed"/);
-  assert.ok(!/q=[^"]*"[^ ]/.test(md.split('src="')[1].split('" width')[0]));
+  assert.ok(!/q=[^"]*"[^ ]/.test(md.split('src="')[1].split('" style')[0]));
   assert.match(md, /\(https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=[^ ()]*%28[^ ()]*%29[^ ()]*\)$/);
   assert.match(md, /\[Open “x” \\\[y\\\]\]/);
-  assert.match(ai.aiMapMarkdown('x', 'abc', 'l'), /height="300"/);
+  assert.match(ai.aiMapMarkdown('x', 'abc', 'l'), /style="width:100%;aspect-ratio:4\/3;border:0"/);
+  assert.match(ai.aiMapMarkdown('x', 'm', 'l'), /style="width:720px;max-width:100%;aspect-ratio:4\/3;border:0"/);
 });
 
 test('Map services: order, embed, link, Waze coordinates', () => {
   // Only services whose map can be shown in Obsidian, in alphabetical order (letters, then digits).
   assert.deepEqual(ai.AI_MAP_SITES.map(v => v.id), ['baidu', 'google', 'kakao', 'waze', 'yahoo', 'yandex', '2gis']);
   const site = id => ai.AI_MAP_SITES.find(v => v.id === id);
-  const y = ai.aiMapMarkdown('東京駅', 300, 'Open', site('yahoo'));
+  const y = ai.aiMapMarkdown('東京駅', 'fit', 'Open', site('yahoo'));
   assert.match(y, /^<iframe src="https:\/\/map\.yahoo\.co\.jp\/search\?q=%E6%9D%B1%E4%BA%AC%E9%A7%85"/);
   assert.match(y, /\n\n\[Open\]\(https:\/\/map\.yahoo\.co\.jp\/search\?q=%E6/);
-  assert.match(ai.aiMapMarkdown('Красная площадь', 300, 'l', site('yandex')), /yandex\.com\/map-widget\/v1\/\?text=%D0%9A/);
+  assert.match(ai.aiMapMarkdown('Красная площадь', 'fit', 'l', site('yandex')), /yandex\.com\/map-widget\/v1\/\?text=%D0%9A/);
   // Waze needs coordinates: with them its map, without them only a link (never another service's map).
-  assert.match(ai.aiMapMarkdown('Tokyo Station', 300, 'l', site('waze'), ai.aiCoords('35.6812', '139.7671')), /embed\.waze\.com\/iframe\?zoom=16&amp;lat=35\.6812&amp;lon=139\.7671&amp;pin=1/);
-  assert.equal(ai.aiMapMarkdown('Tokyo Station', 300, 'l', site('waze'), ai.aiCoords('', '')), '[l](https://www.waze.com/ul?q=Tokyo%20Station)');
+  assert.match(ai.aiMapMarkdown('Tokyo Station', 'fit', 'l', site('waze'), ai.aiCoords('35.6812', '139.7671')), /embed\.waze\.com\/iframe\?zoom=16&amp;lat=35\.6812&amp;lon=139\.7671&amp;pin=1/);
+  assert.equal(ai.aiMapMarkdown('Tokyo Station', 'fit', 'l', site('waze'), ai.aiCoords('', '')), '[l](https://www.waze.com/ul?q=Tokyo%20Station)');
   assert.equal(ai.aiCoords('91', '0'), null);
   assert.equal(ai.aiCoords('abc', '1'), null);
   assert.equal(ai.aiCoords('0', '0'), null);
@@ -920,7 +921,9 @@ test('Video sites: order, groups, the site of a URL and its player', () => {
   assert.equal(ai.aiVideoSiteOf('https://tv.naver.com/v/1').id, 'naverclip');
   assert.equal(ai.aiVideoSiteOf('https://music.youtube.com/watch?v=ArmDp-zijuc').id, 'youtube');
   assert.equal(ai.aiVideoSiteOf('https://example.com/'), null);
-  assert.equal(ai.aiVideoEmbed('https://youtu.be/ArmDp-zijuc'), '![](https://www.youtube.com/watch?v=ArmDp-zijuc)');
+  assert.match(ai.aiVideoEmbed('https://youtu.be/ArmDp-zijuc'), /^<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/ArmDp-zijuc" style="width:100%;aspect-ratio:16\/9;border:0"/);
+  assert.match(ai.aiVideoEmbed('https://youtu.be/ArmDp-zijuc', 's'), /style="width:480px;max-width:100%;aspect-ratio:16\/9;border:0"/);
+  assert.match(ai.aiVideoEmbed('https://www.tiktok.com/@a/video/7234', 's'), /width:min\(100%,340px\)/);
   assert.equal(ai.aiVideoEmbed('https://twitter.com/a_b/status/123'), '![](https://x.com/a_b/status/123)');
   assert.match(ai.aiVideoEmbed('https://www.nicovideo.jp/watch/sm9'), /^<iframe src="https:\/\/embed\.nicovideo\.jp\/watch\/sm9" style="width:100%;aspect-ratio:16\/9/);
   assert.match(ai.aiVideoEmbed('https://www.bilibili.com/video/BV1xx411c7mD/'), /bvid=BV1xx411c7mD&amp;autoplay=0/);

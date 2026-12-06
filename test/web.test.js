@@ -165,7 +165,8 @@ test('Embed content: stock chart and image', () => {
   assert.equal(ai.aiTvDirect('NASDAQ:AAPL'), true);
   assert.equal(ai.aiTvDirect('TSE:7203'), true);
   assert.equal(ai.aiTvDirect('Apple'), false);
-  const md = ai.aiTvMarkdown({ lang: 'ja' }, { exchange: 'TSE', ticker: '7203', name: 'Toyota Motor' }, 400);
+  const md = ai.aiTvMarkdown({ lang: 'ja' }, { exchange: 'TSE', ticker: '7203', name: 'Toyota Motor' }, 'fit');
+  assert.match(md, /style="width:100%;aspect-ratio:16\/10;border:0"/);
   assert.match(md, /<iframe src="https:\/\/s\.tradingview\.com\/widgetembed\/\?symbol=TSE%3A7203&amp;/);
   assert.match(md, /\(https:\/\/www\.tradingview\.com\/symbols\/TSE-7203\/\)/);
   const stock = ai.AI_EMBED_V4.find(a => a.id === 'ai-stock');
@@ -191,8 +192,10 @@ test('Image: Bing and 360 Images result lists, and the image check', async () =>
 });
 
 test('Image: four sizes, written as Obsidian image widths', async () => {
-  assert.deepEqual(Object.keys(ai.AI_IMG_SIZES), ['xl', 'l', 'm', 's']);
-  assert.equal(ai.aiImgAlt('Kinkaku-ji', 'xl'), 'Kinkaku-ji');
+  assert.deepEqual(Object.keys(ai.AI_IMG_SIZES), ['fit', 'l', 'm', 's']);
+  assert.equal(ai.aiImgAlt('Kinkaku-ji', 'fit'), 'Kinkaku-ji');
+  assert.equal(ai.aiImgAlt('Kinkaku-ji', 'xl'), 'Kinkaku-ji'); // Extra large until 2.5.5
+  assert.equal(ai.aiImgSize('xl'), 'fit');
   assert.equal(ai.aiImgAlt('Kinkaku-ji', 'l'), 'Kinkaku-ji|800');
   assert.equal(ai.aiImgAlt('Kinkaku-ji', 'm'), 'Kinkaku-ji|480');
   assert.equal(ai.aiImgAlt('Kinkaku-ji', 's'), 'Kinkaku-ji|240');
@@ -311,4 +314,18 @@ test('Embed shopping is turned off: in no menu and never run; what it wrote is p
   assert.match(src, /const kinds=AI_EMBED_KINDS\.map\(aiAction\)\.filter\(k=>k\.stage<=AI_STAGE && !k\.disabled\)/);
   assert.match(src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 200), /if\(a\.disabled\)return;/);
   assert.match(src.slice(src.indexOf('async function aiRun('), src.indexOf('async function aiRun(') + 200), /a\.disabled\)return;/);
+});
+
+test('Embed sizes: Fit the note or a fixed width, remembered per kind', () => {
+  const p = { s: { ai: {} }, save() {}, lang: 'en' };
+  assert.equal(ai.aiEmbedSize(p, 'map'), 'fit');
+  ai.aiEmbedSizeSet(p, 'map', 'l');
+  ai.aiEmbedSizeSet(p, 'stock', 'bogus');
+  assert.equal(ai.aiEmbedSize(p, 'map'), 'l');
+  assert.equal(ai.aiEmbedSize(p, 'stock'), 'fit');
+  assert.equal(ai.aiEmbedSize(p, 'video'), 'fit');
+  assert.equal(ai.aiFrameStyle('fit', '4/3'), 'width:100%;aspect-ratio:4/3;border:0');
+  assert.equal(ai.aiFrameStyle('xl', '16/9'), 'width:1200px;max-width:100%;aspect-ratio:16/9;border:0');
+  assert.deepEqual(ai.aiSizeChoices(p, 'map').map(x => x.id), ['l', 'fit', 'xl', 'm', 's']);
+  assert.deepEqual(Object.keys(ai.AI_EMBED_SIZES), ['fit', 'xl', 'l', 'm', 's']);
 });

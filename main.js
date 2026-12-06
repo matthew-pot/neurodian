@@ -2789,7 +2789,7 @@ const AI_LANG_BY_ID=new Map(AI_LANGUAGES.map(l=>[l.id,l]));
 const AI_CUSTOM='custom:';
 // Languages kept by version 1.7 (target language and translation pair) under their old ids.
 const AI_LANG_OLD={en:'en-US',ko:'ko-KR',de:'de-DE',es:'es-ES'};
-const aiDefaults={miKind:'infographic',miSize:'xl',autoSource:'',autoTarget:'',trPairs:{},linkFormat:'card',linkInline:'below',dgPalette:'cud',langPinned:[],langRecent:[],videoSite:'youtube',videoPinned:[],videoRecent:[],mapSite:'google',mapPinned:[],mapRecent:[],diagramPinned:[],diagramRecent:[],diagramRequests:[],diagramProbe:null,linkSite:'official',linkPinned:[],linkRecent:[],proofGenre:'general',proofGenrePinned:[],proofGenreRecent:[],proofGuides:{},proofNotation:{},proofAudience:'',proofDict:'',proofChecks:['facts','numbers','logic','sensitive'],proofSearch:true,proofLevel:'light',proofDiff:true,sumMode:'bullets',sumChars:200,sumWords:100,applyModes:{},provider:'claude',models:{},actionEfforts:{},codexModels:{},routerModels:{},modifier:'alt',defineSearch:true,explainSearch:false,newLimit:2,menu:null,menuHidden:[],contextLimit:50000,concurrency:0,timeout:120,mapHeight:300,debug:false,docWeb:true,docUnmatched:'mark',docFolder:'',docKind:'report',docTimeout:300,imageSrc:'',imageSize:'m',shopSite:'',feedFolder:'Neurodian Feed ✨',codeLang:'python',codePinned:[],codeRecent:[],latestGroup:true,subs:[],latestRecent:[]};
+const aiDefaults={miKind:'infographic',miSize:'fit',embedSizes:{},autoSource:'',autoTarget:'',trPairs:{},linkFormat:'card',linkInline:'below',dgPalette:'cud',langPinned:[],langRecent:[],videoSite:'youtube',videoPinned:[],videoRecent:[],mapSite:'google',mapPinned:[],mapRecent:[],diagramPinned:[],diagramRecent:[],diagramRequests:[],diagramProbe:null,linkSite:'official',linkPinned:[],linkRecent:[],proofGenre:'general',proofGenrePinned:[],proofGenreRecent:[],proofGuides:{},proofNotation:{},proofAudience:'',proofDict:'',proofChecks:['facts','numbers','logic','sensitive'],proofSearch:true,proofLevel:'light',proofDiff:true,sumMode:'bullets',sumChars:200,sumWords:100,applyModes:{},provider:'claude',models:{},actionEfforts:{},codexModels:{},routerModels:{},modifier:'alt',defineSearch:true,explainSearch:false,newLimit:2,menu:null,menuHidden:[],contextLimit:50000,concurrency:0,timeout:120,mapHeight:300,debug:false,docWeb:true,docUnmatched:'mark',docFolder:'',docKind:'report',docTimeout:300,imageSrc:'',imageSize:'m',shopSite:'',feedFolder:'Neurodian Feed ✨',codeLang:'python',codePinned:[],codeRecent:[],latestGroup:true,subs:[],latestRecent:[]};
 // The languages of Turn into code…, in groups as in the menu (2.4.2). id: the setting; fence: the code block's language
 // (the id unless given); prompt: how the language is named to the model (the name unless given).
 const AI_CODE_LANGS=[{"id": "verilog", "cat": "hdl", "hosts": [], "name": "Verilog"}, {"id": "vhdl", "cat": "hdl", "hosts": [], "name": "VHDL"}, {"id": "cpp", "cat": "system", "hosts": [], "name": "C++", "alias": ["c++", "cplusplus"]}, {"id": "c", "cat": "system", "hosts": [], "nameKey": "cl_c", "name": "C", "alias": ["c言語", "clang"], "prompt": "C"}, {"id": "go", "cat": "system", "hosts": [], "name": "Go", "alias": ["golang"]}, {"id": "rust", "cat": "system", "hosts": [], "name": "Rust"}, {"id": "asm", "cat": "system", "hosts": [], "nameKey": "cl_asm", "name": "Assembly", "alias": ["assembly", "assembler", "asm", "x86", "arm"], "prompt": "assembly language (x86-64 unless the material names another architecture)"}, {"id": "java", "cat": "enterprise", "hosts": [], "name": "Java"}, {"id": "csharp", "cat": "enterprise", "hosts": [], "name": "C#", "alias": ["csharp", "c sharp", "dotnet"]}, {"id": "vbnet", "cat": "enterprise", "hosts": [], "name": "Visual Basic", "alias": ["vb", "vb.net", "vba"]}, {"id": "groovy", "cat": "enterprise", "hosts": [], "name": "Groovy"}, {"id": "cobol", "cat": "enterprise", "hosts": [], "name": "COBOL"}, {"id": "delphi", "cat": "enterprise", "hosts": [], "name": "Delphi", "alias": ["object pascal", "pascal"]}, {"id": "smalltalk", "cat": "enterprise", "hosts": [], "name": "Smalltalk"}, {"id": "javascript", "cat": "web", "hosts": [], "name": "JavaScript", "alias": ["js", "node"]}, {"id": "python", "cat": "web", "hosts": [], "name": "Python", "alias": ["py"]}, {"id": "typescript", "cat": "web", "hosts": [], "name": "TypeScript", "alias": ["ts"]}, {"id": "bash", "cat": "web", "hosts": [], "name": "ShellScript", "alias": ["shell", "sh", "bash", "zsh", "シェル"], "prompt": "shell script (POSIX sh or bash)"}, {"id": "php", "cat": "web", "hosts": [], "name": "PHP"}, {"id": "ruby", "cat": "web", "hosts": [], "name": "Ruby", "alias": ["rb"]}, {"id": "lua", "cat": "web", "hosts": [], "name": "Lua"}, {"id": "perl", "cat": "web", "hosts": [], "name": "Perl"}, {"id": "powershell", "cat": "web", "hosts": [], "name": "PowerShell", "alias": ["ps1"]}, {"id": "html", "cat": "web", "hosts": [], "name": "HTML"}, {"id": "css", "cat": "web", "hosts": [], "name": "CSS"}, {"id": "kotlin", "cat": "mobile", "hosts": [], "name": "Kotlin"}, {"id": "dart", "cat": "mobile", "hosts": [], "name": "Dart", "alias": ["flutter"]}, {"id": "swift", "cat": "mobile", "hosts": [], "name": "Swift"}, {"id": "objectivec", "cat": "mobile", "hosts": [], "name": "Objective-C", "alias": ["objc", "obj-c"]}, {"id": "r", "cat": "science", "hosts": [], "nameKey": "cl_r", "name": "R", "alias": ["r言語", "rlang"], "prompt": "R"}, {"id": "matlab", "cat": "science", "hosts": [], "name": "MATLAB"}, {"id": "julia", "cat": "science", "hosts": [], "name": "Julia"}, {"id": "fortran", "cat": "science", "hosts": [], "name": "Fortran"}, {"id": "sql", "cat": "data", "hosts": [], "name": "SQL"}, {"id": "prolog", "cat": "data", "hosts": [], "name": "Prolog"}, {"id": "datalog", "cat": "data", "hosts": [], "name": "Datalog"}, {"id": "json", "cat": "format", "hosts": [], "name": "JSON", "data": true}, {"id": "csv", "cat": "format", "hosts": [], "name": "CSV", "data": true, "prompt": "CSV (comma-separated values, with a header row)"}, {"id": "xml", "cat": "format", "hosts": [], "name": "XML", "data": true}, {"id": "yaml", "cat": "format", "hosts": [], "name": "YAML", "alias": ["yml"], "data": true}, {"id": "toml", "cat": "format", "hosts": [], "name": "TOML", "data": true}, {"id": "tsv", "cat": "format", "hosts": [], "name": "TSV", "data": true, "prompt": "TSV (tab-separated values, with a header row and real tab characters between the fields)"}, {"id": "ndjson", "cat": "format", "hosts": [], "name": "NDJSON", "alias": ["jsonl", "json lines"], "data": true, "prompt": "NDJSON (newline-delimited JSON: one JSON object per line)", "fence": "json"}, {"id": "protobuf", "cat": "format", "hosts": [], "name": "Protocol Buffers", "alias": ["protobuf", "proto"], "prompt": "Protocol Buffers (a .proto file in proto3 syntax)"}, {"id": "parquet", "cat": "format", "hosts": [], "name": "Apache Parquet", "alias": ["parquet"], "prompt": "Python (with pyarrow: Apache Parquet is a binary format, so write a program that builds the table and writes it to a .parquet file)", "fence": "python"}, {"id": "scala", "cat": "functional", "hosts": [], "name": "Scala"}, {"id": "elixir", "cat": "functional", "hosts": [], "name": "Elixir"}, {"id": "haskell", "cat": "functional", "hosts": [], "name": "Haskell"}, {"id": "lisp", "cat": "functional", "hosts": [], "name": "Lisp", "alias": ["common lisp", "scheme", "clojure"], "prompt": "Lisp (Common Lisp unless the material names another dialect)"}, {"id": "erlang", "cat": "functional", "hosts": [], "name": "Erlang"}, {"id": "ocaml", "cat": "functional", "hosts": [], "name": "OCaml"}, {"id": "lean", "cat": "proof", "hosts": [], "name": "Lean", "alias": ["lean4"], "prompt": "Lean 4"}, {"id": "rocq", "cat": "proof", "hosts": [], "name": "Rocq", "alias": ["coq"], "prompt": "Rocq (formerly Coq)", "fence": "coq"}, {"id": "agda", "cat": "proof", "hosts": [], "name": "Agda"}];
@@ -2803,7 +2803,7 @@ const aiCodeLangs=AI_CODE_LANGS.map(v=>[v.id,v.name]);
 // no player that works outside it (the video then becomes a link card); x marks a native Obsidian embed.
 const aiIframe=(src,vertical)=>({src,vertical:!!vertical});
 const AI_VIDEO_SITES=[
-  {id:'youtube',name:'YouTube',cat:'',hosts:['youtube.com','youtu.be','youtube-nocookie.com'],embed:u=>{const id=aiVideoId(u.href);return id?{md:'![](https://www.youtube.com/watch?v='+id+')'}:null;}},
+  {id:'youtube',name:'YouTube',cat:'',hosts:['youtube.com','youtu.be','youtube-nocookie.com'],embed:u=>{const id=aiVideoId(u.href);return id?aiIframe('https://www.youtube-nocookie.com/embed/'+id):null;}},
   {id:'facebook',name:'Facebook',cat:'global',hosts:['facebook.com','fb.watch'],embed:u=>/\/(videos|watch|reel)\b/.test(u.pathname)||u.hostname.endsWith('fb.watch')?aiIframe('https://www.facebook.com/plugins/video.php?show_text=false&href='+encodeURIComponent(u.href),/\/reel\//.test(u.pathname)):null},
   {id:'instagram',name:'Instagram',cat:'global',hosts:['instagram.com'],embed:u=>{const m=/^\/(?:[^/]+\/)?(p|reel|tv)\/([\w-]+)/.exec(u.pathname);return m?aiIframe('https://www.instagram.com/'+(m[1]==='tv'?'p':m[1])+'/'+m[2]+'/embed',true):null;}},
   {id:'tiktok',name:'TikTok',cat:'global',hosts:['tiktok.com'],embed:u=>{const m=/\/video\/(\d+)/.exec(u.pathname);return m?aiIframe('https://www.tiktok.com/player/v1/'+m[1],true):null;}},
@@ -2845,12 +2845,13 @@ function aiVideoSiteOf(url){
   return best;
 }
 // The Markdown that embeds a video page of its site, or null when the site has no player for it.
-function aiVideoEmbed(url){
+function aiVideoEmbed(url,size){
   const v=aiVideoSiteOf(url);if(!v)return null;
   let u;try{u=new URL(url);}catch{return null;}
   const e=v.embed(u);if(!e)return null;
   if(e.md)return e.md;
-  const style=e.vertical?'width:min(100%,340px);aspect-ratio:9/16;border:0':'width:100%;aspect-ratio:16/9;border:0';
+  const w=AI_EMBED_SIZES[aiSizeKey(size)];
+  const style=e.vertical?'width:min(100%,'+Math.min(340,w||340)+'px);aspect-ratio:9/16;border:0':aiFrameStyle(size,'16/9');
   return '<iframe src="'+e.src.replace(/&/g,'&amp;').replace(/"/g,'%22')+'" style="'+style+'" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
 }
 // What the model is told about a site: its name and its address.
@@ -3505,12 +3506,30 @@ function aiCoords(lat,lon){
   if(!x||!y||!Number.isFinite(a)||!Number.isFinite(o)||Math.abs(a)>90||Math.abs(o)>180||(a===0 && o===0))return null;
   return {lat:+a.toFixed(6),lon:+o.toFixed(6)};
 }
-function aiMapMarkdown(place,height,label,site,coords){
+// ---- Sizes of embedded maps, videos, stock charts and websites (2.5.6) ----
+// Fit the note takes the note's width; the others are fixed widths, narrowed to the note when it is narrower. The
+// height follows the shape of each embed: 4:3 for maps and websites, 16:10 for stock charts, 16:9 for videos (9:16
+// for vertical ones, at most 340 px wide). The size last chosen for each kind is used again.
+const AI_EMBED_SIZES={fit:0,xl:1200,l:960,m:720,s:480};
+const AI_EMBED_KINDS_SIZED=['map','video','stock','website'];
+const aiSizeKey=k=>Object.hasOwn(AI_EMBED_SIZES,k)?k:'fit';
+function aiEmbedSize(p,kind){return aiSizeKey(p?.s?.ai?.embedSizes?.[kind]);}
+function aiEmbedSizeSet(p,kind,size){const s=p.s.ai;s.embedSizes={...(s.embedSizes||{}),[kind]:aiSizeKey(size)};p.save?.();}
+function aiFrameStyle(size,ratio){
+  const w=AI_EMBED_SIZES[aiSizeKey(size)];
+  return (w?'width:'+w+'px;max-width:100%':'width:100%')+';aspect-ratio:'+ratio+';border:0';
+}
+// The sizes as a list for a window, the current one first.
+function aiSizeChoices(p,kind){
+  const cur=aiEmbedSize(p,kind);
+  return [cur,...Object.keys(AI_EMBED_SIZES).filter(k=>k!==cur)].map(k=>({id:k,label:aiT(p,'webSize_'+k)}));
+}
+function aiMapMarkdown(place,size,label,site,coords){
   site=site||AI_MAP_BY_ID.get('google');
-  const q=encodeURIComponent(place),h=Math.max(100,Math.min(2000,Math.round(Number(height)||300)));
+  const q=encodeURIComponent(place);
   const src=site.embed(q,coords||null),link='['+aiEscTitle(label)+']('+aiEscUrl(site.link(q))+')';
   if(!src)return link;
-  return '<iframe src="'+src.replace(/&/g,'&amp;').replace(/"/g,'%22')+'" width="100%" height="'+h+'" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>\n\n'+link;
+  return '<iframe src="'+src.replace(/&/g,'&amp;').replace(/"/g,'%22')+'" style="'+aiFrameStyle(size,'4/3')+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>\n\n'+link;
 }
 function aiVersionLess(a,b){
   const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
@@ -4974,7 +4993,7 @@ const AI_ACTIONS=[
       const P=ctx.plugin,site=AI_MAP_BY_ID.get(ctx.option)||aiSiteOf(P,'map');
       const place=Array.from(String(out.place||'').replace(/\s+/g,' ').trim()).slice(0,200).join('');
       if(!place)return aiFail(aiT(P,'emptyPlace'));
-      return aiOk(aiMapMarkdown(place,ctx.settings.mapHeight,aiT(P,'openMap',{place,service:site.name}),site,site.coords?aiCoords(out.lat,out.lon):null));
+      return aiOk(aiMapMarkdown(place,aiEmbedSize(P,'map'),aiT(P,'openMap',{place,service:site.name}),site,site.coords?aiCoords(out.lat,out.lon):null));
     }},
   {id:'ai-link-card',key:'link-card',labelKey:'linkCard',icon:'link',category:'embed',stage:3,applyMode:'replace',tools:'websearch',model:'haiku',routable:true,sitePicker:'link',outputSchema:aiSchema({url:{type:'string'}}),
     needsCli:input=>!aiIsUrl(input),
@@ -5234,6 +5253,8 @@ function aiRunMenu(p,item,editor,info,tg,disabled){
 }
 const aiTextTune={"en":{"tuneDefault":"Default ({name})","runNow":"Run","runAndReplace":"Run and replace","tuneModel":"Model: {name}","tuneEffort":"Thinking effort: {name}"},"ja":{"tuneDefault":"既定（{name}）","runNow":"実行する","runAndReplace":"実行して置き換える","tuneModel":"モデル：{name}","tuneEffort":"思考量：{name}"},"de":{"tuneDefault":"Standard ({name})","runNow":"Ausführen","runAndReplace":"Ausführen und ersetzen","tuneModel":"Modell: {name}","tuneEffort":"Denkaufwand: {name}"},"es":{"tuneDefault":"Predeterminado ({name})","runNow":"Ejecutar","runAndReplace":"Ejecutar y reemplazar","tuneModel":"Modelo: {name}","tuneEffort":"Esfuerzo de razonamiento: {name}"},"fr":{"tuneDefault":"Par défaut ({name})","runNow":"Exécuter","runAndReplace":"Exécuter et remplacer","tuneModel":"Modèle : {name}","tuneEffort":"Effort de réflexion : {name}"},"id":{"tuneDefault":"Bawaan ({name})","runNow":"Jalankan","runAndReplace":"Jalankan dan ganti","tuneModel":"Model: {name}","tuneEffort":"Upaya berpikir: {name}"},"it":{"tuneDefault":"Predefinito ({name})","runNow":"Esegui","runAndReplace":"Esegui e sostituisci","tuneModel":"Modello: {name}","tuneEffort":"Impegno di ragionamento: {name}"},"ko":{"tuneDefault":"기본값 ({name})","runNow":"실행","runAndReplace":"실행하고 바꾸기","tuneModel":"모델: {name}","tuneEffort":"사고 수준: {name}"},"pt-BR":{"tuneDefault":"Padrão ({name})","runNow":"Executar","runAndReplace":"Executar e substituir","tuneModel":"Modelo: {name}","tuneEffort":"Esforço de raciocínio: {name}"},"tr":{"tuneDefault":"Varsayılan ({name})","runNow":"Çalıştır","runAndReplace":"Çalıştır ve değiştir","tuneModel":"Model: {name}","tuneEffort":"Düşünme düzeyi: {name}"},"uk":{"tuneDefault":"За замовчуванням ({name})","runNow":"Виконати","runAndReplace":"Виконати й замінити","tuneModel":"Модель: {name}","tuneEffort":"Рівень міркування: {name}"},"vi":{"tuneDefault":"Mặc định ({name})","runNow":"Chạy","runAndReplace":"Chạy và thay thế","tuneModel":"Mô hình: {name}","tuneEffort":"Mức suy nghĩ: {name}"},"zh-CN":{"tuneDefault":"默认（{name}）","runNow":"运行","runAndReplace":"运行并替换","tuneModel":"模型：{name}","tuneEffort":"思考强度：{name}"},"zh-TW":{"tuneDefault":"預設（{name}）","runNow":"執行","runAndReplace":"執行並取代","tuneModel":"模型：{name}","tuneEffort":"思考強度：{name}"}};
 for(const [lang,t] of Object.entries(aiTextTune))Object.assign(aiText[lang],t);
+const aiTextFit={"en":{"stSizeTitle":"Size of the chart"},"ja":{"stSizeTitle":"チャートのサイズ"},"de":{"stSizeTitle":"Größe des Diagramms"},"es":{"stSizeTitle":"Tamaño del gráfico"},"fr":{"stSizeTitle":"Taille du graphique"},"id":{"stSizeTitle":"Ukuran grafik"},"it":{"stSizeTitle":"Dimensione del grafico"},"ko":{"stSizeTitle":"차트 크기"},"pt-BR":{"stSizeTitle":"Tamanho do gráfico"},"tr":{"stSizeTitle":"Grafiğin boyutu"},"uk":{"stSizeTitle":"Розмір графіка"},"vi":{"stSizeTitle":"Kích thước biểu đồ"},"zh-CN":{"stSizeTitle":"图表大小"},"zh-TW":{"stSizeTitle":"圖表大小"}};
+for(const [lang,t] of Object.entries(aiTextFit))Object.assign(aiText[lang],t);
 // 2.5: Vertical preview.
 const aiTextTg={"en":{"tgOpen":"Open vertical preview","tgTitle":"Vertical preview","tgFont":"Typeface","tgSerif":"Serif (Mincho)","tgSans":"Sans-serif (Gothic)","tgSmaller":"Smaller text","tgLarger":"Larger text","tgLine":"Characters per line","tgLineAuto":"Fit to pane","tgLineN":"{n} per line","tgDir":"Direction of lines","tgDir_auto":"Automatic","tgDir_rl":"Right to left (Japanese, Chinese)","tgDir_lr":"Left to right (Mongolian script)","tgStart":"Back to the beginning","tgCount":"{n} characters (about {m} manuscript pages of 400)","tgCountPlain":"{n} characters","tgEmpty":"Open a Markdown note to see it here in vertical writing."},
 "ja":{"tgOpen":"縦書きプレビューを開く","tgTitle":"縦書きプレビュー","tgFont":"書体","tgSerif":"明朝","tgSans":"ゴシック","tgSmaller":"文字を小さく","tgLarger":"文字を大きく","tgLine":"1行の字数","tgLineAuto":"画面に合わせる","tgLineN":"1行{n}字","tgDir":"行の進む向き","tgDir_auto":"自動","tgDir_rl":"右から左（日本語・中国語）","tgDir_lr":"左から右（モンゴル文字）","tgStart":"先頭に戻る","tgCount":"{n}字（400字詰め原稿用紙 約{m}枚）","tgCountPlain":"{n}字","tgEmpty":"Markdown ノートを開くと、ここに縦書きで表示します。"},
@@ -6438,7 +6459,7 @@ async function aiLatestCollect(p,o,{signal,callCli,phase,since,now=Date.now(),se
 }
 function aiLatestItem(P,it,level){
   const T=k=>aiT(P,k),lines=[(level||'##')+' ['+aiEscTitle(it.title)+']('+aiEscUrl(it.url)+')',aiMdText(it.outlet)+' · '+T('ltPublished')+' '+aiDateText(P,it.published)];
-  if(it.video){const e=aiVideoEmbed(it.url);if(e)lines.push('',e);}
+  if(it.video){const e=aiVideoEmbed(it.url,aiEmbedSize(P,'video'));if(e)lines.push('',e);}
   if(it.summary)lines.push('',aiMdText(it.summary)+' *('+T('aiGenerated')+')*');
   if(it.also?.length)lines.push('',T('ltAlso')+': '+it.also.map(a=>'['+aiEscTitle(a.outlet||new URL(a.url).hostname)+']('+aiEscUrl(a.url)+')').join(' · '));
   return lines.join('\n');
@@ -6687,12 +6708,12 @@ async function aiTvLookup(exchange,ticker,signal){
   const hit=list.find(x=>x.is_primary_listing)||list[0];
   return hit?{exchange:String(hit.source_id||hit.exchange).toUpperCase(),ticker:strip(hit.symbol).toUpperCase(),name:strip(hit.description)}:null;
 }
-function aiTvMarkdown(P,m,height){
-  const sym=m.exchange+':'+m.ticker,h=Math.max(200,Math.min(2000,Math.round(Number(height)||400)));
+function aiTvMarkdown(P,m,size){
+  const sym=m.exchange+':'+m.ticker;
   const lang=String(P.lang||'en').replace('-','_');
   const src='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(sym)+'&interval=D&hidesidetoolbar=1&saveimage=0&locale='+encodeURIComponent(lang);
   const page='https://www.tradingview.com/symbols/'+encodeURIComponent(m.exchange+'-'+m.ticker)+'/';
-  return '<iframe src="'+src.replace(/&/g,'&amp;')+'" style="width:100%;height:'+h+'px;border:0" allowfullscreen></iframe>\n['+aiEscTitle(aiT(P,'stLink',{name:(m.name?m.name+' ':'')+'('+sym+')'}))+']('+aiEscUrl(page)+')';
+  return '<iframe src="'+src.replace(/&/g,'&amp;')+'" style="'+aiFrameStyle(size,'16/10')+'" allowfullscreen></iframe>\n['+aiEscTitle(aiT(P,'stLink',{name:(m.name?m.name+' ':'')+'('+sym+')'}))+']('+aiEscUrl(page)+')';
 }
 // Wikimedia Commons: the API is asked for files whose names and descriptions match the words; the user picks one.
 const AI_COMMONS_API='https://commons.wikimedia.org/w/api.php';
@@ -6708,10 +6729,12 @@ async function aiCommonsSearch(q,width,signal){
   }).filter(Boolean);
 }
 // The image in the note: a thumbnail 960 px wide (the file itself may be very large), and the credit the licence asks for.
-// Sizes of an embedded image: the width it is shown at in the note (Obsidian's ![alt|width]); Extra large fills the
-// width of the note. Commons is asked for a file twice as wide, for sharp images on high-density screens.
-const AI_IMG_SIZES={xl:0,l:800,m:480,s:240};
-const aiImgSize=k=>Object.hasOwn(AI_IMG_SIZES,k)?k:'m';
+// Sizes of an embedded image: the width it is shown at in the note (Obsidian's ![alt|width]); Fit the note (until
+// 2.5.5 Extra large, "xl") gives no width, so the image takes the note's width. Commons is asked for a file twice as
+// wide, for sharp images on high-density screens.
+const AI_IMG_SIZES={fit:0,l:800,m:480,s:240};
+const aiImgSize=k=>k==='xl'?'fit':Object.hasOwn(AI_IMG_SIZES,k)?k:'m';
+const aiImgSizeLabel=(p,k)=>aiT(p,k==='fit'?'webSize_fit':'imgSize_'+k);
 const aiImgAlt=(alt,size)=>{const w=AI_IMG_SIZES[aiImgSize(size)];return alt+(w?'|'+w:'');};
 async function aiCommonsMarkdown(P,pick,signal){
   const w=AI_IMG_SIZES[aiImgSize(pick.size)];
@@ -6739,7 +6762,7 @@ class AICommonsModal extends Modal{
     this.sel=sel;
     // The size is chosen before the image: a click on an image embeds it at this size. The size last used is kept.
     const size=bar.createEl('select',{cls:'dropdown',attr:{'aria-label':T('imgSize'),title:T('imgSize')}});
-    for(const k of Object.keys(AI_IMG_SIZES))size.createEl('option',{value:k,text:T('imgSize_'+k)});
+    for(const k of Object.keys(AI_IMG_SIZES))size.createEl('option',{value:k,text:aiImgSizeLabel(P,k)});
     size.value=this.size=aiImgSize(P.s.ai.imageSize);
     size.addEventListener('change',()=>{this.size=P.s.ai.imageSize=aiImgSize(size.value);P.save?.();});
     const go=button(bar,T('imgSearchRun'),()=>this.search(input.value));go.className='mod-cta';
@@ -7006,7 +7029,7 @@ class AIShopModal extends Modal{
     for(const x of AI_SHOPS[region])sel.createEl('option',{value:x.id,text:x.name});
     sel.value=AI_SHOPS[region].some(x=>x.id===P.s.ai.shopSite)?P.s.ai.shopSite:'';
     const size=bar.createEl('select',{cls:'dropdown',attr:{'aria-label':T('imgSize'),title:T('imgSize')}});
-    for(const k of Object.keys(AI_IMG_SIZES))size.createEl('option',{value:k,text:T('imgSize_'+k)});
+    for(const k of Object.keys(AI_IMG_SIZES))size.createEl('option',{value:k,text:aiImgSizeLabel(P,k)});
     size.value=this.size=aiImgSize(P.s.ai.imageSize);
     size.addEventListener('change',()=>{this.size=P.s.ai.imageSize=aiImgSize(size.value);P.save?.();});
     const go=button(bar,T('shopSearchRun'),()=>this.search());go.className='mod-cta';
@@ -7099,7 +7122,7 @@ function aiRenderWebsite(p,src,el){
   }
 }
 const AI_EMBED_V4=[
-  {id:'ai-website',key:'website',labelKey:'website',icon:'globe',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'websearch',model:'haiku',routable:false,webSizePicker:true,
+  {id:'ai-website',key:'website',labelKey:'website',icon:'globe',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'websearch',model:'haiku',routable:false,sizePicker:'website',sizeTitle:'webSizeTitle',
     outputSchema:aiSchema({url:{type:'string'}}),
     needsCli:input=>!aiIsUrl(input),
     buildPrompt:(input)=>({system:'Use web search to find the web page that the keywords in the material ask for, and put its URL in "url". When the keywords only name something (a company, a product, a service, a person, a place), that is the home page of its official website: the top page a person opens first, not a company profile, about or product detail page. When they also say what is wanted about it (for example a list of commands, a price list, opening hours, a manual, a guide), that is the page that shows this: on the official website (its documentation or help pages) if it has one, otherwise the most reliable page found; never the home page instead. When the website has the page in the language of the keywords, give that version. Only return a URL that appeared in the search results; never make one up. '+AI_RULES,stdin:aiMaterial(input)}),
@@ -7112,7 +7135,7 @@ const AI_EMBED_V4=[
       if(res.status>=400 && ![401,403,429].includes(res.status))return aiFail(aiT(P,'unreachable',{url}));
       return aiOk(aiWebsiteMarkdown(res.url,ctx.option));
     }},
-  {id:'ai-stock',key:'stock',labelKey:'stock',icon:'candlestick-chart',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'none',model:'haiku',routable:false,
+  {id:'ai-stock',key:'stock',labelKey:'stock',icon:'candlestick-chart',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'none',model:'haiku',routable:false,sizePicker:'stock',sizeTitle:'stSizeTitle',
     needsCli:text=>!aiTvDirect(text),
     outputSchema:aiSchema({symbols:{type:'array',items:aiSchema({exchange:{type:'string'},ticker:{type:'string'}})}}),
     buildPrompt:input=>({system:'Name the listed company, index, fund or currency pair the material refers to, as TradingView symbols: up to 3 candidates in "symbols", best first, each with the exchange code as TradingView writes it (for example NASDAQ, NYSE, TSE, HKEX, LSE, XETR) in "exchange" and the ticker in "ticker". Prefer the primary listing. If there is none, give []. '+AI_RULES,stdin:aiMaterial(input)}),
@@ -7122,7 +7145,7 @@ const AI_EMBED_V4=[
         const ex=String(c.exchange||'').trim().toUpperCase(),tk=String(c.ticker||'').trim().toUpperCase();
         if(!tk)continue;
         const m=await aiTvLookup(ex,tk,ctx.signal)||(ex?await aiTvLookup('',tk,ctx.signal):null);
-        if(m)return aiOk(aiTvMarkdown(P,m,ctx.settings.mapHeight));
+        if(m)return aiOk(aiTvMarkdown(P,m,aiSizeKey(ctx.option||aiEmbedSize(P,'stock'))));
       }
       return aiFail(aiT(P,'stNone'));
     }},
@@ -7264,14 +7287,14 @@ class AIMakeImageModal extends Modal{
   onOpen(){
     const p=this.p,T=k=>aiT(p,k),s=p.s.ai,codex=aiProvider(p)==='codex',c=this.contentEl;
     this.titleEl.setText(T('miTitle'));
-    let kind=codex && s.miKind==='image'?'image':'infographic',size=aiImgSize(s.miSize||'xl'),area=null;
+    let kind=codex && s.miKind==='image'?'image':'infographic',size=aiImgSize(s.miSize||'fit'),area=null;
     const kindRow=new Setting(c).setName(T('miKind')).addDropdown(d=>{
       d.addOption('infographic',T('miKind_infographic')).addOption('image',T('miKind_image')).setValue(kind);
       if(!codex)d.selectEl.querySelector('option[value="image"]')?.setAttribute('disabled','');
       d.onChange(v=>{kind=v;if(area)area.placeholder=T(v==='image'?'miPhImage':'miPhInfographic');});
     });
     if(!codex)kindRow.setDesc(T('miCodexOnly'));
-    new Setting(c).setName(T('imgSize')).addDropdown(d=>{for(const k of Object.keys(AI_IMG_SIZES))d.addOption(k,T('imgSize_'+k));d.setValue(size).onChange(v=>{size=v;});});
+    new Setting(c).setName(T('imgSize')).addDropdown(d=>{for(const k of Object.keys(AI_IMG_SIZES))d.addOption(k,aiImgSizeLabel(p,k));d.setValue(size).onChange(v=>{size=v;});});
     new Setting(c).setName(T('miRequest')).setHeading();
     area=el(c,'textarea',null,'cnc-ai-prompt');area.rows=3;area.placeholder=T(kind==='image'?'miPhImage':'miPhInfographic');
     const run=()=>{s.miKind=kind;s.miSize=size;p.save();this.close();this.onRun({kind,size,request:area.value.trim().slice(0,1000)});};
@@ -7426,13 +7449,13 @@ function aiCardMarkdown(format,url,o){
 // A video page that responds: its player, or a link card when its site has none. null when it does not respond.
 async function aiVideoResult(url,ctx){
   const yt=aiVideoId(url);
-  if(yt)return await aiVideoExists(yt,ctx.signal)?aiOk(aiVideoEmbed(url)):null;
+  if(yt)return await aiVideoExists(yt,ctx.signal)?aiOk(aiVideoEmbed(url,aiEmbedSize(ctx.plugin,'video'))):null;
   if(!aiHttpUrl(url))return null;
   let res;
   try{res=await aiFetch(url,{blockPrivate:true,signal:ctx.signal});}
   catch(e){if(e.kind==='cancelled')throw e;return null;}
   if(res.status>=400 && ![401,403,429].includes(res.status))return null;
-  const md=aiVideoEmbed(res.url)||aiVideoEmbed(url);
+  const size=aiEmbedSize(ctx.plugin,'video'),md=aiVideoEmbed(res.url,size)||aiVideoEmbed(url,size);
   if(md)return aiOk(md);
   return aiLinkCard(url,false,{...ctx,noVideo:true,keyword:ctx.keyword||''});
 }
@@ -7892,7 +7915,7 @@ function aiStart(p,a,editor,info,target){
   }
   if(a.docPicker){new AIDocModal(p,info?.file,o=>aiRun(p,a,editor,info,tg,{...o,input:tg.input})).open();return;}
   if(a.latestPicker){aiLatestStart(p,editor,info,tg,false);return;}
-  if(a.webSizePicker){new AIOptionModal(p,Object.keys(AI_WEB_SIZES).map(k=>({id:k,label:aiT(p,'webSize_'+k)})),aiT(p,'webSizeTitle'),o=>aiRun(p,a,editor,info,tg,o.id)).open();return;}
+  if(a.sizePicker){new AIOptionModal(p,aiSizeChoices(p,a.sizePicker),aiT(p,a.sizeTitle),o=>{aiEmbedSizeSet(p,a.sizePicker,o.id);aiRun(p,a,editor,info,tg,o.id);}).open();return;}
   if(a.imagePicker){new AICommonsModal(p,tg.text,pick=>aiRun(p,a,editor,info,tg,pick)).open();return;}
   if(a.shopPicker){new AIShopModal(p,tg.text,pick=>aiRun(p,a,editor,info,tg,pick)).open();return;}
   if(a.askPrompt){new AIPromptModal(p,text=>aiRun(p,a,editor,info,tg,text)).open();return;}
@@ -8373,6 +8396,14 @@ class AISiteModal extends Modal{
     f.addEventListener('blur',()=>setTimeout(()=>{if(activeDocument.activeElement!==f)this.paint();},150));
     caret.addEventListener('mousedown',e=>{e.preventDefault();f.focus();});
     this.field=f;
+    if(AI_EMBED_KINDS_SIZED.includes(this.kind)){
+      const sz=c.createDiv({cls:'nd-ai-tune'}).createEl('label',{cls:'nd-ai-tune-item'});
+      sz.createSpan({text:aiT(p,'imgSize')});
+      const x=sz.createEl('select',{cls:'dropdown'});
+      for(const k of Object.keys(AI_EMBED_SIZES))x.createEl('option',{value:k,text:aiT(p,'webSize_'+k)});
+      x.value=aiEmbedSize(p,this.kind);
+      x.addEventListener('change',()=>aiEmbedSizeSet(p,this.kind,x.value));
+    }
     const foot=c.createDiv({cls:'modal-button-container'});
     this.runBtn=foot.createEl('button',{cls:'mod-cta',text:aiT(p,K.run)});
     this.runBtn.addEventListener('click',()=>this.run());
@@ -8723,7 +8754,6 @@ function aiSettings(tab,h){
     });
   });
   num('timeout','timeoutSet','timeoutDesc',5,3600);
-  num('mapHeight','mapHeight','',100,2000);
   num('newLimit','newLimit','newLimitDesc',0,20);
   new Setting(h).setName(T('debug')).setDesc(T('debugDesc')).addToggle(x=>x.setValue(!!s.debug).onChange(v=>{s.debug=v;save();}));
   aiResearchSettings(tab,h);
@@ -14100,7 +14130,7 @@ function tgSetup(p){
   }));
 }
 
-ClaudeNoteCli.aiInternals={aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
+ClaudeNoteCli.aiInternals={aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 ClaudeNoteCli.mathInternals={M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 ClaudeNoteCli.patchTurn=patchTurn;
 module.exports=ClaudeNoteCli;
