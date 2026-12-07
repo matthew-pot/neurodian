@@ -494,7 +494,7 @@ test('Make a document: IR documents in three groups after public relations, one 
   // Every IR kind has its name in every language of the interface.
   const irKinds = ai.AI_DOC_TYPES.filter(t => ['disclosure', 'ir', 'financial'].includes(t.cat)).map(t => t.id);
   assert.equal(irKinds.length, 27);
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of irKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const c of ['disclosure', 'ir', 'financial']) assert.notEqual(ai.aiT(q, 'docCat_' + c), 'docCat_' + c, lang + ' ' + c);
@@ -554,7 +554,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
   // Names in every language, and different from one another.
   const proKinds = ai.AI_DOC_TYPES.filter(t => ['research', 'engineering', 'medical'].includes(t.cat)).map(t => t.id);
   assert.equal(proKinds.length, 73);
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);

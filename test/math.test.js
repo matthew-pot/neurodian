@@ -88,14 +88,14 @@ test('results and errors are written in the interface language', () => {
   assert.equal(M.mErrText(p, 'div0'), '0 で割っています。');
   assert.equal(M.mErrText(plugin('en'), 'no-such-kind'), 'The formula cannot be read.');
   for (const k of ['bigRange', 'bigVar', 'chemSyntax', 'div0', 'element', 'factInt', 'incomplete', 'infinity', 'logDomain', 'overflow', 'paren', 'pm', 'rel', 'sqrtNeg', 'texUnknown', 'chemCase', 'tree', 'undefined', 'unknown', 'vars', 'empty'])
-    for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+    for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'])
       assert.ok(ai.aiText[lang]['mErr_' + k], lang + ': mErr_' + k);
 });
 
 test('every string of the panel exists in the 14 interface languages', () => {
   const keys = Object.keys(ai.aiText.en).filter(k => /^m[A-Z]/.test(k) || k === 'mathInput');
   assert.ok(keys.length > 80);
-  for (const lang of ['ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+  for (const lang of ['ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'])
     for (const k of keys) {
       assert.ok(ai.aiText[lang][k], lang + ': ' + k);
       const ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
@@ -265,7 +265,7 @@ test('the periodic table (5.6.5): 118 elements in place, blocks, names in the 14
   }
   assert.equal(seen.size, 118);
   assert.deepEqual(['H', 'He', 'Fe', 'Ce', 'U', 'Br'].map(s => M.mBlockOf(M.M_ELEMENTS.get(s).z)), ['s', 's', 'd', 'f', 'f', 'p']);
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     assert.equal(M.M_ELEMENT_NAMES[lang].length, 118, lang);
     assert.ok(M.M_ELEMENT_NAMES[lang].every(Boolean), lang + ': every element has a name');
   }
@@ -280,7 +280,7 @@ test('palettes and "How to type" (5.6.2, 5.6.5): 20 chemistry buttons, charges w
   for (const [, text] of M.M_PAL_CHEM.filter(r => ['mHc_sep', 'mHc_arrow', 'mHc_eq'].includes(r[2]))) assert.match(text, /^ .+ $/);
   assert.ok(M.M_PAL_MATH.some(r => r[1] === '\\frac{#@}{#?}' && r[3] === '/'));
   for (const rows of Object.values(M.M_HELP)) for (const [k, d] of rows)
-    for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
       assert.ok(ai.aiText[lang][d], lang + ': ' + d);
       if (k.startsWith('@')) assert.ok(ai.aiText[lang][k.slice(1)], lang + ': ' + k);
     }

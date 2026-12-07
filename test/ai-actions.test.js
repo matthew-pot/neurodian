@@ -211,7 +211,7 @@ test('Flags passed to claude', () => {
 });
 
 test('Every notice and setting is translated into all 14 interface languages', () => {
-  const langs = ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'];
+  const langs = ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'];
   assert.deepEqual(Object.keys(ai.aiText).sort(), [...langs].sort());
   const keys = Object.keys(ai.aiText.en);
   const holes = v => (v.match(/\{\w+\}/g) || []).sort().join();
@@ -712,7 +712,7 @@ test('Quick target check for the command palette agrees with the full one', () =
 });
 
 // ---------- 1.7.2: target languages, link cards, markers ----------
-const TABLE = ['国連公用語', ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '英語（カナダ）', '中国語（中国大陸）', '中国語（台湾）', '中国語（香港）', '中国語（ピンイン）', 'スペイン語（ラテンアメリカ）', 'スペイン語（ヨーロッパ）', 'アラビア語', 'アラビア語（ラテン）', 'フランス語', 'ロシア語', 'ロシア語（ラテン）'],
+const TABLE = ['国連公用語', ['英語（アメリカ）', '英語（イギリス）', '英語（インド）', '英語（パキスタン）', '英語（カナダ）', '中国語（中国大陸）', '中国語（台湾）', '中国語（香港）', '中国語（ピンイン）', 'スペイン語（ラテンアメリカ）', 'スペイン語（ヨーロッパ）', 'アラビア語', 'アラビア語（ラテン）', 'フランス語', 'ロシア語', 'ロシア語（ウクライナ）', 'ロシア語（ラテン）'],
   '東アジア', ['日本語', '日本語（常体）', '日本語（丁寧体）', '日本語（特別丁寧体）', '日本語（俗語）', '日本語（ローマ字）', '韓国語（韓国）', '韓国語（ヘラ体）', '韓国語（ヘヨ体）', '韓国語（ハシプシオ体）', '韓国語（パンマル）', '韓国語（北朝鮮）', '韓国語（ローマ字）', '広東語（粤語）', 'チベット語', 'モンゴル語'],
   '東南アジア', ['インドネシア語', 'ベトナム語', 'タガログ語', 'タイ語', 'ジャワ語', 'ビルマ語', 'スンダ語', 'セブアノ語', 'マレー語', 'クメール語', 'イロカノ語', 'ヒリガイノン語', 'ミナンカバウ語', 'ラーオ語', 'ビコール語', 'アチェ語', 'バリ語', 'テトゥン語'],
   '南アジア', ['ヒンディー語', 'ベンガル語', 'ウルドゥー語', 'マラーティー語', 'テルグ語', 'タミル語', '西パンジャーブ語', 'グジャラート語', 'カンナダ語', '東パンジャーブ語', 'オリヤー語', 'マラヤーラム語', 'マイティリー語', 'シンド語', 'パシュトー語', 'ネパール語', 'シンハラ語', 'アッサム語', 'バローチー語', 'サンターリー語', 'カシミール語', 'コンカニ語'],
@@ -725,14 +725,14 @@ const MAJOR = ['英語（アメリカ）', '英語（イギリス）', '英語�
   'トルコ語', 'ペルシャ語', 'スワヒリ語', 'ハウサ語', 'ポルトガル語（ブラジル）', 'ドイツ語（標準ドイツ語）', 'イタリア語'];
 const jaP = (s = {}) => ({ lang: 'ja', locale: 'ja', save() {}, s: { ai: { autoSource: '', autoTarget: '', langPinned: [], langRecent: [], ...s } } });
 
-test('Target languages: the 182 languages of the table, in its order and categories', () => {
+test('Target languages: the 183 languages of the table, in its order and categories', () => {
   const L = ai.AI_LANGUAGES;
   const expected = [];
   for (let i = 0; i < TABLE.length; i += 2) for (const label of TABLE[i + 1]) expected.push([TABLE[i], label]);
-  assert.equal(L.length, 182);
+  assert.equal(L.length, 183);
   const cat = Object.fromEntries(ai.AI_LANG_CATEGORIES.map(([id, ja]) => [id, ja]));
   assert.deepEqual(L.map(l => [cat[l.category], l.label]), expected);
-  assert.equal(new Set(L.map(l => l.id)).size, 182);
+  assert.equal(new Set(L.map(l => l.id)).size, 183);
   for (const l of L) { assert.ok(l.en && l.promptName && l.id, l.label); assert.doesNotThrow(() => Intl.getCanonicalLocales(l.dn), l.dn); }
   assert.deepEqual(L.filter(l => l.major).map(l => l.label), MAJOR);
 });
@@ -796,16 +796,16 @@ test('Target languages: search by Japanese name, English name or code', () => {
   assert.equal(ids('ＪＡ')[0], 'ja');
   assert.ok(ids('cantonese').includes('yue'));
   assert.ok(ids('クルド').length === 2);
-  assert.equal(ai.aiLangSearch(p, '').length, 182);
+  assert.equal(ai.aiLangSearch(p, '').length, 183);
   assert.equal(ai.aiFold('せるびあＡ').length, 'せるびあＡ'.length);
 });
 
 test('Target languages: names in every interface language are unique', () => {
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const m = ai.aiLangLabels({ lang, locale: lang });
     const names = [...m.values()];
-    assert.equal(names.length, 182, lang);
-    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 182, lang);
+    assert.equal(names.length, 183, lang);
+    assert.equal(new Set(names.map(n => n.toLowerCase())).size, 183, lang);
     for (const l of ai.AI_LANGUAGES) { const n = m.get(l.id); assert.ok(n && (n === l.en || n === l.label || n.toLowerCase() !== l.dn.toLowerCase()), lang + ': ' + n); }
   }
   assert.equal(ai.aiLangLabel(jaP(), 'de-CH'), 'ドイツ語（スイス）');
@@ -1087,7 +1087,7 @@ test('Encodings: which languages have braille, Morse code and a spelling alphabe
   assert.equal(by('zh-CN').morse, undefined);
   for (const id of ['zh-Latn', 'ar-Latn', 'ru-Latn', 'ja-Latn', 'ko-Latn']) assert.deepEqual([by(id).braille, by(id).morse, by(id).spelling], [undefined, 'itu', 'icao'], id);
   const n = e => L.filter(l => l[e]).length;
-  assert.deepEqual([n('braille'), n('morse'), n('spelling')], [67, 112, 103]);
+  assert.deepEqual([n('braille'), n('morse'), n('spelling')], [68, 113, 103]);
 });
 
 test('Encodings: known answers', () => {
@@ -1400,7 +1400,7 @@ test('Answer heading names the model: Claude names, IDs read as names, Codex nam
 
 // ---------- Panel and settings strings ----------
 test('Panel and settings strings: every entry in all 14 interface languages', () => {
-  const langs = ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'];
+  const langs = ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'];
   const split = v => Array.isArray(v) ? v : String(v).split('|');
   const holes = v => (v.match(/\{\w+\}/g) || []).sort().join();
   // Names and words that read the same in several languages.
@@ -1806,7 +1806,7 @@ test('Citation styles: Automatic by default, Chicago, APA, MLA, Harvard, Vancouv
   assert.deepEqual(ai.aiCiteOrder(p).slice(0, 2), ['apa', 'auto']);
   assert.equal(ai.aiT(p, 'citeSt_auto'), 'おまかせ（分野の標準。なければシカゴスタイル）');
   assert.equal(ai.aiT(p, 'citeStyle'), '引用スタイル');
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'])
     for (const k of [...ai.AI_CITE_STYLES.map(x => 'citeSt_' + x), 'citeStyle', 'citeDefaultMark', 'citeDocDesc', 'citeSetDefault', 'citeSetDefaultDesc'])
       assert.notEqual(ai.aiT({ lang, locale: lang, s: { ai: {} } }, k), k, lang + ' ' + k);
   // Saved settings are cleaned.
@@ -1874,7 +1874,7 @@ test('Citation styles of Europe, and a short description of every style in the m
   // Automatic knows them by field.
   assert.match(ai.aiCiteFieldRule({ lang: 'en' }), /"oscola" for law in the United Kingdom and Ireland; "zitierfibel" for law written in German; "eu" for documents of or about the institutions of the European Union; .*"iso690"/);
   // Every style has a short description, in every language, shown under its name in the submenu.
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const id of ai.AI_CITE_STYLES) {
       for (const k of ['citeSt_' + id, 'citeAbout_' + id]) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
@@ -1939,7 +1939,7 @@ test('Citation styles are chosen as the target language is: a short submenu, and
   ai.aiSiteUse(q, 'cite', 'mhra');
   assert.equal(q.s.ai.citeStyle, 'apa');
   assert.deepEqual(q.s.ai.citeRecent, ['mhra']);
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'])
     for (const k of ['citeAll', 'citeSearch', 'citecat_intl', 'citecat_europe', 'citecat_russia', 'citecat_latam', 'citecat_asia'])
       assert.notEqual(ai.aiT({ lang }, k), k, lang + ' ' + k);
 });
@@ -1948,7 +1948,7 @@ test('Citation styles are chosen as the target language is: a short submenu, and
 test('Diagram or table…: a short description of what each format is for, in every language (2.6.15)', () => {
   const ids = ['auto', ...ai.AI_DG.map(f => f.id)];
   assert.equal(ids.length, 64);
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     for (const id of ids) {
       const t = ai.aiT({ lang }, 'dgAbout_' + id);
       assert.notEqual(t, 'dgAbout_' + id, lang + ' ' + id);
@@ -1975,7 +1975,7 @@ test('Recent formats, documents and citation styles can be taken off the history
 });
 
 test('Make a document…: a short description of what each document is for, in every language (2.6.16)', () => {
-  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     for (const id of ai.AI_DOC_KINDS) {
       const t = ai.aiT({ lang }, 'docAbout_' + id);
       assert.notEqual(t, 'docAbout_' + id, lang + ' ' + id);
@@ -1998,7 +1998,7 @@ test('Target language: a short line on where a language is used, where the name 
   assert.match(ai.aiLangAbout(ja, 'pt-PT'), /アンゴラ/);
   const described = ai.AI_LANGUAGES.map(l => l.id).filter(id => ai.aiLangAbout({ lang: 'en' }, id));
   assert.ok(described.length >= 150);
-  for (const lang of ['ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+  for (const lang of ['ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'])
     for (const id of described) {
       const t = ai.aiLangAbout({ lang }, id);
       assert.ok(t && Array.from(t).length <= 120, lang + ' ' + id + ': ' + t);
