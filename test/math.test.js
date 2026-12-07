@@ -37,6 +37,43 @@ test('relations are checked: both sides, ± and ≈ (Stirling, within 1 %)', () 
   assert.equal(num(f.values[0]), 10);
 });
 
+test('letters without values: expanded, simplified, solved (2.10.1)', () => {
+  const o = { mark: '.' };
+  const r = (tex, env = {}) => M.mResult(M.mFromTex(tex, o), env, o);
+  const ex = (tex, env) => { const x = r(tex, env); assert.equal(x.kind, 'expr', tex); return M.mTex(x.tree, o); };
+  assert.equal(ex('(x+2)^3'), 'x^{3}+6x^{2}+12x+8');
+  assert.equal(ex('(a+b)^{2}'), 'a^{2}+2a b+b^{2}');
+  assert.equal(ex('(a-b)(a+b)'), 'a^{2}-b^{2}');
+  assert.equal(ex('\\frac{x^{2}-1}{x-1}'), 'x+1');
+  assert.equal(ex('2\\pi r+\\pi r'), '3\\pi r');
+  assert.equal(ex('(0.1+x)^{2}'), 'x^{2}+0.2x+0.01');
+  assert.equal(ex('\\sum_{k=1}^{3}x^{k}'), 'x^{3}+x^{2}+x');
+  assert.equal(ex('\\sqrt{2}\\cdot\\sqrt{2}x'), '2x');
+  // Values given for some letters are put in; the others stay.
+  assert.equal(ex('(x+a)^{2}', { a: M.mQ(3n) }), 'x^{2}+6x+9');
+  // y = …: the right side expanded, shown and inserted after the formula.
+  const y = r('y=(x+2)^3');
+  assert.equal(y.name, 'y');
+  assert.equal(M.mResultText(plugin(), y, o), 'y = x³+6x²+12x+8');
+  // Cancelled to a number.
+  assert.equal(M.mShow(r('(x+1)^{2}-(x^{2}+2x)').value, '.').text, '1');
+  // Equations in one letter of degree 1 or 2 are solved; identities are recognized.
+  assert.deepEqual(r('2x+3=7').values.map(v => num(v)), [2]);
+  assert.deepEqual(r('x^{2}=4').values.map(v => num(v)), [2, -2]);
+  assert.deepEqual(r('x=2x-4').values.map(v => num(v)), [4]);
+  assert.equal(r('x^{2}+1=0').kind, 'noReal');
+  assert.deepEqual([r('(x+1)^{2}=x^{2}+2x+1').kind, r('(x+1)^{2}=x^{2}+2x+1').ok], ['identity', true]);
+  assert.equal(r('x+1=x+2').ok, false);
+  // Formulas already as simple as they get keep the message to enter values.
+  for (const t of ['E=mc^{2}', 'x^{3}', '\\frac{1}{2}mv^{2}', 'c^{2}=a^{2}+b^{2}', 'x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}', '\\frac{x}{x+1}'])
+    assert.equal(r(t).error, 'vars', t);
+  // Relations that are read but not checked, and Γ.
+  assert.equal(r('\\frac{\\sqrt{n}(\\bar{X}_{n}-\\mu)}{\\sigma}\\xrightarrow{d}\\mathcal{N}(0,1)').error, 'rel');
+  assert.equal(M.mShow(val('\\Gamma(5)'), '.').text, '24');
+  assert.ok(Math.abs(num(val('\\Gamma(0.5)^{2}')) - Math.PI) < 1e-9);
+  for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mIdentity', 'mNoReal', 'gAxis', 'gAssumed']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
+});
+
 test('every formula of the collection reads, draws again identically, and has names in all 14 languages', () => {
   assert.ok(M.M_FORMULAS.length >= 50, 'the collection is built (node tools/build-formulas.js)');
   for (const f of M.M_FORMULAS) {
@@ -367,10 +404,46 @@ test('graph: plot, missing values, ranges, and the source kept in the SVG', () =
   assert.match(r.svg, /^<svg/);
   assert.match(r.svg, /π/);
   assert.deepEqual(M.gSourceOf(r.svg), src);
-  assert.throws(() => M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, {}, o), e => e.kind === 'graphValues' && /a/.test(e.detail));
-  assert.ok(M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, { a: 2 }, o).svg);
+  // A letter without a value is drawn with 1 (2.10.1), and said so; a value given is used.
+  const d = M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, {}, o);
+  assert.deepEqual(d.assumed, ['a']);
+  assert.equal(d.curves[0].pts[720][1], 1);
+  assert.match(d.curves[0].label, /\(a = 1\)/);
+  const g = M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, { a: M.mQ(2n) }, o);
+  assert.deepEqual(g.assumed, []);
+  assert.equal(g.curves[0].pts[720][1], 2);
   assert.throws(() => M.gPlot({ fns: ['y=x'], x: ['3', '1'], y: ['', ''] }, {}, o), e => e.kind === 'graphRange');
   assert.equal(M.gSourceOf('<svg></svg>'), null);
+});
+test('graph: the central limit theorem, distributions and functions of other letters are drawn (2.10.1)', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  const plot = tex => M.gPlot({ fns: [tex], x: ['-5', '5'], y: ['', ''] }, {}, o);
+  // The central limit theorem: the density of 𝒩(0, 1).
+  const clt = plot('\\frac{\\sqrt{n}(\\bar{X}_{n}-\\mu)}{\\sigma}\\xrightarrow{d}\\mathcal{N}(0,1)');
+  assert.ok(Math.abs(clt.curves[0].pts[360][1] - 1 / Math.sqrt(2 * Math.PI)) < 1e-12);
+  assert.deepEqual(clt.assumed, []);
+  assert.match(clt.curves[0].label, /X̄/);
+  assert.ok(Math.abs(plot('X\\sim N(2,4)').curves[0].pts[360 + 144][1] - 1 / Math.sqrt(8 * Math.PI)) < 1e-12);
+  // The normal distribution with μ and σ not given: μ = 0, σ = 1.
+  const nd = plot('f\\left(x\\right)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{\\left(x-\\mu\\right)^{2}}{2\\sigma^{2}}}');
+  assert.deepEqual(nd.assumed.sort(), ['μ', 'σ']);
+  assert.ok(Math.abs(nd.curves[0].pts[360][1] - 1 / Math.sqrt(2 * Math.PI)) < 1e-12);
+  // P(k) = λ^k e^{−λ}/k!: along k, at whole numbers.
+  const po = plot('P\\left(k\\right)=\\frac{\\lambda^{k}e^{-\\lambda}}{k!}');
+  assert.equal(po.axis, 'k');
+  assert.ok(po.curves[0].pts.discrete);
+  assert.ok(Math.abs(po.curves[0].pts.find(p => p[0] === 1)[1] - Math.exp(-1)) < 1e-12);
+  assert.match(po.svg, /<circle /);
+  // E = mc² against m; F = G m₁m₂/r² against r; Student's t uses Γ, the gamma function (ν = 1: 1/π at 0).
+  assert.equal(plot('E=mc^{2}').axis, 'm');
+  assert.equal(plot('F=G\\frac{m_{1}m_{2}}{r^{2}}').axis, 'r');
+  const t = plot('f(t; \\nu) = \\frac{\\Gamma\\left(\\frac{\\nu+1}{2}\\right)}{\\sqrt{\\nu\\pi}\\,\\Gamma\\left(\\frac{\\nu}{2}\\right)} \\left(1 + \\frac{t^2}{\\nu}\\right)^{-\\frac{\\nu+1}{2}}');
+  assert.deepEqual(t.assumed, ['ν']);
+  assert.ok(Math.abs(t.curves[0].pts[360][1] - 1 / Math.PI) < 1e-12);
+  // x = (−b ± √(b² − 4ac))/2a: a line for each real value, none when there is none.
+  assert.deepEqual(M.gPlot({ fns: ['x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}'], x: ['-5', '5'], y: ['', ''] }, { a: M.mQ(1n), b: M.mQ(-1n), c: M.mQ(-2n) }, o).curves[0].vertical, [2, -1]);
+  assert.deepEqual(plot('x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}').curves[0].vertical, []);
+  assert.throws(() => M.gFnOf(M.mFromTex('c^{2}=a^{2}+b^{2}', o)), e => e.kind === 'graphForm');
 });
 test('graph: ticks, π labels and the legend', () => {
   const t = M.gTicks(-10, 10, 10, false);
@@ -379,7 +452,7 @@ test('graph: ticks, π labels and the legend', () => {
   assert.equal(M.gNumber('-2\\pi', {}), -2 * Math.PI);
 });
 test('graph: every text in every language', () => {
-  for (const k of ['mDom_graph', 'mStartGraph', 'gAdd', 'gFromMath', 'gWithFormula', 'gUpdated', 'mErr_graphForm', 'mErr_graphRange', 'mErr_graphValues'])
+  for (const k of ['mDom_graph', 'mStartGraph', 'gAdd', 'gFromMath', 'gWithFormula', 'gUpdated', 'mErr_graphForm', 'mErr_graphRange', 'mErr_graphValues', 'mErr_graphSlow'])
     for (const lang of Object.keys(ai.aiText || {})) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });
 test('one field: words are told from a formula', () => {
