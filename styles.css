@@ -843,3 +843,17 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 /* 2.6.17: Target language: where the language is used, on a line of its own under the name. */
 .cnc-lang-item.nd-lang-has-about { flex-wrap: wrap; row-gap: 0; }
 .cnc-lang-item .nd-lang-about { order: 3; flex-basis: 100%; white-space: normal; line-height: 1.3; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+
+/* Write a score or chords (rev. I 5.13) */
+.nd-sc-modal { width: min(44em, 92vw); }
+.nd-sc-input { font-family: var(--font-monospace); }
+.nd-sc-opts { margin-top: var(--size-4-2); }
+.nd-sc-voicing { display: flex; flex-wrap: wrap; gap: var(--size-4-3); align-items: center; margin-top: var(--size-4-3); font-size: var(--font-ui-small); }
+.nd-sc-label { color: var(--text-muted); }
+.nd-sc-request { width: 100%; margin-top: var(--size-4-3); }
+.nd-sc-status { margin-top: var(--size-4-3); font-size: var(--font-ui-small); color: var(--text-muted); }
+.nd-sc-status.is-error { color: var(--text-error); }
+.nd-sc-reading { color: var(--text-normal); }
+.nd-sc-note { color: var(--text-muted); }
+.nd-sc-preview { margin-top: var(--size-4-2); }
+.nd-sc-abc { max-height: 14em; overflow: auto; font-size: var(--font-ui-small); background: var(--background-secondary); padding: var(--size-4-2); border-radius: var(--radius-s); white-space: pre; }

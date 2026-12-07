@@ -402,6 +402,16 @@ Not yet: handwriting and images, structural formulas (SMILES), and a setting to 
 
 MathLive (MIT) is bundled in `main.js`, and its KaTeX fonts in `styles.css`; it fetches no fonts or sounds and starts only when the panel first opens. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Write a score or chords
+
+**Write a score or chords** (in the editor menu, **AI actions…** and the command palette, right after **Enter a formula…**) writes music as a `music-abc` code block in ABC notation. The window shows, as you type, whether AI is used.
+
+- **Without AI** (nothing is sent; also in folders AI cannot access): ABC, chord names (`C | Am7 | Dm7 G7 | C`, with `.` holding a chord for a beat), numerals in a key (`D major I V vi iii`, `ニ長調 I V vi iii`), named progressions (canon, royal road, ii–V–I, 12-bar blues…), scales and modes, chords and arpeggios (`A minor pentatonic`, `Cmaj7 arpeggio`, `ハ長調の音階`), and note names in letters, solfège (ドレミ) or ハニホヘトイロ.
+- **With AI**: other requests. When the request names something the rules can make, the AI only reads it, the reading is shown for you to confirm, and the plugin writes the notes. A melody or progression the AI composes is checked beat by beat (asked again once if it does not add up) and is marked with `% neurodian: ai-generated` and a footnote. Melodies and chords of existing songs are not written.
+- **Changing a block**: with the cursor in a `music-abc` (or `abc`) block, the window changes it: transpose, octave, note values ×2 or ½, replace the chords, add chord names or lyrics. Changes are shown before and after, and written only when you accept them.
+
+Neurodian does not draw the score. To see it, install a plugin that renders ABC notation, such as **ABC Music Notation** (Community plugins). The first time a score is written, Neurodian says so once; this can be turned off in Settings → AI actions, where the number of measures per line (4) is also set.
+
 ## Attaching files
 
 Use the **+** on the left of the input field to attach one or more files. You can also drag files onto the panel or paste them from the clipboard. Each file can be up to 20 MB. When you send, attached files are saved in the vault according to Obsidian's **Default location for new attachments** setting. When writing to a note, embed links are added below the question.

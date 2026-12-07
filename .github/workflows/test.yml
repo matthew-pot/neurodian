@@ -25,4 +25,4 @@ jobs:
       - name: Syntax of main.js
         run: node --check main.js
       - name: Tests
-        run: node --test test/ai-actions.test.js test/math.test.js test/web.test.js test/games.test.js test/games/*.test.js
+        run: node --test test/ai-actions.test.js test/math.test.js test/score.test.js test/web.test.js test/games.test.js test/games/*.test.js
