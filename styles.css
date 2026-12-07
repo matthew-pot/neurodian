@@ -812,7 +812,10 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 /* ===== END mini games ===== */
 
 /* 2.6.12: Highlight the key points: fluorescent yellow, readable in light and dark themes. */
-mark.nd-hl{background-color:#ffff00;color:#1a1a1a;border-radius:2px;padding:0 1px;}
+/* 2.7.3: Highlight the key points: the colors of the settings, set on the body by the plugin (these are the defaults). */
+body{--nd-hl-bg:var(--nd-hl-light,#FFF3B0);--nd-hl-text:var(--nd-hl-light-text,#1A1A1A);}
+body.theme-dark{--nd-hl-bg:var(--nd-hl-dark,#4A3B12);--nd-hl-text:var(--nd-hl-dark-text,#F2F2F2);}
+mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radius:2px;padding:0 1px;}
 
 /* 2.6.14: Citation style: the short description under each style in the submenu. */
 .menu-item .nd-cite-about{font-size:var(--font-ui-smaller);color:var(--text-muted);white-space:normal;max-width:22em;line-height:1.3;margin-top:1px;}

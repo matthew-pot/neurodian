@@ -2098,3 +2098,22 @@ test('Debug code: prompt, the changes confirmed before they are written, and the
   // More than one block.
   assert.equal((await ai.aiDebugRun('```\na\n```\n```\nb\n```', ctx(''))).kind, 'fail');
 });
+
+test('Highlight colors (2.7.3): #FFF3B0 in the light mode and #4A3B12 in the dark mode by default, changed in the settings', () => {
+  assert.deepEqual(ai.AI_HL_DEFAULT, { light: '#FFF3B0', dark: '#4A3B12' });
+  // The text on a color: dark on a light color, light on a dark one.
+  assert.equal(ai.aiHlText('#FFF3B0'), '#1A1A1A');
+  assert.equal(ai.aiHlText('#4A3B12'), '#F2F2F2');
+  assert.equal(ai.aiHlText('#000080'), '#F2F2F2');
+  // Only #RRGGBB is kept; anything else is the default ('').
+  assert.equal(ai.aiHlColor('#abcdef'), '#ABCDEF');
+  for (const v of ['red', '#abc', '', null, 'url(x)', '#abcdef;color:red']) assert.equal(ai.aiHlColor(v), '');
+  const S = { hlLight: '#ffeeaa', hlDark: 'javascript:1' };
+  ai.aiMigrate(S);
+  assert.deepEqual([S.hlLight, S.hlDark], ['#FFEEAA', '']);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.match(css, /body\{--nd-hl-bg:var\(--nd-hl-light,#FFF3B0\);/);
+  assert.match(css, /body\.theme-dark\{--nd-hl-bg:var\(--nd-hl-dark,#4A3B12\);/);
+  assert.match(css, /mark\.nd-hl\{background-color:var\(--nd-hl-bg\);color:var\(--nd-hl-text\);/);
+  for (const lang of Object.keys(ai.aiText)) assert.match(ai.aiT({ lang }, 'hlColorDesc', { def: '#FFF3B0' }), /#FFF3B0/, lang);
+});
