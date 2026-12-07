@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 44);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 44);
+  assert.equal(ai.AI_DOC_KINDS.length, 46);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 46);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -163,6 +163,14 @@ test('Make a document: essay, encyclopedia article, only the structure and the r
   const rows = ai.aiDocRows(p, '');
   assert.deepEqual(ids(rows).filter(id => ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel'].includes(id)),
     ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel']);
+  // 2.6.11: the plot in three kinds, in this order, with their Japanese names.
+  assert.deepEqual(ids(rows).filter(id => ['plot', 'synopsis', 'treatment', 'script'].includes(id)), ['plot', 'synopsis', 'treatment', 'script']);
+  assert.deepEqual(['plot', 'synopsis', 'treatment'].map(id => ai.aiT(p, 'docKind_' + id)), ['章立てプロット', '梗概（シノプシス）', '映像プロット（トリートメント）']);
+  assert.deepEqual(ai.aiDocSearch(p, 'プロット'), ['plot', 'treatment']);
+  assert.equal(ai.aiDocSearch(p, 'シノプシス')[0], 'synopsis');
+  assert.match(ai.aiDocSystem('plot', false), /^Write a chapter-by-chapter plot outline: .*numbered chapters/);
+  assert.match(ai.aiDocSystem('synopsis', false), /^Write a synopsis: the whole story, ending included, .*continuous prose in the present tense/);
+  assert.match(ai.aiDocSystem('treatment', false), /^Write a treatment for a film or video: .*sequence by sequence.*no dialogue in script format/);
   assert.equal(ai.aiDocSearch(p, 'エッセイ')[0], 'essay');
   assert.equal(ai.aiDocSearch(p, '百科')[0], 'encyclopedia');
   assert.match(ai.aiDocSystem('essay', false), /^Write a personal essay: a first-person piece/);
@@ -201,7 +209,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   let rows = ai.aiDocRows(p, '');
   assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 申請と応募', '8. 教育', '9. 学術', '10. 創作', '11. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
-  assert.equal(ids(rows).length, 44);
+  assert.equal(ids(rows).length, 46);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -221,7 +229,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   // The filter: Japanese, English, id, and the group's name.
   assert.equal(ai.aiDocSearch(p, '議事')[0], 'minutes');
   assert.equal(ai.aiDocSearch(p, 'press')[0], 'press-release');
-  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'script', 'speech', 'essay', 'novel']);
+  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'synopsis', 'treatment', 'script', 'speech', 'essay', 'novel']);
   assert.deepEqual(ids(ai.aiDocRows(p, 'zzzz')), []);
   // Saved settings are cleaned on load; the kinds of 2.4 are kept.
   const S = { docKind: 'gone', docPinned: ['faq', 'x', 'faq'], docRecent: ['script', 5, 'table'] };
