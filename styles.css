@@ -826,3 +826,7 @@ mark.nd-hl{background-color:#ffff00;color:#1a1a1a;border-radius:2px;padding:0 1p
 .menu-item .nd-cite-forget { margin-inline-start: auto; padding: 0 2px; color: var(--text-muted); }
 .menu-item .nd-cite-forget:hover { color: var(--text-normal); }
 .menu-item .nd-cite-forget svg { width: var(--icon-xs, 14px); height: var(--icon-xs, 14px); }
+
+/* 2.6.17: Target language: where the language is used, on a line of its own under the name. */
+.cnc-lang-item.nd-lang-has-about { flex-wrap: wrap; row-gap: 0; }
+.cnc-lang-item .nd-lang-about { order: 3; flex-basis: 100%; white-space: normal; line-height: 1.3; color: var(--text-muted); font-size: var(--font-ui-smaller); }

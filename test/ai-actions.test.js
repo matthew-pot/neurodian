@@ -222,7 +222,7 @@ test('Every notice and setting is translated into all 14 interface languages', (
       // Search aliases of a diagram format (dga_) may be empty.
       assert.ok(typeof t[k] === 'string' && (t[k].trim() || k.startsWith('dga_')), lang + '.' + k + ' is empty');
       assert.equal(holes(t[k]), holes(ai.aiText.en[k]), lang + '.' + k + ': placeholders');
-      if (lang !== 'en' && !['failed', 'menu', 'settings', 'perAction', 'auto'].includes(k) && !k.startsWith('dga_') && t[k].length > 25) assert.notEqual(t[k], ai.aiText.en[k], lang + '.' + k + ' is still English');
+      if (lang !== 'en' && !['failed', 'menu', 'settings', 'perAction', 'auto'].includes(k) && !k.startsWith('dga_') && !k.startsWith('langAbout_') && t[k].length > 25) assert.notEqual(t[k], ai.aiText.en[k], lang + '.' + k + ' is still English');
     }
   }
   assert.equal(ai.aiT({ lang: 'ja' }, 'run'), '選択した指示を実行');
@@ -1988,4 +1988,23 @@ test('Make a document…: a short description of what each document is for, in e
   // The filter finds a document by what it is for, after the documents found by name.
   assert.ok(ai.aiDocSearch(ja, '決裁').includes('approval'));
   assert.ok(ai.aiDocSearch(ja, '再発を防ぐ').includes('postmortem'));
+});
+
+test('Target language: a short line on where a language is used, where the name does not say it (2.6.17)', () => {
+  const ja = { lang: 'ja', s: { ai: { langPinned: [], langRecent: [] } } };
+  // None where the name says it all.
+  for (const id of ['en-US', 'zh-CN', 'ja', 'ko-KR', 'it', 'pt-BR']) assert.equal(ai.aiLangAbout(ja, id), '', id);
+  assert.match(ai.aiLangAbout(ja, 'en-GB'), /英連邦/);
+  assert.match(ai.aiLangAbout(ja, 'pt-PT'), /アンゴラ/);
+  const described = ai.AI_LANGUAGES.map(l => l.id).filter(id => ai.aiLangAbout({ lang: 'en' }, id));
+  assert.ok(described.length >= 150);
+  for (const lang of ['ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+    for (const id of described) {
+      const t = ai.aiLangAbout({ lang }, id);
+      assert.ok(t && Array.from(t).length <= 120, lang + ' ' + id + ': ' + t);
+    }
+  // The search finds languages by where they are used, after those found by name.
+  const ids = q => ai.aiLangSearch(ja, q).map(l => l.id);
+  assert.ok(['ha', 'yo', 'ig'].every(id => ids('ナイジェリア').includes(id)));
+  assert.equal(ids('英語')[0].startsWith('en'), true);
 });
