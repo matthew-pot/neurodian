@@ -604,3 +604,41 @@ test('yt-dlp is found by its file in the PATH, without running it', async () => 
     assert.equal((await J.ndYtdlp({})).bin, path.join(dir, name));
   } finally { process.env.PATH = old; fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+// ---------- Long audio, a part at a time (2.12.7) ----------
+test('Cuts of long audio: about every part, at the quietest place, the same as cutting all at once', async () => {
+  const rate = 100, n = rate * 3600, s = new Float32Array(n).fill(0.5);
+  for (let t = 595; t < 3600; t += 600) s.fill(0, t * rate, t * rate + 20);   // a short silence near each 600 s
+  const src = J.ndPcmMemory(s, rate);
+  const cuts = [0];
+  while (cuts[cuts.length - 1] < n) cuts.push(await J.ndNextCut(src, cuts[cuts.length - 1], 600));
+  assert.equal(cuts[cuts.length - 1], n);
+  assert.equal(cuts.length - 1, 7);   // cut at 595, 1195 … 3595, then the end
+  for (const c of cuts.slice(1, -1)) assert.ok(Math.abs((c / rate) % 600 - 595) < 1, 'cut at a silence: ' + c / rate);
+  // A short audio is one part.
+  assert.equal(await J.ndNextCut(J.ndPcmMemory(new Float32Array(rate * 30), rate), 0, 600), rate * 30);
+});
+test('A WAV written by afconvert: its samples found after the chunks before them', async () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-wav-'));
+  try {
+    const fllr = Buffer.alloc(8 + 30); fllr.write('FLLR', 0); fllr.writeUInt32LE(30, 4);
+    const fmt = Buffer.alloc(8 + 16); fmt.write('fmt ', 0); fmt.writeUInt32LE(16, 4);
+    const data = Buffer.alloc(8 + 8); data.write('data', 0); data.writeUInt32LE(8, 4); data.writeInt16LE(16384, 8); data.writeInt16LE(-32768, 10);
+    const head = Buffer.alloc(12); head.write('RIFF', 0); head.writeUInt32LE(4 + fmt.length + fllr.length + data.length, 4); head.write('WAVE', 8);
+    const f = path.join(dir, 'a.wav'); fs.writeFileSync(f, Buffer.concat([head, fmt, fllr, data]));
+    const h = await J.ndWavData(f);
+    assert.equal(h.offset, 12 + fmt.length + fllr.length + 8);
+    assert.equal(h.length, 4);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+test('The WAV of long audio: afconvert on macOS, ffmpeg elsewhere, 16 kHz mono 16-bit', () => {
+  const [a, aa] = J.ndPcmCommand('afconvert', '/v/in.m4a', '/t/out.wav');
+  assert.equal(a, '/usr/bin/afconvert');
+  assert.deepEqual(aa, ['-f', 'WAVE', '-d', 'LEI16@16000', '-c', '1', '/v/in.m4a', '/t/out.wav']);
+  const [f, fa] = J.ndPcmCommand('C:\\ffmpeg\\bin\\ffmpeg.exe', 'C:\\v\\in.webm', 'C:\\t\\out.wav');
+  assert.equal(f, 'C:\\ffmpeg\\bin\\ffmpeg.exe');
+  for (const x of ['-vn', '-ac', '1', '-ar', '16000', 'pcm_s16le', 'wav']) assert.ok(fa.includes(x), x);
+  assert.equal(fa[fa.indexOf('-i') + 1], 'C:\\v\\in.webm');
+  assert.equal(fa[fa.length - 1], 'C:\\t\\out.wav');
+});

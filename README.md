@@ -1,4 +1,4 @@
-# Neurodian 2.12.6
+# Neurodian 2.12.7
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,15 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.7
+
+- **Long audio and video no longer stop Obsidian.** The audio used to be decoded whole inside Obsidian: hours of it (a 5½-hour stream, for example) took gigabytes, and Obsidian dimmed and stopped answering.
+  - The audio is now converted outside Obsidian into a 16 kHz mono WAV file, read from disk about 10 minutes at a time. Obsidian holds one part at a time, whatever the length.
+  - The conversion uses afconvert, part of macOS, and ffmpeg on Windows and Linux (also on macOS for what afconvert does not read, such as WebM). Install ffmpeg yourself (Windows: `winget install ffmpeg`, Linux: `sudo apt install ffmpeg`); installing yt-dlp with winget often installs it too.
+  - Without ffmpeg, the audio is decoded inside Obsidian as before, up to 90 minutes: anything longer stops before Obsidian does, with how to install ffmpeg.
+  - For audio and video files of the vault and for videos from sites alike. whisper.cpp reads the converted WAV directly.
+- Temporary folders left by an Obsidian stopped while working are deleted at the next start.
 
 ## What’s new in 2.12.6
 
