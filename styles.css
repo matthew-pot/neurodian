@@ -910,3 +910,16 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-progress button { align-self: flex-end; }
 .nd-progress-head { display: flex; align-items: center; gap: 8px; font-weight: var(--font-semibold); }
 .nd-progress-time { color: var(--text-muted); font-size: var(--font-ui-smaller); font-variant-numeric: tabular-nums; }
+/* Drawn scores (rev. K): the colour follows the text, the size follows the width of the note */
+.nd-score { overflow-x: auto; }
+.nd-score-svg { display: block; max-width: 100%; height: auto; color: var(--text-normal); }
+.nd-score-svg text { font-family: var(--font-text); }
+.nd-score-svg .nd-score-chord { font-weight: 600; }
+.nd-score-svg .nd-score-tuplet, .nd-score-svg .nd-score-ending { font-style: italic; }
+.nd-score-svg .nd-score-num { fill: var(--text-muted); }
+.nd-score-ai { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.nd-score-error { color: var(--text-error); font-size: var(--font-ui-small); }
+.nd-sc-view { margin-top: var(--size-4-2); }
+.nd-sc-view:empty { display: none; }
+.nd-diff-render { display: flex; flex-direction: column; gap: var(--size-4-2); margin: var(--size-4-2) 0; }
+.nd-sc-diff-label { font-size: var(--font-ui-small); color: var(--text-muted); }

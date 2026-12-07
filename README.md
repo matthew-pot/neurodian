@@ -1,4 +1,4 @@
-# Neurodian 2.11.3
+# Neurodian 2.12.0
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,12 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.0
+
+- Neurodian now draws scores itself: `music-abc` blocks in notes, the preview in Write a score or chords, and the confirmation before a block is changed (before and after) are drawn as staff notation, without another plugin. Clefs, key and time signatures, beams, ties, tuplets, repeats and endings, chord names and lyrics are drawn; the colors follow the theme. No playback.
+- A new setting, Draw scores in notes (Automatic, On, Off), in Settings → AI actions. Automatic leaves the blocks to another plugin that draws them, such as ABC Music Notation. A change applies after Obsidian restarts.
+- The shapes of the music signs are those of abcjs (MIT); no code of abcjs is included.
 
 ## What’s new in 2.11.3
 
@@ -439,7 +445,9 @@ MathLive (MIT) is bundled in `main.js`, and its KaTeX fonts in `styles.css`; it 
 - **With AI**: other requests. When the request names something the rules can make, the AI only reads it, the reading is shown for you to confirm, and the plugin writes the notes. A melody or progression the AI composes is checked beat by beat (asked again once if it does not add up) and is marked with `% neurodian: ai-generated` and a footnote. Melodies and chords of existing songs are not written.
 - **Changing a block**: with the cursor in a `music-abc` (or `abc`) block, the window changes it: transpose, octave, note values ×2 or ½, replace the chords, add chord names or lyrics. Changes are shown before and after, and written only when you accept them.
 
-Neurodian does not draw the score. To see it, install a plugin that renders ABC notation, such as **ABC Music Notation** (Community plugins). The first time a score is written, Neurodian says so once; this can be turned off in Settings → AI actions, where the number of measures per line (4) is also set.
+**Neurodian draws the score itself**, with no other plugin: the block shows five lines with clefs, keys, times, notes, rests, beams, ties, triplets, repeats and endings, chord names above and lyrics below, in the colour of the text (light and dark themes). The same drawing is shown in the window as you type, and before and after a change. A score written by AI is marked under it. Screen readers read the key, time and number of measures.
+
+In Settings → AI actions, **Draw scores in notes** is *Automatic* by default: if another plugin already draws `music-abc` blocks (such as ABC Music Notation), that plugin keeps drawing them; *On* and *Off* choose for you. A change applies after Obsidian restarts. The number of measures per line (4) is set there too; a line holds fewer when the notes do not fit. Scores are not played. The shapes of the signs are those of abcjs (MIT); see THIRD_PARTY_NOTICES.md.
 
 ## Attaching files
 

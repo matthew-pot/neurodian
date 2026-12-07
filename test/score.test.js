@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const Module = require('module');
 
 class Stub { constructor() {} }
-const obsidian = new Proxy({ normalizePath: s => s, getLanguage: () => 'en', setIcon: () => {}, requestUrl: async () => { throw new Error('no network in tests'); } },
+const MPR = { codeBlockPostProcessors: {} };
+const obsidian = new Proxy({ MarkdownPreviewRenderer: MPR, normalizePath: s => s, getLanguage: () => 'en', setIcon: () => {}, requestUrl: async () => { throw new Error('no network in tests'); } },
   { get: (t, k) => (k in t ? t[k] : Stub) });
 const load = Module._load;
 Module._load = function (request, ...rest) { return request === 'obsidian' ? obsidian : load.call(this, request, ...rest); };
@@ -151,7 +152,7 @@ test('Prompts: the request is inside tags, the fixed choices are passed, existin
 });
 
 test('Running: what the rules made is written as a music-abc block without asking the AI', async () => {
-  const p = plugin('en', { scoreHint: true, scoreHintShown: false });
+  const p = plugin('en', { scoreHint: true, scoreHintShown: false, scoreRender: 'off' });
   const r = await S.aiScoreExecute('', { plugin: p }, { local: { md: '```music-abc\nX:1\n```', notes: [] } });
   assert.equal(r.markdown, '```music-abc\nX:1\n```');
   assert.match(r.info, /ABC Music Notation/);
@@ -199,4 +200,139 @@ test('Writing an AI score into the file: the block below the text, its footnote 
   const md = { replace: '```music-abc\nX:1\n```\n[^@]', append: '```music-abc\nX:1\n```\n[^@]', footer: '[^@]: Score written by AI', footnote: true };
   assert.equal(await ai.aiWrite(p, { id: 'j', text: 'waltz', mode: 'append', from: 0, to: 0, file }, md), 'ok');
   assert.equal(p.app.vault.data, 'see[^1]\n\nwaltz\n\n```music-abc\nX:1\n```\n[^2]\n\n[^1]: a\n\n[^2]: Score written by AI\n');
+});
+
+// ---------- Drawing (rev. K) ----------
+// A small stand-in for the DOM of Obsidian: elements with attributes, children and text.
+class El {
+  constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.textContent = ''; this.cls = []; this.ownerDocument = doc; }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  appendChild(x) { this.children.push(x); x.parent = this; return x; }
+  addClass(c) { this.cls.push(c); }
+  createDiv(o = {}) { const d = new El('div'); if (o.cls) d.cls.push(o.cls); if (o.text) d.textContent = o.text; return this.appendChild(d); }
+  createEl(tag, o = {}) { const d = new El(tag); if (o.text) d.textContent = o.text; return this.appendChild(d); }
+  remove() { const i = this.parent.children.indexOf(this); if (i >= 0) this.parent.children.splice(i, 1); }
+  all(tag) { return [...(this.tag === tag ? [this] : []), ...this.children.flatMap(c => c.all(tag))]; }
+}
+const doc = { createElementNS: (ns, tag) => new El(tag) };
+const twinkle = 'X:1\nT:Twinkle\nM:4/4\nL:1/8\nQ:1/4=100\nK:C\n"C"C2 C2 G2 G2|"F"A2 A2 "C"G4|"F"F2 F2 "C"E2 E2|"G7"D2 D2 "C"C4|]\nw: twin-kle twin-kle lit-tle star how I won-der what you are';
+const count = (m, f) => m.items.filter(f).length;
+
+test('Shapes: 37 outlines from abcjs, each with its box', () => {
+  assert.equal(Object.keys(S.SC_GLYPHS).length, 37);
+  for (const [k, [d, box]] of Object.entries(S.SC_GLYPHS)) {
+    assert.match(d, /^M/, k);
+    assert.equal(box.length, 4, k);
+    assert.ok(box[2] > box[0] && box[3] > box[1], k);
+  }
+});
+
+test('Drawing: note values, dots and lengths that are not one value', () => {
+  assert.deepEqual(S.scBaseOf(S.scQ(1, 4)), { base: 0.25, dots: 0 });
+  assert.deepEqual(S.scBaseOf(S.scQ(3, 8)), { base: 0.25, dots: 1 });
+  assert.deepEqual(S.scBaseOf(S.scQ(7, 16)), { base: 0.25, dots: 2 });
+  assert.deepEqual(S.scBaseOf(S.scQ(2)), { base: 2, dots: 0 });
+  assert.equal(S.scBaseOf(S.scQ(5, 8)), null);
+  // 11 eighths: a whole note tied to a dotted quarter.
+  const m = S.scLayout(S.scParse('M:4/4\nL:1/8\nK:C\nC11 z5|'), {});
+  assert.equal(count(m, a => a[0] === 'g' && a[1] === 'noteheads.whole'), 1);
+  assert.equal(count(m, a => a[0] === 'g' && a[1] === 'noteheads.quarter'), 1);
+  assert.ok(count(m, a => a[0] === 'f') >= 1, 'the tie');
+});
+
+test('Drawing: heads, ledger lines, chord names, lyrics and the title', () => {
+  const m = S.scLayout(S.scParse(twinkle), { barsPerLine: 4 });
+  assert.equal(count(m, a => a[0] === 'g' && /^noteheads/.test(a[1])), 14);
+  assert.equal(count(m, a => a[0] === 'g' && a[1] === 'clefs.G'), m.lines);
+  // Middle C has one ledger line (twice C, and the last C).
+  const ledgers = m.items.filter(a => a[0] === 'l' && a[5] === 0.9 && a[2] === a[4] && a[3] - a[1] < 20);
+  assert.equal(ledgers.length, 3);
+  const texts = m.items.filter(a => a[0] === 't').map(a => a[3]);
+  for (const t of ['Twinkle', '♩ = 100', 'C', 'F', 'G7', 'twin', 'kle', 'star', '-']) assert.ok(texts.includes(t), t);
+  // Everything is inside the drawing.
+  for (const a of m.items) if (a[0] === 'g' || a[0] === 't') { assert.ok(a[a[0] === 'g' ? 2 : 1] <= m.w + 1); assert.ok(a[a[0] === 'g' ? 3 : 2] <= m.h); }
+});
+
+test('Drawing: beams, flags, tuplets, repeats, endings, accidentals and changes of time', () => {
+  const m = S.scLayout(S.scParse('X:1\nM:6/8\nL:1/8\nK:D\nA|dfa agf|(3def gfe d2:|\n|:^gab c\'3|[1 [A,CE]3 z3:|[2 d6|]'), { barsPerLine: 4 });
+  assert.ok(count(m, a => a[0] === 'f') >= 4, 'beams');
+  assert.equal(count(m, a => a[0] === 'g' && /^flags\./.test(a[1])), 1, 'the pickup has a flag');
+  const texts = m.items.filter(a => a[0] === 't').map(a => a[3]);
+  for (const t of ['3', '1.', '2.']) assert.ok(texts.includes(t), t);
+  assert.equal(count(m, a => a[0] === 'g' && a[1] === 'accidentals.sharp'), 2 * m.lines + 1, 'key signature on each line and the ♯ of G');
+  assert.ok(count(m, a => a[0] === 'g' && a[1] === 'dots.dot') >= 4, 'repeat dots');
+  const t = S.scLayout(S.scParse('M:2/4\nL:1/16\nK:C\nGABc dBGB|[M:3/4] B12|]'), {});
+  assert.ok(t.items.some(a => a[0] === 'g' && a[1] === '3'), 'the new time');
+  assert.equal(count(t, a => a[0] === 'g' && /^flags/.test(a[1])), 0, 'sixteenths are beamed');
+});
+
+test('Drawing: lines follow the setting and the width', () => {
+  const abc = S.scWrite(S.scLocalCreate('12小節のブルース in F', {}).score, {});
+  assert.equal(S.scLayout(S.scParse(abc), { barsPerLine: 4 }).lines, 3);
+  assert.equal(S.scLayout(S.scParse(abc), { barsPerLine: 2 }).lines, 6);
+  // Many sixteenths do not fit four measures in one line.
+  const busy = S.scLayout(S.scParse('M:4/4\nL:1/16\nK:C\n' + 'CDEF GABc dcBA GFED|'.repeat(4)), { barsPerLine: 4 });
+  assert.ok(busy.lines > 1);
+  assert.ok(busy.w <= 760);
+});
+
+test('Drawing: every score the rules make is drawn without NaN', () => {
+  for (const t of ['C | Am7 | Dm7 G7 | C', 'カノン進行', 'ハ長調の音階', 'D major scale two octaves', 'Cmaj7 arpeggio two octaves ascending and descending', 'ニ長調の和声的短音階', 'chromatic scale', 'B major scale 16th notes', 'ドレミ 歌詞「ど れ み」', 'Cの和音 第1転回形'])
+    for (const voiced of [false, true]) {
+      const m = S.scLayout(S.scParse(S.scWrite(S.scLocalCreate(t, { voiced }).score, {})), {});
+      assert.doesNotMatch(JSON.stringify(m), /NaN|null|Infinity/, t);
+    }
+});
+
+test('Drawing: SVG elements with a label for screen readers, in the colour of the text', () => {
+  const box = new El('div');
+  S.scSvg(box, S.scLayout(S.scParse(twinkle), {}), 'Score: C major');
+  const svg = box.children[0];
+  assert.equal(svg.tag, 'svg');
+  assert.equal(svg.attrs.role, 'img');
+  assert.equal(svg.attrs['aria-label'], 'Score: C major');
+  assert.equal(svg.all('title')[0].textContent, 'Score: C major');
+  assert.equal(svg.children[1].attrs.fill, 'currentColor');
+  assert.equal(svg.all('path').length, 17, '14 heads, the clef and the two digits');
+  // The source writes elements, never HTML.
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  const part = src.slice(src.indexOf('// ---- Drawing the score'), src.indexOf('// ---- Running the action'));
+  assert.doesNotMatch(part, /innerHTML|outerHTML|insertAdjacentHTML/);
+});
+
+test('A music-abc block in a note: drawn, marked when AI wrote it, or the reason it cannot be', () => {
+  const p = plugin('ja');
+  const ok = new El('div');
+  S.scRenderBlock(p, '% neurodian: ai-generated\n' + twinkle, ok);
+  assert.equal(ok.all('svg').length, 1);
+  assert.match(ok.all('svg')[0].attrs['aria-label'], /^楽譜：ハ長調、4\/4、4小節 — Twinkle$/);
+  assert.ok(ok.children.some(c => c.cls.includes('nd-score-ai')));
+  const bad = new El('div');
+  S.scRenderBlock(p, 'X:1\nK:C\nV:1\nC', bad);
+  assert.equal(bad.all('svg').length, 0);
+  assert.match(bad.children[0].textContent, /この楽譜は描けません/);
+  assert.equal(bad.all('pre')[0].textContent, 'X:1\nK:C\nV:1\nC');
+});
+
+test('Drawing in notes: automatic only when no other plugin draws music-abc; off draws nothing', () => {
+  const host = mode => {
+    const reg = [];
+    const p = { ...plugin('en', { scoreRender: mode }), dead: false,
+      registerMarkdownCodeBlockProcessor: (lang, f) => reg.push(lang),
+      app: { workspace: { onLayoutReady: f => f(), iterateAllLeaves: () => {} } } };
+    S.scRegisterRender(p);
+    return { reg, p };
+  };
+  assert.deepEqual(host('auto').reg, ['music-abc']);
+  assert.deepEqual(host('off').reg, []);
+  MPR.codeBlockPostProcessors['music-abc'] = () => {};
+  try {
+    assert.deepEqual(host('auto').reg, []);
+    assert.deepEqual(host('on').reg, ['music-abc']);
+  } finally { delete MPR.codeBlockPostProcessors['music-abc']; }
+  // The hint that a plugin is needed: only when nothing draws the scores.
+  const drawn = host('auto').p;
+  drawn.s.ai.scoreHint = true;
+  assert.equal(S.scHintOnce(drawn), '');
+  assert.match(S.scHintOnce(plugin('en', { scoreRender: 'off', scoreHint: true })), /does not draw scores now/);
 });

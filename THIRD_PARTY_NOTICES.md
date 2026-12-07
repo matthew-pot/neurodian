@@ -63,6 +63,19 @@ MIT License, copyright Khan Academy and other contributors) and the mhchem parse
 by Martin Hensel (https://github.com/mhchem/mhchemParser, Apache License 2.0),
 which keep their own licenses.
 
+## abcjs (shapes of music signs)
+
+The shapes of the music signs that Write a score or chords draws (clefs, note
+heads, rests, flags, accidentals, dots and the digits of time signatures, 37
+outlines) are taken from **abcjs 6.7.3** (https://github.com/paulrosen/abcjs,
+npm package `abcjs@6.7.3`), copyright (c) 2009-2026 Paul Rosen and Gregory Dyke,
+licensed under the MIT License: see [licenses/abcjs-MIT.txt](licenses/abcjs-MIT.txt).
+
+How they are included: [tools/build-score-glyphs.js](tools/build-score-glyphs.js)
+reads the outlines from the package's `src/write/creation/glyphs.js` as data and
+writes them into main.js as SVG path strings, between the `<score-glyphs>`
+markers. No code of abcjs is included; the layout of the score is Neurodian's own.
+
 ## Element names: Wikidata
 
 The element names of the periodic table in Enter a formula… (main.js, between
