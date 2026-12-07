@@ -61,8 +61,8 @@ function main(){
   }
   // Every reference must be found by its own first name, in both languages.
   const block='// <references> written by tools/build-references.js on '+new Date().toISOString().slice(0,10)+' from tools/references/\n'
-    // Compressed with Brotli (2.9.1): main.js has to stay under 5 MB, the largest file Obsidian Sync Standard syncs.
-    +"const M_REFS=JSON.parse(require('zlib').brotliDecompressSync(Buffer.from('"+pack(Buffer.from(JSON.stringify(out)))+"','base64')).toString('utf8'));\n"
+    // Compressed with Brotli (2.9.1), and unpacked by mRefs() the first time Enter a formula… needs it (2.9.2): main.js has to stay under 5 MB, the largest file Obsidian Sync Standard syncs.
+    +"const M_REFS_PACKED='"+pack(Buffer.from(JSON.stringify(out)))+"';\n"
     +'// </references>\n';
   let src=fs.readFileSync(MAIN,'utf8');
   const a=src.search(/\/\/ <references>[^\n]*\n/),b=src.indexOf('// </references>\n');

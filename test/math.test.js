@@ -391,8 +391,20 @@ test('one field: words are told from a formula', () => {
   assert.equal(M.mTextEscape('50% {x}'), '50\\% \\{x\\}');
   for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mFieldHint', 'mPickBelow', 'mCopyLatex', 'mLatexCopied']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });
+test('the reference collection is unpacked when it is first needed, not when the plugin loads (2.9.2)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  assert.match(src, /^const M_REFS_PACKED='[A-Za-z0-9+/=]+';$/m);
+  assert.match(src, /^const ND_TEXT=JSON\.parse\(/m);
+  assert.ok(M.mRefs().length > 1400 && M.mRefsUnpacked());
+});
 test('main.js stays under 5 MB, the largest file Obsidian Sync Standard syncs (2.9.1)', () => {
   const size = require('fs').statSync(require('path').join(__dirname, '..', 'main.js')).size;
   assert.ok(size < 5 * 1024 * 1024 - 100 * 1024, 'main.js is ' + size + ' bytes');
   assert.ok(M.M_REFS.length > 1400);
+});
+test('the translated texts in main.js are those of tools/text (node tools/pack-text.js) (2.9.2)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  const blob = src.match(/^const ND_TEXT=JSON\.parse\(require\('zlib'\)\.brotliDecompressSync\(Buffer\.from\('([A-Za-z0-9+/=]+)'/m)[1];
+  const packed = JSON.parse(require('zlib').brotliDecompressSync(Buffer.from(blob, 'base64')).toString('utf8'));
+  assert.deepStrictEqual(packed, require('../tools/pack-text.js').read());
 });
