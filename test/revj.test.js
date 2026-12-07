@@ -556,3 +556,38 @@ test('Stop ends the wait for a page drawn while the window is hidden', async () 
   await assert.rejects(w, e => e.kind === 'cancelled');
   assert.equal(await J.ndAbortable(Promise.resolve(5), new AbortController().signal), 5);
 });
+
+// ---------- Web videos (2.12.4) ----------
+test('A web video: the page of its player or link, for yt-dlp', () => {
+  const u = J.ndWebVideoUrl;
+  assert.equal(u('https://www.youtube-nocookie.com/embed/jNQXAC9IVRw'), 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
+  assert.equal(u('https://youtu.be/jNQXAC9IVRw?t=3'), 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
+  assert.equal(u('https://releases.obsidian.md/youtube?v=jNQXAC9IVRw'), 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
+  assert.equal(u('https://player.vimeo.com/video/76979871'), 'https://vimeo.com/76979871');
+  assert.equal(u('https://www.tiktok.com/player/v1/7300000000000000000'), 'https://www.tiktok.com/embed/7300000000000000000');
+  assert.equal(u('https://player.bilibili.com/player.html?bvid=BV1xx411c7mD&amp;autoplay=0'), 'https://www.bilibili.com/video/BV1xx411c7mD');
+  assert.equal(u('https://www.dailymotion.com/embed/video/x8abc12'), 'https://www.dailymotion.com/video/x8abc12');
+  assert.equal(u('https://maps.google.com/maps?q=x&output=embed'), null);
+  assert.equal(u('https://example.com/video.mp4'), null);
+  assert.equal(u('file:///etc/passwd'), null);
+});
+test('A web video line: an iframe or ![](URL) on its own line', () => {
+  const o = J.ndWebVideoOf;
+  assert.equal(o('<iframe src="https://www.youtube-nocookie.com/embed/jNQXAC9IVRw" style="width:100%" allowfullscreen></iframe>').url, 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
+  assert.equal(o('![](https://www.youtube.com/watch?v=jNQXAC9IVRw)').url, 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
+  assert.equal(o('![](https://vimeo.com/76979871)').url, 'https://vimeo.com/76979871');
+  assert.equal(o('see ![](https://vimeo.com/76979871)'), null);
+  assert.equal(o('[link](https://vimeo.com/76979871)'), null);
+  assert.equal(o('![[clip.mp4]]'), null);
+});
+test('A web video as the file of a transcript: a safe name, links to its address', () => {
+  const f = J.ndWebFile('https://vimeo.com/1', 'A/B: "C" #1 [x]', { parent: { path: 'Notes' } });
+  assert.equal(f.basename, 'A B C 1 x');
+  assert.equal(f.url, 'https://vimeo.com/1');
+  assert.equal(f.parent.path, 'Notes');
+  assert.ok(J.ND_EMBED_MENU.web.includes('ai-transcribe') && J.ND_EMBED_MENU.web.includes('ai-summarize'));
+});
+test('yt-dlp errors: its last ERROR line', () => {
+  assert.equal(J.ndYtdlpError('WARNING: x\nERROR: [youtube] abc: Video unavailable\n'), '[youtube] abc: Video unavailable');
+  assert.equal(J.ndYtdlpError('', new Error('spawn ENOENT')), 'spawn ENOENT');
+});

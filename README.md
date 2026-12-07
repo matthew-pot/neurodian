@@ -1,4 +1,4 @@
-# Neurodian 2.12.3
+# Neurodian 2.12.4
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,13 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.4
+
+- **AI actions on videos embedded from video sites**: hovering a video embedded in a note from YouTube or another site (an `<iframe>` or `![](URL)`) shows a "✨ AI actions" button at its top left, with Read text or transcribe, Summarize, Translate, Explain and more. A right-click on the video goes to its player, hence the button. The actions also work from the command palette with the cursor on the video's line.
+  - The audio of the video is taken with [yt-dlp](https://github.com/yt-dlp/yt-dlp) into a temporary folder, transcribed with the speech engine chosen, and deleted. Install yt-dlp yourself (macOS: `brew install yt-dlp`, Windows: `winget install yt-dlp`). Besides YouTube, it works on the sites yt-dlp supports, such as Vimeo, bilibili and TikTok.
+  - Summarize and the other actions make the transcript first (written where you choose) and read it. Their result is written below the video.
+  - **Please note**: taking a video can be against the terms of its site (YouTube’s, for example) and against copyright. Check them, and use this **on your own responsibility**. The form says so every time, and asks for your agreement the first time.
 
 ## What’s new in 2.12.3
 
