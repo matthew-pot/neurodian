@@ -1944,3 +1944,21 @@ test('Citation styles are chosen as the target language is: a short submenu, and
       assert.notEqual(ai.aiT({ lang }, k), k, lang + ' ' + k);
 });
 
+
+test('Diagram or table…: a short description of what each format is for, in every language (2.6.15)', () => {
+  const ids = ['auto', ...ai.AI_DG.map(f => f.id)];
+  assert.equal(ids.length, 64);
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    for (const id of ids) {
+      const t = ai.aiT({ lang }, 'dgAbout_' + id);
+      assert.notEqual(t, 'dgAbout_' + id, lang + ' ' + id);
+      assert.ok(Array.from(t).length <= 80, lang + ' ' + id + ': ' + t);
+      if (lang !== 'en' && !['pert'].includes(id)) assert.notEqual(t, ai.aiT({ lang: 'en' }, 'dgAbout_' + id), lang + ' ' + id + ' is still English');
+    }
+  }
+  const ja = { lang: 'ja', s: { ai: {} } };
+  assert.equal(ai.aiT(ja, 'dgAbout_fishbone'), '問題の原因を分類して洗い出す（特性要因図）。');
+  // The filter finds a format by what it is for, after the formats found by name.
+  assert.ok(ai.aiDgSearch(ja, 'クリティカルパス', null).includes('pert'));
+  assert.ok(ai.aiDgSearch(ja, '優先順位', null).includes('eisenhower'));
+});

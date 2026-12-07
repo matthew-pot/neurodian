@@ -176,10 +176,12 @@ test('Make a document: essay, encyclopedia article, only the structure and the r
   assert.equal(ai.aiDocSearch(p, '百科')[0], 'encyclopedia');
   assert.match(ai.aiDocSystem('essay', false), /^Write a personal essay: a first-person piece/);
   assert.match(ai.aiDocSystem('encyclopedia', false), /^Write an encyclopedia article: a lead paragraph that defines the subject.*neutral, impersonal tone/);
-  // Only the structure: headings and the points of each part, never web research.
+  // Only the structure: headings and the points of each part, researched on the web too (2.6.15).
   const o = ai.aiDocSystem('report', true, undefined, '', { outline: true });
   assert.match(o, /^Plan a report.*Write only the structure of this document, not its text: the ## headings .*2 to 5 short bullet points/);
-  assert.doesNotMatch(o, /web search/);
+  assert.match(o, /web search/);
+  assert.doesNotMatch(ai.aiDocSystem('report', false, undefined, '', { outline: true }), /web search/);
+  assert.doesNotMatch(ai.aiT(p, 'docOutlineDesc'), /Web/);
   assert.doesNotMatch(ai.aiDocSystem('report', false), /only the structure/);
   // The register: Japanese choices in the Japanese interface, Korean ones in the Korean interface, none elsewhere.
   assert.deepEqual(ai.aiDocStylesFor('ja'), ['ja-plain', 'ja-polite', 'ja-formal']);
@@ -190,16 +192,16 @@ test('Make a document: essay, encyclopedia article, only the structure and the r
   assert.match(ai.aiDocSystem('minutes', false, undefined, '', { style: 'ko-gaejo' }), /Korean, write all of it in 개조식/);
   assert.doesNotMatch(ai.aiDocSystem('report', false), /user chose the register/);
   for (const id of ['ja-plain', 'ja-polite', 'ja-formal']) assert.ok(ai.aiT(p, 'docStyle_' + id) && !/docStyle_/.test(ai.aiT(p, 'docStyle_' + id)), id);
-  // From the dialog to the model: an unknown register is dropped, the structure turns web research off.
+  // From the dialog to the model: an unknown register is dropped; the structure is researched on the web when it is on.
   const calls = [];
-  const ctx = { plugin: { lang: 'ja', s: { ai: {} } }, phase: () => {}, callCli: async req => { calls.push(req); return { text: '## 構成' }; } };
+  const ctx = { plugin: { lang: 'ja', s: { ai: {} } }, settings: {}, signal: new AbortController().signal, phase: () => {}, getPage: async () => null, callCli: async req => { calls.push(req); return { text: '## 構成', sources: [] }; } };
   await ai.aiDocExecute('素材', ctx, { kind: 'report', web: true, outline: true, style: 'ja-polite' });
-  assert.equal(calls[0].tools, 'none');
+  assert.notEqual(calls[0].tools, 'none');
   assert.match(calls[0].system, /Write only the structure.*丁寧体/);
   await ai.aiDocExecute('素材', ctx, { kind: 'report', web: false, style: 'xx' });
   assert.doesNotMatch(calls[1].system, /user chose the register/);
   const a = ai.AI_ACTIONS_V3.find(x => x.id === 'ai-document');
-  assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: true, outline: true } }), 300);
+  assert.equal(a.timeoutSec({ s: { ai: { docTimeout: 300 } } }, { option: { web: true, outline: true } }), 600);
 });
 
 test('Make a document: kinds by group, filter, pins, recent and the last one used', () => {
