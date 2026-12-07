@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 73);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 73);
+  assert.equal(ai.AI_DOC_KINDS.length, 146);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 146);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -161,7 +161,8 @@ test('Make a document: essay, encyclopedia article, only the structure and the r
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} } };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
   const rows = ai.aiDocRows(p, '');
-  assert.deepEqual(ids(rows).filter(id => ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel'].includes(id)),
+  // From 2.6.14 a kind can be listed in two groups (原著論文 among the researchers' documents): the first place counts here.
+  assert.deepEqual([...new Set(ids(rows))].filter(id => ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel'].includes(id)),
     ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel']);
   // 2.6.11: the plot in three kinds, in this order, with their Japanese names.
   assert.deepEqual(ids(rows).filter(id => ['plot', 'synopsis', 'treatment', 'script'].includes(id)), ['plot', 'synopsis', 'treatment', 'script']);
@@ -205,11 +206,12 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
   const heads = rows => rows.filter(r => r.type === 'head').map(r => r.text);
-  // Fourteen groups in the order of the table (the three of IR after public relations, 2.6.13), the general formats last.
+  // Seventeen groups in the order of the table (the three of IR after public relations, 2.6.13; researchers, engineers and physicians after academic writing, 2.6.14), the general formats last.
   let rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 法定開示・適時開示', '8. IR資料', '9. 財務諸表', '10. 申請と応募', '11. 教育', '12. 学術', '13. 創作', '14. 汎用']);
+  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 法定開示・適時開示', '8. IR資料', '9. 財務諸表', '10. 申請と応募', '11. 教育', '12. 学術', '13. 研究者', '14. 技術者', '15. 医師', '16. 創作', '17. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
-  assert.equal(ids(rows).length, 73);
+  assert.equal(ids(rows).length, 151);
+  assert.equal(new Set(ids(rows)).size, 146);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -535,4 +537,49 @@ test('Make a document: IR documents in three groups after public relations, one 
   for (const k of ['earnings-presentation', 'balance-sheet', 'cash-flow']) assert.match(reg(k), /体言止め.*개조식/, k);
   assert.match(reg('agm-notice'), /ご通知申し上げます/);
   assert.match(reg('call-script'), /as spoken at a briefing/);
+});
+
+test('Make a document: the documents of researchers, engineers and physicians (2.6.14)', () => {
+  const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
+  const rows = ai.aiDocRows(p, '');
+  const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
+  // The rows of the table in its order, out of scope (対象外) left out; 企画書, 要件定義書, リリースノート, プレスリリース and 論文 are the kinds that were already there.
+  assert.deepEqual(group('13. 研究者'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', 'カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説']);
+  assert.deepEqual(group('14. 技術者'), ['企画書', '要件定義書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録']);
+  assert.deepEqual(group('15. 医師'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
+  for (const out of ['図面・回路図', '処方箋', '指示書', '訪問看護指示書', '診断書', '死亡診断書・死体検案書', '出生証明書', '主治医意見書', '保険・労災用診断書', '感染症発生届'])
+    assert.ok(!ai.AI_DOC_KINDS.some(k => ai.aiT(p, 'docKind_' + k) === out), out);
+  // Names in every language, and different from one another.
+  const proKinds = ai.AI_DOC_TYPES.filter(t => ['research', 'engineering', 'medical'].includes(t.cat)).map(t => t.id);
+  assert.equal(proKinds.length, 73);
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    const q = { lang, locale: lang, s: { ai: {} } };
+    for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
+    for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 146, lang);
+  }
+  // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
+  const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);
+  first('研究計画書', 'research-proposal'); first('IRB', 'ethics-application'); first('SOAP', 'progress-note'); first('紹介状', 'referral');
+  first('8D', 'capa'); first('ヒヤリハット', 'medical-incident'); first('原著論文', 'paper'); first('要求仕様書', 'requirements'); first('Runbook', 'runbook');
+  assert.deepEqual(ai.aiDocSearch(p, '臨床研究'), ['study-protocol', 'crf-design', 'adverse-event', 'case-report']);
+  assert.ok(ai.aiDocSearch(p, '研究者').includes('paper') && ai.aiDocSearch(p, '技術者').includes('release-notes'));
+  // Templates (雛形): marked, made without web research, blanks for what the note does not give.
+  const tpl = ['lab-notebook', 'grant-financial-report', 'calculation', 'bom', 'test-report', 'inspection-record', 'progress-note', 'admission-note', 'operative-report', 'anesthesia-record', 'care-plan', 'claim-note', 'adverse-event'];
+  for (const k of proKinds) {
+    const sys = ai.aiDocSystem(k, true);
+    assert.match(sys, /never invent them.*never say that it has been approved, certified, signed or submitted/, k);
+    if (tpl.includes(k)) { assert.match(sys, /template \(雛形\) to fill in/, k); assert.doesNotMatch(sys, /web search/, k); }
+    else { assert.doesNotMatch(sys, /雛形/, k); assert.match(sys, /web search/, k); }
+  }
+  for (const k of ['paper', 'plan', 'report']) assert.doesNotMatch(ai.aiDocSystem(k, false), /never invent them/, k);
+  // The form (様式) the table names.
+  assert.match(ai.aiDocSystem('grant-proposal', false), /usually follows the form of the funding agency \(配分機関様式\).*KAKENHI/);
+  assert.match(ai.aiDocSystem('consent', false), /usually follows the form of the hospital \(院内様式\)/);
+  assert.match(ai.aiDocSystem('study-protocol', false), /usually follows ICH-GCP/);
+  assert.doesNotMatch(ai.aiDocSystem('readme', false), /usually follows/);
+  // The register.
+  assert.match(ai.aiDocRegister('referral'), /Japanese, write in 敬体 \(です・ます調\);.*합쇼체/);
+  assert.match(ai.aiDocRegister('progress-note'), /体言止め.*개조식/);
+  assert.match(ai.aiDocRegister('patent'), /を特徴とする/);
 });

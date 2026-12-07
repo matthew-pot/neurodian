@@ -481,8 +481,9 @@ test('Sources: DOI, ISBN, footnote numbers, reference text, footer', () => {
   assert.equal(ai.aiIsbn('978-4-00-431794-8'), '9784004317948');
   assert.equal(ai.aiIsbn('123'), '');
   assert.equal(ai.aiNextFootnote('a[^1] b[^3]\n[^3]: x'), 4);
+  // Chicago when no style is given (2.6.14).
   assert.equal(ai.aiCiteText({ authors: ['A B', 'C D'], title: 'Deep learning', container: 'Nature', publisher: 'Springer', year: '2015', url: 'https://doi.org/10.1038/nature14539' }),
-    'A B, C D. *Deep learning*. Nature. Springer, 2015. <https://doi.org/10.1038/nature14539>');
+    'B, A, and C D. “Deep learning.” *Nature* (2015). <https://doi.org/10.1038/nature14539>');
   assert.equal(ai.aiFooter('text', '[^1]: x'), '\n\n[^1]: x\n');
   assert.equal(ai.aiFooter('text\n', '[^1]: x'), '\n[^1]: x\n');
 });
@@ -1771,3 +1772,175 @@ test('Run with instruction… on an empty line or in an empty note', () => {
   assert.equal(b.stdin, '<instruction>\nWrite a haiku\n</instruction>'); assert.match(b.system, /no material/);
   assert.match(ai.aiAction('ai-prompt').buildPrompt('text', {}, 'x').stdin, /<material>/);
 });
+
+test('Citation styles: Automatic by default, Chicago, APA, MLA, Harvard, Vancouver and IEEE (2.6.14)', () => {
+  const art = { kind: 'article', authors: ['Yann LeCun', 'Yoshua Bengio', 'Geoffrey Hinton'], title: 'Deep learning', container: 'Nature', publisher: 'Springer', year: '2015', url: 'https://doi.org/10.1038/nature14539' };
+  const book = { kind: 'book', authors: ['Thomas S. Kuhn'], title: 'The Structure of Scientific Revolutions', publisher: 'University of Chicago Press', year: '1962', url: 'https://openlibrary.org/works/OL1W' };
+  const web = { kind: 'web', authors: [], title: 'Climate change', container: 'WHO', year: '', url: 'https://www.who.int/x' };
+  const C = (m, s) => ai.aiCiteText(m, s);
+  assert.equal(C(art, 'chicago'), 'LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton. “Deep learning.” *Nature* (2015). <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(book, 'chicago'), 'Kuhn, Thomas S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962. <https://openlibrary.org/works/OL1W>');
+  assert.equal(C(web, 'chicago'), '“Climate change.” WHO. <https://www.who.int/x>');
+  assert.equal(C(art, 'apa'), 'LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*. <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(book, 'apa'), 'Kuhn, T. S. (1962). *The Structure of Scientific Revolutions*. University of Chicago Press. <https://openlibrary.org/works/OL1W>');
+  assert.equal(C(web, 'apa'), '*Climate change*. (n.d.). WHO. <https://www.who.int/x>');
+  assert.equal(C(art, 'mla'), 'LeCun, Yann, et al. “Deep learning.” *Nature*, 2015, <https://doi.org/10.1038/nature14539>.');
+  assert.equal(C(book, 'mla'), 'Kuhn, Thomas S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962.');
+  assert.equal(C(art, 'harvard'), 'LeCun, Y., Bengio, Y. and Hinton, G. (2015) ‘Deep learning’, *Nature*. Available at: <https://doi.org/10.1038/nature14539>.');
+  assert.equal(C(art, 'vancouver'), 'LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015. <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(book, 'vancouver'), 'Kuhn TS. The Structure of Scientific Revolutions. University of Chicago Press; 1962. <https://openlibrary.org/works/OL1W>');
+  assert.equal(C(art, 'ieee'), 'Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” *Nature*, 2015. <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(web, 'ieee'), '“Climate change,” WHO. [Online]. Available: <https://www.who.int/x>');
+  // Names in Japanese, Chinese and Korean are kept as written.
+  assert.match(C({ ...book, authors: ['夏目 漱石'] }, 'apa'), /^夏目 漱石\. \(1962\)/);
+  // Automatic: the field's standard the model gave, else Chicago; a chosen style is kept.
+  assert.equal(ai.aiCiteResolve('auto', 'vancouver'), 'vancouver');
+  assert.equal(ai.aiCiteResolve('auto', undefined), 'chicago');
+  assert.equal(ai.aiCiteResolve('auto', 'nonsense'), 'chicago');
+  assert.equal(ai.aiCiteResolve('mla', 'apa'), 'mla');
+  assert.deepEqual(ai.AI_CITE_STYLES, ['auto', 'chicago', 'apa', 'mla', 'harvard', 'vancouver', 'ieee', 'iso690', 'nfiso690', 'uneiso690', 'mhra', 'oscola', 'eu', 'zitierfibel', 'gost705', 'gost7100', 'gost711', 'gost7108', 'nbr6023', 'ili', 'jss', 'sist02', 'gb7714']);
+  const p = { lang: 'ja', locale: 'ja', s: { ai: {} } };
+  assert.equal(ai.aiCiteDefault(p), 'auto');
+  assert.deepEqual(ai.aiCiteOrder(p), ['auto', 'chicago', 'apa', 'mla', 'harvard', 'vancouver', 'ieee', 'iso690', 'nfiso690', 'uneiso690', 'mhra', 'oscola', 'eu', 'zitierfibel', 'gost705', 'gost7100', 'gost711', 'gost7108', 'nbr6023', 'ili', 'jss', 'sist02', 'gb7714']);
+  p.s.ai.citeStyle = 'apa';
+  assert.deepEqual(ai.aiCiteOrder(p).slice(0, 2), ['apa', 'auto']);
+  assert.equal(ai.aiT(p, 'citeSt_auto'), 'おまかせ（分野の標準。なければシカゴスタイル）');
+  assert.equal(ai.aiT(p, 'citeStyle'), '引用スタイル');
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+    for (const k of [...ai.AI_CITE_STYLES.map(x => 'citeSt_' + x), 'citeStyle', 'citeDefaultMark', 'citeDocDesc', 'citeSetDefault', 'citeSetDefaultDesc'])
+      assert.notEqual(ai.aiT({ lang, locale: lang, s: { ai: {} } }, k), k, lang + ' ' + k);
+  // Saved settings are cleaned.
+  const S = { citeStyle: 'gone' }; ai.aiMigrate(S); assert.equal(S.citeStyle, undefined);
+  // The model is asked for the field's standard with the sources.
+  for (const id of ['ai-cite', 'ai-sources']) {
+    const a = ai.aiAction(id);
+    assert.ok(a.citeMenu, id);
+    assert.deepEqual(a.outputSchema.properties.citeStyle.enum, ['chicago', 'apa', 'mla', 'harvard', 'vancouver', 'ieee', 'iso690', 'nfiso690', 'uneiso690', 'mhra', 'oscola', 'eu', 'zitierfibel', 'gost705', 'gost7100', 'gost711', 'gost7108', 'nbr6023', 'ili', 'jss', 'sist02', 'gb7714'], id);
+    assert.match(a.buildPrompt('x').system, /"citeStyle".*"vancouver" for medicine.*"chicago" for history and other fields, and whenever the field has no standard/, id);
+  }
+  assert.ok(ai.AI_DOC_WEB_SCHEMA.properties.citeStyle);
+  assert.match(ai.aiDocSystem('report', true), /"citeStyle"/);
+  assert.doesNotMatch(ai.aiDocSystem('report', false), /"citeStyle"/);
+});
+
+test('Citation styles: 社会学評論スタイル, SIST 02 and GB/T 7714 in every language; Japanese notation (2.6.14)', () => {
+  const P = lang => ({ lang, locale: lang, s: { ai: {} } });
+  for (const l of ['ja', 'en', 'ko', 'de', 'zh-CN', 'zh-TW']) assert.deepEqual(ai.aiCiteStylesFor(P(l)), ['auto', 'chicago', 'apa', 'mla', 'harvard', 'vancouver', 'ieee', 'iso690', 'nfiso690', 'uneiso690', 'mhra', 'oscola', 'eu', 'zitierfibel', 'gost705', 'gost7100', 'gost711', 'gost7108', 'nbr6023', 'ili', 'jss', 'sist02', 'gb7714'], l);
+  assert.equal(ai.aiT(P('ja'), 'citeSt_jss'), '社会学評論スタイル');
+  assert.equal(ai.aiT(P('zh-CN'), 'citeSt_gb7714'), 'GB/T 7714');
+  // The journal by its own name with the society, so that it is not taken for 《社会学评论》 of China (2.6.14).
+  assert.equal(ai.aiT(P('zh-CN'), 'citeSt_jss'), '日本社会学会『社会学評論』格式');
+  assert.equal(ai.aiT(P('zh-TW'), 'citeSt_jss'), '日本社会學會『社会学評論』格式');
+  assert.equal(ai.aiT(P('ko'), 'citeSt_jss'), '일본사회학회 『社会学評論』 스타일');
+  const en = { lang: 'en', s: { ai: { citeStyle: 'jss' } } };
+  assert.equal(ai.aiCiteDefault(en), 'jss');
+  assert.equal(ai.aiCiteResolve('auto', 'jss', ai.aiCiteStylesFor(en)), 'jss');
+  assert.equal(ai.aiCiteResolve('auto', 'nonsense', ai.aiCiteStylesFor(en)), 'chicago');
+  assert.match(ai.aiCiteFieldRule(P('ja')), /in Japanese, give instead "jss".*humanities and social sciences.*"sist02" \(SIST 02\) for the natural sciences/);
+  assert.match(ai.aiCiteFieldRule(P('zh-CN')), /Simplified Chinese, give "gb7714"/);
+  assert.equal(ai.aiCiteFieldRule(P('en')), ai.aiCiteFieldRule(P('ja')));
+  assert.equal(ai.aiCiteResolve('auto', 'gb7714', ai.aiCiteStylesFor(en)), 'gb7714');
+  // The references.
+  const jaBook = { kind: 'book', authors: ['見田 宗介'], title: '現代社会の理論', publisher: '岩波書店', year: '1996', url: '' };
+  const jaArt = { kind: 'article', authors: ['佐藤 俊樹', '赤川 学'], title: '社会学の方法', container: '社会学評論', year: '2010', url: '' };
+  const enBook = { kind: 'book', authors: ['Thomas S. Kuhn'], title: 'The Structure of Scientific Revolutions', publisher: 'University of Chicago Press', year: '1962', url: '' };
+  const art = { kind: 'article', authors: ['Yann LeCun', 'Yoshua Bengio', 'Geoffrey Hinton', 'X Y'], title: 'Deep learning', container: 'Nature', year: '2015', url: 'https://doi.org/10.1038/nature14539' };
+  assert.equal(ai.aiCiteText(jaBook, 'jss'), '見田 宗介, 1996,『現代社会の理論』岩波書店.');
+  assert.equal(ai.aiCiteText(jaArt, 'jss'), '佐藤 俊樹・赤川 学, 2010,「社会学の方法」『社会学評論』.');
+  assert.equal(ai.aiCiteText(enBook, 'jss'), 'Kuhn, Thomas S., 1962, *The Structure of Scientific Revolutions*, University of Chicago Press.');
+  assert.equal(ai.aiCiteText(jaBook, 'sist02'), '見田 宗介. 現代社会の理論. 岩波書店, 1996.');
+  assert.equal(ai.aiCiteText(art, 'sist02'), 'LeCun, Yann; Bengio, Yoshua; Hinton, Geoffrey, et al. Deep learning. Nature. 2015. <https://doi.org/10.1038/nature14539>');
+  assert.equal(ai.aiCiteText(art, 'gb7714'), 'LECUN Y, BENGIO Y, HINTON G, et al. Deep learning[J]. Nature, 2015. <https://doi.org/10.1038/nature14539>');
+  assert.equal(ai.aiCiteText({ ...jaBook, authors: ['费孝通'], title: '乡土中国', publisher: '三联书店', year: '1985' }, 'gb7714'), '费孝通. 乡土中国[M]. 三联书店, 1985.');
+  // Documents in Japanese follow the guides by field.
+  assert.match(ai.aiDocSystem('report', false), /社会学評論スタイルガイド of the Japan Sociological Society for the humanities and social sciences; SIST 02 .*for the natural sciences; and 公用文作成の考え方 .*for general writing/);
+});
+
+test('Citation styles of Europe, and a short description of every style in the menu (2.6.14)', () => {
+  const art = { kind: 'article', authors: ['Yann LeCun', 'Yoshua Bengio'], title: 'Deep learning', container: 'Nature', year: '2015', url: 'https://doi.org/10.1038/nature14539' };
+  const book = { kind: 'book', authors: ['Thomas S. Kuhn'], title: 'The Structure of Scientific Revolutions', publisher: 'University of Chicago Press', year: '1962', url: '' };
+  const de = { kind: 'book', authors: ['Karl Larenz', 'Claus-Wilhelm Canaris'], title: 'Methodenlehre der Rechtswissenschaft', publisher: 'Springer', year: '1995', url: '' };
+  const C = (m, s) => ai.aiCiteText(m, s);
+  assert.equal(C(book, 'iso690'), 'KUHN, Thomas S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962.');
+  assert.equal(C(art, 'iso690'), 'LECUN, Yann and BENGIO, Yoshua. Deep learning. *Nature*. 2015. Available from: <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(book, 'mhra'), 'Kuhn, Thomas S., *The Structure of Scientific Revolutions* (University of Chicago Press, 1962).');
+  assert.equal(C(art, 'mhra'), 'LeCun, Yann and Yoshua Bengio, ‘Deep learning’, *Nature*, (2015) <https://doi.org/10.1038/nature14539>.');
+  assert.equal(C(book, 'oscola'), 'Kuhn TS, *The Structure of Scientific Revolutions* (University of Chicago Press 1962)');
+  assert.equal(C(art, 'oscola'), 'LeCun Y and Bengio Y, ‘Deep learning’ (2015) Nature <https://doi.org/10.1038/nature14539>');
+  assert.equal(C(book, 'eu'), 'Kuhn, T. S. (1962), *The Structure of Scientific Revolutions*, University of Chicago Press.');
+  assert.equal(C(art, 'eu'), 'LeCun, Y. and Bengio, Y. (2015), ‘Deep learning’, *Nature*. (<https://doi.org/10.1038/nature14539>)');
+  assert.equal(C(de, 'zitierfibel'), 'Larenz, Karl/Canaris, Claus-Wilhelm: Methodenlehre der Rechtswissenschaft, 1995.');
+  assert.equal(C({ ...art, authors: ['Max Mustermann'], title: 'Grundrechte', container: 'NJW' }, 'zitierfibel'), 'Mustermann, Max: Grundrechte, NJW 2015. <https://doi.org/10.1038/nature14539>');
+  // Automatic knows them by field.
+  assert.match(ai.aiCiteFieldRule({ lang: 'en' }), /"oscola" for law in the United Kingdom and Ireland; "zitierfibel" for law written in German; "eu" for documents of or about the institutions of the European Union; .*"iso690"/);
+  // Every style has a short description, in every language, shown under its name in the submenu.
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    const q = { lang, locale: lang, s: { ai: {} } };
+    for (const id of ai.AI_CITE_STYLES) {
+      for (const k of ['citeSt_' + id, 'citeAbout_' + id]) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
+      assert.ok(Array.from(ai.aiT(q, 'citeAbout_' + id)).length <= 70, lang + ' ' + id);
+    }
+  }
+  const ja = { lang: 'ja', s: { ai: {} } };
+  assert.equal(ai.aiT(ja, 'citeSt_eu'), 'EUスタイル（EU機関間スタイルガイド）');
+  assert.equal(ai.aiT(ja, 'citeSt_zitierfibel'), '『Zitierfibel für Juristen』方式');
+  assert.equal(ai.aiT(ja, 'citeAbout_oscola'), '英国・アイルランドの法学。');
+  assert.equal(ai.aiCiteTitle(ja, 'auto'), 'おまかせ（分野の標準。なければシカゴスタイル） （既定） — ノートの分野の標準。なければシカゴ。');
+});
+
+test('Citation styles of Russia, France, Spain, Brazil and India (2.6.14)', () => {
+  const art = { kind: 'article', authors: ['Yann LeCun', 'Yoshua Bengio'], title: 'Deep learning', container: 'Nature', year: '2015', url: 'https://doi.org/10.1038/nature14539' };
+  const book = { kind: 'book', authors: ['Thomas S. Kuhn'], title: 'The Structure of Scientific Revolutions', publisher: 'University of Chicago Press', year: '1962', url: '' };
+  const ru = { kind: 'web', authors: [], title: 'Численность населения', container: 'Росстат', year: '2024', url: 'https://rosstat.gov.ru/' };
+  const web = { kind: 'web', authors: [], title: 'Climate change', container: 'WHO', year: '2023', url: 'https://www.who.int/x' };
+  const C = (m, s) => ai.aiCiteText(m, s);
+  const U = '<https://doi.org/10.1038/nature14539>';
+  assert.equal(C(book, 'gost7100'), 'Kuhn, T. S. The Structure of Scientific Revolutions / T. S. Kuhn. — University of Chicago Press, 1962.');
+  assert.equal(C(art, 'gost7100'), 'LeCun, Y. Deep learning / Y. LeCun, Y. Bengio // Nature. — 2015. — URL: ' + U);
+  assert.equal(C(art, 'gost711'), C(art, 'gost7100'));
+  assert.equal(C(ru, 'gost7100'), 'Численность населения // Росстат : [сайт]. — 2024. — URL: <https://rosstat.gov.ru/>');
+  assert.equal(C(art, 'gost705'), 'LeCun Y., Bengio Y. Deep learning // Nature. 2015. URL: ' + U);
+  assert.equal(C(ru, 'gost705'), 'Численность населения [Электронный ресурс] // Росстат. 2024. URL: <https://rosstat.gov.ru/>');
+  assert.equal(C(ru, 'gost7108'), 'Численность населения // Росстат. 2024. URL: <https://rosstat.gov.ru/>');
+  assert.equal(C(web, 'nfiso690'), '*Climate change* [en ligne]. WHO, 2023. Disponible à l’adresse : <https://www.who.int/x>');
+  assert.equal(C(web, 'uneiso690'), '*Climate change* [en línea]. WHO, 2023. Disponible en: <https://www.who.int/x>');
+  assert.equal(C(art, 'nfiso690'), 'LECUN, Yann et BENGIO, Yoshua. Deep learning. *Nature*. 2015. Disponible à l’adresse : ' + U);
+  assert.equal(C(book, 'nbr6023'), 'KUHN, Thomas S. **The Structure of Scientific Revolutions**. University of Chicago Press, 1962.');
+  assert.equal(C(art, 'nbr6023'), 'LECUN, Yann; BENGIO, Yoshua. Deep learning. **Nature**, 2015. Disponível em: ' + U + '.');
+  assert.equal(C(book, 'ili'), 'Thomas S. Kuhn, *The Structure of Scientific Revolutions* (University of Chicago Press, 1962)');
+  assert.equal(C(art, 'ili'), 'Yann LeCun and Yoshua Bengio, “Deep learning” Nature (2015), available at: ' + U);
+  assert.match(ai.aiCiteFieldRule({ lang: 'en' }), /"gost7100" for material in Russian .*"nfiso690" for material in French; "uneiso690" for material in Spanish from Spain; "nbr6023" for material in Portuguese from Brazil; "ili" for law in India/);
+  const ja = { lang: 'ja', s: { ai: {} } };
+  assert.equal(ai.aiT(ja, 'citeSt_gost7100'), 'ГОСТ Р 7.0.100-2018');
+  assert.equal(ai.aiT(ja, 'citeSt_ili'), 'ILI方式');
+  assert.equal(ai.aiT(ja, 'citeAbout_nbr6023'), 'ブラジル：参考文献・引用（ABNT）。');
+});
+
+test('Citation styles are chosen as the target language is: a short submenu, and all the styles in a picker by group (2.6.14)', () => {
+  assert.deepEqual(ai.AI_CITE_SITES.map(v => v.id), ai.AI_CITE_STYLES);
+  // The groups follow one another without a break.
+  const cats = ai.AI_CITE_SITES.map(v => v.cat).filter((c, i, a) => c !== a[i - 1]);
+  assert.deepEqual(cats, ['global', 'intl', 'europe', 'russia', 'latam', 'asia']);
+  const P = (ai_, lang = 'ja') => ({ lang, s: { ai: { citePinned: [], citeRecent: [], ...ai_ } }, save() {} });
+  // The submenu: the default first, Automatic, the pinned, then five recent at most.
+  assert.deepEqual(ai.aiCiteShort(P({})), ['auto']);
+  assert.deepEqual(ai.aiCiteShort(P({ citeStyle: 'apa', citePinned: ['gost7100'], citeRecent: ['mla', 'apa', 'ieee', 'ili', 'jss', 'sist02', 'gb7714'] })),
+    ['apa', 'auto', 'gost7100', 'mla', 'ieee', 'ili', 'jss']);
+  // The picker: pinned, recent, then every style; a search finds a style by its description or group too.
+  const p = P({ citePinned: ['oscola'], citeRecent: ['apa'] });
+  const items = ai.aiSiteItems(p, 'cite', '');
+  assert.deepEqual(items.slice(0, 2).map(x => [x.id, x.section]), [['oscola', 'pinned'], ['apa', 'recent']]);
+  assert.equal(items.filter(x => x.section === 'all').length, ai.AI_CITE_STYLES.length);
+  assert.deepEqual(ai.aiSiteItems(p, 'cite', 'ロシア').map(x => x.id), ['gost705', 'gost7100', 'gost711', 'gost7108']);
+  assert.ok(ai.aiSiteItems(p, 'cite', '法学').map(x => x.id).includes('ili'));
+  assert.deepEqual(ai.aiSiteItems(P({}, 'en'), 'cite', 'ABNT').map(x => x.id), ['nbr6023']);
+  // A style used is remembered as recent and does not change the default of the settings.
+  const q = P({ citeStyle: 'apa' });
+  ai.aiSiteUse(q, 'cite', 'mhra');
+  assert.equal(q.s.ai.citeStyle, 'apa');
+  assert.deepEqual(q.s.ai.citeRecent, ['mhra']);
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'])
+    for (const k of ['citeAll', 'citeSearch', 'citecat_intl', 'citecat_europe', 'citecat_russia', 'citecat_latam', 'citecat_asia'])
+      assert.notEqual(ai.aiT({ lang }, k), k, lang + ' ' + k);
+});
+
