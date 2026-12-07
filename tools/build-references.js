@@ -9,7 +9,7 @@
 // The parts c1–c8 come from the user's CSV (natural-science-formulas.csv, 1,247 rows): a row that names an entry already
 // there is {row, aliasOf: id, ja: [names]}, and only adds its names; every other row is an entry as above.
 'use strict';
-const fs=require('fs'),path=require('path'),Module=require('module');
+const fs=require('fs'),path=require('path'),Module=require('module'),{pack}=require('./embed-braille.js');
 const MAIN=path.join(__dirname,'..','main.js');
 const PARTS=['g1','g2','st','el','ar','sc','ad','c1','c2','c3','c4','c5','c6','c7','c8'];
 const FIELDS=new Set(['math','logic','stats','cs','physics','chem','bio','earth','econ','eng']);
@@ -61,7 +61,8 @@ function main(){
   }
   // Every reference must be found by its own first name, in both languages.
   const block='// <references> written by tools/build-references.js on '+new Date().toISOString().slice(0,10)+' from tools/references/\n'
-    +'const M_REFS='+JSON.stringify(out)+';\n'
+    // Compressed with Brotli (2.9.1): main.js has to stay under 5 MB, the largest file Obsidian Sync Standard syncs.
+    +"const M_REFS=JSON.parse(require('zlib').brotliDecompressSync(Buffer.from('"+pack(Buffer.from(JSON.stringify(out)))+"','base64')).toString('utf8'));\n"
     +'// </references>\n';
   let src=fs.readFileSync(MAIN,'utf8');
   const a=src.search(/\/\/ <references>[^\n]*\n/),b=src.indexOf('// </references>\n');

@@ -391,3 +391,8 @@ test('one field: words are told from a formula', () => {
   assert.equal(M.mTextEscape('50% {x}'), '50\\% \\{x\\}');
   for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mFieldHint', 'mPickBelow', 'mCopyLatex', 'mLatexCopied']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });
+test('main.js stays under 5 MB, the largest file Obsidian Sync Standard syncs (2.9.1)', () => {
+  const size = require('fs').statSync(require('path').join(__dirname, '..', 'main.js')).size;
+  assert.ok(size < 5 * 1024 * 1024 - 100 * 1024, 'main.js is ' + size + ' bytes');
+  assert.ok(M.M_REFS.length > 1400);
+});
