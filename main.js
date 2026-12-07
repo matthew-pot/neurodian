@@ -4973,7 +4973,7 @@ const AI_ACTIONS=[
     buildPrompt:(input,ctx,option)=>{
       const o=aiTrOpt(option),auto=!o.lang || o.lang==='auto' || !aiLangOk(o.lang);
       const lang=auto?aiAutoTarget(ctx.plugin):o.lang,from=auto?aiAutoSource(ctx.plugin):o.from;
-      let how=(from?'The material is written in '+aiLangPrompt(from)+'. ':'')+'Translate the material into '+aiLangPrompt(lang)+'.'+(AI_LANG_STYLES.has(lang)?' If the material is already written in this language, rewrite it in this style, keeping its meaning.':'')+(lang==='ko-KR'||lang==='ko-KP'?' '+AI_KO_POLITE.trim():'');
+      let how=(from?'The material is written in '+aiLangPrompt(from)+'. ':'')+'Translate the material into '+aiLangPrompt(lang)+'.'+(AI_LANG_STYLES.has(lang)?' If the material is already written in this language, rewrite it in this style, keeping its meaning.':'')+(lang==='ko-KR'||lang==='ko-KP'?' '+AI_KO_POLITE.trim():'')+(/^(ja|zh|ko|vi)\b/.test(lang)?' In the translation, '+AI_EXEC_SUMMARY.trim():'');
       // Chosen before the language was detected: the target remembered for the detected language applies.
       if(!from && o.pairs && o.enc==='none'){
         const rules=Object.entries(ctx.plugin.s.ai.trPairs||{}).filter(([,t])=>aiLangOk(t)).map(([k,t])=>'If the material is written in '+aiLangPrompt(k)+', translate it into '+aiLangPrompt(t)+'.');
@@ -6457,13 +6457,15 @@ function aiDocStyleRule(style){
 }
 // Only the structure (2.6.9): headings in order and, under each, what that part will say, without the body text.
 const AI_DOC_OUTLINE='Write only the structure of this document, not its text: the ## headings (and ### where needed) in the order the document would have them, and under each heading 2 to 5 short bullet points saying what that part will contain, drawn from the material. ';
+// The name of an executive summary (2.6.10): never just "summary".
+const AI_EXEC_SUMMARY='an executive summary is called by its own name, never just "summary" (要約, 摘要, 요약, Tóm tắt): in Japanese エグゼクティブサマリー, in Simplified Chinese 执行摘要（Executive Summary）, in Traditional Chinese 執行摘要（Executive Summary）, in Korean 핵심 요약(Executive Summary) or 임원 요약(Executive Summary), and in Vietnamese Tóm tắt điều hành (Executive Summary). In Chinese, Korean and Vietnamese, the English name in parentheses goes with it wherever it is named, as shown. ';
 // The user's own wishes for the document (2.6.8), in <request>: they come before the shape and the register of the kind,
 // never before the rules on sources, the material and the answer.
 const AI_DOC_REQUEST='The user’s wishes for this document are in <request>: follow them, even where they differ from the shape or the register above, but not where they conflict with the rules on the material, the sources and the answer below. ';
 function aiDocSystem(kind,web,lang,request,o={}){
   const shape=AI_DOC_SHAPE[kind]||AI_DOC_SHAPE.report;
   if(o.outline)web=false;
-  const head=(o.outline?'Plan ':'Write ')+shape+', in Markdown, about the material. '+(o.outline?AI_DOC_OUTLINE:'')+'Write in the same language as the material'+(lang?' ('+lang+')':'')+'. '+aiDocRegister(kind)+aiDocStyleRule(o.style)+(request?AI_DOC_REQUEST:'')+'Do not start with a top-level # title: the note\'s name is the title. ';
+  const head=(o.outline?'Plan ':'Write ')+shape+', in Markdown, about the material. '+(o.outline?AI_DOC_OUTLINE:'')+'Write in the same language as the material'+(lang?' ('+lang+')':'')+'. '+aiDocRegister(kind)+aiDocStyleRule(o.style)+'In the headings and the text, '+AI_EXEC_SUMMARY+(request?AI_DOC_REQUEST:'')+'Do not start with a top-level # title: the note\'s name is the title. ';
   if(!web)return head+'Use only what the material says: reorganize and rephrase it, and add nothing that is not in it. Put the document in "text". '+AI_RULES;
   return head+'Start from the material and use web search to add what it does not say, so that the document is complete and up to date. '+
     'Answer with "parts": the blocks of the document in order, each in "md" (one heading, one paragraph, one list, one table, or one line with only --- between slides). '+

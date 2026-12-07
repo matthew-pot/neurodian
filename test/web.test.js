@@ -148,6 +148,15 @@ test('Make a document: the user’s request comes before the shape and the regis
   assert.doesNotMatch(calls[0].stdin + calls[0].system, /<request>/);
 });
 
+test('Executive summary: its own name in Japanese, Chinese, Korean and Vietnamese (2.6.10)', () => {
+  for (const k of ['business-plan', 'white-paper', 'report']) for (const o of [{}, { outline: true }])
+    assert.match(ai.aiDocSystem(k, false, undefined, '', o), /executive summary is called by its own name, never just "summary" \(要約, 摘要, 요약, Tóm tắt\): in Japanese エグゼクティブサマリー, in Simplified Chinese 执行摘要（Executive Summary）, in Traditional Chinese 執行摘要（Executive Summary）, in Korean 핵심 요약\(Executive Summary\) or 임원 요약\(Executive Summary\), and in Vietnamese Tóm tắt điều hành \(Executive Summary\)\. In Chinese, Korean and Vietnamese, the English name in parentheses goes with it/, k);
+  const a = ai.aiAction('ai-translate'), P = { lang: 'ja', locale: 'ja', s: { ai: { trPairs: {} } } };
+  for (const l of ['ja', 'ja-x-plain', 'zh-CN', 'zh-TW', 'zh-HK', 'ko-KR', 'ko-x-haeyo', 'vi'])
+    assert.match(a.buildPrompt('x', { plugin: P }, l).system, /In the translation, an executive summary is called by its own name/, l);
+  for (const l of ['en-GB', 'la', 'ru']) assert.doesNotMatch(a.buildPrompt('x', { plugin: P }, l).system, /executive summary/, l);
+});
+
 test('Make a document: essay, encyclopedia article, only the structure and the register (2.6.9)', async () => {
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} } };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
