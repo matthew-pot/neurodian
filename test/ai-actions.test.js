@@ -1962,3 +1962,30 @@ test('Diagram or table…: a short description of what each format is for, in ev
   assert.ok(ai.aiDgSearch(ja, 'クリティカルパス', null).includes('pert'));
   assert.ok(ai.aiDgSearch(ja, '優先順位', null).includes('eisenhower'));
 });
+
+test('Recent formats, documents and citation styles can be taken off the history (2.6.16)', () => {
+  const p = { lang: 'ja', s: { ai: { diagramRecent: ['swot', 'pie'], docRecent: ['report', 'minutes'], citeRecent: ['apa', 'mla'], citePinned: [] } }, save() {} };
+  ai.aiDgForget(p, 'swot');
+  assert.deepEqual(p.s.ai.diagramRecent, ['pie']);
+  ai.aiDocForget(p, 'minutes');
+  assert.deepEqual(p.s.ai.docRecent, ['report']);
+  ai.aiSiteForget(p, 'cite', 'apa');
+  assert.deepEqual(p.s.ai.citeRecent, ['mla']);
+  assert.deepEqual(ai.aiCiteShort(p), ['auto', 'mla']);
+});
+
+test('Make a document…: a short description of what each document is for, in every language (2.6.16)', () => {
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    for (const id of ai.AI_DOC_KINDS) {
+      const t = ai.aiT({ lang }, 'docAbout_' + id);
+      assert.notEqual(t, 'docAbout_' + id, lang + ' ' + id);
+      assert.ok(Array.from(t).length <= 90, lang + ' ' + id + ': ' + t);
+      if (lang !== 'en') assert.notEqual(t, ai.aiT({ lang: 'en' }, 'docAbout_' + id), lang + ' ' + id + ' is still English');
+    }
+  }
+  const ja = { lang: 'ja', s: { ai: {} } };
+  assert.equal(ai.aiT(ja, 'docAbout_approval'), '社内で決裁（費用・方針の承認）を求める。');
+  // The filter finds a document by what it is for, after the documents found by name.
+  assert.ok(ai.aiDocSearch(ja, '決裁').includes('approval'));
+  assert.ok(ai.aiDocSearch(ja, '再発を防ぐ').includes('postmortem'));
+});

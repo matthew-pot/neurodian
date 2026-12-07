@@ -820,3 +820,9 @@ mark.nd-hl{background-color:#ffff00;color:#1a1a1a;border-radius:2px;padding:0 1p
 /* 2.6.15: Diagram or table… and the citation styles: the short description on a line of its own under the name. */
 .nd-dg-row, .nd-pick-cite .cnc-lang-item { flex-wrap: wrap; row-gap: 0; }
 .nd-dg-row .cnc-lang-sub, .nd-pick-cite .cnc-lang-sub { order: 3; flex-basis: 100%; white-space: normal; line-height: 1.3; }
+
+/* 2.6.16: a recent citation style in the submenu: its name, "Recent" and a × that takes it off the history. */
+.menu-item .nd-cite-top { display: flex; align-items: center; gap: 6px; }
+.menu-item .nd-cite-forget { margin-inline-start: auto; padding: 0 2px; color: var(--text-muted); }
+.menu-item .nd-cite-forget:hover { color: var(--text-normal); }
+.menu-item .nd-cite-forget svg { width: var(--icon-xs, 14px); height: var(--icon-xs, 14px); }
