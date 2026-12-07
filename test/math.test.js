@@ -55,6 +55,58 @@ test('the collection is searched in the interface language and in English, witho
   assert.deepEqual(M.mSearchFormulas(plugin('en'), ''), []);
 });
 
+test('the reference collection: theorems, laws, formulas and constants, each with names and a description in Japanese and English', () => {
+  assert.ok(M.M_REFS.length >= 490, 'the references are built (node tools/build-references.js)');
+  const ids = new Set(M.M_FORMULAS.map(f => f.id));
+  for (const r of M.M_REFS) {
+    assert.ok(r.names.ja?.length && r.names.en?.length, r.id + ' has names');
+    assert.ok(r.desc.ja && r.desc.en && !/\$/.test(r.desc.ja + r.desc.en), r.id + ' has plain descriptions');
+    assert.ok(M.mTexSafe(r.tex), r.id + ': the brackets balance');
+    if (r.same) assert.ok(ids.has(r.same), r.id + ' joins ' + r.same);
+  }
+  // Each one is found by its own name, whole, in Japanese and in English.
+  for (const f of M.M_COLLECTION.filter(x => x.desc)) {
+    for (const [lang, name] of [['ja', f.names.ja[0]], ['en', f.names.en[0]]]) {
+      assert.ok(M.mSearchFormulas(plugin(lang), name).includes(f), f.id + ' by ' + name);
+    }
+  }
+  // A reference that is a formula checked with numbers is listed once, with the reference's name and description.
+  const pyth = M.mSearchFormulas(plugin('ja'), '三平方の定理');
+  assert.equal(pyth[0].id, 'Q11518');
+  assert.equal(pyth.filter(f => /^el-/.test(f.id) && f.names.en[0] === 'Pythagorean Theorem').length, 0);
+  assert.match(M.mFormulaDesc(plugin('ja'), pyth[0]), /直角三角形/);
+  assert.match(M.mFormulaDesc(plugin('de'), pyth[0]), /right triangle/i);
+});
+
+test('the collection is searched by part of a name or by several words', () => {
+  const first = (lang, q) => M.mFormulaName(plugin(lang), M.mSearchFormulas(plugin(lang), q)[0] || { names: { en: [''] } });
+  assert.equal(first('ja', 'ベイズの定理'), 'ベイズの定理');
+  assert.equal(first('ja', 'ガウス 発散'), 'ガウスの発散定理');
+  assert.equal(first('ja', 'アボガドロ'), 'アボガドロ定数');
+  assert.equal(first('ja', '中心極限'), '中心極限定理');
+  assert.match(first('en', 'cauchy schwarz'), /Cauchy–Schwarz/);
+  assert.match(first('en', 'navier'), /Navier–Stokes/);
+  assert.ok(M.mSearchFormulas(plugin('ja'), 'ベイズ').length >= 3);
+});
+
+test('formulas that match what is typed: the beginning of a formula, of a part or a side, or the digits of a constant', () => {
+  const names = tex => M.mSuggestFormulas(tex).map(f => f.names.en[0]);
+  assert.match(names('E=mc^{2}')[0], /Mass–Energy|mass–energy/);
+  assert.match(names('x=\\frac{-b')[0], /quadratic/i);
+  assert.ok(names('a^{2}+b^{2}').some(n => /Pythagorean/.test(n)), 'a side of c² = a² + b²');
+  assert.match(names('e^{i\\theta}')[0], /Euler's Formula/);
+  assert.match(names('\\sin^{2}\\theta+')[0], /Trigonometric Identities/);
+  assert.match(names('3.14')[0], /^Pi$/);
+  assert.match(names('3{,}14')[0], /^Pi$/, 'with the decimal comma');
+  assert.match(names('6.022')[0], /Avogadro/);
+  assert.match(names('1.6180')[0], /golden/i, 'the value of a reference joined to a formula checked with numbers');
+  assert.match(names('\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)').join(), /Euler's Number/, 'a side, without \\left \\right');
+  assert.ok(names('\\frac{1}{2}mv^{\\placeholder{}}').some(n => /kinetic energy/i.test(n)), 'an empty box ends what is typed');
+  assert.deepEqual(names('x='), [], 'too short');
+  assert.deepEqual(names('12'), [], 'too few digits');
+  assert.equal(M.mRefKey('\\mathbf{F}=m\\mathbf{a}'), 'F=ma');
+});
+
 test('chemistry: balancing, molar masses, \\ce and the standard notation', () => {
   const rx = M.mParseReaction('H2 + O2 -> H2O');
   assert.deepEqual(M.mBalance(rx).coefs, [2, 1, 2]);

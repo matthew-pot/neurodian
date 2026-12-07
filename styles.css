@@ -500,6 +500,11 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-math-hits { display: flex; flex-direction: column; gap: 4px; max-height: 36vh; overflow: auto; }
 .nd-math-hit { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; height: auto; padding: 6px 8px; text-align: left; white-space: normal; }
 .nd-math-hit-tex { grid-column: 1 / -1; overflow-x: auto; }
+.nd-math-hit-desc { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--font-ui-smaller); line-height: 1.4; }
+.nd-math-suggest { display: flex; flex-direction: column; gap: 4px; max-height: 30vh; overflow: auto; }
+.nd-math-suggest-head { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.nd-math-refinfo { color: var(--text-muted); font-size: var(--font-ui-smaller); line-height: 1.4; }
+.nd-math-refinfo-name { color: var(--text-normal); font-weight: var(--font-semibold); }
 .nd-math-more { display: flex; gap: 6px; }
 .nd-math-values { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .nd-math-var { display: inline-flex; align-items: center; gap: 4px; }
