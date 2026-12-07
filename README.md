@@ -1,4 +1,4 @@
-# Neurodian 2.12.0
+# Neurodian 2.12.1
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,13 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.1
+
+- Read text or transcribe is one of the AI actions: in the file menu of an image, audio or video file it is in ✨ AI actions too.
+- Where Read text or transcribe writes is chosen in its form, the first of these being chosen: below the embed it was run on; at the end of the note Neurodian holds in the chat, with a link to the file (the note of a tab that no longer follows the note opened, once its conversation has started); below the embed in a note that embeds the file; a new transcript note.
+- A transcript of audio or video written in a note is a marked callout, used again, like a transcript note, by the other AI actions on that file.
+- Translate has a new target language, Ukrainian (Latin), romanized by the official Ukrainian transliteration (as in passports). The Ukrainian interface stays in Cyrillic.
 
 ## What’s new in 2.12.0
 
@@ -52,7 +59,7 @@ A Japanese version of this document is in [README.ja.md](README.ja.md).
 - **Embedded notes as the target**: with the cursor on a line `![[Note]]` (also with `#Heading` or `^id`), AI actions read what the embed shows. Actions that replace text show the change to the embedded note as a diff before writing, with how many other notes embed or link it, and the notice afterwards can put it back. Actions that add text write below the embed.
 - **Reading PDFs**: on the line of a PDF embed, Translate, Summarize, Look up meaning, Explain, Diagram or table, Make a document, Check the content, the instructions and more read the PDF. Choose the pages; the result goes below the embed or into a new note, with links to the pages. Pages without text (scans) are read by AI from pictures and marked as not checked. Long PDFs are read in parts and put together. Password-protected PDFs cannot be read.
 - **Turn a PDF into Markdown** (an AI action, also in the file menu of a PDF) rebuilds a PDF as a new note. **Structure with AI** marks headings, paragraphs, lists, tables and formulas and is checked against the PDF’s text: parts that keep less than 95% of its words or have numbers the PDF does not have are, after you confirm, replaced with the text copied without AI. **Copy without AI** builds headings and paragraphs from the size of the type and the spacing, and works also in folders AI cannot access. Choose the page breaks (links, comments or none) and whether pictures of the pages are saved. The PDF is not changed and no note is overwritten.
-- **Read text or transcribe** (an AI action, also in the file menu): **images** — the AI copies the text it sees (images are taken by Codex, by OpenRouter models that read images, and by Claude Code through stream-json). **Audio** is transcribed with the method of voice input, with no limit on the length: long audio is cut at quiet points and written with times `[m:ss]`. The length, the memory needed and where it is sent are shown before it starts; stopped part way, you choose whether to write what was done. **Video**: the speech, and optionally the text on the screen, read by AI from frames at an interval. The result goes below the embed or into a new note (an existing transcript can be replaced).
+- **Read text or transcribe** (an AI action, also in the file menu): **images** — the AI copies the text it sees (images are taken by Codex, by OpenRouter models that read images, and by Claude Code through stream-json). **Audio** is transcribed with the method of voice input, with no limit on the length: long audio is cut at quiet points and written with times `[m:ss]`. The length, the memory needed and where it is sent are shown before it starts; stopped part way, you choose whether to write what was done. **Video**: the speech, and optionally the text on the screen, read by AI from frames at an interval. The result goes below the embed it was run on, into the note Neurodian holds in the chat, into a note that embeds the file (below the embed), or into a new note (an existing transcript can be replaced), the first of these being chosen.
 - **Default models**: Run with instruction…, Run selected instruction (and Run and replace) and Diagram or table… now run **Opus** by default (with Codex: Strong with high effort). The action Run selected instruction picks also runs with this model. A model set in the settings is used as before.
 - Make a document…: the general formats (handout, slides, table) are now first in the list of kinds.
 - AI actions’ notices and confirmations show the note written to and how much. The version shown by the plugin could differ from manifest.json; fixed.

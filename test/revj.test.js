@@ -294,3 +294,88 @@ test('Audio and video: an action reads the transcript without its properties and
   assert.equal(J.ndTranscriptText('plain'), 'plain');
   assert.match(J.ND_IMAGE_INPUT, /attached image/);
 });
+
+// ---------- Read text or transcribe: where it writes (2.12.1) ----------
+function vaultWith(files, texts, active) {
+  const byPath = new Map(files.map(f => [f.path, f]));
+  const resolvedLinks = {};
+  for (const f of files) if (f.embeds) for (const e of f.embeds) (resolvedLinks[f.path] ||= {})[e.to] = 1;
+  return {
+    vault: { getAbstractFileByPath: p => byPath.get(p) || null, cachedRead: async f => texts[f.path] },
+    workspace: { getActiveFile: () => active || null },
+    metadataCache: {
+      resolvedLinks,
+      getFileCache: f => ({ embeds: (f.embeds || []).map(e => ({ link: e.link, original: e.original, position: e.position })) }),
+      getFirstLinkpathDest: l => [...byPath.values()].find(f => f.name === l || f.path === l || f.basename === l) || null,
+    },
+  };
+}
+function mkFile(path, extra = {}) {
+  const f = new obsidian.TFile();
+  const name = path.split('/').pop();
+  Object.assign(f, { path, name, basename: name.replace(/\.[^.]+$/, ''), extension: name.split('.').pop(), stat: { mtime: 0 }, ...extra });
+  return f;
+}
+const tab = (target, talked) => ({ target, controller: null, chats: new Map(talked ? [['a', { rows: [1], id: 'x' }]] : []) });
+const T = (k, v) => k + (v && v.name ? ':' + v.name : '');
+test('Read text or transcribe: only a note the chat holds, not one it follows', () => {
+  const held = mkFile('Held.md'), app = vaultWith([held], {});
+  assert.equal(J.ndHeldNote({ ...plugin(), app, S: tab(held, true) }), held);
+  // An empty conversation follows the note opened: nothing is held.
+  assert.equal(J.ndHeldNote({ ...plugin(), app, S: tab(held, false) }), null);
+  assert.equal(J.ndHeldNote({ ...plugin(), app, S: null }), null);
+  assert.equal(J.ndHeldNote({ ...plugin(), app, S: tab(mkFile('Gone.md'), true) }), null);
+  assert.equal(J.ndHeldNote({ ...plugin({ blocked: ['Private'] }), app: vaultWith([mkFile('Private/H.md')], {}), S: tab(mkFile('Private/H.md'), true) }), null);
+});
+function embedding() {
+  const img = mkFile('pic.png');
+  const text = '# A\n\nSee ![[pic.png]] here\nnext\n';
+  const at = text.indexOf('![[pic.png]]');
+  const host = mkFile('Host.md', { embeds: [{ to: 'pic.png', link: 'pic.png', original: '![[pic.png]]', position: { start: { offset: at }, end: { offset: at + 12 } } }], stat: { mtime: 5 } });
+  const other = mkFile('Other.md', { embeds: [{ to: 'pic.png', link: 'pic.png', original: '![[pic.png]]', position: { start: { offset: 0 }, end: { offset: 12 } } }], stat: { mtime: 1 } });
+  return { img, host, other, text, texts: { 'Host.md': text, 'Other.md': '![[pic.png]]\n' } };
+}
+test('Read text or transcribe: the notes that embed the file, below the line of the embed', async () => {
+  const { img, host, other, text, texts } = embedding();
+  const d = await J.ndEmbedHosts({ ...plugin(), app: vaultWith([img, host, other], texts) }, img);
+  assert.deepEqual(d.map(x => x.host), [host, other]);
+  assert.deepEqual(d[0].line, { text: 'See ![[pic.png]] here', from: text.indexOf('See'), to: text.indexOf('\nnext') });
+  // The note open in front comes first.
+  assert.equal((await J.ndEmbedHosts({ ...plugin(), app: vaultWith([img, host, other], texts, other) }, img))[0].host, other);
+  assert.deepEqual(await J.ndEmbedHosts({ ...plugin(), app: vaultWith([img], {}) }, img), []);
+});
+test('Read text or transcribe: the places offered, in order', async () => {
+  const { img, host, other, texts } = embedding(), held = mkFile('Held.md');
+  const app = vaultWith([img, host, other, held], texts);
+  const keys = async (p, at) => (await J.ndMediaDests(p, at)).map(d => d.key + (d.host ? '=' + d.host.basename : ''));
+  // From the file menu: the note held, then the notes that embed the file, then a new note.
+  assert.deepEqual(await keys({ ...plugin(), app, S: tab(held, true) }, { file: img, host: null }), ['held=Held', 'embed0=Host', 'embed1=Other', 'note']);
+  assert.deepEqual(await keys({ ...plugin(), app, S: tab(held, false) }, { file: img, host: null }), ['embed0=Host', 'embed1=Other', 'note']);
+  // On an embed: below it first; the held note next, unless it is the same note.
+  const at = { file: img, host, text: 'x', from: 0, to: 1 };
+  assert.deepEqual(await keys({ ...plugin(), app, S: tab(held, true) }, at), ['here=Host', 'held=Held', 'note']);
+  assert.deepEqual(await keys({ ...plugin(), app, S: tab(host, true) }, at), ['here=Host', 'note']);
+  assert.deepEqual(await keys({ ...plugin(), app }, { file: mkFile('lone.png'), host: null }), ['note']);
+});
+test('Read text or transcribe: at the end of a note the callout links to the file; transcripts are marked', () => {
+  const p = { ...plugin(), app: { fileManager: { generateMarkdownLink: f => '[[' + f.name + ']]' } } };
+  const md = J.ndMediaMarkdown(p, { where: 'end', kind: 'image', file: mkFile('pic.png'), host: mkFile('Held.md') }, [{ title: '', text: 'Hello', ai: true }], 0);
+  assert.match(md, /^> \[!quote\] .+ — \[\[pic\.png\]\]\n> Hello$/);
+  const below = J.ndMediaMarkdown(p, { where: 'below', kind: 'image', file: mkFile('pic.png'), host: mkFile('Held.md') }, [{ title: '', text: 'Hello', ai: true }], 0);
+  assert.ok(!below.includes('[[pic.png]]'));
+  const audio = J.ndMediaMarkdown(p, { where: 'below', kind: 'audio', file: mkFile('a.mp3'), host: mkFile('Held.md') }, [{ title: 'Speech', text: '[0:00] Hi.', method: 'Groq' }], 0);
+  assert.match(audio, /^> \[!quote\|neurodian-transcript\]- /);
+});
+test('Audio and video: a transcript written in a note is found again', () => {
+  const is = name => l => l === name;
+  const below = '![[a.mp3]]\n> [!quote|neurodian-transcript]- Transcript (Groq)\n> [0:00] Hi.\n>\n> [0:30] Bye.\n\nAfter\n';
+  assert.equal(J.ndCalloutTranscript(below, is('a.mp3')), '[0:00] Hi.\n\n[0:30] Bye.');
+  assert.equal(J.ndCalloutTranscript(below, is('b.mp3')), '');
+  // At the end of a note: by the link in its title, not the embed above it.
+  const end = '![[b.mp3]]\n\n> [!quote|neurodian-transcript]- Transcript (Groq) — [[a.mp3]]\n> Hello\n';
+  assert.equal(J.ndCalloutTranscript(end, is('a.mp3')), 'Hello');
+  assert.equal(J.ndCalloutTranscript(end, is('b.mp3')), '');
+  assert.equal(J.ndCalloutTranscript('> [!quote] [[a.mp3]]\n> not a transcript\n', is('a.mp3')), '');
+  // Markdown links, and the last of two transcripts.
+  assert.equal(J.ndCalloutTranscript('![](a%20b.mp3)\n> [!quote|neurodian-transcript]- T\n> One\n\n![](a%20b.mp3)\n> [!quote|neurodian-transcript]- T\n> Two\n', is('a b.mp3')), 'Two');
+});
