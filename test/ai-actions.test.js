@@ -1718,3 +1718,56 @@ test('Model and thinking effort chosen for an action reach every provider', () =
   ai.aiMigrate(S);
   assert.deepEqual(S.actionEfforts, { claude: { 'ai-prompt': 'high' } });
 });
+
+// ---------- 2.6.12 ----------
+test('Highlight the key points: passages wrapped in place, never in code, links, tables, math or old highlights', () => {
+  const M = s => '<mark class="nd-hl">' + s + '</mark>';
+  const text = 'Intro.\n\nThe deadline is May 1.\n`The deadline is May 1.` and [[Note]]\n\n| a | b |\n|---|---|\n| key fact | x |\n- Costs fell by 20%.\nMath $x=1$ here.';
+  const r = ai.aiHighlightMarks(text, ['The deadline is May 1.', '- Costs fell by 20%.', 'key fact', 'Missing words']);
+  assert.equal(r.n, 2);
+  assert.equal(r.text, 'Intro.\n\n' + M('The deadline is May 1.') + '\n`The deadline is May 1.` and [[Note]]\n\n| a | b |\n|---|---|\n| key fact | x |\n- ' + M('Costs fell by 20%.') + '\nMath $x=1$ here.');
+  // A passage in code only is not marked; the second place outside code is used.
+  assert.equal(ai.aiHighlightMarks('`abc` abc', ['abc']).text, '`abc` ' + M('abc'));
+  // Markdown, several lines or a single character cannot be marked; list, quote and heading marks are dropped.
+  for (const q of ['**bold** text', 'a\nb', 'x', 'see [[Note]]', 'a_b', '']) assert.equal(ai.aiHlQuote(q), '', q);
+  assert.equal(ai.aiHlQuote('> ## 重要な結論'), '重要な結論');
+  assert.equal(ai.aiHlQuote('- [ ] 締め切りは5月1日'), '締め切りは5月1日');
+  // Existing highlights are left alone; Japanese text is matched character for character.
+  assert.equal(ai.aiHighlightMarks('==結論== 結論は明日。', ['結論']).text, '==結論== ' + M('結論') + 'は明日。');
+});
+
+test('Highlight the key points: the checklist, nothing found, and the menu place after Summarize', async () => {
+  const fin = ai.aiAction('ai-highlight').finalize;
+  const ctx = { plugin: { lang: 'en' }, input: 'Alpha beta. Gamma delta.' };
+  const none = await fin({ highlights: ['Not there', '**x**'] }, ctx);
+  assert.equal(none.kind, 'fail'); assert.equal(none.reason, 'Nothing to highlight was found.');
+  const r = await fin({ highlights: ['Gamma delta.', 'Gamma delta.', 'Alpha beta.'] }, ctx);
+  assert.equal(r.kind, 'write'); assert.equal(typeof r.confirm, 'function');
+  const a = ai.aiAction('ai-highlight');
+  assert.equal(a.model, 'sonnet'); assert.equal(a.codex, 'standard:low'); assert.ok(a.wholeNote && a.fixedMode && a.noCommand);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'highlight'), '重要な部分をハイライトする');
+  const shown = ai.aiMenuShown({ s: { ai: {} } });
+  assert.equal(shown[shown.indexOf('ai-summarize') + 1], 'ai-highlight');
+  // A saved order from before 2.6.12 gets it after Summarize.
+  const l = ai.aiMenuLayout({ s: { ai: { menu: ['ai-translate', 'ai-summarize', 'ai-define'] } } });
+  assert.equal(l[l.indexOf('ai-summarize') + 1], 'ai-highlight');
+});
+
+test('Run with instruction… on an empty line or in an empty note', () => {
+  const ed = (doc, a, b = a) => {
+    const pos = o => { const pre = doc.slice(0, o).split('\n'); return { line: pre.length - 1, ch: pre[pre.length - 1].length }; };
+    const off = p => doc.split('\n').slice(0, p.line).reduce((n, l) => n + l.length + 1, 0) + p.ch;
+    return { getValue: () => doc, listSelections: () => [{ anchor: pos(a), head: pos(b) }], posToOffset: off };
+  };
+  const t = e => ai.aiEmptyTarget(e, ai.aiTarget(e));
+  assert.deepEqual(t(ed('', 0)), { ok: true, from: 0, to: 0, text: '', empty: true });
+  assert.deepEqual(t(ed('Para.\n  \nNext', 7)), { ok: true, from: 6, to: 8, text: '  ', empty: true });
+  // A line with text keeps its usual target; the properties put the result after them.
+  assert.deepEqual(t(ed('Para.', 2)), { ok: true, from: 0, to: 5, text: 'Para.' });
+  const fm = '---\ntags: x\n---\n';
+  assert.deepEqual(t(ed(fm, 5)), { ok: true, from: fm.length, to: fm.length, text: '', empty: true });
+  // A prompt without material sends only the instruction.
+  const b = ai.aiAction('ai-prompt').buildPrompt('  ', {}, 'Write a haiku');
+  assert.equal(b.stdin, '<instruction>\nWrite a haiku\n</instruction>'); assert.match(b.system, /no material/);
+  assert.match(ai.aiAction('ai-prompt').buildPrompt('text', {}, 'x').stdin, /<material>/);
+});

@@ -4955,8 +4955,9 @@ class AIDiagramModal extends Modal{
   onClose(){this.contentEl.empty();}
 }
 const AI_ACTIONS=[
-  {id:'ai-prompt',key:'prompt',labelKey:'prompt',icon:'message-square',category:'general',stage:1,applyMode:'append',tools:'none',model:'sonnet',codex:'standard:medium',routable:false,askPrompt:true,outputSchema:AI_TEXT,
-    buildPrompt:(input,ctx,instruction)=>({system:'Carry out the user’s instruction (in <instruction>) on the material. Put only the result, in Markdown, in "text". Unless the instruction says otherwise, write in the same language as the material. '+AI_RULES,stdin:'<instruction>\n'+instruction+'\n</instruction>\n'+aiMaterial(input)}),
+  {id:'ai-prompt',key:'prompt',labelKey:'prompt',icon:'message-square',category:'general',stage:1,applyMode:'append',tools:'none',model:'sonnet',codex:'standard:medium',routable:false,askPrompt:true,emptyOk:true,outputSchema:AI_TEXT,
+    // 2.6.12: on an empty line or in an empty note there is no material: the instruction alone makes the result.
+    buildPrompt:(input,ctx,instruction)=>!String(input||'').trim()?({system:'Carry out the user’s instruction (in <instruction>). There is no material: write the result from the instruction alone. Put only the result, in Markdown, in "text". Unless the instruction says otherwise, write in the language of the instruction. '+AI_RULES,stdin:'<instruction>\n'+instruction+'\n</instruction>'}):({system:'Carry out the user’s instruction (in <instruction>) on the material. Put only the result, in Markdown, in "text". Unless the instruction says otherwise, write in the same language as the material. '+AI_RULES,stdin:'<instruction>\n'+instruction+'\n</instruction>\n'+aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(out.text.trim()):aiFail(aiT(ctx.plugin,'empty'))},
   {id:'ai-run-instruction',key:'run',labelKey:'run',icon:'play',category:'general',stage:1,applyMode:'append',tools:'none',model:'sonnet',codex:'standard:medium',route:true,routable:false},
   {id:'ai-run-instruction-replace',key:'run-replace',labelKey:'runReplace',icon:'replace',category:'general',stage:1,applyMode:'replace',tools:'none',model:'sonnet',route:true,routable:false,modelOf:'ai-run-instruction',fixedMode:true},
@@ -5585,7 +5586,7 @@ const aiConfirmDiff=(p,o)=>new Promise(r=>new AIDiffModal(p,o,r).open());
 const AI_EMBED_KINDS=['ai-link-card','ai-video','ai-map'];
 // 2.6: Play a mini game… (spec 対局機能 5.1): opens the setup screen; no command of its own here (ai-minigame is registered in gmSetup).
 AI_ACTIONS.push({id:'ai-minigame',key:'minigame',labelKey:'minigame',icon:'gamepad-2',category:'general',stage:1,noCommand:true,noSettings:true,game:true,applyMode:'append',fixedMode:true,tools:'none',model:'',routable:false});
-const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-define','ai-explain','|','ai-structure','ai-tags-links','ai-cite','ai-sources','ai-document','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-math-input','|','ai-latest','|','ai-minigame'];
+const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-highlight','ai-define','ai-explain','|','ai-structure','ai-tags-links','ai-cite','ai-sources','ai-document','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-math-input','|','ai-latest','|','ai-minigame'];
 const aiInMenu=a=>!a.modelOf && !a.inProof && !AI_EMBED_KINDS.includes(a.id);
 // The saved order of the menu ('|' is a separator), with actions it does not name yet added in their default place.
 function aiMenuLayout(p){
@@ -5735,6 +5736,69 @@ async function aiStructureFinalize(out,ctx){
     return ok?{text:next+(/\n$/.test(ctx.input)?'\n':'')}:null;
   }};
 }
+/* ===== 2.6.12: Highlight the key points (重要な部分をハイライトする) =====
+   The model only picks passages, copied character for character from the note; the text itself is never rewritten.
+   Each chosen passage is wrapped in <mark class="nd-hl">, which styles.css paints fluorescent yellow (without the
+   plugin it falls back to the theme's highlight). Markdown is not rendered inside HTML, so a passage with Markdown in
+   it, one over more than one line, or one in code, a link, a URL, a table, math or an existing highlight is skipped. */
+const aiTextHl={
+  en:{highlight:'Highlight the key points',hlTitle:'Passages to highlight',hlNone:'Nothing to highlight was found.'},
+  ja:{highlight:'重要な部分をハイライトする',hlTitle:'ハイライトする箇所',hlNone:'ハイライトする箇所が見つかりませんでした。'},
+  de:{highlight:'Wichtige Stellen markieren',hlTitle:'Zu markierende Stellen',hlNone:'Es wurde nichts Markierenswertes gefunden.'},
+  es:{highlight:'Resaltar lo importante',hlTitle:'Pasajes que resaltar',hlNone:'No se encontró nada que resaltar.'},
+  fr:{highlight:'Surligner l’essentiel',hlTitle:'Passages à surligner',hlNone:'Aucun passage à surligner n’a été trouvé.'},
+  id:{highlight:'Sorot bagian penting',hlTitle:'Bagian yang akan disorot',hlNone:'Tidak ditemukan bagian untuk disorot.'},
+  it:{highlight:'Evidenzia le parti importanti',hlTitle:'Passaggi da evidenziare',hlNone:'Non è stato trovato nulla da evidenziare.'},
+  ko:{highlight:'중요한 부분 강조 표시',hlTitle:'강조 표시할 부분',hlNone:'강조 표시할 부분을 찾지 못했습니다.'},
+  'pt-BR':{highlight:'Destacar o que é importante',hlTitle:'Trechos a destacar',hlNone:'Nada para destacar foi encontrado.'},
+  tr:{highlight:'Önemli kısımları vurgula',hlTitle:'Vurgulanacak kısımlar',hlNone:'Vurgulanacak bir şey bulunamadı.'},
+  uk:{highlight:'Виділити важливе',hlTitle:'Фрагменти для виділення',hlNone:'Не знайдено нічого для виділення.'},
+  vi:{highlight:'Tô sáng phần quan trọng',hlTitle:'Các đoạn sẽ tô sáng',hlNone:'Không tìm thấy phần nào để tô sáng.'},
+  'zh-CN':{highlight:'高亮重要部分',hlTitle:'要高亮的内容',hlNone:'没有找到需要高亮的内容。'},
+  'zh-TW':{highlight:'醒目標示重要部分',hlTitle:'要醒目標示的內容',hlNone:'沒有找到需要醒目標示的內容。'}
+};
+for(const [lang,t] of Object.entries(aiTextHl))Object.assign(aiText[lang],t);
+// A passage as the model gave it, without the list, quote or heading marks at its start; '' when it cannot be marked.
+function aiHlQuote(q){
+  const s=String(q||'').trim().replace(/^(?:[-*+]\s+(?:\[.\]\s+)?|\d+[.)]\s+|>\s*|#{1,6}\s+)+/,'').trim();
+  if(Array.from(s).length<2||/\n/.test(s)||/[*_`[\]<>=~$|\\#^]/.test(s))return '';
+  return s;
+}
+// Wraps each passage, at the first place it appears outside the parts that cannot hold a mark; one change.
+function aiHighlightMarks(text,quotes){
+  text=String(text);
+  const skip=[];
+  for(const m of text.matchAll(/```[\s\S]*?```|~~~[\s\S]*?~~~|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|`[^`\n]*`|==[^=\n]+==|<mark\b[\s\S]*?<\/mark>|<[^>\n]+>|!?\[\[[^\]]*\]\]|!?\[[^\]\n]*\]\([^)\n]*\)|<?https?:\/\/[^\s>]+>?|^\|.*\|$/gm))skip.push([m.index,m.index+m[0].length]);
+  const edits=[];
+  for(const q of quotes){
+    const s=aiHlQuote(q);if(!s)continue;
+    let i=-1,from=0;
+    while((i=text.indexOf(s,from))>=0){const j=i+s.length;if(!skip.some(([a,b])=>i<b && a<j))break;from=i+1;}
+    if(i<0)continue;
+    skip.push([i,i+s.length]);edits.push({at:i,len:s.length});
+  }
+  let out=text;
+  for(const e of edits.sort((a,b)=>b.at-a.at))out=out.slice(0,e.at)+'<mark class="nd-hl">'+out.slice(e.at,e.at+e.len)+'</mark>'+out.slice(e.at+e.len);
+  return {text:out,n:edits.length};
+}
+async function aiHighlightFinalize(out,ctx){
+  const P=ctx.plugin,found=[];
+  for(const h of (out.highlights||[]).slice(0,30)){
+    const s=aiHlQuote(h);
+    if(s && !found.includes(s) && aiHighlightMarks(ctx.input,[s]).n)found.push(s);
+  }
+  if(!found.length)return aiFail(aiT(P,'hlNone'));
+  return {kind:'write',markdown:null,confirm:async()=>{
+    const short=s=>{const a=Array.from(s);return a.length>100?a.slice(0,100).join('')+'…':s;};
+    const chosen=await aiChoose(P,{title:aiT(P,'hlTitle'),groups:[{items:found.map(q=>({label:'“'+short(q)+'”',checked:true,q}))}]});
+    if(!chosen?.length)return null;
+    return {text:aiHighlightMarks(ctx.input,chosen.map(c=>c.q)).text};
+  }};
+}
+const AI_HIGHLIGHT={id:'ai-highlight',key:'highlight',labelKey:'highlight',icon:'highlighter',category:'text',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,wholeNote:true,
+  outputSchema:aiSchema({highlights:{type:'array',items:{type:'string'}}}),
+  buildPrompt:input=>({system:'Pick the most important passages of the material, the ones a reader who only skims it must not miss: conclusions, key facts and figures, definitions, decisions and deadlines. Pick few: about one for every five to ten sentences, at most 20, in the order they appear. Each passage is a sentence or a phrase inside one line, copied exactly, character for character, from the material; do not change, shorten with an ellipsis, translate or join anything. Do not include list, quote or heading marks, and prefer a shorter phrase over one that contains Markdown (asterisks, underscores, backticks, brackets, links, footnotes, tags or math). Never pick from code, URLs or tables. Put the passages in "highlights". '+AI_RULES,stdin:aiMaterial(input)}),
+  finalize:aiHighlightFinalize};
 const AI_ACTIONS_V2=[
   // 2.2: Enter a formula… opens a panel; computing and the collection send nothing (7.1 exception), see MathPanel.
   {id:'ai-math-input',key:'math-input',labelKey:'mathInput',icon:'sigma',category:'text',stage:1,noCommand:true,panel:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_TEXT,
@@ -5742,6 +5806,7 @@ const AI_ACTIONS_V2=[
   {id:'ai-explain',key:'explain',labelKey:'explain',icon:'book-open-text',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'websearch',model:'opus',codex:'strong:medium',routable:false,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx)=>({system:'Explain the material in detail for someone who does not know it: what it is, its background, how it works, and one or two concrete examples. Use short paragraphs and, where they help, bullet points, in Markdown, without headings. '+AI_FORMULA+' Write in the same language as the material. Use web search and base the explanation on what you find, not on memory alone. If you are not sure of something, say so.'+' Put the explanation in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('info',aiEscTitle(Array.from(ctx.input.trim()).slice(0,60).join(''))+' — '+aiT(ctx.plugin,'aiGenerated'),out.text)):aiFail(aiT(ctx.plugin,'empty'))},
+  AI_HIGHLIGHT,
   {id:'ai-structure',key:'structure',labelKey:'structure',icon:'heading',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,wholeNote:true,outputSchema:AI_TEXT,
     buildPrompt:input=>({system:'Reorganize the material logically with Markdown headings, paragraphs and bullet points. Keep every fact, name, number, link and piece of code; do not add new content, do not summarize, do not translate. Keep the language and the wording as far as possible: move and group sentences rather than rewrite them. Put only the reorganized text in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:aiStructureFinalize},
@@ -8026,6 +8091,18 @@ function aiTarget(editor){
   const doc=editor.getValue();
   return aiResolveTarget(doc,editor.posToOffset(sel.anchor),editor.posToOffset(sel.head));
 }
+// 2.6.12: Run with instruction… also works with nothing to work on (an empty line, an empty note): the result is
+// written in place of the empty line with the cursor, or after the properties when the cursor is inside them.
+function aiEmptyTarget(editor,tg){
+  if(tg?.ok||(tg && tg.reason!=='noTarget' && tg.reason!=='inFrontmatter'))return tg;
+  const s=editor.listSelections()[0];if(!s)return tg||{ok:false,reason:'noTarget'};
+  const doc=editor.getValue(),fm=aiFrontmatterEnd(doc),a=editor.posToOffset(s.anchor),b=editor.posToOffset(s.head);
+  if(Math.min(a,b)<fm)return {ok:true,from:fm,to:fm,text:'',empty:true};
+  if(a!==b)return tg||{ok:false,reason:'noTarget'};
+  const from=a===0?0:doc.lastIndexOf('\n',a-1)+1;let to=doc.indexOf('\n',a);if(to<0)to=doc.length;
+  const text=doc.slice(from,to);
+  return text.trim()?tg:{ok:true,from,to,text,empty:true};
+}
 // The same answer as aiTarget(editor).ok for the command palette, which asks for every command each time
 // it opens: the whole note is read only when it starts with properties or text is selected.
 function aiHasTarget(editor){
@@ -8195,6 +8272,7 @@ function aiStart(p,a,editor,info,target){
   }
   let tg=a.noteInput?aiNoteTarget(editor):target||aiTarget(editor);
   if(a.wholeNote)tg=aiWholeNote(editor,tg);
+  if(a.emptyOk)tg=aiEmptyTarget(editor,tg);
   if(!tg.ok){aiNotice(p,aiT(p,tg.reason));return;}
   // While a language, a format or an instruction is being chosen, other actions may write above the text:
   // its position is followed through those edits (see the registry in aiEditorExtension).
@@ -8235,12 +8313,12 @@ async function aiRun(p,a,editor,info,tg,option){
   // The text may have moved or changed while a choice was open or claude was being checked.
   if(tg.tracker){p.ai.trackers.delete(tg.tracker);tg={...tg,from:tg.tracker.from,to:tg.tracker.to};}
   const doc=editor.getValue();
-  if(doc.slice(tg.from,tg.to)!==tg.text){tg=a.noteInput?aiNoteTarget(editor):aiTarget(editor);if(!tg.ok){aiNotice(p,aiT(p,tg.reason));return;}if(a.noteInput && option && typeof option==='object')option={...option,input:tg.input};}
+  if(doc.slice(tg.from,tg.to)!==tg.text){tg=a.noteInput?aiNoteTarget(editor):a.emptyOk?aiEmptyTarget(editor,aiTarget(editor)):aiTarget(editor);if(!tg.ok){aiNotice(p,aiT(p,tg.reason));return;}if(a.noteInput && option && typeof option==='object')option={...option,input:tg.input};}
   const view=aiFindView(p,info,editor);
   const overlaps=(x,y)=>x.from<y.to && y.from<x.to || (x.from===x.to && x.from===y.from);
   if(view){if(view.state.field(A.field).some(r=>overlaps(r,tg)))return aiNotice(p,aiT(p,'busy'));}
   else for(const j of A.jobs.values())if(j.file===file && overlaps(j,tg))return aiNotice(p,aiT(p,'busy'));
-  const job={id:crypto.randomUUID(),action:a,file,info,view,from:tg.from,to:tg.to,text:tg.text,mode:aiMode(p,a),option,ctrl:new AbortController(),reason:'',state:'waiting',inline:aiInline(doc,tg.from,tg.to)};
+  const job={id:crypto.randomUUID(),action:a,file,info,view,from:tg.from,to:tg.to,text:tg.text,mode:tg.empty?'replace':aiMode(p,a),option,ctrl:new AbortController(),reason:'',state:'waiting',inline:aiInline(doc,tg.from,tg.to)};
   if(a.route)job.noteText=aiContext(doc,tg.from,Math.max(1000,Number(p.s.ai.contextLimit)||aiDefaults.contextLimit));
   A.jobs.set(job.id,job);
   if(view)view.dispatch({effects:A.add.of({id:job.id,from:tg.from,to:tg.to}),annotations:A.quiet()});
@@ -8844,7 +8922,7 @@ function aiSetup(p){
   const T=k=>aiT(p,k);
   for(const a of aiVisible().filter(a=>!a.noCommand))
     p.addCommand({id:a.id,name:T(a.labelKey),icon:a.icon,editorCheckCallback:(checking,editor,info)=>{
-      if(!aiHasTarget(editor))return false;
+      if(!a.emptyOk && !aiHasTarget(editor))return false;
       if(!checking)aiStart(p,a,editor,info);
       return true;
     }});
@@ -8940,7 +9018,7 @@ function aiMenuActions(p,target,editor,info,tg,blocked){
     if(a.proofMenu){target.addItem(i=>{i.setTitle(aiT(p,a.menuLabelKey)).setIcon(a.icon).setDisabled(!!blocked);if(!blocked)aiPfMenu(p,i,editor,info,tg);});continue;}
     if(a.id==='ai-run-instruction'){target.addItem(i=>{i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon);aiRunMenu(p,i,editor,info,tg,!tg.ok||!!blocked);});continue;}
     if(a.sumMenu){target.addItem(i=>{i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiSumMenu(p,i,editor,info,tg);});continue;}
-    target.addItem(i=>i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(a.panel||a.game?false:!(a.noteInput?aiNoteTarget(editor):a.wholeNote?aiWholeNote(editor,tg):tg).ok||!!blocked).onClick(evt=>{
+    target.addItem(i=>i.setTitle(aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(a.panel||a.game?false:!(a.noteInput?aiNoteTarget(editor):a.wholeNote?aiWholeNote(editor,tg):a.emptyOk?aiEmptyTarget(editor,tg):tg).ok||!!blocked).onClick(evt=>{
       const mod=p.s.ai.modifier,held=mod==='shift'?evt?.shiftKey:mod==='mod'?(evt?.metaKey||evt?.ctrlKey):evt?.altKey;
       aiStart(p,a.id==='ai-run-instruction' && held?aiAction('ai-run-instruction-replace'):a,editor,info,tg);
     }));
@@ -19048,7 +19126,7 @@ function gmRulesModule(){
 }
 /* ===== END mini games ===== */
 
-ClaudeNoteCli.aiInternals={aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
+ClaudeNoteCli.aiInternals={aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 ClaudeNoteCli.mathInternals={gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 ClaudeNoteCli.gameInternals={gmOutcomeHead,gmRules,gmAskMove,gmReview,gmOpenSetup,gmStartNew,gmOpenView,gmGame,GmMatch,gmFromRecord,gmRecordText,gmParseHeader,gmFindBlock,gmFindMove,gmPickAnswer,gmMoveRequest,gmSeatParse,gmSeatRecord,gmSeatKey,gmOpts,gmOptsParse,gmOptsText,gmResultText,gmHasSteps,gmStepsLeft,gmRoll,gmEffort,gmProvider,gmSettingsOf,gmReviewCallout,gmBlockText,gmS,gmT,gmText,GM_I18N,GM_ORDER,GM_LEVELS,GM_CALLS};
 ClaudeNoteCli.patchTurn=patchTurn;

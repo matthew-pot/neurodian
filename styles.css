@@ -810,3 +810,6 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-gm-result-detail{color:var(--text-muted);margin-bottom:4px}
 .nd-gm-result-modal .nd-gm-choose{margin-top:14px}
 /* ===== END mini games ===== */
+
+/* 2.6.12: Highlight the key points: fluorescent yellow, readable in light and dark themes. */
+mark.nd-hl{background-color:#ffff00;color:#1a1a1a;border-radius:2px;padding:0 1px;}
