@@ -1,4 +1,4 @@
-# Neurodian 2.12.5
+# Neurodian 2.12.6
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,15 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.6
+
+- After choosing Read text or transcribe (or another action) on a video from a site, Run could stay disabled without saying why.
+  - Run is always available. Without the first-time agreement, it says what is missing.
+  - It works before the video has been looked up (yt-dlp takes about 10 seconds); the lookup is waited for before taking the audio.
+- The form for a video from a site opens at once (about 1 second instead of 8): yt-dlp is found by its file, not by running it.
+- Every wait shows the turning mark, what is being done and the time so far (getting ready, looking the video up, before taking the audio starts).
+- The star of the "✨ AI actions" button over a video has the colour of the chat's star and fades in and out as slowly (still while pointed at; not at all when the system asks for less motion).
 
 ## What’s new in 2.12.5
 

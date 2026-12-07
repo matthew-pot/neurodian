@@ -927,4 +927,10 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 /* A web video: its AI actions on hover (2.12.4) */
 .nd-web-btn { position: fixed; z-index: var(--layer-popover); display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; height: auto; font-size: var(--font-ui-small); background: var(--background-primary); color: var(--text-normal); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); box-shadow: var(--shadow-s); opacity: 0.95; }
 .nd-web-btn:hover { background: var(--background-modifier-hover); opacity: 1; }
-.nd-web-btn svg { width: 14px; height: 14px; }
+.nd-web-btn svg { width: 14px; height: 14px; color: var(--nd-accent); }
+.nd-web-btn.nd-accent-obsidian svg { color: var(--interactive-accent); }
+/* The star, as the AI-actions star of the chat: the same colour and the same very slow fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .nd-web-btn svg { animation: nd-ai-glow 6s ease-in-out infinite; }
+  .nd-web-btn:hover svg, .nd-web-btn:focus-visible svg { animation-play-state: paused; opacity: 1; }
+}

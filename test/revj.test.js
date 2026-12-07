@@ -591,3 +591,16 @@ test('yt-dlp errors: its last ERROR line', () => {
   assert.equal(J.ndYtdlpError('WARNING: x\nERROR: [youtube] abc: Video unavailable\n'), '[youtube] abc: Video unavailable');
   assert.equal(J.ndYtdlpError('', new Error('spawn ENOENT')), 'spawn ENOENT');
 });
+test('yt-dlp is found by its file in the PATH, without running it', async () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-ytdlp-'));
+  const name = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+  const old = process.env.PATH;
+  try {
+    // The PATH first; the usual folders (Homebrew, ~/.local/bin) are added after it.
+    process.env.PATH = dir;
+    fs.writeFileSync(path.join(dir, 'yt-dlp-not-it'), '');
+    fs.writeFileSync(path.join(dir, name), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+    assert.equal((await J.ndYtdlp({})).bin, path.join(dir, name));
+  } finally { process.env.PATH = old; fs.rmSync(dir, { recursive: true, force: true }); }
+});
