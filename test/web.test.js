@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 46);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 46);
+  assert.equal(ai.AI_DOC_KINDS.length, 73);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 73);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -205,11 +205,11 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
   const heads = rows => rows.filter(r => r.type === 'head').map(r => r.text);
-  // Eleven groups in the order of the table, the general formats last.
+  // Fourteen groups in the order of the table (the three of IR after public relations, 2.6.13), the general formats last.
   let rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 申請と応募', '8. 教育', '9. 学術', '10. 創作', '11. 汎用']);
+  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 法定開示・適時開示', '8. IR資料', '9. 財務諸表', '10. 申請と応募', '11. 教育', '12. 学術', '13. 創作', '14. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
-  assert.equal(ids(rows).length, 46);
+  assert.equal(ids(rows).length, 73);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -478,4 +478,61 @@ test('Embed sizes: Fit the note or a fixed width, remembered per kind', () => {
   assert.equal(ai.aiFrameStyle('xl', '16/9'), 'width:1200px;max-width:100%;aspect-ratio:16/9;border:0');
   assert.deepEqual(ai.aiSizeChoices(p, 'map').map(x => x.id), ['l', 'fit', 'xl', 'm', 's']);
   assert.deepEqual(Object.keys(ai.AI_EMBED_SIZES), ['fit', 'xl', 'l', 'm', 's']);
+});
+
+test('Make a document: IR documents in three groups after public relations, one for each row of the table (2.6.13)', () => {
+  const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
+  const rows = ai.aiDocRows(p, '');
+  const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
+  assert.deepEqual(group('7. 法定開示・適時開示'), ['年次報告書', '期中報告書', '決算速報', '適時開示・臨時報告書', '配当の開示資料', '株主総会招集通知・ガバナンス報告書', '株主総会結果の開示資料', '内部統制報告書', '証券発行の開示書類', '大株主異動の開示資料', '自己株式の開示資料', '英文開示資料']);
+  assert.deepEqual(group('8. IR資料'), ['統合報告書・アニュアルレポート', 'サステナビリティ報告書', '決算説明資料', '決算発表・説明会の開催案内', '説明会スクリプト・書き起こし', '中長期経営計画', '企業価値向上計画書', '株主向け資料']);
+  assert.deepEqual(group('9. 財務諸表'), ['貸借対照表', '損益計算書', '包括利益計算書', 'キャッシュ・フロー計算書', '株主資本等変動計算書', '注記・附属明細表', '経営者による分析（MD&A）']);
+  // Every IR kind has its name in every language of the interface.
+  const irKinds = ai.AI_DOC_TYPES.filter(t => ['disclosure', 'ir', 'financial'].includes(t.cat)).map(t => t.id);
+  assert.equal(irKinds.length, 27);
+  for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW']) {
+    const q = { lang, locale: lang, s: { ai: {} } };
+    for (const k of irKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
+    for (const c of ['disclosure', 'ir', 'financial']) assert.notEqual(ai.aiT(q, 'docCat_' + c), 'docCat_' + c, lang + ' ' + c);
+  }
+  // The filter finds them by every name of the five markets of the table.
+  const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);
+  first('有価証券報告書', 'annual-filing'); first('10-K', 'annual-filing'); first('사업보고서', 'annual-filing');
+  first('決算短信', 'earnings-release'); first('业绩快报', 'earnings-release');
+  first('Form 6-K', 'timely-disclosure'); first('조회공시', 'timely-disclosure');
+  first('权益分派实施公告', 'dividend-notice'); first('Proxy Statement', 'agm-notice'); first('股东会决议公告', 'agm-results');
+  first('SOX', 'internal-control'); first('目論見書', 'securities-offering'); first('PDMR', 'major-shareholder');
+  first('Transaction in Own Shares', 'buyback'); first('영문공시', 'english-disclosure'); first('ESGデータブック', 'sustainability-report');
+  first('決算補足説明資料', 'earnings-presentation'); first('Notice of Results', 'results-briefing-notice'); first('想定問答集', 'call-script');
+  first('Capital Markets Day', 'midterm-plan'); first('資本コストや株価', 'value-plan'); first('互动平台', 'shareholder-materials');
+  first('財政状態計算書', 'balance-sheet'); first('利润表', 'income-statement'); first('持分変動計算書', 'equity-statement'); first('管理层讨论与分析', 'mda');
+  assert.deepEqual(ai.aiDocSearch(p, 'Strategic Report'), ['annual-filing', 'mda']);
+  assert.deepEqual(ai.aiDocSearch(p, '財務諸表'), ['balance-sheet', 'income-statement', 'comprehensive-income', 'cash-flow', 'equity-statement', 'fs-notes', 'mda']);
+  // The prompt: the market and the accounting standard, a market with no such document, figures only from the material or the sources, a draft.
+  for (const k of irKinds) for (const web of [false, true]) {
+    const sys = ai.aiDocSystem(k, web);
+    assert.match(sys, /Follow the market .*Japan, the United States, the United Kingdom, mainland China, Korea/, k);
+    assert.match(sys, /Korean: Korea/, k);
+    assert.match(sys, /names no document for that market, the market has no document of this kind/, k);
+    assert.match(sys, /never invent, estimate or extrapolate a figure/, k);
+    assert.match(sys, /never say that it has been filed, audited or approved/, k);
+  }
+  for (const k of ['report', 'business-plan', 'press-release', 'novel']) assert.doesNotMatch(ai.aiDocSystem(k, false), /Follow the market/, k);
+  assert.match(ai.aiDocSystem('annual-filing', false), /^Write an annual report under securities law \(in Japan 有価証券報告書; in the United States Form 10-K, or Form 20-F.*in Korea 사업보고서\)/);
+  assert.match(ai.aiDocSystem('earnings-release', false), /四半期決算短信.*Preliminary Results Announcement.*业绩预告.*연결재무제표기준영업\(잠정\)실적\(공정공시\)/);
+  assert.doesNotMatch(ai.aiDocSystem('internal-control', false).split(', in Markdown,')[0], /United Kingdom/);
+  assert.match(ai.aiDocSystem('comprehensive-income', false), /mainland China there is no separate statement/);
+  assert.match(ai.aiDocSystem('earnings-presentation', false), /Obsidian's slide format.*a line with only ---/);
+  assert.match(ai.aiDocSystem('balance-sheet', false), /liabilities and equity, which must be equal/);
+  // An English disclosure is in English, whatever the material; the others keep its language.
+  assert.match(ai.aiDocSystem('english-disclosure', false), /Write in English, whatever the language of the material\./);
+  assert.doesNotMatch(ai.aiDocSystem('english-disclosure', false), /same language as the material/);
+  assert.match(ai.aiDocSystem('annual-filing', false), /Write in the same language as the material/);
+  // The register: the polite form of filings, notes and lists for slides and tables, set phrases of a notice of convocation.
+  const reg = k => ai.aiDocRegister(k);
+  for (const k of ['annual-filing', 'earnings-release', 'timely-disclosure', 'dividend-notice', 'integrated-report', 'value-plan', 'fs-notes', 'mda'])
+    assert.match(reg(k), /Japanese, write in 敬体 \(です・ます調\), as the filings.*Korean, write in 합쇼체/, k);
+  for (const k of ['earnings-presentation', 'balance-sheet', 'cash-flow']) assert.match(reg(k), /体言止め.*개조식/, k);
+  assert.match(reg('agm-notice'), /ご通知申し上げます/);
+  assert.match(reg('call-script'), /as spoken at a briefing/);
 });
