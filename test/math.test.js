@@ -382,3 +382,8 @@ test('graph: every text in every language', () => {
   for (const k of ['mDom_graph', 'mStartGraph', 'gAdd', 'gFromMath', 'gWithFormula', 'gUpdated', 'mErr_graphForm', 'mErr_graphRange', 'mErr_graphValues'])
     for (const lang of Object.keys(ai.aiText || {})) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });
+test('words field: a formula typed there is told from a name', () => {
+  for (const q of ['E=mc^2', 'a^2+b^2', 'F=ma', 'x=\\frac{-b', '(a+b)^2', '3.14']) assert.ok(M.mLooksLikeFormula(q), q);
+  for (const q of ['ベイズ', 'ohm’s law', 'gauss divergence', 'cauchy-schwarz', 'law of sines', 'bayes (theorem)', '42']) assert.ok(!M.mLooksLikeFormula(q), q);
+  for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mWordsHint', 'mFromTyped', 'mMode_type', 'mTab_words']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
+});
