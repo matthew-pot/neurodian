@@ -11527,9 +11527,10 @@ class MathPanel{
     this.latexEl=lab.createEl('textarea',{cls:'nd-math-latex',attr:{rows:'2',spellcheck:'false',autocapitalize:'off',autocomplete:'off',dir:'ltr'}});
     this.latexEl.addEventListener('input',()=>this.fromLatex());
     this.latexErr=w.createDiv({cls:'nd-math-latexerr',attr:{'aria-live':'polite'}});
-    this.suggestEl=w.createDiv({cls:'nd-math-suggest cnc-hidden',attr:{role:'group','aria-label':this.T('mSuggestHead')}});
     this.info=w.createDiv({cls:'nd-math-info',text:this.T('mPalHint')});
     this.mathPal=w.createDiv({cls:'nd-math-palette',attr:{role:'group','aria-label':this.T('mPalette')}});
+    // Formulas that match what is typed (2.8.1): under the palette, so that the palette stays where it was.
+    this.suggestEl=w.createDiv({cls:'nd-math-suggest cnc-hidden',attr:{role:'group','aria-label':this.T('mSuggestHead')}});
   }
   // The formula field changed: the LaTeX field is written again (normalized), then the drawing and the answer.
   fromField(){
