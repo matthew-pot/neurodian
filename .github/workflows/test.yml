@@ -12,11 +12,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+    # Ubuntu only: the hosted macOS runners were not assigned for hours in December 2026 (runs cancelled);
+    # the tests are run on macOS locally before each release.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

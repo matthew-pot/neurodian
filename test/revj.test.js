@@ -272,7 +272,8 @@ test('New actions are in the menu after Document, and the model defaults asked f
   assert.deepEqual(ids.slice(i + 1, i + 3), ['ai-pdf-markdown', 'ai-transcribe']);
   assert.ok(J.aiAction('ai-pdf-markdown').pdfPicker);
   assert.ok(J.aiAction('ai-transcribe').mediaPicker);
-  for (const id of ['ai-diagram', 'ai-prompt', 'ai-run-instruction']) {
+  // The text of images (also scanned PDF pages and video frames) is read with Opus (2.11.2).
+  for (const id of ['ai-diagram', 'ai-prompt', 'ai-run-instruction', 'ai-transcribe']) {
     assert.equal(J.aiAction(id).model, 'opus', id);
     assert.equal(J.aiAction(id).codex, 'strong:high', id);
   }

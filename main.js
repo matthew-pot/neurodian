@@ -23691,7 +23691,7 @@ function ndMediaSettingsUI(tab,h){
 const AI_ACTIONS_J=[
   {id:'ai-pdf-markdown',key:'pdf-markdown',labelKey:'jPdfMd',icon:'file-text',category:'organize',stage:1,noCommand:true,pdfPicker:true,localOk:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:ND_PDF_MD_SCHEMA,
     buildPrompt:()=>({system:ND_PDF_MD_SYSTEM,stdin:''}),finalize:()=>aiFail('')},
-  {id:'ai-transcribe',key:'transcribe',labelKey:'jTranscribe',icon:'scan-text',category:'organize',stage:1,noCommand:true,mediaPicker:true,localOk:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:ND_READ_SCHEMA,
+  {id:'ai-transcribe',key:'transcribe',labelKey:'jTranscribe',icon:'scan-text',category:'organize',stage:1,noCommand:true,mediaPicker:true,localOk:true,applyMode:'append',fixedMode:true,tools:'none',model:'opus',codex:'strong:high',routable:false,outputSchema:ND_READ_SCHEMA,
     buildPrompt:()=>({system:ND_READ_SYSTEM,stdin:''}),finalize:()=>aiFail('')}
 ];
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-document')+1,0,...AI_ACTIONS_J);

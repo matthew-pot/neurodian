@@ -1,4 +1,4 @@
-# Neurodian 2.11.1
+# Neurodian 2.11.2
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,10 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.11.2
+
+- Read text or transcribe now runs **Opus** by default (with Codex: Strong with high effort), for the text of images, scanned PDF pages and video frames. A model set in the settings is used as before.
 
 ## What’s new in 2.11.1
 
@@ -254,7 +258,7 @@ Run AI on the selected text (or the line with the cursor; the whole note for Add
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
 - **OpenRouter** sends one request per call with the OpenRouter API key saved in the settings.
 
-Each provider has its own model per action. Left empty, Claude Code uses **Opus** where accuracy matters most: Write code…, Debug code, Explain in detail, Add sources, Show related sources, Check the content…, Suggest a rewrite…, Make an image…, Collect the latest…, Make a document…, Run with instruction…, Run selected instruction and Diagram or table… (and a retried translation); **Haiku** for Embed map and Stock chart, which only pick out a place or a ticker; and **Sonnet** for the other actions (including Check spelling and grammar and Make notation consistent, which replace the text without a confirmation, and the embeds that tell an official page from a copy).
+Each provider has its own model per action. Left empty, Claude Code uses **Opus** where accuracy matters most: Write code…, Debug code, Explain in detail, Add sources, Show related sources, Check the content…, Suggest a rewrite…, Make an image…, Collect the latest…, Make a document…, Run with instruction…, Run selected instruction, Diagram or table… and Read text or transcribe (the text of images, scanned PDF pages and video frames) (and a retried translation); **Haiku** for Embed map and Stock chart, which only pick out a place or a ticker; and **Sonnet** for the other actions (including Check spelling and grammar and Make notation consistent, which replace the text without a confirmation, and the embeds that tell an official page from a copy).
 
 With Codex the plugin names no model of Codex itself, since Codex’s models are renamed and retired and differ between accounts. Each action has one of four classes, **Light, Standard, Strong and Most capable**, and a reasoning effort of its own: Check the content… is Most capable with high effort, Suggest a rewrite… Strong with high, Summarize Light with medium, and Run selected instruction Strong with high, for example. Give each class a model in Settings → AI actions (with Codex as the provider), under Codex models by class, from the list Codex gives. A class without a model, or with a model Codex no longer lists, uses Codex’s default model. A model set for the action, or an effort chosen at the time, comes first. OpenRouter uses the panel’s OpenRouter model, or `openrouter/auto`, with low, medium or high effort for the Haiku, Sonnet and Opus groups. The model field in the settings shows, greyed out, what is used when it is empty. Run with instruction…, Translate…, Write code… and Debug code also show **Model** and **Thinking effort** in their window, and Run selected instruction in its submenu (with Run and Run and replace); a model or effort chosen for Run selected instruction is used for the action it runs, too. These choices are kept per provider, like the model field.
 
