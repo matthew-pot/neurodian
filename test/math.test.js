@@ -382,8 +382,12 @@ test('graph: every text in every language', () => {
   for (const k of ['mDom_graph', 'mStartGraph', 'gAdd', 'gFromMath', 'gWithFormula', 'gUpdated', 'mErr_graphForm', 'mErr_graphRange', 'mErr_graphValues'])
     for (const lang of Object.keys(ai.aiText || {})) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });
-test('words field: a formula typed there is told from a name', () => {
-  for (const q of ['E=mc^2', 'a^2+b^2', 'F=ma', 'x=\\frac{-b', '(a+b)^2', '3.14']) assert.ok(M.mLooksLikeFormula(q), q);
-  for (const q of ['ベイズ', 'ohm’s law', 'gauss divergence', 'cauchy-schwarz', 'law of sines', 'bayes (theorem)', '42']) assert.ok(!M.mLooksLikeFormula(q), q);
-  for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mWordsHint', 'mFromTyped', 'mMode_type', 'mTab_words']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
+test('one field: words are told from a formula', () => {
+  for (const [q, w] of [['ベイズ', 'ベイズ'], ['三平方の定理', '三平方の定理'], ['ohm\\;law', 'ohm law'], ['закон\\ Ома', 'закон Ома']]) assert.equal(M.mFieldWords(q), w, q);
+  for (const q of ['E=mc^2', 'a^2+b^2', '\\sin x', 'bayes', 'x=\\frac{-b', '3.14']) assert.equal(M.mFieldWords(q), '', q);
+  assert.equal(M.mOneWord('bayes'), 'bayes');
+  assert.ok(M.mWordsBefore('ohm') && M.mWordsBefore('ベイズ') && !M.mWordsBefore('\\sin') && !M.mWordsBefore('a+b'));
+  assert.equal(M.mWordsReaction('2H_2+O_2\\to2H_2O'), '2H2+O2->2H2O');
+  assert.equal(M.mTextEscape('50% {x}'), '50\\% \\{x\\}');
+  for (const lang of Object.keys(ai.aiText || {})) for (const k of ['mFieldHint', 'mPickBelow', 'mCopyLatex', 'mLatexCopied']) assert.ok(ai.aiText[lang][k], lang + ' ' + k);
 });

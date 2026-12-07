@@ -551,6 +551,10 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-math-mf::part(menu-toggle) { display: none; }
 .nd-math-mf.is-desktop::part(virtual-keyboard-toggle) { display: none; }
 .nd-math-latexlabel { display: flex; flex-direction: column; gap: 2px; }
+.nd-math-latexhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nd-math-copy { padding: 2px; }
+.nd-math-copy svg { width: 15px; height: 15px; }
+.nd-math-copy:disabled { opacity: .35; cursor: default; }
 .nd-math-latex, .nd-math-chem { width: 100%; font-family: var(--font-monospace); font-size: var(--font-ui-small); }
 .nd-math-latex { resize: vertical; min-height: 2.4em; }
 .nd-math-chem { height: 34px; font-size: var(--font-ui-medium); }
