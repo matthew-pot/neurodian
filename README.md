@@ -1,7 +1,5 @@
 # Neurodian 2.4.8
 
-Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian” (provisional). The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
-
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
 **Run with instruction…** — select text, type what to do, and the result appears below it:
@@ -464,6 +462,10 @@ If the microphone doesn't work on a Mac, check Obsidian's permission in System S
 The Russian interface is in Russian as written in Ukraine («в Украине», the names of Ukrainian places and institutions), for the Russian speakers of Ukraine and of other countries. The same variety is offered as a target language of Translate…: Russian (Ukraine).
 
 Neurodian is not intended for military use or for violations of human rights. The AI services it connects to (Claude Code and Codex) can be used only where their providers allow; this plugin does not change that.
+
+## Former name
+
+Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian”. The plugin ID (`note-cli`) is unchanged, so settings, hotkeys and saved API keys carry over.
 
 ## License
 
