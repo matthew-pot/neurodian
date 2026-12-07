@@ -535,3 +535,24 @@ test('Ruby: Latin first, then hiragana; the prompt says which', () => {
   assert.match(J.aiRubySystem('kana'), /hiragana/);
   assert.ok(J.AI_RUBY.rubyMenu && J.AI_RUBY.applyMode === 'replace');
 });
+
+// ---------- Read text or transcribe on a PDF or a note embed (2.12.3) ----------
+test('Right-click on a PDF or a note embed: Read text or transcribe is offered', () => {
+  assert.ok(J.ND_EMBED_MENU.pdf.includes('ai-transcribe'));
+  assert.ok(J.ND_EMBED_MENU.note.includes('ai-transcribe'));
+});
+test('A note embed: the images, audio and video it embeds, each once, in order', () => {
+  const files = { 'a.png': mkFile('a.png'), 'b.mp3': mkFile('b.mp3'), 'c.mp4': mkFile('c.mp4'), 'd.md': mkFile('d.md'), 'e.pdf': mkFile('e.pdf') };
+  const note = mkFile('Note.md');
+  const embeds = ['b.mp3', 'a.png', 'd.md', 'b.mp3', 'c.mp4#t=10', 'e.pdf', 'missing.png'].map(link => ({ link }));
+  const p = { ...plugin(), app: { metadataCache: { getFileCache: () => ({ embeds }), getFirstLinkpathDest: l => files[l] || null } } };
+  assert.deepEqual(J.ndNoteMedia(p, note).map(x => x.file.name + ':' + x.kind), ['b.mp3:audio', 'a.png:image', 'c.mp4:video']);
+});
+test('Stop ends the wait for a page drawn while the window is hidden', async () => {
+  const c = new AbortController();
+  const never = new Promise(() => {});
+  const w = J.ndAbortable(never, c.signal);
+  c.abort();
+  await assert.rejects(w, e => e.kind === 'cancelled');
+  assert.equal(await J.ndAbortable(Promise.resolve(5), new AbortController().signal), 5);
+});

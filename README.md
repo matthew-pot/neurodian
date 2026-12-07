@@ -1,4 +1,4 @@
-# Neurodian 2.12.2
+# Neurodian 2.12.3
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,15 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.3
+
+- **Read text or transcribe on an embed by right-click**: the "✨ AI actions" menu of a PDF or a note embedded in a note now has Read text or transcribe.
+  - A PDF: the text of the pages chosen, each under a link to its page (in a collapsed callout). Scanned pages without text are read from their picture by AI.
+  - A note: every image, audio and video embedded in that note, read or transcribed one after another. Written below the embed right-clicked (each under a link to its file), at the end of the note held in the chat, or inside the embedded note below each embed. Each is written when it is done, so what was done before Stop stays. Files in folders AI cannot access are left out.
+  - The same from the line of a PDF or note embed in the editor.
+- In reading view, the menu of a right-click on an image (only "✨ AI actions") was at once hidden by Obsidian’s image menu: the item now joins Obsidian’s menu.
+- Stop could do nothing while a scanned PDF page was being prepared (for example while the Obsidian window was hidden).
 
 ## What’s new in 2.12.2
 
