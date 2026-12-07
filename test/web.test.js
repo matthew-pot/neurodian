@@ -208,22 +208,22 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
   const heads = rows => rows.filter(r => r.type === 'head').map(r => r.text);
-  // Seventeen groups in the order of the table (the three of IR after public relations, 2.6.13; researchers, engineers and physicians after academic writing, 2.6.14), the general formats last.
+  // Seventeen groups in the order of the table (the three of IR after public relations, 2.6.13; researchers, engineers and physicians after academic writing, 2.6.14), the general formats first (2.11).
   let rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows), ['1. 企画', '2. 開発', '3. 規約と手順', '4. 記録と報告', '5. 連絡', '6. 広報', '7. 法定開示・適時開示', '8. IR資料', '9. 財務諸表', '10. 申請と応募', '11. 教育', '12. 学術', '13. 研究者', '14. 技術者', '15. 医師', '16. 創作', '17. 汎用']);
-  assert.deepEqual(ids(rows).slice(0, 5), ['business-plan', 'roadmap', 'plan', 'proposal', 'approval']);
+  assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究者', '15. 技術者', '16. 医師', '17. 創作']);
+  assert.deepEqual(ids(rows).slice(0, 5), ['handout', 'slides', 'table', 'business-plan', 'roadmap']);
   assert.equal(ids(rows).length, 151);
   assert.equal(new Set(ids(rows)).size, 146);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
   rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows).slice(0, 2), ['最近使った', '1. 企画']);
+  assert.deepEqual(heads(rows).slice(0, 2), ['最近使った', '1. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 2), ['minutes', 'contract']);
   // Pins come before the recent ones and leave them.
   assert.ok(ai.aiDocTogglePin(p, 'contract'));
   rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows).slice(0, 3), ['ピン留め', '最近使った', '1. 企画']);
+  assert.deepEqual(heads(rows).slice(0, 3), ['ピン留め', '最近使った', '1. 汎用']);
   assert.deepEqual(ids(rows).slice(0, 2), ['contract', 'minutes']);
   for (const k of ai.AI_DOC_KINDS.filter(k => k !== 'contract').slice(0, 9)) ai.aiDocTogglePin(p, k);
   assert.equal(p.s.ai.docPinned.length, 10);
@@ -488,9 +488,9 @@ test('Make a document: IR documents in three groups after public relations, one 
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const rows = ai.aiDocRows(p, '');
   const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
-  assert.deepEqual(group('7. 法定開示・適時開示'), ['年次報告書', '期中報告書', '決算速報', '適時開示・臨時報告書', '配当の開示資料', '株主総会招集通知・ガバナンス報告書', '株主総会結果の開示資料', '内部統制報告書', '証券発行の開示書類', '大株主異動の開示資料', '自己株式の開示資料', '英文開示資料']);
-  assert.deepEqual(group('8. IR資料'), ['統合報告書・アニュアルレポート', 'サステナビリティ報告書', '決算説明資料', '決算発表・説明会の開催案内', '説明会スクリプト・書き起こし', '中長期経営計画', '企業価値向上計画書', '株主向け資料']);
-  assert.deepEqual(group('9. 財務諸表'), ['貸借対照表', '損益計算書', '包括利益計算書', 'キャッシュ・フロー計算書', '株主資本等変動計算書', '注記・附属明細表', '経営者による分析（MD&A）']);
+  assert.deepEqual(group('8. 法定開示・適時開示'), ['年次報告書', '期中報告書', '決算速報', '適時開示・臨時報告書', '配当の開示資料', '株主総会招集通知・ガバナンス報告書', '株主総会結果の開示資料', '内部統制報告書', '証券発行の開示書類', '大株主異動の開示資料', '自己株式の開示資料', '英文開示資料']);
+  assert.deepEqual(group('9. IR資料'), ['統合報告書・アニュアルレポート', 'サステナビリティ報告書', '決算説明資料', '決算発表・説明会の開催案内', '説明会スクリプト・書き起こし', '中長期経営計画', '企業価値向上計画書', '株主向け資料']);
+  assert.deepEqual(group('10. 財務諸表'), ['貸借対照表', '損益計算書', '包括利益計算書', 'キャッシュ・フロー計算書', '株主資本等変動計算書', '注記・附属明細表', '経営者による分析（MD&A）']);
   // Every IR kind has its name in every language of the interface.
   const irKinds = ai.AI_DOC_TYPES.filter(t => ['disclosure', 'ir', 'financial'].includes(t.cat)).map(t => t.id);
   assert.equal(irKinds.length, 27);
@@ -546,9 +546,9 @@ test('Make a document: the documents of researchers, engineers and physicians (2
   const rows = ai.aiDocRows(p, '');
   const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
   // The rows of the table in its order, out of scope (対象外) left out; 企画書, 要件定義書, リリースノート, プレスリリース and 論文 are the kinds that were already there.
-  assert.deepEqual(group('13. 研究者'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', 'カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説']);
-  assert.deepEqual(group('14. 技術者'), ['企画書', '要件定義書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録']);
-  assert.deepEqual(group('15. 医師'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
+  assert.deepEqual(group('14. 研究者'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', 'カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説']);
+  assert.deepEqual(group('15. 技術者'), ['企画書', '要件定義書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録']);
+  assert.deepEqual(group('16. 医師'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
   for (const out of ['図面・回路図', '処方箋', '指示書', '訪問看護指示書', '診断書', '死亡診断書・死体検案書', '出生証明書', '主治医意見書', '保険・労災用診断書', '感染症発生届'])
     assert.ok(!ai.AI_DOC_KINDS.some(k => ai.aiT(p, 'docKind_' + k) === out), out);
   // Names in every language, and different from one another.

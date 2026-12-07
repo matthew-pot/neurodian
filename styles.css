@@ -857,3 +857,54 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-sc-note { color: var(--text-muted); }
 .nd-sc-preview { margin-top: var(--size-4-2); }
 .nd-sc-abc { max-height: 14em; overflow: auto; font-size: var(--font-ui-small); background: var(--background-secondary); padding: var(--size-4-2); border-radius: var(--radius-s); white-space: pre; }
+
+/* ===== rev. J (2.11) ===== */
+/* Chat tabs (3.7.2): state by icon and words, never by colour only. */
+.nd-tabs { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 2px 4px; border-bottom: 1px solid var(--background-modifier-border); }
+.nd-tabs[hidden] { display: none; }
+.cnc-dock.is-float > .nd-tabs { border-bottom: none; border-top: 1px solid var(--background-modifier-border); order: 0; }
+.nd-tab-list { display: flex; gap: 2px; min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: thin; }
+.nd-tab {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 48px; max-width: 180px; height: 26px;
+  padding: 0 4px 0 8px; border-radius: var(--radius-s); color: var(--text-muted); font-size: var(--font-ui-smaller); cursor: pointer; user-select: none;
+}
+.nd-tab:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.nd-tab.is-active { background: var(--background-modifier-active-hover); color: var(--text-normal); font-weight: var(--font-semibold); }
+.nd-tab:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.nd-tab.is-dragging { opacity: .5; }
+.nd-tab.is-drop { box-shadow: inset 2px 0 0 var(--interactive-accent); }
+.nd-tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.nd-tab .cnc-glyph svg { width: 12px; height: 12px; }
+.nd-tab.is-approval, .nd-tab.is-failed { color: var(--text-warning); }
+.nd-tab-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--nd-accent, var(--interactive-accent)); }
+.nd-tab-spin {
+  flex: none; width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--nd-accent, var(--interactive-accent)) 25%, transparent); border-top-color: var(--nd-accent, var(--interactive-accent));
+}
+.nd-tab-close { flex: none; width: 18px; height: 18px; padding: 0; opacity: 0; box-shadow: none; background: transparent; }
+.nd-tab:hover .nd-tab-close, .nd-tab.is-active .nd-tab-close, .nd-tab:focus-within .nd-tab-close { opacity: 1; }
+.nd-tab-close svg { width: 12px; height: 12px; }
+.nd-tab-add { flex: none; width: 24px; height: 24px; padding: 0; box-shadow: none; background: transparent; }
+.nd-tab-edit { height: 20px; width: 120px; font-size: var(--font-ui-smaller); padding: 0 4px; }
+.nd-view-host { padding: 0; display: flex; flex-direction: column; }
+.nd-view-host > .cnc-dock { flex: 1 1 auto; min-height: 0; }
+.nd-tab-gone { color: var(--text-muted); padding: var(--size-4-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .nd-tab-spin { animation: cnc-spin .9s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-tab-spin { border-top-color: color-mix(in srgb, var(--nd-accent, var(--interactive-accent)) 25%, transparent); border-color: var(--nd-accent, var(--interactive-accent)); }
+}
+
+/* Forms of PDF and transcription (5.15, 5.16) */
+.nd-form .modal-content { display: flex; flex-direction: column; gap: var(--size-4-3); }
+.nd-form-intro { margin: 0; }
+.nd-form-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.nd-form-label { min-width: 8em; font-weight: var(--font-semibold); }
+.nd-form-row input[type="number"] { width: 5.5em; }
+.nd-form-info, .nd-form-note { margin: 0; color: var(--text-muted); font-size: var(--font-ui-small); }
+.nd-form-warn { margin: 0; color: var(--text-warning); font-size: var(--font-ui-small); }
+/* Progress of long work, in a notice with Stop */
+.nd-progress { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
+.nd-progress-bar { width: 100%; height: 6px; accent-color: var(--interactive-accent); }
+.nd-progress button { align-self: flex-end; }
