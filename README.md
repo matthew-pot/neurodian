@@ -1,4 +1,4 @@
-# Neurodian 2.12.4
+# Neurodian 2.12.5
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,10 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.5
+
+- Summarize is now named "Summarize text or content" (menus and command), as it also summarizes embedded PDFs, audio, video and videos from video sites, not only the text of a note. The same in every language.
 
 ## What’s new in 2.12.4
 
