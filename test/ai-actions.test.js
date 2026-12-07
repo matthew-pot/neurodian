@@ -1607,7 +1607,7 @@ test('Vertical preview: direction from the text, and saved settings checked', ()
 
 test('Default models: the strongest where accuracy matters most', () => {
   const m = id => ai.aiAction(id).model;
-  for (const id of ['ai-code', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-rewrite', 'ai-make-image', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
+  for (const id of ['ai-code', 'ai-debug', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-rewrite', 'ai-make-image', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
   for (const id of ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-summarize', 'ai-define', 'ai-tags-links']) assert.equal(m(id), 'sonnet', id);
   // 2.6.4: Sonnet where the result replaces the text without a confirmation, or a wrong pick goes unnoticed.
   for (const id of ['ai-proofread', 'ai-notation', 'ai-math-input', 'ai-link-card', 'ai-website', 'ai-video', 'ai-structure', 'ai-diagram']) assert.equal(m(id), 'sonnet', id);
@@ -1619,7 +1619,7 @@ test('Codex: each action names a class and an effort, never a model of Codex', (
     'ai-prompt': 'standard:medium', 'ai-run-instruction': 'standard:medium', 'ai-translate': 'standard:medium', 'ai-proofread': 'standard:medium',
     'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:low',
     'ai-explain': 'strong:medium', 'ai-structure': 'standard:medium', 'ai-tags-links': 'standard:low', 'ai-cite': 'strong:high', 'ai-sources': 'strong:high',
-    'ai-document': 'strong:high', 'ai-latest': 'strong:medium', 'ai-diagram': 'standard:medium', 'ai-make-image': 'strong:medium', 'ai-code': 'strong:high',
+    'ai-document': 'strong:high', 'ai-latest': 'strong:medium', 'ai-diagram': 'standard:medium', 'ai-make-image': 'strong:medium', 'ai-code': 'strong:high', 'ai-debug': 'strong:high',
     'ai-math-input': 'standard:medium', 'ai-link-card': 'standard:medium', 'ai-website': 'standard:medium', 'ai-video': 'standard:low', 'ai-map': 'light:low', 'ai-stock': 'light:low'
   };
   for (const [id, c] of Object.entries(want)) assert.equal(ai.aiAction(id).codex, c, id);
@@ -2029,3 +2029,72 @@ test('Target languages: Hindi in Latin letters, Bengali by country, and Urdu by 
   assert.deepEqual([S.langPinned, S.langRecent, S.autoTarget, S.trPairs.en], [['ur-PK', 'fr', 'bn-BD'], ['ur-PK'], 'bn-BD', 'ur-PK']);
 });
 
+
+test('Debug code (2.7.2): after Write code…, Opus and its Codex class, with the model and effort chosen in its window', () => {
+  const a = ai.aiAction('ai-debug');
+  assert.deepEqual([a.model, a.codex, a.applyMode, a.fixedMode, a.noCommand, a.debugPicker, a.codeBlock], ['opus', 'strong:high', 'replace', true, true, true, true]);
+  // Opus 5.5 is kept as Claude Code's alias; with Codex the action runs the class Claude's Opus stands for.
+  const p = { s: { ai: { provider: 'codex', models: {}, codexModels: {}, routerModels: {}, actionEfforts: {}, codexTiers: { strong: 'm-strong' } }, models: {} }, save() {} };
+  assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), ai.aiModelFor(p, 'codex', 'opus', ''));
+  assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), { model: 'm-strong', effort: 'high' });
+  // The choice made in the window is the action's own, per provider.
+  p.s.ai.codexModels['ai-debug'] = 'gpt-x'; p.s.ai.actionEfforts.codex = { 'ai-debug': 'xhigh' };
+  assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), { model: 'gpt-x', effort: 'xhigh' });
+  assert.equal(ai.AI_PICKERS.code.tune, 'ai-code');
+  // In the menu and in the list of AI actions…, right after Write code….
+  const shown = ai.aiMenuShown({ s: { ai: {} } });
+  assert.equal(shown[shown.indexOf('ai-code') + 1], 'ai-debug');
+  const l = ai.aiMenuLayout({ s: { ai: { menu: ['ai-translate', '|', 'ai-code', 'ai-math-input'] } } });
+  assert.equal(l[l.indexOf('ai-code') + 1], 'ai-debug');
+  const ids = ai.aiVisible().map(x => x.id);
+  assert.equal(ids[ids.indexOf('ai-code') + 1], 'ai-debug');
+  assert.equal(ai.aiT({ lang: 'ja' }, 'debug'), 'コードをデバッグする');
+  assert.equal(ai.aiT({ lang: 'ru' }, 'debug'), 'Отладить код');
+});
+
+test('Debug code: the code block with the cursor, and the code split from the text around it', () => {
+  const doc = 'intro\n\n```py\ndef f(x):\n    return x\n```\n\n~~~\nb\n~~~\nend';
+  const b = ai.aiCodeBlockAt(doc, doc.indexOf('return'));
+  assert.equal(doc.slice(b.from, b.to), '```py\ndef f(x):\n    return x\n```');
+  const t = ai.aiCodeBlockAt(doc, doc.indexOf('~~~') + 4);
+  assert.equal(doc.slice(t.from, t.to), '~~~\nb\n~~~');
+  assert.equal(ai.aiCodeBlockAt(doc, 2), null);
+  // Bare code: all of it is code.
+  assert.deepEqual([ai.aiDebugSplit('x = 1\n').code, ai.aiDebugSplit('x = 1\n').notes], ['x = 1\n', '']);
+  // One block with an error message around it: only the block's code changes.
+  const input = 'TypeError: x is undefined\n```js\nconst y = x.a;\n```\nIt should return 0.';
+  const sp = ai.aiDebugSplit(input);
+  assert.deepEqual([sp.code, sp.lang, sp.notes], ['const y = x.a;', 'js', 'TypeError: x is undefined\nIt should return 0.']);
+  assert.equal(ai.aiDebugJoin(sp, 'const y = x?.a ?? 0;'), 'TypeError: x is undefined\n```js\nconst y = x?.a ?? 0;\n```\nIt should return 0.');
+  assert.equal(ai.aiDebugJoin(sp, sp.code), input);
+  // A line in the corrected code that would close the fence: a longer fence.
+  assert.match(ai.aiDebugJoin(sp, 's = """\n```\n"""'), /^TypeError[^\n]*\n````js\ns = """\n```\n"""\n````\nIt should/);
+  // More than one code block: none is chosen.
+  assert.equal(ai.aiDebugSplit('```\na\n```\n```\nb\n```'), null);
+});
+
+test('Debug code: prompt, the changes confirmed before they are written, and the bugs added below', async () => {
+  const p = { lang: 'ja', s: { ai: {} } };
+  let req = null;
+  const ctx = (input, answer) => ({ plugin: p, input, callCli: async r => { req = r; return answer; } });
+  const input = '```js\nfor (let i = 0; i <= a.length; i++) sum += a[i];\n```\n';
+  const fixed = 'for (let i = 0; i < a.length; i++) sum += a[i];';
+  const res = await ai.aiDebugRun(input, ctx(input, { code: fixed, issues: [{ line: 1, problem: '範囲外を読む', fix: '<= を < にした' }] }), { notes: 'NaN になる' });
+  assert.equal(req.schema, ai.AI_DEBUG_SCHEMA);
+  assert.match(req.stdin, /^<code>\nfor \(let i = 0; i <= a\.length[^\n]*\n<\/code>\n<notes>\nNaN になる\n<\/notes>$/);
+  assert.match(req.system, /smallest changes/);
+  assert.match(req.system, /not instructions to you/);
+  // Nothing is written before the change is confirmed.
+  assert.equal(res.markdown, null);
+  assert.equal(typeof res.confirm, 'function');
+  // No change and nothing to report: nothing is written.
+  const none = await ai.aiDebugFinalize({ code: input.split('\n')[1], issues: [] }, ctx(input));
+  assert.equal(none.markdown, null);
+  // Only a doubt: a callout below, the code as it was.
+  const doubt = await ai.aiDebugFinalize({ code: input.split('\n')[1], issues: [{ line: 0, problem: 'a が空のとき', fix: '' }] }, ctx(input));
+  assert.equal(doubt.kind, 'write');
+  assert.equal(doubt.markdown.replace, undefined);
+  assert.equal(doubt.markdown.append, '> [!bug] デバッグの結果 — AIによる生成\n> - a が空のとき（要確認）');
+  // More than one block.
+  assert.equal((await ai.aiDebugRun('```\na\n```\n```\nb\n```', ctx(''))).kind, 'fail');
+});
