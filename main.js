@@ -11760,7 +11760,8 @@ class MathPanel{
   // ---- What is shown (5.6.1): the drawing, the answer or the checks under it ----
   async update(){
     if(!this.result)return;
-    if(this.domain==='graph'){this.seq++;this.updateGraph();return;}
+    // The preview is hidden only while words are typed in mathematics or logic (2.9.0); a graph is always drawn in it (2.9.3).
+    if(this.domain==='graph'){this.seq++;this.preview.removeClass('cnc-hidden');this.updateGraph();return;}
     const o=mOpts(this.p),dom=this.domain,seq=++this.seq;
     let tex='',text='',state=null;
     if(dom==='chem'){
