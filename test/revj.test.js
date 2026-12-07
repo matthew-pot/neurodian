@@ -379,3 +379,159 @@ test('Audio and video: a transcript written in a note is found again', () => {
   // Markdown links, and the last of two transcripts.
   assert.equal(J.ndCalloutTranscript('![](a%20b.mp3)\n> [!quote|neurodian-transcript]- T\n> One\n\n![](a%20b.mp3)\n> [!quote|neurodian-transcript]- T\n> Two\n', is('a b.mp3')), 'Two');
 });
+
+// ---------- A PDF embedded in a note, in reading view or while the note is edited (2.12.2) ----------
+function fakeNode(parent, attrs = {}, cls = []) {
+  const n = { nodeType: 1, parent, parentElement: parent, attrs, cls,
+    getAttribute: k => (k in attrs ? attrs[k] : null),
+    closest(sel) {
+      for (let x = this; x; x = x.parent) {
+        if (sel === '.internal-embed[src]' && x.cls.includes('internal-embed') && 'src' in x.attrs) return x;
+        if (sel === '.internal-embed' && x.cls.includes('internal-embed')) return x;
+        if (sel === 'img,video' && x.cls.some(c => c === 'img' || c === 'video')) return x;
+        if (sel === '[data-page-number]' && 'data-page-number' in x.attrs) return x;
+      }
+      return null;
+    },
+    contains(o) { for (let x = o; x; x = x.parent) if (x === this) return true; return false; } };
+  return n;
+}
+function selApp(mode) {
+  const note = mkFile('Note.md'), pdf = mkFile('Paper.pdf');
+  const container = fakeNode(null);
+  const embed = fakeNode(container, { src: 'Paper.pdf#page=2' }, ['internal-embed', 'pdf-embed']);
+  const page = fakeNode(embed, { 'data-page-number': '3' });
+  const text = fakeNode(page);
+  const plain = fakeNode(container);
+  const view = { file: note, containerEl: container, getViewType: () => 'markdown', getMode: () => mode };
+  const leaf = { view };
+  const app = { workspace: { iterateAllLeaves: f => f(leaf) },
+    metadataCache: { getFirstLinkpathDest: l => (l === 'Paper.pdf' ? pdf : null) } };
+  return { p: { ...plugin(), app }, note, pdf, embed, text, plain, view };
+}
+test('Selected text in a PDF embedded in a note: in editing view as in reading view', () => {
+  for (const mode of ['source', 'preview']) {
+    const { p, pdf, embed, text, view } = selApp(mode);
+    const at = J.ndSelView(p, text);
+    assert.equal(at.kind, 'pdf', mode);
+    assert.equal(at.file, pdf, mode);
+    assert.equal(at.embed, embed, mode);
+    assert.equal(at.view, view, mode);
+    const doc = { getSelection: () => ({ isCollapsed: false, toString: () => 'Some text', anchorNode: text }) };
+    const s = J.ndSelNow(p, doc);
+    assert.deepEqual([s.file, s.viewFile.basename, s.page, s.text], [pdf, 'Note', 3, 'Some text'], mode);
+  }
+});
+test('Selected text in a note: only in reading view, and as the note', () => {
+  const ed = selApp('source');
+  assert.equal(J.ndSelView(ed.p, ed.plain), null);
+  const rd = selApp('preview');
+  const at = J.ndSelView(rd.p, rd.plain);
+  assert.equal(at.kind, 'md');
+  assert.equal(at.file, undefined);
+});
+
+// ---------- A right-click on an embed, in editing or reading view (2.12.2) ----------
+function embedView(mode, doc, embeds, extra = {}) {
+  const note = mkFile('Note.md');
+  const files = { 'pic.png': mkFile('pic.png'), 'a.mp3': mkFile('a.mp3'), 'Other.md': mkFile('Other.md'), 'Paper.pdf': mkFile('Paper.pdf') };
+  const container = fakeNode(null), sections = [];
+  const els = embeds.map(e => {
+    const sec = e.section != null ? (sections[e.section] ||= fakeNode(container)) : container;
+    return fakeNode(sec, { src: e.src }, ['internal-embed']);
+  });
+  const all = () => els;
+  container.querySelectorAll = all;
+  for (const sec of sections) if (sec) sec.querySelectorAll = () => els.filter(x => x.parent === sec);
+  const view = { file: note, containerEl: container, getViewType: () => 'markdown', getMode: () => mode,
+    editor: { getValue: () => doc, cm: { posAtDOM: el => embeds[els.indexOf(el)].pos } },
+    previewMode: { containerEl: container, renderer: {
+      getSectionInfo: el => { const e = embeds[els.indexOf(el)]; return e.lines ? { lineStart: e.lines[0], lineEnd: e.lines[1] } : null; },
+      getSectionForElement: el => (el.parent !== container ? { el: el.parent } : null) } }, ...extra };
+  const app = { workspace: { iterateAllLeaves: f => f({ view }) },
+    metadataCache: { getFirstLinkpathDest: l => files[l] || null } };
+  return { p: { ...plugin(), app }, view, els, files };
+}
+test('Right-click on an embed: the file, its kind and the actions offered', () => {
+  const { p, els, files, view } = embedView('source', '![[pic.png]]\n', [{ src: 'pic.png', pos: 0 }]);
+  const inner = fakeNode(els[0]);
+  const e = J.ndEmbedNode(p, inner);
+  assert.deepEqual([e.file, e.kind, e.view], [files['pic.png'], 'image', view]);
+  for (const [src, kind] of [['a.mp3', 'audio'], ['Other.md', 'note'], ['Paper.pdf', 'pdf']]) {
+    const x = embedView('preview', '', [{ src }]);
+    assert.equal(J.ndEmbedNode(x.p, x.els[0]).kind, kind);
+  }
+  assert.ok(J.ND_EMBED_MENU.image.includes('ai-transcribe') && J.ND_EMBED_MENU.image.includes('ai-summarize'));
+  assert.ok(J.ND_EMBED_MENU.pdf.includes('ai-pdf-markdown'));
+  assert.ok(J.ND_EMBED_MENU.note.includes('ai-proofread') && !J.ND_EMBED_MENU.note.includes('ai-cite'));
+  // An embed inside an embedded note belongs to that note: no menu here.
+  const nested = fakeNode(els[0], { src: 'a.mp3' }, ['internal-embed']);
+  assert.equal(J.ndEmbedNode(p, nested), null);
+});
+test('Right-click on an embed: its line in editing view, by the position of the widget', () => {
+  const doc = 'Intro\n![[pic.png]]\ntext\n![[pic.png]]\n';
+  const second = doc.lastIndexOf('![[pic.png]]');
+  const { p, els, view, files } = embedView('source', doc, [{ src: 'pic.png', pos: 6 }, { src: 'pic.png', pos: second }]);
+  assert.equal(J.ndEmbedLineOf(p, { view, el: els[1], file: files['pic.png'] }, doc), second);
+  assert.equal(J.ndEmbedLineOf(p, { view, el: els[0], file: files['pic.png'] }, doc), 6);
+});
+test('Right-click on an embed: its line in reading view, by its section and its place in it', () => {
+  const doc = '# A\n\n![[pic.png]]\n\n# B\n\n![[a.mp3]]\n\n![[pic.png]]\n';
+  const second = doc.lastIndexOf('![[pic.png]]');
+  const { p, els, view, files } = embedView('preview', doc, [
+    { src: 'pic.png', section: 0, lines: [2, 2] }, { src: 'a.mp3', section: 1, lines: [6, 6] }, { src: 'pic.png', section: 2, lines: [8, 8] }]);
+  assert.equal(J.ndEmbedLineOf(p, { view, el: els[2], file: files['pic.png'] }, doc), second);
+  assert.equal(J.ndEmbedLineOf(p, { view, el: els[0], file: files['pic.png'] }, doc), doc.indexOf('![[pic.png]]'));
+  assert.equal(J.ndEmbedLineOf(p, { view, el: els[1], file: files['a.mp3'] }, doc), doc.indexOf('![[a.mp3]]'));
+  // Not alone on its line: nothing.
+  const x = embedView('preview', 'See ![[pic.png]] here\n', [{ src: 'pic.png', section: 0, lines: [0, 0] }]);
+  assert.equal(J.ndEmbedLineOf(x.p, { view: x.view, el: x.els[0], file: x.files['pic.png'] }, 'See ![[pic.png]] here\n'), -1);
+});
+test('Right-click on an embed: the action works on that line, wherever the cursor is', () => {
+  const doc = 'Intro\n![[pic.png]]\n';
+  const files = { 'pic.png': mkFile('pic.png') };
+  const p = { ...plugin(), app: { metadataCache: { getFirstLinkpathDest: l => files[l] || null } } };
+  const editor = { listSelections: () => [{ anchor: 0, head: 0 }], getValue: () => doc, posToOffset: () => 0 };
+  const info = { file: mkFile('Note.md') };
+  assert.equal(J.ndEmbedAt(p, editor, info), null);
+  const at = J.ndEmbedAt(p, editor, info, { atEmbed: true, from: 6 });
+  assert.deepEqual([at.kind, at.file, at.from, at.text], ['image', files['pic.png'], 6, '![[pic.png]]']);
+});
+test('Selected text in a note embedded in a note: the text of that note, in editing view too', () => {
+  const note = mkFile('Note.md'), other = mkFile('Other.md');
+  const container = fakeNode(null), embed = fakeNode(container, { src: 'Other' }, ['internal-embed', 'markdown-embed']), text = fakeNode(embed);
+  const view = { file: note, containerEl: container, getViewType: () => 'markdown', getMode: () => 'source' };
+  const app = { workspace: { iterateAllLeaves: f => f({ view }) }, metadataCache: { getFirstLinkpathDest: l => (l === 'Other' ? other : null) } };
+  const at = J.ndSelView({ ...plugin(), app }, text);
+  assert.deepEqual([at.kind, at.file, at.embed], ['md', other, embed]);
+});
+
+// ---------- Add readings (ruby, 2.12.2) ----------
+test('Ruby: put around the words of the text, one after the other, the text unchanged', () => {
+  const r = J.aiRubyApply('漢字を読み、漢字を書く。', [{ t: '漢字', r: 'かんじ' }, { t: '読', r: 'よ' }, { t: '漢字', r: 'かんじ' }, { t: '書', r: 'か' }]);
+  assert.equal(r.text, '<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み、<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>書<rt>か</rt></ruby>く。');
+  assert.equal(r.n, 4);
+  assert.equal(r.text.replace(/<rt>[^<]*<\/rt>|<\/?ruby>/g, ''), '漢字を読み、漢字を書く。');
+  // Latin letters over other scripts.
+  assert.equal(J.aiRubyApply('Привет, мир', [{ t: 'Привет', r: 'privet' }, { t: 'мир', r: 'mir' }]).text, '<ruby>Привет<rt>privet</rt></ruby>, <ruby>мир<rt>mir</rt></ruby>');
+  assert.equal(J.aiRubyApply('السلام', [{ t: 'السلام', r: 'as-salām' }]).text, '<ruby>السلام<rt>as-salām</rt></ruby>');
+});
+test('Ruby: words not found, empty or the same are skipped; the reading is escaped', () => {
+  const r = J.aiRubyApply('東京', [{ t: '大阪', r: 'おおさか' }, { t: '東京', r: '' }, { t: '東京', r: '東京' }, { t: '東京', r: '<b>' }]);
+  assert.equal(r.text, '<ruby>東京<rt>&lt;b&gt;</rt></ruby>');
+  assert.equal(J.aiRubyApply('かな', []).n, 0);
+});
+test('Ruby: never in code, formulas, links, URLs, tags, HTML or ruby already there', () => {
+  const text = '`漢字` $漢字$ [[漢字]] [漢字](漢字.md) https://x.jp/漢字 #漢字 <ruby>漢字<rt>かんじ</rt></ruby> 漢字';
+  const r = J.aiRubyApply(text, [{ t: '漢字', r: 'かんじ' }]);
+  assert.equal(r.n, 1);
+  // Only the link text and the last word could take it: the first free place is the text of the Markdown link.
+  assert.ok(r.text.includes('[<ruby>漢字<rt>かんじ</rt></ruby>](漢字.md)'));
+  const fenced = '```\n漢字\n```\n漢字';
+  assert.equal(J.aiRubyApply(fenced, [{ t: '漢字', r: 'かんじ' }]).text, '```\n漢字\n```\n<ruby>漢字<rt>かんじ</rt></ruby>');
+});
+test('Ruby: Latin first, then hiragana; the prompt says which', () => {
+  assert.match(J.aiRubySystem('latin'), /Hepburn romaji.*Hanyu Pinyin/);
+  assert.match(J.aiRubySystem('kana'), /hiragana/);
+  assert.ok(J.AI_RUBY.rubyMenu && J.AI_RUBY.applyMode === 'replace');
+});

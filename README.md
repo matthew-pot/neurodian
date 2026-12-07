@@ -1,4 +1,4 @@
-# Neurodian 2.12.1
+# Neurodian 2.12.2
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, look up a meaning or explain it in detail, add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,13 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.2
+
+- **Add readings (ruby)**: a new AI action, below Translate. Choose Latin or Hiragana. Latin gives the words written in other scripts their reading in Latin letters (Japanese in Hepburn romaji, Chinese in pinyin with tone marks, Korean in the Revised Romanization, Russian, Arabic and others in their standard romanization); Hiragana gives the kanji their reading. Written as HTML ruby (`<ruby>漢字<rt>かんじ</rt></ruby>`): reading view and Live Preview show the reading in small letters above the word. The text itself is not changed, and code, formulas, links, URLs, tags and ruby already there get none.
+- **AI actions on an embed by right-click**: right-click a note, PDF, image, audio or video embedded in a note, in editing or reading view, for ✨ AI actions on that embed (the result goes below it, wherever the cursor is). On an image in editing view they join Obsidian’s image menu.
+- Text selected in an embedded PDF or note has AI actions in editing view too. Text selected in an embedded note is the text of that note, not of the note it is embedded in.
+- Bengali (India) is no longer in bold among the target languages of Translate.
 
 ## What’s new in 2.12.1
 
