@@ -277,3 +277,19 @@ test('New actions are in the menu after Document, and the model defaults asked f
     assert.equal(J.aiAction(id).codex, 'strong:high', id);
   }
 });
+
+test('Selection in a PDF or reading view: only actions that read and add text', () => {
+  for (const id of J.ND_SEL_ACTIONS) {
+    const a = J.aiAction(id);
+    assert.ok(a, id);
+    assert.notEqual(a.applyMode === 'replace' && id !== 'ai-translate', true, id + ' would change the text');
+  }
+  assert.ok(!J.ND_SEL_ACTIONS.includes('ai-proofread'));
+});
+
+test('Audio and video: an action reads the transcript without its properties and info', () => {
+  const md = '---\nsource: neurodian-transcript\nmedia: "[[a.mp3]]"\n---\n\n> [!info] Transcript\n> - Of: [[a.mp3]]\n\n[0:00] Hello.\n\n[0:30] Bye.\n';
+  assert.equal(J.ndTranscriptText(md), '[0:00] Hello.\n\n[0:30] Bye.');
+  assert.equal(J.ndTranscriptText('plain'), 'plain');
+  assert.match(J.ND_IMAGE_INPUT, /attached image/);
+});
