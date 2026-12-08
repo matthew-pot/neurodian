@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.18.0
+
+- **Wispr Flow and Superwhisper for voice input.**
+  - **Wispr Flow**: with **Wispr Flow** in Settings → Neurodian → **Speech recognition**, Wispr Flow’s API transcribes; the audio is converted to 16 kHz WAV and sent in parts of up to 6 minutes. For the microphone in the chat and for transcribing audio and video in notes. The API is open only to organizations approved by Wispr; keys are made at platform.wisprflow.ai.
+  - **Superwhisper (app)** (macOS, Windows): with **Superwhisper (app)**, the microphone button starts and stops recording in the running Superwhisper app. Superwhisper writes the text at the cursor in the chat input, with its own mode, model and vocabulary; Neurodian never receives the audio. Audio and video in notes are transcribed with the default method.
+  - Dictating with either app’s own hotkey still needs no setting and works in notes and in the chat input (checked: the input handles only pasted files specially).
+
 ## 2.17.0
 
 - **Output in Obsidian’s own formats.**

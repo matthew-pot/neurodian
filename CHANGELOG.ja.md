@@ -2,6 +2,13 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.18.0
+
+- **音声入力で Wispr Flow と Superwhisper を使えるようになりました。**
+  - **Wispr Flow**：設定 → Neurodian →「音声認識方式」で「Wispr Flow」を選ぶと、Wispr Flow のAPIで文字起こしします。音声は16kHzのWAVに変換し、6分以内ずつ送ります。チャットのマイクと、ノート内の音声・動画の書き起こしで使えます。APIは Wispr が承認した組織だけが使え、キーは platform.wisprflow.ai で作成します。
+  - **Superwhisper（アプリ）**（macOS・Windows）：「Superwhisper（アプリ）」を選ぶと、マイクのボタンで起動中の Superwhisper の録音を開始・停止します。文字は Superwhisper がチャット入力欄のカーソル位置に書き込み、モード・モデル・語彙は Superwhisper の設定に従います。Neurodian は音声を受け取りません。ノート内の音声・動画の書き起こしには既定の方式を使います。
+  - 両アプリを自分のホットキーで使う場合は、これまでどおり設定なしで、ノートとチャット入力欄のどちらにも入力できます（確認済み：入力欄が貼り付けで特別に扱うのはファイルだけです）。
+
 ## 2.17.0
 
 - **Obsidian標準の形式に出力できるようになりました。**

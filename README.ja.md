@@ -71,6 +71,7 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 
 ## 新機能
 
+- **Wispr Flow・Superwhisper**（2.18.0）：音声認識方式に Wispr Flow（API）と Superwhisper（アプリの録音をマイクのボタンで開始・停止）を加えました。両アプリのホットキーでの入力も、ノートとチャット入力欄でそのまま使えます。
 - **Obsidian標準の形式で出力**（2.17.0）：「図解・表にする」の「Canvasに出す」で、フローチャートやマインドマップを Canvas に配置します。「タスク管理」のチェックリストは Tasksプラグイン（またはDataview）の書式で優先度・日付・依存関係を付けて書き、ほかのツールで集計できます。タスクをノートとして書き出して Bases の表とボードで一覧にもできます。コマンド「Mermaidの図をCanvasにする」で、ノートにある図も Canvas にできます。
 - **フォルダ単位のAIアクション**（2.16.0）：ファイルエクスプローラーでフォルダを右クリックし、「✨ AIアクション」から、中のノートすべてにタグとリンクを付ける・タイトルを付け直す・見出しで構造化する・要約を付ける・ハイライトする、を実行できます。提案をまとめて確認してから書き込み、まとめて元に戻せます。「フォルダを構造化する」は、ノートを適切な名前のサブフォルダに仕分けます。新しいアクション「タイトルを付け直す」は、内容に合うノート名を提案し、リンクを保ったまま名前を変えます。
 - **「資料を作る」の様式**（2.15.0）：24の国・地域の様式（その規則が定める項目の並び・定型句・日付・表記）に沿った資料を作れます。1行目に様式と根拠を明記し、「おまかせ」ならノートから推定します。新しい種類「公文書」で、行政機関の通知・照会・回答も作れます。
@@ -477,13 +478,16 @@ CLIが確認を求めると、操作内容と「拒否」「全ての要求を�
 - **Apple Silicon・macOS 26以降**では、SpeechAnalyzerとSpeechTranscriberを使用し、初回に必要な言語モデルをAppleから取得します。最初の文字起こしには時間がかかる場合があります。音声は端末内で処理します。
 - **その他の対応Mac**および上記の方式が利用できない言語では、Appleの従来の端末内音声認識を試みます。「Claude Note CLI Speech」の音声認識を許可してください。端末に対象言語の音声入力データが必要です。端末内での認識に対応しない言語もあります。
 - **whisper.cpp** も選択できます。`whisper-cli` と多言語モデル（例 `ggml-base.bin`）のパスをNeurodian の設定に登録します。[whisper.cpp の公式手順](https://github.com/ggml-org/whisper.cpp#quick-start)
-- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
+- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice、Wispr Flow、Superwhisper（アプリ）です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
   - **OpenAI**：既定のモデルは `gpt-transcribe` です（`whisper-1` も指定できます）。OpenAIのAPIキーは、Codex をAPIキーで使う場合と共通です。[仕様](https://developers.openai.com/api/docs/guides/speech-to-text)
   - **Google Gemini**：既定のモデルは `gemini-3.5-flash-lite` です。文字起こしの指示と音声を送り、返った文章を入力欄に入れます。[仕様](https://ai.google.dev/gemini-api/docs/audio)
   - **Groq**：既定のモデルは `whisper-large-v3-turbo` です。無料枠を使う場合はFreeプランのキーを使用してください。[仕様](https://console.groq.com/docs/speech-to-text)
   - **Deepgram**：既定のモデルは `nova-3` です。日本語に対応しています。[仕様](https://developers.deepgram.com/docs/models-languages-overview)
   - **Aqua Voice**：既定のモデルは Avalon（`avalon-2`）です。日本語に対応しています。APIキーは Aqua の[APIダッシュボード](https://app.aquavoice.com/api-dashboard)で作成します。[仕様](https://aquavoice.com/docs/api)
-  - モデルは設定の「モデル」欄で変更できます。空欄なら上記の既定値を使います。
+  - **Wispr Flow**：Wispr Flow のAPIで文字起こしします（音声は16kHzのWAVに変換し、6分以内ずつ送ります）。APIは Wispr が承認した組織だけが使え、キーは [Wispr Flow Developer Platform](https://platform.wisprflow.ai) で作成します。[仕様](https://api-docs.wisprflow.ai)
+  - モデルは設定の「モデル」欄で変更できます。空欄なら上記の既定値を使います（Wispr Flow にはモデルの指定がありません）。
+- **Superwhisper（アプリ）**（macOS・Windows）：マイクのボタンで、起動中の Superwhisper の録音を開始・停止します（`superwhisper://record/start`・`/stop`）。文字は Superwhisper がチャット入力欄のカーソル位置に書き込み、モード・モデル・語彙は Superwhisper の設定に従います。Neurodian は音声を受け取りません。ノート内の音声・動画の書き起こしには既定の方式を使います。
+- **Wispr Flow アプリ・Superwhisper のホットキー**で話す場合は、設定は不要です。どちらもカーソル位置に貼り付けるので、ノートでもチャット入力欄でもそのまま入力できます（入力欄の貼り付けで特別に扱うのはファイルだけです）。
 
 Macでマイクが使えないときは、システム設定 → プライバシーとセキュリティ → マイクでObsidianの許可を確認してください。配布物はApple公証を受けていません。macOSが同梱ヘルパーを制限する環境では、設定でwhisper.cppまたはクラウドの音声認識を選択できます。
 

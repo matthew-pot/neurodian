@@ -178,3 +178,44 @@ test('Manage tasks: the checklist is on by default and written as the Tasks plug
   s.checklist = false;
   assert.doesNotMatch(K.tkBuild(p, { ...state }), /- \[ \]/);
 });
+
+test('Wispr Flow (2.18.0): base64 16 kHz WAV in JSON, the language as a list, the API’s message on errors', async () => {
+  assert.equal(ai.cloudVoice.wispr.label, 'Wispr Flow');
+  assert.ok(ai.ND_ENGINES.includes('wispr'));
+  assert.ok(ai.ND_VOICE_PART.wispr <= 360, 'parts under the 6-minute limit');
+  const saved = obsidian.requestUrl, seen = [];
+  global.AudioContext = class { async decodeAudioData() { return { duration: 0.001 }; } async close() {} };
+  global.OfflineAudioContext = class { createBufferSource() { return { connect() {}, start() {} }; } get destination() { return {}; } async startRendering() { return { getChannelData: () => new Float32Array(16) }; } };
+  obsidian.requestUrl = async o => { seen.push(o); return { status: 200, json: { id: 'x', text: 'テストです', detected_language: 'ja', total_time: 300 } }; };
+  try {
+    const p = { app: { secretStorage: { getSecret: k => k === 'claude-note-cli-wispr' ? 'fl-KEY' : '' } }, s: { voiceModels: {} } };
+    assert.equal(await ai.cloudTranscribe(p, new Blob([new Uint8Array([1, 2])], { type: 'audio/webm' }), 'wispr', 'ja-JP', new AbortController().signal), 'テストです');
+    assert.equal(seen[0].url, 'https://platform-api.wisprflow.ai/api/v1/dash/api');
+    assert.equal(seen[0].headers.Authorization, 'Bearer fl-KEY');
+    assert.equal(seen[0].contentType, 'application/json');
+    const body = JSON.parse(seen[0].body), wav = Buffer.from(body.audio, 'base64');
+    assert.equal(wav.toString('latin1', 0, 4), 'RIFF');
+    assert.equal(wav.readUInt32LE(24), 16000);
+    assert.deepEqual(body.language, ['ja']);
+    assert.deepEqual(body.context, { app: { name: 'Obsidian', type: 'other' } });
+    obsidian.requestUrl = async () => ({ status: 413, json: { detail: 'Audio file size exceeds 25MB limit' } });
+    await assert.rejects(ai.cloudTranscribe(p, new Blob([new Uint8Array([1])]), 'wispr', 'en', new AbortController().signal), /Wispr Flow 413: Audio file size exceeds 25MB limit/);
+  } finally { obsidian.requestUrl = saved; delete global.AudioContext; delete global.OfflineAudioContext; }
+});
+
+test('Superwhisper (2.18.0): the microphone starts and stops the app, which pastes into the input; files use the default method', async () => {
+  const cp = require('child_process'), saved = cp.execFile, calls = [];
+  cp.execFile = (f, args, cb) => { calls.push([f, ...args]); cb(null); };
+  try {
+    const P = { repaintAll() {} }, focus = [];
+    const view = { voiceEngine: () => 'superwhisper', P, S: {}, input: { focus: () => focus.push(1) }, t: k => k, lang: 'en', s: {} };
+    await main.prototype.voice.call(view);
+    assert.equal(view.extVoice, true); assert.equal(view.voicePhase, 'recording');
+    await main.prototype.voice.call(view);
+    assert.equal(view.extVoice, false); assert.equal(view.voicePhase, null);
+    if (process.platform === 'darwin') assert.deepEqual(calls, [['/usr/bin/open', '-g', 'superwhisper://record/start'], ['/usr/bin/open', '-g', 'superwhisper://record/stop']]);
+    assert.equal(focus.length, 2, 'the input keeps the cursor');
+  } finally { cp.execFile = saved; }
+  assert.equal(ai.ndFileEngine({ voiceEngine: () => 'superwhisper' }), process.platform === 'darwin' ? 'mac' : 'whisper');
+  assert.equal(ai.ndFileEngine({ voiceEngine: () => 'wispr' }), 'wispr');
+});
