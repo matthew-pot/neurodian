@@ -1,0 +1,297 @@
+# Changelog
+
+All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
+
+## 2.12.12
+
+- **AI actions sometimes missing from the right-click menu of a PDF: fixed.**
+  - The PDF viewer takes the right-click and shows its menu a moment later. When that menu was late, or did not come, the AI actions were not shown. They now wait for it, and after 0.7 seconds show a menu of their own (joining the PDF’s if it still comes).
+  - With nothing selected, a right-click on a page of a PDF offers **AI action on this page**, on all the text of that page (a scanned page without text says so).
+  - Text selected in a PDF or a note placed on a canvas works too.
+  - The invisible control characters some PDFs put between words count as spaces.
+- **Chat: Write to note is now Write to current note, with a Write to a new note switch below it** (off by default). When it is on, each chat thread gets a new note of its own (named after its first question) and all of that thread goes there; a new conversation makes the next note. Only one of the two switches is on at a time.
+
+## 2.12.11
+
+- **New: Look up in the AI dictionary.** Type a word, or only a vague description such as “the thing that makes the evening sky red”, and AI works out what is meant and writes the entry of the reference that fits it.
+  - A word gets a dictionary entry (part of speech, senses with examples, etymology, synonyms…); a thing, person, place, event or idea an encyclopedia entry (a definition and short sections such as how it works and history). Other terms that may be meant are offered under Maybe, and choosing one looks it up.
+  - By default it checks with web search and gives its sources. **Japanese Wikipedia is never a source** (it is left out of the search, and removed if it slips in). Wiktionary may be used, the Japanese one too.
+  - The model, the effort and web search are chosen in the dictionary’s window (and in the settings); Sonnet with web search by default.
+  - Keep the entry with Insert into the note (a callout after the paragraph of the selected words, or at the cursor), Save as a new note, or Copy.
+  - Run with words selected, it looks them up at once (with the context of the note, the sentences around them tell which sense is meant). With nothing selected it opens its window, and from the command palette it works with no note open. Words selected in a PDF or in reading view can be looked up too.
+- **Explain › Meaning only is now the AI dictionary**, and Explain has two levels, Briefly and In detail. Hotkeys and the place in the menu of Meaning only carry over to the AI dictionary.
+- **Domain and range for the graphs of Enter a formula…**
+  - The Domain and Range fields draw every function only within those bounds (one side may be left empty). The x and y fields are now the View range, what the graph shows.
+  - For one function alone, write them after it: `y = x^2, 0 \le x \le 2`, `y = \sin x \{-1 \le y \le 0.5\}` or `y = \sqrt{x}\ (x > 1)`. Bounds may be expressions such as -2\pi or \frac{1}{2}; ≤ includes the end, < does not.
+  - An end of the domain is a filled dot when it is included and an open one when it is not, and the key adds the interval, such as `x ∈ [0, 2)`.
+
+## 2.12.10
+
+- **New: Make a chart from a table or data.** With the cursor in a table, or with data selected, it makes a line, bar, area, scatter or pie chart and inserts it under the data as an SVG file.
+  - A Markdown table, CSV or TSV (selected, or in a ```csv code block), JSON, a list of “label: number”, or a .csv, .tsv or .json file embedded or linked on the line is read **without AI**, so its values are exact and it works in folders AI cannot access. Numbers such as 1,234.5, 1.234,5, 12%, ¥1,200 and 3万 are read.
+  - Text that is not a table (“January sales were 1.2 million, February…”) is **read into a table by AI**, which also suggests the kind of chart and a title. The values AI read are shown in a table to check before inserting; Insert with the table puts that table in the note too.
+  - The kind fits the data (a line for months or years, bars to compare items, points for two measures), and the kind, the horizontal axis, the series and the title can be changed. Run on the line of a chart made here, it edits the same file again.
+  - The colours are those of the formula graphs. For colour vision of every kind, colour is not the only cue: lines 4–6 are dashed, each series has a marker of its own, bars, areas and slices 4–6 are hatched, and each slice of a pie is labelled with its name and share.
+- **Several formulas on one graph in Enter a formula…** Type them in the field separated by ; or a comma, as in `y = \sin x; y = \cos x`, and all are drawn on the same graph (a decimal comma, 1,5, and the comma of f(x, y) split nothing). Enter as a graph takes several formulas at once too. Add is now + Add a function.
+- **The colours of the graphs start from the first line’s** (#2B6CB0 on a light note, #E6A15C on a dark one).
+  - Easy on the eyes: the others keep about its lightness and chroma, with no harsh or glaring colour.
+  - Readable: every colour has a contrast of 3:1 or more with the note, and at most 11:1 on a dark one.
+  - Colour vision: lines 1–3 are solid and 4–6 dashed (in the key too), and the three lines drawn alike differ in colour for protanopia, deuteranopia and tritanopia as well.
+  - The colours: light #2B6CB0, #7C2243, #A06802, #473988, #A466AD, #036E63; dark #E6A15C, #58E2EF, #649CE1, #DFB9FE, #DA86B7, #9ECF80.
+
+## 2.12.9
+
+- **Edits take the note’s context into account** (on by default). Almost every AI action is sent the note around the text, so that terms, names, tone and what comes before and after are taken into account; only the text itself is changed. Turn it off with Read the text in the context of the note in the settings; Note text sent as context sets how much is sent (10,000 characters by default; for a longer note, only the part around the text). Actions on the whole note, those that read an embed, a PDF or audio, and Run selected instruction (which already sends the note) do not get it.
+- **The menu follows what is selected.** When it opens, it checks whether the cursor is in a code block, on an embed, with nothing selected or with text selected, and puts at the top level only the actions that fit; the others are in **More AI actions** at the end, so the menu is about half as long. Turn off Show first the actions that fit in the settings to list everything as before.
+- **Every item of the menu is a command.** Explain (briefly, in detail), Add sources, Show related sources, Debug code, Add readings (ruby), Highlight the key points, Structure the note, Add tags and links…, Make a document…, Embed content from words, Make an image…, embedding a website, a stock chart or an image, and Quiz and Flashcards, which were only in the right-click menu, can now be run from the command palette and given hotkeys. Run a saved instruction chooses one of the saved instructions, and the first ten each have a command (Saved instruction 1: …).
+
+## 2.12.8
+
+- **The AI actions menu is reorganized.**
+  - Look up meaning and Explain in detail are now **Explain**, with three levels: **Meaning only**, **Briefly** and **In detail**. Meaning only gives the definition alone in one or two sentences; Briefly, one short paragraph; In detail explains the background, how it works and examples from a web search, as before. Meaning only and Briefly search the web as the setting “Use web search in “Explain (meaning only, briefly)”” says (on by default).
+  - Add sources and Show related sources are now one item, **Add or show sources** (each keeps its submenu of citation styles).
+  - Turn a PDF into Markdown and Read text or transcribe are now the choices of **Import content**.
+  - Embed content… is now **Embed content from words**.
+  - Write a score or chords is now **Write a score**, since “chords” could be read as program code.
+  - Run selected instruction is now **Saved instructions**: choosing a saved instruction runs it at once on the selected text (or the line with the cursor). Below them are Manage saved instructions and, as before, Run selected instruction and Run selected instruction and replace (the commands are unchanged).
+  - **Run with instruction… can save instructions**: Save keeps the instruction typed, and the drop-down above the field puts a saved one in it. Manage saved instructions (in the menu, or Settings → AI actions) changes, reorders and deletes them.
+  - **New: Make a quiz or flashcards.** From the selected text (or the whole note), it writes a **multiple-choice quiz** (four options; the answer and its explanation folded in a callout; the plugin shuffles the options so that the answer is not always in the same place) or **flashcards** (foldable callouts, or `question::answer` lines for the Spaced Repetition plugin) at the end of the note. The number of questions and cards and the format of flashcards are in Settings → AI actions → Quiz and flashcards.
+  - **Play a mini game… is removed** in its place.
+- **The graph line of Enter a formula…** is #2B6CB0 in light mode and #E6A15C in dark mode (the first line; saved SVG files follow the theme of the note too). The sixth line has a new colour, to stay apart from the first.
+
+## 2.12.7
+
+- **Long audio and video no longer stop Obsidian.** The audio used to be decoded whole inside Obsidian: hours of it (a 5½-hour stream, for example) took gigabytes, and Obsidian dimmed and stopped answering.
+  - The audio is now converted outside Obsidian into a 16 kHz mono WAV file, read from disk about 10 minutes at a time. Obsidian holds one part at a time, whatever the length.
+  - The conversion uses afconvert, part of macOS, and ffmpeg on Windows and Linux (also on macOS for what afconvert does not read, such as WebM). Install ffmpeg yourself (Windows: `winget install ffmpeg`, Linux: `sudo apt install ffmpeg`); installing yt-dlp with winget often installs it too.
+  - Without ffmpeg, the audio is decoded inside Obsidian as before, up to 90 minutes: anything longer stops before Obsidian does, with how to install ffmpeg.
+  - For audio and video files of the vault and for videos from sites alike. whisper.cpp reads the converted WAV directly.
+- Temporary folders left by an Obsidian stopped while working are deleted at the next start.
+
+## 2.12.6
+
+- After choosing Read text or transcribe (or another action) on a video from a site, Run could stay disabled without saying why.
+  - Run is always available. Without the first-time agreement, it says what is missing.
+  - It works before the video has been looked up (yt-dlp takes about 10 seconds); the lookup is waited for before taking the audio.
+- The form for a video from a site opens at once (about 1 second instead of 8): yt-dlp is found by its file, not by running it.
+- Every wait shows the turning mark, what is being done and the time so far (getting ready, looking the video up, before taking the audio starts).
+- The star of the "✨ AI actions" button over a video has the colour of the chat's star and fades in and out as slowly (still while pointed at; not at all when the system asks for less motion).
+
+## 2.12.5
+
+- Summarize is now named "Summarize text or content" (menus and command), as it also summarizes embedded PDFs, audio, video and videos from video sites, not only the text of a note. The same in every language.
+
+## 2.12.4
+
+- **AI actions on videos embedded from video sites**: hovering a video embedded in a note from YouTube or another site (an `<iframe>` or `![](URL)`) shows a "✨ AI actions" button at its top left, with Read text or transcribe, Summarize, Translate, Explain and more. A right-click on the video goes to its player, hence the button. The actions also work from the command palette with the cursor on the video's line.
+  - The audio of the video is taken with [yt-dlp](https://github.com/yt-dlp/yt-dlp) into a temporary folder, transcribed with the speech engine chosen, and deleted. Install yt-dlp yourself (macOS: `brew install yt-dlp`, Windows: `winget install yt-dlp`). Besides YouTube, it works on the sites yt-dlp supports, such as Vimeo, bilibili and TikTok.
+  - Summarize and the other actions make the transcript first (written where you choose) and read it. Their result is written below the video.
+  - **Please note**: taking a video can be against the terms of its site (YouTube’s, for example) and against copyright. Check them, and use this **on your own responsibility**. The form says so every time, and asks for your agreement the first time.
+
+## 2.12.3
+
+- **Read text or transcribe on an embed by right-click**: the "✨ AI actions" menu of a PDF or a note embedded in a note now has Read text or transcribe.
+  - A PDF: the text of the pages chosen, each under a link to its page (in a collapsed callout). Scanned pages without text are read from their picture by AI.
+  - A note: every image, audio and video embedded in that note, read or transcribed one after another. Written below the embed right-clicked (each under a link to its file), at the end of the note held in the chat, or inside the embedded note below each embed. Each is written when it is done, so what was done before Stop stays. Files in folders AI cannot access are left out.
+  - The same from the line of a PDF or note embed in the editor.
+- In reading view, the menu of a right-click on an image (only "✨ AI actions") was at once hidden by Obsidian’s image menu: the item now joins Obsidian’s menu.
+- Stop could do nothing while a scanned PDF page was being prepared (for example while the Obsidian window was hidden).
+
+## 2.12.2
+
+- **Add readings (ruby)**: a new AI action, below Translate. Choose Latin or Hiragana. Latin gives the words written in other scripts their reading in Latin letters (Japanese in Hepburn romaji, Chinese in pinyin with tone marks, Korean in the Revised Romanization, Russian, Arabic and others in their standard romanization); Hiragana gives the kanji their reading. Written as HTML ruby (`<ruby>漢字<rt>かんじ</rt></ruby>`): reading view and Live Preview show the reading in small letters above the word. The text itself is not changed, and code, formulas, links, URLs, tags and ruby already there get none.
+- **AI actions on an embed by right-click**: right-click a note, PDF, image, audio or video embedded in a note, in editing or reading view, for ✨ AI actions on that embed (the result goes below it, wherever the cursor is). On an image in editing view they join Obsidian’s image menu.
+- Text selected in an embedded PDF or note has AI actions in editing view too. Text selected in an embedded note is the text of that note, not of the note it is embedded in.
+- Bengali (India) is no longer in bold among the target languages of Translate.
+
+## 2.12.1
+
+- Read text or transcribe is one of the AI actions: in the file menu of an image, audio or video file it is in ✨ AI actions too.
+- Where Read text or transcribe writes is chosen in its form, the first of these being chosen: below the embed it was run on; at the end of the note Neurodian holds in the chat, with a link to the file (the note of a tab that no longer follows the note opened, once its conversation has started); below the embed in a note that embeds the file; a new transcript note.
+- A transcript of audio or video written in a note is a marked callout, used again, like a transcript note, by the other AI actions on that file.
+- Translate has a new target language, Ukrainian (Latin), romanized by the official Ukrainian transliteration (as in passports). The Ukrainian interface stays in Cyrillic.
+
+## 2.12.0
+
+- Neurodian now draws scores itself: `music-abc` blocks in notes, the preview in Write a score or chords, and the confirmation before a block is changed (before and after) are drawn as staff notation, without another plugin. Clefs, key and time signatures, beams, ties, tuplets, repeats and endings, chord names and lyrics are drawn; the colors follow the theme. No playback.
+- A new setting, Draw scores in notes (Automatic, On, Off), in Settings → AI actions. Automatic leaves the blocks to another plugin that draws them, such as ABC Music Notation. A change applies after Obsidian restarts.
+- The shapes of the music signs are those of abcjs (MIT); no code of abcjs is included.
+
+## 2.11.3
+
+- AI action on text selected in a PDF or a note in reading view could be missing from the right-click menu and the command palette, depending on the window that was active when the plugin loaded; fixed.
+- “AI actions” in menus, commands and the settings always starts with ✨.
+
+## 2.11.2
+
+- Read text or transcribe now runs **Opus** by default (with Codex: Strong with high effort), for the text of images, scanned PDF pages and video frames. A model set in the settings is used as before.
+
+## 2.11.1
+
+- **AI actions on images, audio and video**: on the line of an image, audio or video embed, the actions that add text work. An image goes to the AI as it is, which reads what it shows and the text in it; audio and video are read through their transcript (made first, and kept as a note, when there is none). The result goes below the embed; the file is not changed. Read text or transcribe and Turn a PDF into Markdown can be chosen in the AI actions menu at any time; away from an embed, a file is chosen.
+- **AI actions on text selected in a PDF or in a note in reading view**: select text in the PDF viewer or in reading view and choose **AI action** in the right-click menu, or the command AI actions on the selected text: Summarize, Translate, Look up meaning, Explain, Diagram or table, Check the content and the instructions work there. The selected text is quoted, with a link to its page or heading, in the file’s memo note (“<name> memo”, made the first time and opened beside the file), and the result is written below the quote. Neither the PDF nor the note is changed.
+- The progress of Read text or transcribe and Turn a PDF into Markdown shows a turning mark and the time since the start, updated every second.
+- The English README now has the changes of 2.11.0.
+
+## 2.11.0
+
+- **Chat tabs**: open the chat in several tabs, each with its own conversation, provider, model and note to write to, running side by side. Open one with **+** on the tab bar or the command New chat tab; double-click to rename, drag to reorder, middle-click or × to close (a running tab is stopped after a confirmation). Running, waiting for its turn, waiting for approval, unread and failed are shown by an icon and to screen readers, not by colour only. **Open in the editor area** (right-click a tab) opens the tab as a tab of Obsidian, also in a split or another window. Settings → Chat tabs sets how many tabs run at the same time, 1 to 8 (3 by default); more wait for their turn. The tabs and their Claude Code and Codex sessions are kept across restarts (the lines of the conversation are not). The commands Next / Previous chat tab, Close chat tab and Open chat tab in the editor area can be given hotkeys (none by default).
+  - **Careful with the same note or file in several tabs**: when two tabs write their conversation into the same note, the answers alternate (you are told when you send). When a tab asks to change a file that another running tab was allowed to change in its turn, the approval says so. With **Allow all requests** on, every running tab changes files without asking: don’t let tabs change the same file in parallel. One tab at a time can use the microphone.
+- **Notifications of the operating system** when a chat answer is done, waits for approval or failed; when an AI action wrote, waits for your confirmation or failed; and when subscriptions collected something new. Each kind can be turned off (subscriptions are off by default); notifications can also stay quiet while Obsidian is in front, and be silent. They name only the tab or action and the note, never the answer or your text, and those within 5 seconds are merged into one. Clicking one opens its tab or the note written. Checked on macOS; **not yet checked on Windows and Linux.**
+- **Embedded notes as the target**: with the cursor on a line `![[Note]]` (also with `#Heading` or `^id`), AI actions read what the embed shows. Actions that replace text show the change to the embedded note as a diff before writing, with how many other notes embed or link it, and the notice afterwards can put it back. Actions that add text write below the embed.
+- **Reading PDFs**: on the line of a PDF embed, Translate, Summarize, Look up meaning, Explain, Diagram or table, Make a document, Check the content, the instructions and more read the PDF. Choose the pages; the result goes below the embed or into a new note, with links to the pages. Pages without text (scans) are read by AI from pictures and marked as not checked. Long PDFs are read in parts and put together. Password-protected PDFs cannot be read.
+- **Turn a PDF into Markdown** (an AI action, also in the file menu of a PDF) rebuilds a PDF as a new note. **Structure with AI** marks headings, paragraphs, lists, tables and formulas and is checked against the PDF’s text: parts that keep less than 95% of its words or have numbers the PDF does not have are, after you confirm, replaced with the text copied without AI. **Copy without AI** builds headings and paragraphs from the size of the type and the spacing, and works also in folders AI cannot access. Choose the page breaks (links, comments or none) and whether pictures of the pages are saved. The PDF is not changed and no note is overwritten.
+- **Read text or transcribe** (an AI action, also in the file menu): **images** — the AI copies the text it sees (images are taken by Codex, by OpenRouter models that read images, and by Claude Code through stream-json). **Audio** is transcribed with the method of voice input, with no limit on the length: long audio is cut at quiet points and written with times `[m:ss]`. The length, the memory needed and where it is sent are shown before it starts; stopped part way, you choose whether to write what was done. **Video**: the speech, and optionally the text on the screen, read by AI from frames at an interval. The result goes below the embed it was run on, into the note Neurodian holds in the chat, into a note that embeds the file (below the embed), or into a new note (an existing transcript can be replaced), the first of these being chosen.
+- **Default models**: Run with instruction…, Run selected instruction (and Run and replace) and Diagram or table… now run **Opus** by default (with Codex: Strong with high effort). The action Run selected instruction picks also runs with this model. A model set in the settings is used as before.
+- Make a document…: the general formats (handout, slides, table) are now first in the list of kinds.
+- AI actions’ notices and confirmations show the note written to and how much. The version shown by the plugin could differ from manifest.json; fixed.
+
+## 2.4.8
+
+- **Make an image…** (in the AI actions menu, after Diagram or table…): **Infographic**, with every provider: the AI chooses the visual that shows the text best (a timeline, steps, a comparison, key figures with icons, a chart…) and draws it as an SVG, cleaned of anything that runs or loads from outside; numbers that are not in the text are drawn again, or reported. **Image**, with Codex only: a picture made with Codex’s image generation. An optional field takes instructions (layout, style, colours, language). The image is saved where Obsidian puts the note’s attachments and embedded below the text, in one of four sizes.
+- **Embed content… ▸ Shopping** is turned off: it is no longer offered, as its results were not good enough. Shopping already embedded in notes is plain Markdown and still shows as before.
+
+## 2.4.7
+
+- **Embed content… ▸ Website** with words: words that say what is wanted (for example “Claude Code list of commands”) now show that page, from the official documentation or help when there is one, instead of the home page of the official website. A name alone still shows the home page (not a profile or about page), and a page in the language of the words is preferred.
+
+## 2.4.6
+
+- **AI actions: a model for every action.** Actions without their own model used to run on Claude Code’s default model (Opus or Fable for many accounts, slow for short tasks). Now Explain in detail, Add sources, Show related sources, Structure the note, Diagram or table…, Write code… and Collect the latest… use Sonnet (Make a document… already did), and the other actions use Haiku. On Codex the same actions use its default model with medium reasoning effort, and the others with low effort. A model you set in the settings is kept. The model field shows, greyed out, what is used when it is empty (on Codex, the reasoning effort).
+- **Codex thinking effort in the panel**: Low, Medium, High, Extra high and Maximum. Minimal, which current Codex models refuse, is gone; a saved Minimal goes back to the default.
+- **Use Obsidian’s accent color**: the description no longer calls Neurodian’s colour orange.
+
+## 2.4.5
+
+- **`/reset`** in the panel works like `/clear` (it is sent as `/clear`) and is listed with the same description.
+- **Write code…**: CSV, JSON, XML and YAML are shown in bold, like the languages most people use.
+
+## 2.4.4
+
+- **Embed content… ▸ Shopping**: finds the product in the selection with web search and shows the top results, each with its image, name, price and shop; you choose the one to embed, as with Image. The note gets the product’s image, a link to its page, the price with the date it was seen, and the shop. The shops follow Obsidian’s language (Amazon.co.jp, Rakuten, Yahoo! Shopping… in Japanese; Amazon, Walmart, eBay… in English; Amazon.co.uk, Argos… in British English; JD.com, Tmall, Taobao… in Simplified Chinese, and so on for each language). Choose one shop, or **Recommended shops**; or type any other website, by its name or its address, in **Another website**. A product page’s address in the search field shows that product. In Simplified Chinese only shops that open from mainland China are asked for, and those are shown first. The menu lists **Video, Image, Shopping** in this order.
+- **Write code…**: a new group, **Data formats & serialization**, with JSON, CSV, XML, YAML, TOML, TSV, NDJSON, Protocol Buffers and Apache Parquet. Data formats are written as data (the data in the selection, or data with the structure it describes); Protocol Buffers as a `.proto` file; Apache Parquet, a binary format, as a Python program (pyarrow) that writes the file.
+- Embedded websites: the style sheet no longer names the `webview` element (a warning in the community review).
+
+## 2.4.3
+
+- **Make link card**: words inside a sentence become an ordinary link, and the card is put on the line after the end of their paragraph. The words always get the link, also when the action is set to Add below. A new setting, **Link card for words in a sentence** (Settings → AI actions), can keep the link only, as before.
+- **Write code…**: the list opens at the language chosen (Python by default), so pressing Enter keeps it. The languages most people use are in bold: Python, Java, C++, SQL, C#, JavaScript, TypeScript, C, ShellScript, Go, R, PHP and Kotlin.
+- **Diagram colours**: the colours of diagrams (branches of a mind map, slices of a pie, series of a chart) no longer change with the theme. They use the Okabe–Ito palette of colour-universal design, easy to tell apart also for colour-blind readers, in light and dark mode. Settings → AI actions → **Diagram colours** can return to the theme’s colours. It applies to every Mermaid diagram in the vault while Neurodian is on.
+- **The AI actions button** (✨ in the chat panel) fades very slowly in and out (one cycle in six seconds), so it is easy to find. It stays still while pointed at, and when the system is set to reduce motion.
+
+## 2.4.2
+
+- **Write code…**: 45 programming languages, chosen from a list like the video sites of Embed video (pinned, recent, then all; type to search), in nine groups with the group beside each language: hardware description (Verilog, VHDL); systems and low-level (C++, C, Go, Rust, Assembly); enterprise and general-purpose object-oriented (Java, C#, Visual Basic, Groovy, COBOL, Delphi, Smalltalk); web and scripting (JavaScript, Python, TypeScript, ShellScript, PHP, Ruby, Lua, Perl, PowerShell, HTML, CSS); mobile apps (Kotlin, Dart, Swift, Objective-C); scientific computing and data analysis (R, MATLAB, Julia, Fortran); databases and logic (SQL, Prolog, Datalog); functional and concurrent (Scala, Elixir, Haskell, Lisp, Erlang, OCaml); proof assistants (Lean, Rocq, Agda). The language last used is chosen next time.
+- **Collect the latest…** tells each piece of news once. Besides nearly the same titles, the AI names the news each page reports, so pages with different titles, or in other languages, on the same news are found too; the other pages are listed under the first in “Other reports on the same story”. A subscription also leaves out news it has already collected, even at a new address. A notice says how many were left out.
+
+## 2.4.1
+
+- **Enter a formula…**: the boxes of the formula field (a numerator, a denominator, an exponent…) can be reached with the mouse: click one to type into it, or use **← Previous box** and **Next box →** above the field. Clicks in the field did nothing before. The field also starts again after the plugin is updated or turned off and on, without restarting Obsidian.
+- **Embed content… ▸ Website**: shows the website itself in the note, browsable as in a browser, with Back, Forward, Reload and Open in the browser. Give a URL, or words (the AI finds the official website). Sizes: **Fit the note** (the default), Extra large (1200 px), Large (960 px), Medium (720 px) or Small (480 px); the height follows at 4:3. The note gets a small `neurodian-web` code block with the address and the size; Neurodian draws it with the same kind of web view as Obsidian’s Web viewer, so sites that refuse to be shown in a frame (most large sites) are shown too. Without Neurodian the block shows the address.
+- **Embed content…** lists **Link, Website, Video, Image, Map, Stock chart**, in this order and with these names.
+- **Image**: the default size is **Medium** (480 px).
+- **AI actions at the same time**: no limit by default. A limit (1–50) can be set in Settings → AI actions; leaving it empty means no limit. The old default of 2 becomes no limit.
+- The folder of collected notes is now **`Neurodian Feed ✨`** by default. Its name can be changed in Settings → AI actions → Collect the latest…; the folder is renamed with its notes, and stays kept from chats. A vault that already has a `Neurodian Feed` folder keeps using it.
+
+## 2.4.0
+
+- **Make a document…** (specification rev. F, 5.5): a report, a handout, slides, a comparison table, an FAQ or a video script and storyboard, made from the selection (or the note) as a **new note** in the same folder, with a link to it below the text. A window shows the kind, the note’s name and folder first.
+  - **Research on the web to fill in** is **on by default** (can be changed in the settings and each time). The AI searches the web and gives a source for each sentence; the plugin checks that every source exists (as Add sources does) and **matches each sentence against its web page**: the numbers and names of the sentence must be on the page (a name in a script the page does not use, such as a Japanese name against an English page, is not counted; full-width and half-width, thousands separators, decimal commas, %, 万 and million are read alike). Sentences that cannot be matched get “(not matched)” in their footnote, or can be left out. Papers and books cannot be read, so they are “No matching”. A callout at the top of the note counts sources and sentences of each kind.
+  - The page text is only used for matching; it is not written or kept. Matching shows that the numbers and names are on the page, **not that the page supports the sentence**. Pages drawn with JavaScript may not be readable.
+  - Notes made with web research get the properties `source: neurodian-web` and `created`. They are in an ordinary folder: see [Text from the web in your vault](#text-from-the-web-in-your-vault).
+  - The waiting text says what it is doing (researching, checking the sources, matching, writing); × stops it and nothing is written. **Undo** in the notice moves the note to the trash.
+- **Collect the latest…** (8): articles and videos on the topic of the selection, **published in a period** (24 hours, 7 days or 30 days). The plugin reads each page’s publication date itself (`article:published_time`, JSON-LD `datePublished`, `<time>`); pages outside the period or without a date that can be checked are not written, and the notice says how many. The same URL (also with tracking parameters) is written once, and reports with nearly the same title become one item with “Other reports on the same story”.
+  - The notes go into `Neurodian Feed/<topic>/` (one note per collection by default, or one per item), and a link to them is added below the text. **Chats cannot read this folder**; **Mark as reviewed…** moves a note out.
+  - **Keep sending (subscribe)** in the same window, or **Subscribe to this topic…** in the command palette, collects new items regularly while Obsidian is open. Subscriptions are listed in the settings, where they can be changed, disabled or **unsubscribed** (the notes are kept). URLs collected just before are not sent again.
+- **Embed content…**: **Stock chart** (a TradingView chart, after the symbol is confirmed in TradingView’s symbol search) and **Image** (search Wikimedia Commons, Bing, 360 Images or pages found by AI, and **choose the image yourself** from the results, at one of four sizes: Extra large, Large, Medium or Small; the author and licence, or the page it came from, are written below it. Where Commons does not respond, as in mainland China, Bing is searched instead).
+- **Make link card**: Baidu Baike, Fandom, Namuwiki, Wiktionary, Urban Dictionary, Kotobank and NAVER Knowledge Encyclopedia.
+
+## 2.3.0
+
+- **Enter a formula…** no longer uses the mosaic (specification rev. E). See [Enter a formula](#enter-a-formula).
+  - **Mathematics and logic** are typed in a **formula field** (MathLive): `/` makes a fraction of the term before it, `^` an exponent, `_` a subscript, and → or Tab leaves them. A **LaTeX field** below shows the same formula and can be edited; the two follow each other. The icon at its top right copies the LaTeX.
+  - **Chemistry** is typed on one line, such as `2H2 + O2 -> 2H2O`, and drawn with `\ce{}` as you type. A palette of 20 symbols and a **periodic table** (118 elements, their names in the interface language, atomic weights, blocks in colour) help you type. Hints by rules point out lower-case element symbols (`nacl` → `NaCl`; `co` → `Co` or `CO`) and a `+` without spaces, without sending anything.
+  - **Palettes** of symbols show each symbol’s name and how to type it. **? How to type** lists the keys of each field; it opens by itself the first time (can be turned off).
+  - **Tidy with AI** replaces Restore with AI: it sends only what is in the field and the field chosen, and only when you press it.
+  - MathLive and its fonts are in `main.js` and `styles.css`: nothing is downloaded. It starts only when the panel first opens.
+- **Embed content…**: link cards for **Medium**, **note**, **Bluesky** and **Twitch**; the sites are listed by estimated number of users.
+- The thinking-effort button sits right after the model it applies to.
+
+## 2.2.2
+
+- **New accent colour**: the accent is now a light blue, #7EC7D8 in dark mode and a deeper #237A8E in light mode (text on it keeps 4.5:1 or more). The text being processed by an AI action and its progress use the same colour instead of purple.
+- **AI actions stand out in the floating bar**: the ✨ button is larger than the other buttons (34 px, icon 21 px) and drawn in the accent colour.
+
+## 2.2.1
+
+- Fixes for Obsidian’s automated review of 2.2.0: the plugin description is within the 250-character limit again, and the formula panel’s reduced-motion style no longer uses `!important`. Nothing else changes.
+
+## 2.2.0
+
+- **Enter a formula…** (in the editor menu, **AI actions…** and the command palette) opens a panel for formulas. Type on the **mosaic**, a grid of cells with one symbol each: a numerator above a row of `−`, its denominator below, an exponent one row up, a subscript one row down. The formula is drawn as you type, computed at once (exact fractions, roots, Σ and ∏, trigonometric functions in radians or degrees, ±), and **Insert** writes it as `$…$` or `$$…$$` with its answer. See [Enter a formula](#enter-a-formula).
+  - **Chemistry**: chemical equations are drawn with `\ce{}` (or the standard notation when mhchem is not available), checked for balance, given their coefficients, and every substance gets its molar mass (IUPAC standard atomic weights). A periodic table helps you type.
+  - **Words**: type the name of a formula or law in any of the interface languages (“quadratic formula”, “三平方の定理”, “Ohmsches Gesetz”). The built-in collection of 52 formulas answers first, without the network; then Wikidata, and last the AI (marked as such).
+  - **Restore with AI** sends only the symbols of the mosaic and their positions, and shows up to three candidates with what each changed.
+  - Computing, balancing and the collection send nothing and work in folders AI cannot access; restoring and asking AI do not.
+- **Diagram or table…** now offers **63 formats in 9 groups** (tables and lists, flows, hierarchies, figures, time and planning, comparing and deciding, relations and causes, analysis frameworks, system design), from a picker:
+  - **Automatic** is first: the AI chooses among the formats that fit the text (charts only when it has numbers, a Gantt chart only when it has dates or durations) and says which it chose. Then your **pinned** formats (up to 10, in the order you pin them; reorder them in the settings), the five **recently used**, and the nine groups.
+  - **Filter** by name in the interface language or in English, or by another name (“Ishikawa”, “why tree”, “power interest grid”). Formats that neither Mermaid nor Markdown can draw (area chart, scatter plot, heat map, funnel…) are named with the format offered instead.
+  - A **request** field (up to 200 characters, the last ten offered again) says how to make it: “ascending”, “horizontal”, “in English”. It cannot change the format; what could not be done is reported.
+  - Charts, the Gantt chart, PERT, the decision tree and the weighted matrix are built by the plugin from data the AI returns, and **every number must be in the selected text** (dates and durations too, including “next Tuesday” or “3 days”): otherwise nothing is written. The plugin computes histogram classes, Pareto shares, the burndown ideal line, the PERT critical path, weighted totals and ranks, and expected values. Without numbers or dates these formats are refused before anything is sent.
+  - Frameworks (SWOT, PEST, KPT, 3C, 5W1H, empathy map…) are written as Markdown tables.
+  - Which formats this Obsidian can draw is checked once per Obsidian version (Obsidian 1.15 draws Mermaid with its own renderer, Pele, whose layout differs from GitHub’s). A format it cannot draw uses a replacement (a swimlane as a flowchart with lanes) or is hidden.
+  - **Diagram or table…** can now be chosen by **Run selected instruction** too. **Name a format** is gone: type the name in the filter instead.
+- **Braille tables are back in `main.js`**: the plugin no longer downloads anything at run time (Obsidian’s developer policies do not allow a plugin to fetch its own dependencies). A `braille-tables.json` downloaded by 2.0 or 2.1 is removed from the plugin folder, and **Delete braille tables** is gone from the settings.
+- **Decimal mark and multiplication sign** (Settings → AI actions → Enter a formula…): automatic by interface language (`3,14` and `·` for German, French, Spanish and others), or chosen.
+- The README now lists every external service with its purpose, and every file the plugin uses outside the vault (see [Files outside the vault](#files-outside-the-vault)).
+
+## 2.1.7
+
+- **AI actions from the chat**: a ✨ **AI actions** button in every display (in the floating bar’s second row; next to Add files in the sidebars, at the bottom and on the full page) opens the same actions as the editor menu, for the selected text (or the line with the cursor) of the note being edited. The note keeps its selection while you use the chat.
+- The minimized floating bar is now a speech-bubble button (✨ is AI actions).
+
+## 2.1.6
+
+- After you drag the minimized round button, the floating bar opens where you put it (before, it opened where it was before). The button and the bar share one place: the corner nearest to it and the distance from that corner. In a narrow window the bar moves just enough to stay inside it.
+- When the writing into the note starts (your message is written, before the answer comes), the note scrolls to that line, in the editor and in reading view. When the answer is written it scrolls to the answer as before. If you edit that note while waiting, it does not move.
+- An AI action whose result is written where you cannot see it (you scrolled away while it ran) scrolls the editor just enough to show it.
+
+## 2.1.5
+
+- In **Diagram or table…**, the field under the list is now **Name a format**: type the form you want, such as a Gantt chart, a pie chart, a radar chart or a to-do list, and press Enter or **Create**. The AI makes it with Mermaid when Mermaid can draw it (checked before it is written), and otherwise as Markdown (a table, a checklist, a list). Nothing needs another plugin. (2.1.4 asked for a drawing program’s name instead.)
+
+## 2.1.3
+
+- **Diagram or table…** has two new choices, in this order: Mermaid diagram, Table, **Graph**, **Task management**, Bullet list.
+  - **Graph** draws the figures in the text; the AI picks the kind (bar, line, pie, scatter, radar, Sankey or treemap). It uses only the numbers in the text; if there are none it says so.
+  - **Task management** picks the view that fits the work in the text: checklist, kanban, Gantt chart, WBS, PERT chart, burndown chart or timeline. It does not invent dates, durations or progress.
+  - Everything except the checklist is drawn with the Mermaid that comes with Obsidian, and is checked before it is written. If it cannot be drawn, a graph becomes a table of its figures and a task view becomes a checklist.
+  - **Name a format** (the field under the list) makes any other form you type, such as a Gantt chart, a pie chart, a radar chart or a to-do list: with Mermaid when it can draw it, otherwise in Markdown. The last five are offered again.
+- **The minimized floating bar can be moved**: drag the round button (or use the arrow keys; Home puts it back). The bar opens where you put the button. Or choose Settings → Neurodian → **When minimized** → **Status bar tab**: the bar then folds into the Neurodian tab at the bottom right (desktop only), which shows a dot for a kept draft and opens the bar again.
+
+## 2.1.2
+
+- **Make link card** asks what to link to: the **Official website** (as before), or, in order of estimated users, Facebook, Instagram, YouTube, TikTok, **Wikipedia** (in Obsidian’s language), WeChat, Telegram, Snapchat, Douyin, Kuaishou, X (Twitter), Weibo, QQ, Twitch, Medium, note, **Encyclopædia Britannica** or Bluesky (an official account on the social networks and blogs). The choice is remembered.
+- **Embed…** is now **Embed content…**, first in its group. **Structure the note** comes first in its group, above Add tags and links.
+- **Explain in detail** always searches the web.
+- The floating bar has its own buttons for **thinking effort** (bars show the level: more bars, more thinking), **display** (floating, sidebars, bottom, full page) and **Minimize**, which folds the bar into a round button at its corner (the draft is kept; a dot shows there is one).
+- Thinking effort levels are translated into every interface language.
+
+## 2.1
+
+- **New AI actions**: **Explain in detail**, **Add tags and links…**, **Add sources**, **Show related sources** and **Structure the note** (see [AI actions](#ai-actions)). Those that change more than the selected text first show what they will do: a list to tick for tags, links and footnotes, and the text before and after for Structure the note.
+- **Embed content…** takes the place of Make link card, Embed video and Embed map in the editor menu: choose the kind after it. Their commands stay in the command palette.
+- **Turn into code…** is now **Write code…**, for a piece of code: a regular expression, a query, a shell command, a configuration file or one function.
+- **The editor menu can be arranged**: show, hide and reorder the actions and separators under Settings → AI actions → **Editor menu items**. Hidden actions stay in **AI actions…**.
+- **Braille**: only the braille tables (data) were downloaded, as `braille-tables.json`; the code of liblouis was in `main.js`. (2.2.0 puts the tables back in `main.js`.)
+- The new actions have no command of their own yet (their IDs will be fixed in a later version); use the editor menu or **AI actions…**.
+
+## 2.0
+
+- **AI actions come first.** Select text, choose **AI actions ▸** in the editor menu, and the checked result is written into the note. The AI never gets your vault: actions run without tools in an empty folder outside it, and what they return is checked (URLs respond, videos exist, diagrams draw) before anything is written.
+- **The chat is a floating input bar** at the bottom right of the editor. Its conversation opens above it when you want it, and the chat can also be shown in the right or left sidebar, under the editor, or as a full page (see [Where the chat is shown](#where-the-chat-is-shown)).
+- **Light mode**: the panel follows the colours of your Obsidian theme, with one accent colour (or Obsidian’s own, in the settings).
+- **Folders AI cannot access** now apply to AI actions too.
+- **Braille tables were downloaded when first used** (until 2.2.0, which puts them back in `main.js`).
+
+**Coming from 1.x?** Your settings are kept. The first start of 2.0 shows a notice with **Use the previous layout (full width at the bottom)**; the same choice is in Settings → Neurodian → **Display** at any time.
