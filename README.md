@@ -70,7 +70,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 - **AI actions on PDFs** (2.12.12): right-click a page with nothing selected for **AI action on this page**, and the actions no longer go missing from the PDF viewer’s menu.
 - **Look up in the AI dictionary**: a dictionary or encyclopedia entry from a word, or from a vague description, checked with web search.
 - **Make a chart from a table or data**: line, bar, area, scatter or pie, saved as SVG and readable for every kind of colour vision.
-- **A menu that follows your cursor**: in a code block, on an embed, or with text selected, the actions that fit come first; every item is also a command you can give a hotkey.
+- **Every AI action in sight** (2.12.13): all actions are at the top level of the menu, each with an emoji, in the same place wherever the cursor is; on an embed, those that work on it come first. Every item is also a command you can give a hotkey.
 - **AI actions on embeds and videos**: right-click a PDF, image, audio or video in a note, or a video from YouTube and other sites, to transcribe, summarize or translate it. Long recordings no longer stall Obsidian.
 
 Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md).

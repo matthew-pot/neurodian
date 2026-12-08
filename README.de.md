@@ -70,7 +70,7 @@ Außerdem: eine vertikale Vorschau für japanische, chinesische und mongolische 
 - **KI-Aktionen in PDFs** (2.12.12): Ein Rechtsklick auf eine Seite ohne Auswahl bietet **KI-Aktion auf dieser Seite**, und die Aktionen fehlen nicht mehr im Menü des PDF-Betrachters.
 - **Im KI-Wörterbuch nachschlagen**: ein Wörterbuch- oder Lexikoneintrag aus einem Wort oder einer vagen Beschreibung, mit Websuche geprüft.
 - **Diagramm aus Tabelle oder Daten erstellen**: Linien-, Balken-, Flächen-, Streu- oder Kreisdiagramm, als SVG gespeichert und für jede Art des Farbsehens lesbar.
-- **Ein Menü, das dem Cursor folgt**: In einem Codeblock, auf einer Einbettung oder bei markiertem Text stehen die passenden Aktionen oben; jeder Eintrag ist auch ein Befehl, dem Sie ein Tastenkürzel geben können.
+- **Alle KI-Aktionen auf einen Blick** (2.12.13): Alle Aktionen stehen oben im Menü, jede mit einem Emoji, an derselben Stelle, wo immer der Cursor ist; auf einer Einbettung stehen die passenden zuerst. Jeder Eintrag ist auch ein Befehl, dem Sie ein Tastenkürzel geben können.
 - **KI-Aktionen auf Einbettungen und Videos**: Rechtsklick auf ein PDF, Bild, Audio oder Video in einer Notiz oder auf ein Video von YouTube und anderen Seiten, um es zu transkribieren, zusammenzufassen oder zu übersetzen. Lange Aufnahmen bringen Obsidian nicht mehr zum Stocken.
 
 Alle Versionen stehen im [Changelog](https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md) (auf Englisch).

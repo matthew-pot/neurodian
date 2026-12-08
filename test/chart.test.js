@@ -91,8 +91,7 @@ test('text that is not a table: AI reads it into one, without inventing values',
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
   // A new action label has no "…" (it opens a window, but says what it makes).
   for (const lang of Object.keys(ai.aiText)) assert.doesNotMatch(ai.aiT({ lang }, 'dataChart'), /…$/);
-  // In the menu after Write a score, offered at the top level with nothing selected, text selected or in a code block.
+  // In the menu after Write a score, at the top level wherever the cursor is (2.12.13).
   const a = ai.aiAction('ai-data-chart');
   assert.ok(a && a.chartPanel);
-  for (const k of ['none', 'text', 'code']) assert.ok(ai.AI_MENU_FITS[k].includes('ai-data-chart'), k);
 });

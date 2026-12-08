@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.13
+
+- **The AI actions menu keeps every action at the top level, and More AI actions is gone.** Since 2.12.9 the menu put first the actions that fit where the cursor is and moved the others into More AI actions, so with nothing selected Translate, Proofread, Summarize, Explain and the AI dictionary were in the submenu (though they work on the line with the cursor), while Make a quiz or flashcards was at the top.
+  - Every action is now at the top level, in the order set in the settings and in the same place wherever the cursor is (in a code block, with nothing selected, with text selected). Make a quiz or flashcards is the last item.
+  - Only on an embed do the actions that work on it come first, with the others in More AI actions, as before. **Show first the actions that fit** now applies to that alone.
+- **Each item of the menu starts with an emoji** (💬 Run with instruction, 🌐 Translate, ✏️ Proofread, 📝 Summarize, 📖 AI dictionary, 💡 Explain, 🗄️ Structure, 📄 Make a document, ✍️ Use OCR or speech recognition, ▶️ Embed, 📡 Collect the latest news, ❔ Make a quiz or flashcards, and so on), to find it at a glance, also in the native menus of macOS, which show no icons. The items in the submenu of a group (Explain, Add or show sources, Use OCR or speech recognition) have none of their own.
+- **Import content is now Use OCR or speech recognition** (PDF to Markdown, and Read text or transcribe).
+
 ## 2.12.12
 
 - **AI actions sometimes missing from the right-click menu of a PDF: fixed.**

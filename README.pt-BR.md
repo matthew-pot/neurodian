@@ -70,7 +70,7 @@ Também: uma pré-visualização vertical para a escrita japonesa, chinesa e mon
 - **Ações de IA em PDFs** (2.12.12): clicar com o botão direito numa página sem nada selecionado oferece **Ação de IA nesta página**, e as ações não somem mais do menu do visualizador de PDF.
 - **Consultar o dicionário IA**: um verbete de dicionário ou enciclopédia a partir de uma palavra ou de uma descrição vaga, conferido com busca na web.
 - **Criar um gráfico de uma tabela ou dados**: linhas, barras, área, dispersão ou pizza, salvo como SVG e legível para qualquer tipo de visão de cores.
-- **Um menu que segue o cursor**: num bloco de código, sobre um conteúdo incorporado ou com texto selecionado, as ações adequadas aparecem primeiro; cada item também é um comando ao qual você pode dar um atalho.
+- **Todas as ações de IA à vista** (2.12.13): todas as ações ficam no primeiro nível do menu, cada uma com um emoji, no mesmo lugar onde quer que esteja o cursor; sobre um conteúdo incorporado, as que servem para ele aparecem primeiro. Cada item também é um comando ao qual você pode dar um atalho de teclado.
 - **Ações de IA em conteúdos incorporados e vídeos**: clique com o botão direito num PDF, imagem, áudio ou vídeo de uma nota, ou num vídeo do YouTube e de outros sites, para transcrever, resumir ou traduzir. Gravações longas não travam mais o Obsidian.
 
 Todas as versões estão no [registro de alterações](https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md) (em inglês).

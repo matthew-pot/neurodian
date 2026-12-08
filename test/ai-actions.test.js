@@ -2146,9 +2146,11 @@ class FakeMenu {
     };
     cb(api); this.items.push(it); return this;
   }
-  titles() { return this.items.map(x => x === '|' ? '|' : x.title); }
-  find(t) { return this.items.find(x => x !== '|' && x.title === t); }
+  // 2.12.13: the names without the emoji before them (checked in a test of their own).
+  titles() { return this.items.map(x => x === '|' ? '|' : menuBare(x.title)); }
+  find(t) { return this.items.find(x => x !== '|' && menuBare(x.title) === t); }
 }
+const menuBare = t => String(t).replace(/^\p{Extended_Pictographic}\uFE0F? /u, '');
 const menuPlugin = (lang, more = {}) => ({ lang, t: k => k, s: { ai: { ...ai.aiDefaults, ...more } }, save() {} });
 const menuEditor = { getValue: () => 'word', listSelections: () => [{ anchor: { line: 0, ch: 0 }, head: { line: 0, ch: 4 } }], posToOffset: p => p.ch };
 const menuTarget = { ok: true, from: 0, to: 4, text: 'word', input: 'word' };
@@ -2166,7 +2168,7 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   assert.deepEqual(m.find('出典を付ける・表示する').sub.titles(), ['出典を付ける', '関連する出典を表示する']);
   // Each source action keeps its submenu of citation styles.
   assert.ok(m.find('出典を付ける・表示する').sub.items.every(x => x.sub));
-  assert.deepEqual(m.find('コンテンツを取り込む').sub.titles(), ['PDFをMarkdownにする', '文字を読み取る・書き起こす']);
+  assert.deepEqual(m.find('OCR・音声認識を使う').sub.titles(), ['PDFをMarkdownにする', '文字を読み取る・書き起こす']);
   assert.ok(t.includes('コンテンツを言葉から埋め込む') && t.includes('楽譜を書く') && t.includes('保存した指示'));
   assert.deepEqual(m.find('クイズ・フラッシュカードを作る').sub.titles(), ['クイズ（選択式）', 'フラッシュカード']);
   assert.equal(t[t.length - 1], 'クイズ・フラッシュカードを作る');
@@ -2183,7 +2185,7 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   // The menu of an embed (only some actions): a group with one action left shows it as it is.
   const e = new FakeMenu();
   ai.aiMenuActions(p, e, menuEditor, null, menuTarget, '', new Set(['ai-summarize', 'ai-transcribe', 'ai-explain-brief', 'ai-explain']));
-  assert.ok(e.titles().includes('文字を読み取る・書き起こす') && !e.titles().includes('コンテンツを取り込む'));
+  assert.ok(e.titles().includes('文字を読み取る・書き起こす') && !e.titles().includes('OCR・音声認識を使う'));
   assert.deepEqual(e.find('説明する').sub.titles(), ['簡単に', '詳しく']);
 });
 
@@ -2273,7 +2275,7 @@ test('Graph (2.12.8): the first line is #2B6CB0 on a light note and #E6A15C on a
 
 // ---------- 2.12.9 ----------
 const sitEditor = (doc, a, b = a) => ({ getValue: () => doc, listSelections: () => [{ anchor: { line: 0, ch: a }, head: { line: 0, ch: b } }], posToOffset: x => x.ch });
-test('Menu (2.12.9): where the cursor is decides what comes first; the rest is in More AI actions', () => {
+test('Menu (2.12.9, 2.12.13): every action stays at the top level; More AI actions only on an embed', () => {
   const p = menuPlugin('ja');
   const code = 'text\n```js\nlet x = 1;\n```\nafter';
   assert.equal(ai.aiMenuSituation(p, sitEditor(code, 15), null).kind, 'code');
@@ -2285,29 +2287,42 @@ test('Menu (2.12.9): where the cursor is decides what comes first; the rest is i
   const ep = { ...p, app: { metadataCache: { getFirstLinkpathDest: () => ({ extension: 'pdf', path: 'a.pdf', basename: 'a' }) } } };
   const emb = ai.aiMenuSituation(ep, sitEditor('![[a.pdf]]', 3), { file: { path: 'n.md' } });
   assert.deepEqual(emb, { kind: 'embed', embed: 'pdf' });
-  // The menu: in a code block, debugging is at the top level and proofreading is under More AI actions.
-  const full = new FakeMenu(), m = new FakeMenu();
+  const full = new FakeMenu();
   ai.aiMenuActions(menuPlugin('ja', { menuAdapt: false }), full, sitEditor(code, 15), null, menuTarget, '');
-  ai.aiMenuActions(p, m, sitEditor(code, 15), null, menuTarget, '');
-  const t = m.titles(), more = m.find('その他のAIアクション');
-  assert.ok(t.includes('コードをデバッグする') && !t.includes('校正する'));
-  assert.equal(t[t.length - 1], 'その他のAIアクション');
-  assert.ok(more.sub.titles().includes('校正する'));
-  assert.ok(t[0] !== '|' && !t.some((x, i) => x === '|' && t[i + 1] === '|'));
-  // Each item is somewhere, once; the top level is about half as long, or shorter.
-  const items = l => l.filter(x => x !== '|');
-  assert.deepEqual([...items(t).slice(0, -1), ...items(more.sub.titles())].sort(), items(full.titles()).sort());
-  for (const [doc, a, b] of [[code, 15, 15], [code, 2, 2], [code, 0, 4]]) {
-    const x = new FakeMenu(); ai.aiMenuActions(p, x, sitEditor(doc, a, b), null, menuTarget, '');
-    assert.ok(items(x.titles()).length <= Math.ceil(items(full.titles()).length * 0.6), doc.slice(a, b) + ' ' + x.titles().join(','));
+  // In a code block, with nothing selected and with text selected: the whole menu, the same each time, no More AI actions.
+  for (const [a, b] of [[15, 15], [2, 2], [0, 4]]) {
+    const m = new FakeMenu(); ai.aiMenuActions(p, m, sitEditor(code, a, b), null, menuTarget, '');
+    assert.deepEqual(m.titles(), full.titles(), a + '-' + b);
   }
-  // Every action that fits a place exists.
-  for (const ids of Object.values(ai.AI_MENU_FITS)) for (const id of ids) assert.ok(ai.aiAction(id), id);
-  // Turned off: the menu as before.
-  const off = new FakeMenu(); ai.aiMenuActions(menuPlugin('ja', { menuAdapt: false }), off, sitEditor(code, 15), null, menuTarget, '');
-  assert.ok(!off.titles().includes('その他のAIアクション'));
+  const t = full.titles();
+  for (const x of ['指示を入力して実行…', '翻訳する…', '校正する', '文章やコンテンツを要約する', 'AI辞書を引く', '説明する', 'ノートを構造化する', '最新情報を集める…', 'クイズ・フラッシュカードを作る'])
+    assert.ok(t.includes(x), x);
+  assert.ok(!t.includes('その他のAIアクション'));
+  assert.ok(ai.aiMenuFits(p, sitEditor(code, 2), null) === null && ai.aiMenuFits(ep, sitEditor('![[a.pdf]]', 3), { file: { path: 'n.md' } }) instanceof Set);
   for (const lang of Object.keys(ai.aiText)) for (const k of ['moreActions', 'menuAdapt', 'menuAdaptDesc', 'noteContext', 'noteContextDesc', 'savedRunCmd'])
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+});
+
+test('Menu (2.12.13): each item starts with an emoji, its own', () => {
+  const m = new FakeMenu();
+  ai.aiMenuActions(menuPlugin('ja'), m, sitEditor('text', 0, 4), null, menuTarget, '');
+  const all = m.items.filter(x => x !== '|');
+  assert.ok(all.length > 20);
+  for (const x of all) assert.match(x.title, /^\p{Extended_Pictographic}\uFE0F? \S/u, x.title);
+  const by = t => all.find(x => menuBare(x.title) === t).title;
+  assert.equal(by('ノートを構造化する'), '🗄️ ノートを構造化する');
+  assert.equal(by('コンテンツを言葉から埋め込む'), '▶️ コンテンツを言葉から埋め込む');
+  assert.equal(by('最新情報を集める…'), '📡 最新情報を集める…');
+  assert.equal(by('クイズ・フラッシュカードを作る'), '❔ クイズ・フラッシュカードを作る');
+  assert.equal(by('OCR・音声認識を使う'), '✍️ OCR・音声認識を使う');
+  // Not in the submenu of a group, whose emoji is before its name.
+  assert.equal(by('説明する'), '💡 説明する');
+  assert.deepEqual(m.find('説明する').sub.items.map(x => x.title), ['簡単に', '詳しく']);
+  // One emoji per action, the actions of a group sharing theirs.
+  const own = Object.entries(ai.AI_MENU_EMOJI).filter(([id]) => !['ai-explain', 'ai-sources', 'ai-transcribe'].includes(id)).map(([, e]) => e);
+  assert.equal(new Set(own).size, own.length);
+  for (const id of Object.keys(ai.AI_MENU_EMOJI)) if (id !== 'more') assert.ok(ai.aiAction(id), id);
+  for (const lang of Object.keys(ai.aiText)) assert.match(ai.aiT({ lang }, 'importMenu'), /OCR/, lang);
 });
 
 test('Note context (2.12.9): on by default, the note around the text is sent for context only', () => {
@@ -2397,7 +2412,6 @@ test('AI dictionary (2.12.11): a dictionary or encyclopedia entry for a word or 
   const s = ai.AI_DICT_SCHEMA();
   assert.deepEqual(s.required, ['found', 'kind', 'headword', 'reading', 'markdown', 'candidates', 'sources']);
   // In the menu at the top level, with nothing selected too; Explain is briefly or in detail.
-  assert.ok(ai.AI_MENU_FITS.none.includes('ai-define') && ai.AI_MENU_FITS.text.includes('ai-define'));
   for (const lang of Object.keys(ai.aiText)) {
     for (const k of ['dictionary', 'dictName', 'dictPh', 'dictLook', 'dictModel', 'dictEffort', 'dictSearch', 'dictSearchDesc', 'dictInsert', 'dictNewNote', 'dictSources', 'dictMaybe', 'dictNoSources'])
       assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
