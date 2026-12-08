@@ -15,7 +15,7 @@
 
 ### Decenas de acciones de IA listas para usar, a un clic derecho
 
-Selecciona texto, haz clic derecho y elige una ✨ acción de IA, cada una hecha para su tarea: traducir (189 idiomas), corregir, resumir, explicar, buscar en el diccionario IA, agregar fuentes verificadas, agregar etiquetas y enlaces, estructurar la nota, crear un diagrama, una tabla, un gráfico o código, o redactar un documento de entre 146 tipos. Los resultados se comprueban antes de escribirse (los enlaces responden, las fuentes existen, los diagramas se pueden dibujar) y van directo a la nota, donde está el texto; un solo deshacer lo devuelve todo como estaba.
+Selecciona texto, haz clic derecho y elige una ✨ acción de IA, cada una hecha para su tarea: traducir (189 idiomas), corregir, resumir, explicar, buscar en el diccionario IA, agregar fuentes verificadas, agregar etiquetas y enlaces, estructurar la nota, crear un diagrama, una tabla, un gráfico o código, o redactar un documento de entre 147 tipos. Los resultados se comprueban antes de escribirse (los enlaces responden, las fuentes existen, los diagramas se pueden dibujar) y van directo a la nota, donde está el texto; un solo deshacer lo devuelve todo como estaba.
 
 Las acciones no necesitan el chat: úsalas por sí solas o junto al chat que ya usas.
 
@@ -67,7 +67,7 @@ En una Mac, la entrada de voz en el propio equipo también necesita `NoteSpeech.
 | **Pulir** | Traducir… (189 idiomas, también a braille, código Morse o un alfabeto de deletreo) · Corregir (ortografía y gramática, escritura uniforme, revisar el contenido, sugerir una reescritura) · Resumir texto o contenido · Resaltar lo importante · Añadir lecturas (ruby) |
 | **Entender** | Buscar en el diccionario IA (a partir de una palabra o solo de una descripción vaga) · Explicar, brevemente o en detalle · Añadir o mostrar fuentes, en más de 20 estilos de cita |
 | **Organizar** | Añadir etiquetas y enlaces a partir de tu bóveda · Estructurar la nota · Gestionar tareas (14 métodos, de la matriz de Eisenhower al diagrama de Gantt, en tablas) · Crear un cuestionario o tarjetas · Instrucciones guardadas, cada una con su atajo |
-| **Crear** | Diagrama o tabla (64 formatos) · Crear un gráfico a partir de una tabla o datos · Crear una imagen (infografía) · Crear un documento… (146 tipos, con investigación web y fuentes verificadas) · Escribir código y Depurar código |
+| **Crear** | Diagrama o tabla (64 formatos) · Crear un gráfico a partir de una tabla o datos · Crear una imagen (infografía) · Crear un documento… (147 tipos, con investigación web y fuentes verificadas) · Escribir código y Depurar código |
 | **Traer** | Reunir lo más reciente… (noticias y videos, también con suscripción) · Insertar contenido a partir de palabras: un sitio web, video, mapa, imagen, gráfico bursátil o tarjeta de enlace · Leer texto o transcribir (imágenes, PDF escaneados, audio, video) · Convertir un PDF en Markdown |
 | **Matemáticas y música** | Escribe una fórmula… (cálculo exacto, gráficas, balanceo de ecuaciones químicas, unas 1,480 fórmulas con nombre) · Escribir partitura (notación ABC, dibujada en la nota) |
 | **Recordar** | Memoria (recordada en cada mensaje, consolidada una vez al día con tu aprobación, legible también por Claude Code en la terminal) · Continuar una conversación desde su nota (opcionalmente también pasados los 30 días de Claude Code) |

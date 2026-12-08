@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 146);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 146);
+  assert.equal(ai.AI_DOC_KINDS.length, 147);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 147);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -212,8 +212,8 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   let rows = ai.aiDocRows(p, '');
   assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究者', '15. 技術者', '16. 医師', '17. 創作']);
   assert.deepEqual(ids(rows).slice(0, 5), ['handout', 'slides', 'table', 'business-plan', 'roadmap']);
-  assert.equal(ids(rows).length, 151);
-  assert.equal(new Set(ids(rows)).size, 146);
+  assert.equal(ids(rows).length, 152);
+  assert.equal(new Set(ids(rows)).size, 147);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -558,7 +558,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
-    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 146, lang);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 147, lang);
   }
   // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
   const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);
@@ -584,4 +584,107 @@ test('Make a document: the documents of researchers, engineers and physicians (2
   assert.match(ai.aiDocRegister('referral'), /Japanese, write in 敬体 \(です・ます調\);.*합쇼체/);
   assert.match(ai.aiDocRegister('progress-note'), /体言止め.*개조식/);
   assert.match(ai.aiDocRegister('patent'), /を特徴とする/);
+});
+
+// ---- 2.15.0: Forms (様式) of Make a document ----
+test('Forms: the list, the profiles and what each one rests on', () => {
+  const ids = ai.AI_FORM_SITES.map(v => v.id);
+  assert.deepEqual(ids.slice(0, 2), ['auto', 'none']);
+  assert.equal(ai.AI_FORMS.length, 24);
+  for (const f of ai.AI_FORMS) {
+    assert.ok(ai.AI_FORM_CATS.includes(f.cat), f.id);
+    const profiles = f.like ? ai.AI_FORM_BY.get(f.like).profiles : f.profiles;
+    assert.ok(profiles && Object.keys(profiles).length, f.id);
+    for (const [k, pr] of Object.entries(profiles)) {
+      assert.ok(['gov', 'org', 'internal', 'any'].includes(k), f.id + ' ' + k);
+      for (const field of ['name', 'date', 'parts', 'body', 'numbering', 'ending', 'courtesy', 'register']) assert.ok(String(pr[field] || '').trim(), f.id + ' ' + k + ' ' + field);
+      assert.ok(pr.basis.length && pr.basis.every(b => b.name && ['law', 'standard', 'rules', 'practice'].includes(b.nature)), f.id + ' ' + k + ' basis');
+    }
+  }
+  // Names in the language of the interface; the basis and its edition under them; unverified ones marked.
+  const ja = { lang: 'ja', s: { ai: { ...ai.aiDefaults } } };
+  assert.equal(ai.aiSiteName(ja, ai.AI_FORM_SITE_BY.get('jp')), '日本');
+  assert.equal(ai.aiSiteName({ lang: 'de' }, ai.AI_FORM_SITE_BY.get('ch')), 'Schweiz');
+  assert.match(ai.AI_FORM_SITE_BY.get('cn').aboutText(ja), /GB\/T 9704-2012/);
+  assert.match(ai.AI_FORM_SITE_BY.get('ru').aboutText(ja), /ГОСТ Р 7\.0\.97-2025/);
+  assert.equal(ai.AI_FORM_SITE_BY.get('no').tag(ja), '未確認');
+  assert.equal(ai.AI_FORM_SITE_BY.get('cn').tag(ja), '未確認');
+  assert.equal(ai.AI_FORM_SITE_BY.get('de').tag(ja), '');
+  // Ireland, Australia and New Zealand use the British profile.
+  assert.equal(ai.aiFormProfile(ai.AI_FORM_BY.get('au'), 'business-letter').profile, ai.AI_FORM_BY.get('gb').profiles.org);
+});
+
+test('Forms: the row follows the kind of document, the profile follows the kind and the issuer', () => {
+  assert.equal(ai.aiFormMode('slides'), 'off');
+  assert.equal(ai.aiFormMode('paper'), 'off');
+  assert.equal(ai.aiFormMode('business-letter'), 'form');
+  assert.equal(ai.aiFormMode('official-document'), 'form');
+  assert.equal(ai.aiFormMode('annual-filing'), 'market');
+  assert.equal(ai.aiFormMode('research-proposal'), 'pro');
+  const jp = ai.AI_FORM_BY.get('jp'), tw = ai.AI_FORM_BY.get('tw'), de = ai.AI_FORM_BY.get('de');
+  assert.equal(ai.aiFormProfile(jp, 'approval').key, 'internal');
+  assert.equal(ai.aiFormProfile(jp, 'official-document').key, 'gov');
+  assert.equal(ai.aiFormProfile(jp, 'business-letter').key, 'org');
+  assert.equal(ai.aiFormProfile(jp, 'business-letter', 'gov').key, 'gov');
+  assert.equal(ai.aiFormProfile(de, 'official-document', 'gov').closest, false);
+  // Taiwan has only the official form: a business letter follows it as the closest one.
+  assert.deepEqual([ai.aiFormProfile(tw, 'business-letter').key, ai.aiFormProfile(tw, 'business-letter').closest], ['gov', true]);
+  assert.equal(ai.aiFormSplit(jp), true);
+  assert.equal(ai.aiFormSplit(de), false);
+});
+
+test('Forms: the rules sent with the document', () => {
+  const cn = ai.aiFormRule('official-document', { form: 'cn' });
+  assert.match(cn, /^Write in Simplified Chinese/);
+  assert.match(cn, /GB\/T 9704-2012/);
+  assert.match(cn, /一、→（一）→ 1\. →（1）/);
+  assert.match(cn, /Never make up a document number/);
+  assert.match(cn, /never that it complies with it/);
+  assert.equal(ai.aiFormRule('official-document', { form: 'none' }), '');
+  assert.equal(ai.aiFormRule('slides', { form: 'cn' }), '');
+  // The chosen form sets the language: the general rule of the material's language is left out.
+  const sys = ai.aiDocSystem('official-document', false, undefined, '', { form: 'kr' });
+  assert.doesNotMatch(sys, /Write in the same language as the material/);
+  assert.match(sys, /끝\./);
+  assert.match(ai.aiDocSystem('official-document', false, undefined, '', { form: 'none' }), /Write in the same language as the material/);
+  // Researchers, engineers and physicians: the regional form only for the language, the calendar and the notation.
+  assert.match(ai.aiFormRule('research-proposal', { form: 'jp' }), /only for the language, the calendar and the dates, and the notation/);
+  // A template keeps only the order of the parts.
+  assert.match(ai.aiFormRule('lab-notebook', { form: 'jp' }), /take only the order of the parts/);
+  // IR groups: the market chosen replaces the inference.
+  const ir = ai.aiDocSystem('annual-filing', false, undefined, '', { market: 'us' });
+  assert.match(ir, /The market is United States: follow it/);
+  assert.equal(ai.aiFormRule('annual-filing', { market: 'auto' }), '');
+  // Automatic: the profiles of the material's language in full, the others by name.
+  const auto = ai.aiFormRule('official-document', { form: 'auto', material: 'これは市役所から住民への通知の下書きです。' });
+  assert.match(auto, /公用文（施行文書）/);
+  assert.doesNotMatch(auto, /Form: Germany/);
+  assert.match(auto, /Germany \(DIN 5008:2020\)/);
+  const en = ai.aiFormRule('business-letter', { form: 'auto', material: 'The company and the board of the trust will meet to discuss the terms of the lease and the plan.' });
+  assert.match(en, /Form: United States/);
+  assert.match(en, /Form: United Kingdom/);
+  assert.doesNotMatch(en, /Form: Ireland/);
+  assert.equal(ai.aiFormGuessLang('Привіт, це лист від громадської організації. Їхні пропозиції є тут.'), 'uk');
+  assert.equal(ai.aiFormGuessLang('สวัสดีครับ นี่คือหนังสือราชการ'), 'th');
+  // The citation style of a form, used when the style is Automatic.
+  assert.equal(ai.aiFormCite('official-document', { form: 'cn' }), 'gb7714');
+  assert.equal(ai.aiFormCite('business-letter', { form: 'tw' }), '');
+});
+
+test('Forms: the picker lists Automatic, No form, the default, pins, recent, then every form; search by aliases', () => {
+  const p = { lang: 'ja', s: { ai: { ...ai.aiDefaults, formPinned: [], formRecent: [] } }, save() {} };
+  let rows = ai.aiSiteItems(p, 'form', '');
+  assert.deepEqual(rows.slice(0, 3).map(r => r.id), ['auto', 'none', 'jp']);
+  p.s.ai.docForm = 'de'; p.s.ai.formRecent = ['de', 'cn'];
+  rows = ai.aiSiteItems(p, 'form', '');
+  assert.deepEqual(rows.slice(0, 2).map(r => [r.id, r.section]), [['de', 'default'], ['cn', 'recent']]);
+  for (const [q, id] of [['GB/T 9704', 'cn'], ['红头文件', 'cn'], ['Germany', 'de'], ['ドイツ', 'de'], ['Padrão Ofício', 'br'], ['реквизиты', 'ru']]) assert.equal(ai.aiSiteItems(p, 'form', q)[0]?.id, id, q);
+  // Up to 10 pins.
+  for (const f of ai.AI_FORMS.slice(0, 12)) ai.aiSiteTogglePin(p, 'form', f.id);
+  assert.equal(p.s.ai.formPinned.length, 10);
+  // Markets: Automatic and the five markets of the IR groups.
+  assert.deepEqual(ai.AI_MARKET_SITES.map(v => v.id), ['auto', 'jp', 'us', 'gb', 'cn', 'kr']);
+  // The default of the settings is marked on the button.
+  assert.ok(ai.aiFormLabel(p, 'de').startsWith('ドイツ') && ai.aiFormLabel(p, 'de').includes('既定'));
+  assert.equal(ai.aiFormLabel(p, 'cn'), '中国');
 });

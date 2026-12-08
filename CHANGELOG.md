@@ -2,6 +2,16 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.15.0
+
+- **Form in Make a document** (様式): the document follows the form of a country or region, as its rules or practice prescribe: the parts and their order, the set phrases and courtesies, how dates are written (the Japanese era, the Minguo year, the Buddhist Era…), the numbering of items, the ending (以上, 끝., 特此通知…) and the notation. 24 countries and regions, by region: Japan, mainland China, Taiwan, Korea, Vietnam, Thailand, Indonesia, India, the United States, the United Kingdom, Ireland, Australia, New Zealand, Germany, Austria, Switzerland, Finland, Norway, France, Brazil, Russia, Ukraine, Kazakhstan and Türkiye. Each form names what it rests on and its edition (公用文作成の考え方, GB/T 9704-2012, 公文程式條例 and 文書處理手冊, 행정업무의 운영 및 혁신에 관한 규정, Nghị định 30/2020/NĐ-CP, ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ, Peraturan ANRI Nomor 5 Tahun 2021, CSMOP, AR 25-50, DIN 5008:2020, ÖNORM A 1080, SN 010130, SFS 2487, NS 4133, NF Z 11-001, Manual de Redação da Presidência da República, ГОСТ Р 7.0.97-2025, ДСТУ 4163:2020, Resmî Yazışma Kurallarına Dair Yönetmelik…); NS 4133 and the business letters of mainland China are marked unverified.
+  - **Automatic** (the default) infers the form from the request, the places and organizations in the note, its language and the kind. A form chosen by name writes in its language unless the request asks for another. **No form** keeps the shape of the kind alone. The default form is in Settings → Neurodian → Make a document.
+  - The first line says that the document is a draft that follows the form and names its basis, never that it complies. Document numbers, seals, signatures, approvals and dates of issue are left blank.
+  - Inside a country, the profile follows the kind (公用文 for an official document, 稟議 for a request for approval, a business letter otherwise); where official and business documents differ, **Issuer** (government body, company or organization, individual) chooses.
+  - The list has pins (up to 10), recent forms and a search by country, standard or other names (红头文件, реквизиты, Padrão Ofício…). With web research and the citation style on Automatic, the style of the form is used (GB/T 7714 for mainland China, ГОСТ Р 7.0.100 for Russia…).
+  - For statutory and timely disclosure, IR materials and financial statements the row is **Market** (Japan, the United States, the United Kingdom, mainland China, Korea). For the documents of researchers, engineers and physicians, the form of the institution or funder comes first and the regional form gives only the language, the calendar and the notation. Templates take only the order of the parts. General formats, teaching, academic and creative kinds have no form.
+- **Official document**, a new kind of Make a document (under correspondence): a notice, an inquiry or a reply of a government body.
+
 ## 2.14.2
 
 - **Aqua Voice for voice input**: in Settings → Neurodian → **Speech recognition**, **Aqua Voice** transcribes with its Avalon model (`avalon-2`), using an Aqua API key. It works for the microphone in the chat and for transcribing audio and video in notes, like the other cloud services. Audio is sent to Aqua, and charges follow your own agreement with it.
