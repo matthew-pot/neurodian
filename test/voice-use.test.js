@@ -144,3 +144,43 @@ test('a menu order saved with 2.20.0 gets Instruct by voice first, once', () => 
   const i = list.indexOf('ai-voice');
   assert.equal(list[i + 1], 'ai-voice-write');
 });
+
+test('2.20.2: what a chat command deletes from the vault', () => {
+  const base = '/v', rels = ['A/1.md', 'A/2.md', 'B/3.md', 'B/4.md', 'C/5.md', 'img.png'], abs = rels.map(r => base + '/' + r);
+  const del = c => ai.ndDeletion(c, base, abs), scope = c => ai.ndDeleteScope(del(c).paths, base, rels);
+  assert.equal(del('ls -la'), null);
+  assert.equal(del('cat A/1.md | grep rm'), null);
+  assert.deepEqual(del('rm A/1.md').paths, ['/v/A/1.md']);
+  // Everything, however it is said: refused.
+  for (const c of ['rm -rf *', 'rm -rf .', 'rm -rf ./*', 'rm -rf /v', 'cd /v && rm -rf A B C', 'rm -r */', 'sudo rm -rf -- "/v"', 'rm **/*.md'])
+    assert.equal(scope(c).tooMuch, true, c);
+  assert.equal(scope('rm -r A').tooMuch, false);
+  assert.deepEqual(scope('rm -r A').files, ['A/1.md', 'A/2.md']);
+  assert.deepEqual(scope('rm /tmp/x').inside, [], 'outside the vault: not ours');
+  for (const c of ['find . -name "*.md" -delete', 'ls | xargs rm', 'git clean -fdx', 'python3 -c "import shutil; shutil.rmtree(\'A\')"', 'node -e "fs.rmSync(\'A\',{recursive:true})"', 'rm $(ls)'])
+    assert.equal(del(c).unknown, true, c);
+});
+
+test('2.20.2: the chat guard refuses "delete everything" with no dialog, and asks for the rest every time', async () => {
+  const files = ['A/1.md', 'A/2.md', 'B/3.md'].map(path => ({ path }));
+  const notes = { 'A/1.md': 'one', 'A/2.md': 'two', 'B/3.md': 'three' };
+  const p = { lang: 'en', app: { vault: { adapter: { getBasePath: () => '/v' }, getFiles: () => files, getAbstractFileByPath: r => files.find(f => f.path === r) || null, read: async f => notes[f.path] } } };
+  let g = await ai.ndDeleteGuard(p, 'Bash', { command: 'rm -rf ./*' });
+  assert.ok(g.refuse && /never deleted at once/.test(g.refuse));
+  g = await ai.ndDeleteGuard(p, 'item/fileChange/requestApproval', {}, { changes: [{ path: '/v/A/1.md', kind: { type: 'delete' } }, { path: '/v/A/2.md', kind: { type: 'delete' } }] });
+  assert.equal(g.refuse, false);
+  g = await ai.ndDeleteGuard(p, 'Bash', { command: 'rm B/3.md' });
+  assert.ok(g.after && !g.refuse && /B\/3\.md/.test(g.warning));
+  g = await ai.ndDeleteGuard(p, 'Write', { file_path: '/v/A/1.md', content: '' });
+  assert.ok(g.after, 'emptying a note is asked');
+  assert.equal(await ai.ndDeleteGuard(p, 'Write', { file_path: '/v/A/1.md', content: 'new' }), null);
+  assert.ok((await ai.ndDeleteGuard(p, 'Edit', { file_path: '/v/A/1.md', old_string: 'one', new_string: '' })).after);
+  assert.equal(await ai.ndDeleteGuard(p, 'Bash', { command: 'npm test' }), null);
+});
+
+test('2.20.2: an AI action that empties the note asks first', () => {
+  assert.equal(ai.aiEditEmpties('# T\n\nBody text here.\n', ''), true);
+  assert.equal(ai.aiEditEmpties('---\na: 1\n---\nBody\n', '---\na: 1\n---\n'), true);
+  assert.equal(ai.aiEditEmpties('# T\n\nOne paragraph.\n\nAnother paragraph.\n', '# T\n\nOne paragraph.\n'), false);
+  assert.equal(ai.aiEditEmpties('', ''), false);
+});

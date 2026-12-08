@@ -2,6 +2,16 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.2
+
+- **Deleting notes and emptying a note are always asked first, and what goes is kept in the trash**, however the instruction is given (typed, selected or spoken).
+  - In the AI chat, every request from Claude Code or Codex to delete notes or folders is asked, even with Allow all requests on or an approval remembered before. When you allow it, the plugin moves them to the trash (Obsidian’s, or the system’s when Obsidian is set to it) instead of running the command; nothing is deleted for good. Claude Code asks even when your own settings allow the deletion command.
+  - A request to delete the whole vault or half or more of its notes at once (“delete the notes in every folder”) is refused with no dialog. No setting lets it run.
+  - Deletions whose files cannot be told (a script, `find -delete`, `xargs rm`, `git clean`, …) are not run, and the AI is told to delete in a way that can go to the trash.
+  - A change in the chat that empties a note is asked every time too, and what it held is kept in the trash.
+  - When Run selected instruction, 📢 Instruct by voice or 💬 Run with instruction would empty a note (or nearly), a window asks first, even with Run at once on, and what it held is kept in the trash.
+- An instruction such as “delete everything” could delete only part when the AI gave overlapping passages; they are now one deletion.
+
 ## 2.20.1
 
 - **Instructions can delete and rewrite text of the note.** Until now, Run selected instruction and 📢 Instruct by voice only added their result below, so an instruction such as “delete this paragraph” did nothing, and 💬 Run with instruction ended with an empty result. Now an instruction that deletes, rewrites, moves or fixes text of the note itself gets, from the AI, the passages to change and what replaces them, and they are changed in place, in one step that Undo (Ctrl/Cmd+Z) restores. A passage that is not found in the note is never guessed at: you are told.
