@@ -2152,7 +2152,8 @@ const menuEditor = { getValue: () => 'word', listSelections: () => [{ anchor: { 
 const menuTarget = { ok: true, from: 0, to: 4, text: 'word', input: 'word' };
 
 test('Menu (2.12.8): Explain, Add or show sources and Import content are items with submenus', () => {
-  const p = menuPlugin('ja'), m = new FakeMenu();
+  // The whole menu, as when it does not follow what is selected (2.12.9).
+  const p = menuPlugin('ja', { menuAdapt: false }), m = new FakeMenu();
   ai.aiMenuActions(p, m, menuEditor, null, menuTarget, '');
   const t = m.titles();
   for (const old of ['意味を調べる', '詳しく説明する', '出典を付ける', '関連する出典を表示する', 'PDFをMarkdownにする', '文字を読み取る・書き起こす', '選択した指示を実行', 'ミニゲームで遊ぶ…', '楽譜・コード進行を書く', 'コンテンツを埋め込む…'])
@@ -2265,4 +2266,95 @@ test('Graph (2.12.8): the first line is #2B6CB0 on a light note and #E6A15C on a
   assert.match(css, /\.theme-dark \.nd-gc0\{stroke:#E6A15C\}/);
   assert.match(css, /\.theme-light \.nd-gc0\{stroke:#2B6CB0\}/);
   assert.doesNotMatch(css, /nd-gc1/);
+});
+
+// ---------- 2.12.9 ----------
+const sitEditor = (doc, a, b = a) => ({ getValue: () => doc, listSelections: () => [{ anchor: { line: 0, ch: a }, head: { line: 0, ch: b } }], posToOffset: x => x.ch });
+test('Menu (2.12.9): where the cursor is decides what comes first; the rest is in More AI actions', () => {
+  const p = menuPlugin('ja');
+  const code = 'text\n```js\nlet x = 1;\n```\nafter';
+  assert.equal(ai.aiMenuSituation(p, sitEditor(code, 15), null).kind, 'code');
+  assert.equal(ai.aiMenuSituation(p, sitEditor(code, 2), null).kind, 'none');
+  assert.equal(ai.aiMenuSituation(p, sitEditor(code, 0, 4), null).kind, 'text');
+  // A selection that goes out of the code block is text.
+  assert.equal(ai.aiMenuSituation(p, sitEditor(code, 0, 15), null).kind, 'text');
+  // A line that is one embed.
+  const ep = { ...p, app: { metadataCache: { getFirstLinkpathDest: () => ({ extension: 'pdf', path: 'a.pdf', basename: 'a' }) } } };
+  const emb = ai.aiMenuSituation(ep, sitEditor('![[a.pdf]]', 3), { file: { path: 'n.md' } });
+  assert.deepEqual(emb, { kind: 'embed', embed: 'pdf' });
+  // The menu: in a code block, debugging is at the top level and proofreading is under More AI actions.
+  const full = new FakeMenu(), m = new FakeMenu();
+  ai.aiMenuActions(menuPlugin('ja', { menuAdapt: false }), full, sitEditor(code, 15), null, menuTarget, '');
+  ai.aiMenuActions(p, m, sitEditor(code, 15), null, menuTarget, '');
+  const t = m.titles(), more = m.find('その他のAIアクション');
+  assert.ok(t.includes('コードをデバッグする') && !t.includes('校正する'));
+  assert.equal(t[t.length - 1], 'その他のAIアクション');
+  assert.ok(more.sub.titles().includes('校正する'));
+  assert.ok(t[0] !== '|' && !t.some((x, i) => x === '|' && t[i + 1] === '|'));
+  // Each item is somewhere, once; the top level is about half as long, or shorter.
+  const items = l => l.filter(x => x !== '|');
+  assert.deepEqual([...items(t).slice(0, -1), ...items(more.sub.titles())].sort(), items(full.titles()).sort());
+  for (const [doc, a, b] of [[code, 15, 15], [code, 2, 2], [code, 0, 4]]) {
+    const x = new FakeMenu(); ai.aiMenuActions(p, x, sitEditor(doc, a, b), null, menuTarget, '');
+    assert.ok(items(x.titles()).length <= Math.ceil(items(full.titles()).length * 0.6), doc.slice(a, b) + ' ' + x.titles().join(','));
+  }
+  // Every action that fits a place exists.
+  for (const ids of Object.values(ai.AI_MENU_FITS)) for (const id of ids) assert.ok(ai.aiAction(id), id);
+  // Turned off: the menu as before.
+  const off = new FakeMenu(); ai.aiMenuActions(menuPlugin('ja', { menuAdapt: false }), off, sitEditor(code, 15), null, menuTarget, '');
+  assert.ok(!off.titles().includes('その他のAIアクション'));
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['moreActions', 'menuAdapt', 'menuAdaptDesc', 'noteContext', 'noteContextDesc', 'savedRunCmd'])
+    assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+});
+
+test('Note context (2.12.9): on by default, the note around the text is sent for context only', () => {
+  assert.equal(ai.aiDefaults.noteContext, true);
+  const doc = '---\ntags: a\n---\n# 用語\nAPI はサーバーの窓口。\n\nこの API を使う。\n\n後の段落。';
+  const from = doc.indexOf('この'), to = doc.indexOf('。', from) + 1, tg = { ok: true, from, to, text: doc.slice(from, to) };
+  const p = menuPlugin('ja');
+  const note = ai.aiNoteContextOf(p, ai.aiAction('ai-proofread'), doc, tg);
+  assert.ok(note.includes('⟦HERE⟧この API を使う。') && note.includes('API はサーバーの窓口') && !note.includes('tags: a'));
+  // Almost every action: those that work on text in the note.
+  const withNote = ai.aiVisible().filter(a => ai.aiNoteContextOf(p, a, doc, tg)).map(a => a.id);
+  for (const id of ['ai-prompt', 'ai-translate', 'ai-ruby', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-summarize', 'ai-define', 'ai-explain-brief', 'ai-explain', 'ai-highlight', 'ai-tags-links', 'ai-cite', 'ai-sources', 'ai-diagram', 'ai-code', 'ai-debug', 'ai-document', 'ai-make-image', 'ai-quiz'])
+    assert.ok(withNote.includes(id), id);
+  // Not for Run selected instruction (it has the note already), nor for the whole note, nor when turned off.
+  assert.equal(ai.aiNoteContextOf(p, ai.aiAction('ai-run-instruction'), doc, tg), '');
+  assert.equal(ai.aiNoteContextOf(p, ai.aiAction('ai-proofread'), doc, { ok: true, from: 15, to: doc.length, text: doc.slice(15) }), '');
+  assert.equal(ai.aiNoteContextOf(menuPlugin('ja', { noteContext: false }), ai.aiAction('ai-proofread'), doc, tg), '');
+  // A long note: only the part around the text.
+  const long = 'a'.repeat(30000) + '\nTARGET\n' + 'b'.repeat(30000), lf = long.indexOf('TARGET');
+  const cut = ai.aiNoteContextOf(menuPlugin('ja', { noteContextLimit: 2000 }), ai.aiAction('ai-proofread'), long, { ok: true, from: lf, to: lf + 6, text: 'TARGET' });
+  assert.ok(cut.length <= 2000 + 10 && cut.includes('⟦HERE⟧TARGET'));
+  // The request: the rule in the system prompt, the note after the material.
+  const req = ai.aiWithNote({ system: 'SYS', stdin: '<material>\nこの API を使う。\n</material>', schema: {} }, note);
+  assert.ok(req.system.startsWith('SYS ') && req.system.includes(ai.AI_NOTE_RULE));
+  assert.match(req.stdin, /^<material>\nこの API を使う。\n<\/material>\n<note>\n[\s\S]*\n<\/note>$/);
+  assert.deepEqual(ai.aiWithNote({ system: 'S', stdin: 'x' }, ''), { system: 'S', stdin: 'x' });
+});
+
+test('Commands (2.12.9): every item of the menu can be run from the command palette and given a hotkey', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  const elsewhere = new Set([...src.matchAll(/(?:addCommand\(\{id:|noteCmd\(|cmd\()'([^']+)'/g)].map(m => m[1]));
+  const cmds = [], p = { ...menuPlugin('ja', { savedPrompts: ['箇条書きにして', '敬語に'] }), addCommand(c) { cmds.push(c); return { ...c, name: 'Neurodian: ' + c.name }; } };
+  ai.aiMoreCommands(p);
+  const ids = new Set(cmds.map(c => c.id));
+  for (const a of ai.aiVisible()) assert.ok(!a.noCommand || ids.has(a.id) || elsewhere.has(a.id), a.id);
+  for (const id of ['ai-quiz', 'ai-flashcards', 'ai-explain-brief', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-embed', 'ai-debug', 'ai-saved-run', 'ai-saved-manage', 'ai-saved-1', 'ai-saved-10']) assert.ok(ids.has(id), id);
+  assert.equal(new Set(cmds.map(c => c.id)).size, cmds.length);
+  // No id twice across the plugin.
+  for (const c of cmds) assert.ok(!elsewhere.has(c.id) || c.id.startsWith('ai-saved'), c.id);
+  // Commands are offered only where they can run.
+  const byId = Object.fromEntries(cmds.map(c => [c.id, c]));
+  const sel = sitEditor('word here', 0, 4); sel.getLine = () => 'word here'; sel.lineCount = () => 1;
+  assert.equal(byId['ai-explain'].editorCheckCallback(true, sel, null), true);
+  const empty = sitEditor('', 0); empty.getLine = () => ''; empty.lineCount = () => 1;
+  assert.equal(byId['ai-explain'].editorCheckCallback(true, empty, null), false);
+  // The saved instructions: named after them; renamed when they change.
+  assert.equal(byId['ai-saved-1'].name, '保存した指示 1: 箇条書きにして');
+  assert.equal(byId['ai-saved-3'].name, '保存した指示 3');
+  assert.equal(byId['ai-saved-3'].editorCheckCallback(true, sel, null), false);
+  ai.aiSavedSet(p, ['表にして']);
+  assert.equal(p.ndSavedCmds[0].cmd.name, 'Neurodian: 保存した指示 1: 表にして');
+  assert.equal(p.ndSavedCmds[1].cmd.name, 'Neurodian: 保存した指示 2');
 });

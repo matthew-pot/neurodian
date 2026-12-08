@@ -1,4 +1,4 @@
-# Neurodian 2.12.8
+# Neurodian 2.12.9
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, explain (meaning only, briefly or in detail), add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,12 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.9
+
+- **Edits take the note’s context into account** (on by default). Almost every AI action is sent the note around the text, so that terms, names, tone and what comes before and after are taken into account; only the text itself is changed. Turn it off with Read the text in the context of the note in the settings; Note text sent as context sets how much is sent (10,000 characters by default; for a longer note, only the part around the text). Actions on the whole note, those that read an embed, a PDF or audio, and Run selected instruction (which already sends the note) do not get it.
+- **The menu follows what is selected.** When it opens, it checks whether the cursor is in a code block, on an embed, with nothing selected or with text selected, and puts at the top level only the actions that fit; the others are in **More AI actions** at the end, so the menu is about half as long. Turn off Show first the actions that fit in the settings to list everything as before.
+- **Every item of the menu is a command.** Explain (briefly, in detail), Add sources, Show related sources, Debug code, Add readings (ruby), Highlight the key points, Structure the note, Add tags and links…, Make a document…, Embed content from words, Make an image…, embedding a website, a stock chart or an image, and Quiz and Flashcards, which were only in the right-click menu, can now be run from the command palette and given hotkeys. Run a saved instruction chooses one of the saved instructions, and the first ten each have a command (Saved instruction 1: …).
 
 ## What’s new in 2.12.8
 
