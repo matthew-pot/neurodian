@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.17
+
+- **Diagram or table… has a new format, Schedule**, right after Table: “Lay out plans by date and time, in time order.” One row per event with its date, time, what happens, and the place, the people and notes when the text gives them; columns that would stay empty are left out. Dates and times are copied as the text writes them (nothing is written when one is not in the text), and the plugin puts the rows in time order. 64 formats now.
+
 ## 2.12.16
 
 - **New AI action: 🗓️ Manage tasks**, right after Structure the note in the AI actions menu (a menu order saved in the settings gets it there too), in the ✨ AI actions menu of the chat and in the command palette (Manage tasks, and one command for each method). It makes a table for one of 14 task management methods, in four groups: Capture and sort (Brain dump, ZTD (Zen To Done), Closed list (Mañana principle)), Prioritize (Eisenhower matrix, ABC method (ABCDE), MoSCoW analysis, Pareto principle (80/20), Eat the frog, Most important tasks, Ivy Lee method, 1-3-5 rule), Break down and plan (WBS) and Track progress (Gantt chart, Kanban board). Under each name in the submenu, a short line says what the method is for.

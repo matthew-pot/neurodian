@@ -292,10 +292,12 @@ test('Explain in detail always searches the web', () => {
   assert.match(a.buildPrompt('x', {}).system, /Use web search/);
 });
 
-test('Diagram or table: 63 formats in 9 groups, each with a name in every language', () => {
-  assert.equal(ai.AI_DG.length, 63);
-  assert.deepEqual(ai.AI_DG_CATS.map(c => ai.AI_DG.filter(f => f.cat === c).length), [3, 4, 5, 9, 7, 7, 5, 10, 13]);
-  assert.equal(new Set(ai.AI_DG.map(f => f.id)).size, 63);
+test('Diagram or table: 64 formats in 9 groups, each with a name in every language', () => {
+  assert.equal(ai.AI_DG.length, 64);
+  assert.deepEqual(ai.AI_DG_CATS.map(c => ai.AI_DG.filter(f => f.cat === c).length), [4, 4, 5, 9, 7, 7, 5, 10, 13]);
+  assert.equal(new Set(ai.AI_DG.map(f => f.id)).size, 64);
+  // Schedule (2.12.17) right after Table.
+  assert.deepEqual(ai.AI_DG.slice(0, 3).map(f => f.id), ['table', 'schedule', 'bullet-list']);
   for (const lang of Object.keys(ai.aiText)) {
     for (const f of ai.AI_DG) assert.ok(ai.aiText[lang]['dg_' + f.id], lang + ' dg_' + f.id);
     for (const c of ai.AI_DG_CATS) assert.ok(ai.aiText[lang]['dgc_' + c], lang + ' dgc_' + c);
@@ -1966,7 +1968,7 @@ test('Citation styles are chosen as the target language is: a short submenu, and
 
 test('Diagram or table…: a short description of what each format is for, in every language (2.6.15)', () => {
   const ids = ['auto', ...ai.AI_DG.map(f => f.id)];
-  assert.equal(ids.length, 64);
+  assert.equal(ids.length, 65);
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     for (const id of ids) {
       const t = ai.aiT({ lang }, 'dgAbout_' + id);
@@ -2599,4 +2601,23 @@ test('Chat (2.12.12): Write to current note, and below it Write to a new note fo
   for (const lang of Object.keys(ai.aiText)) for (const k of ['chatNewNote', 'chatNewNoteName', 'chatNewNoteTip'])
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
   assert.equal(ai.aiT({ lang: 'ja' }, 'chatNewNote'), '新しいノートに書く');
+});
+
+test('Diagram or table: Schedule puts the rows in time order, copies dates and times, drops empty columns (2.12.17)', () => {
+  const plan = ai.aiDgPlan('schedule', null), today = new Date(2026, 11, 8);
+  const input = '12月10日 14:00 打ち合わせ（会議室A）\n12月9日 10:00〜11:00 面談\n12月10日 9:30 資料送付\n13:00 昼食';
+  const labels = { date: '日付', time: '時刻', what: '予定', where: '場所', who: '参加者', note: '備考' };
+  const out = { labels, rows: [
+    { date: '12月10日', time: '14:00', what: '打ち合わせ', where: '会議室A' },
+    { date: '12月9日', time: '10:00〜11:00', what: '面談' },
+    { date: '12月10日', time: '9:30', what: '資料送付' },
+    { date: '', time: '13:00', what: '昼食' }] };
+  const md = ai.aiDgBuild({ lang: 'ja', s: {} }, plan, out, input, today).md;
+  assert.equal(md, '| 日付 | 時刻 | 予定 | 場所 |\n| --- | --- | --- | --- |\n| 12月9日 | 10:00〜11:00 | 面談 |  |\n| 12月10日 | 9:30 | 資料送付 |  |\n|  | 13:00 | 昼食 |  |\n| 12月10日 | 14:00 | 打ち合わせ | 会議室A |');
+  // A row without a date stays with the date above it in the text (lunch on December 10).
+  // A date or a time that is not in the text: nothing is written.
+  assert.throws(() => ai.aiDgBuild({ lang: 'ja', s: {} }, plan, { labels, rows: [{ date: '12月11日', time: '', what: '面談' }] }, input, today), e => e.key === 'dgBadDate');
+  // Times only: in time order.
+  const t = ai.aiDgBuild({ lang: 'en', s: {} }, plan, { labels: { date: 'Date', time: 'Time', what: 'Item' }, rows: [{ time: '13:00', what: 'Lunch' }, { time: '9:00', what: 'Talk' }] }, '9:00 Talk, 13:00 Lunch', today).md;
+  assert.match(t, /\| Date \| Time \| Item \|\n[^\n]*\n\|  \| 9:00 \| Talk \|\n\|  \| 13:00 \| Lunch \|/);
 });
