@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.3
+
+- In dark mode with themes such as Minimal, Neurodian in the status bar (and the mic and AI action items) was very dark and hard to read before the CLI was started. These items now use at least the muted text colour, and the normal one on hover, even when the theme draws the status bar in its faintest colour.
+- The voice input mic (🎙️) in the status bar, pressed often, is larger (11px → 17px) with a larger area to press; Neurodian there has slightly larger text and icon too.
+
 ## 2.20.2
 
 - **Deleting notes and emptying a note are always asked first, and what goes is kept in the trash**, however the instruction is given (typed, selected or spoken).
