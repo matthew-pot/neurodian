@@ -235,9 +235,10 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   const p = { s: { ai: {} } };
   const shown = ai.aiMenuShown(p);
   assert.ok(!shown.includes('ai-link-card') && !shown.includes('ai-video') && !shown.includes('ai-map'));
-  // 2.12.8: Explain is one item (meaning only, briefly, in detail); so are Add or show sources and Import content.
-  assert.ok(shown.includes('ai-define') && !shown.includes('ai-explain') && !shown.includes('ai-explain-brief'));
-  assert.deepEqual(ai.aiGroupActions('ai-define').map(a => a.id), ['ai-define', 'ai-explain-brief', 'ai-explain']);
+  // 2.12.11: Explain is one item (briefly, in detail), the AI dictionary another; so are Add or show sources and Import content.
+  assert.ok(shown.includes('ai-define') && shown.includes('ai-explain-brief') && !shown.includes('ai-explain'));
+  assert.deepEqual(ai.aiGroupActions('ai-explain-brief').map(a => a.id), ['ai-explain-brief', 'ai-explain']);
+  assert.deepEqual(ai.aiGroupActions('ai-define').map(a => a.id), ['ai-define']);
   assert.ok(shown.includes('ai-cite') && !shown.includes('ai-sources') && shown.includes('ai-pdf-markdown') && !shown.includes('ai-transcribe'));
   assert.ok(['ai-explain', 'ai-explain-brief', 'ai-sources', 'ai-transcribe'].every(id => ai.aiMenuIds(p).has(id)));
   // Embed content… heads the last group; Structure the note heads its group, above Add tags and links.
@@ -261,7 +262,7 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
 });
 
 test('Command IDs are fixed', () => {
-  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-summarize', 'ai-define', 'ai-diagram', 'ai-code', 'ai-video', 'ai-map', 'ai-link-card']);
+  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-video', 'ai-map', 'ai-link-card']);
   // The IDs of the new actions are not decided yet: they get no command.
   assert.deepEqual(ai.AI_ACTIONS_V2.map(a => !!a.noCommand), ai.AI_ACTIONS_V2.map(() => true));
 });
@@ -1448,8 +1449,9 @@ test('Look up meaning searches the web by default; saved settings from before 1.
   assert.equal(S.v, 3);
   S.defineSearch = false;
   assert.equal(ai.aiMigrate(S).defineSearch, false, 'turned off again after the switch: stays off');
-  const a = ai.aiAction('ai-define');
-  assert.equal(a.searchSetting, 'defineSearch');
+  // 2.12.11: Explain › Briefly keeps it; the AI dictionary has its own (dictSearch, on by default).
+  assert.equal(ai.aiAction('ai-explain-brief').searchSetting, 'defineSearch');
+  assert.equal(ai.aiDefaults.dictSearch, true);
 });
 
 // ---------- 2.0 ----------
@@ -1629,7 +1631,7 @@ test('Default models: the strongest where accuracy matters most', () => {
 test('Codex: each action names a class and an effort, never a model of Codex', () => {
   const want = {
     'ai-prompt': 'strong:high', 'ai-run-instruction': 'strong:high', 'ai-translate': 'standard:medium', 'ai-proofread': 'standard:medium',
-    'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:low',
+    'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:medium',
     'ai-explain': 'strong:medium', 'ai-structure': 'standard:medium', 'ai-tags-links': 'standard:low', 'ai-cite': 'strong:high', 'ai-sources': 'strong:high',
     'ai-document': 'strong:high', 'ai-latest': 'strong:medium', 'ai-diagram': 'strong:high', 'ai-make-image': 'strong:medium', 'ai-code': 'strong:high', 'ai-debug': 'strong:high',
     'ai-math-input': 'standard:medium', 'ai-link-card': 'standard:medium', 'ai-website': 'standard:medium', 'ai-video': 'standard:low', 'ai-map': 'light:low', 'ai-stock': 'light:low'
@@ -1659,7 +1661,7 @@ test('Codex: each action names a class and an effort, never a model of Codex', (
   assert.deepEqual(run('ai-review'), { model: 'gpt-x', effort: 'max' });
   // A model that Codex no longer lists falls back to Codex's default model.
   p.s.modelNames = { codex: { 'm-std': 'M Std' } };
-  assert.deepEqual(run('ai-define'), { model: 'm-std', effort: 'low' });
+  assert.deepEqual(run('ai-define'), { model: 'm-std', effort: 'medium' });
   assert.deepEqual(run('ai-map'), { model: '', effort: 'low' });
   assert.equal(ai.aiCodexShown(p, 'm-std'), 'M Std');
   // Claude and OpenRouter are not affected by the classes.
@@ -2158,7 +2160,9 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   const t = m.titles();
   for (const old of ['意味を調べる', '詳しく説明する', '出典を付ける', '関連する出典を表示する', 'PDFをMarkdownにする', '文字を読み取る・書き起こす', '選択した指示を実行', 'ミニゲームで遊ぶ…', '楽譜・コード進行を書く', 'コンテンツを埋め込む…'])
     assert.ok(!t.includes(old), old);
-  assert.deepEqual(m.find('説明する').sub.titles(), ['意味のみ', '簡単に', '詳しく']);
+  // 2.12.11: Meaning only is the AI dictionary, an item of its own.
+  assert.deepEqual(m.find('説明する').sub.titles(), ['簡単に', '詳しく']);
+  assert.ok(t.includes('AI辞書を引く') && !m.find('AI辞書を引く').sub);
   assert.deepEqual(m.find('出典を付ける・表示する').sub.titles(), ['出典を付ける', '関連する出典を表示する']);
   // Each source action keeps its submenu of citation styles.
   assert.ok(m.find('出典を付ける・表示する').sub.items.every(x => x.sub));
@@ -2169,29 +2173,28 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   // The settings name the items as the menu does.
   assert.equal(ai.aiMenuLabel(p, ai.aiAction('ai-cite')), '出典を付ける・表示する');
   // Commands and the settings of each action keep a name that says what it does.
-  assert.equal(ai.aiT(p, 'define'), '説明する（意味のみ）');
+  assert.equal(ai.aiT(p, 'dictionary'), 'AI辞書を引く');
   assert.equal(ai.aiT(p, 'explainBrief'), '説明する（簡単に）');
   assert.equal(ai.aiT(p, 'explain'), '説明する（詳しく）');
   // Hidden in the settings: the whole group.
   const h = new FakeMenu();
-  ai.aiMenuActions(menuPlugin('ja', { menuHidden: ['ai-define'] }), h, menuEditor, null, menuTarget, '');
+  ai.aiMenuActions(menuPlugin('ja', { menuHidden: ['ai-explain-brief'] }), h, menuEditor, null, menuTarget, '');
   assert.ok(!h.titles().includes('説明する'));
   // The menu of an embed (only some actions): a group with one action left shows it as it is.
   const e = new FakeMenu();
-  ai.aiMenuActions(p, e, menuEditor, null, menuTarget, '', new Set(['ai-summarize', 'ai-transcribe', 'ai-define', 'ai-explain']));
+  ai.aiMenuActions(p, e, menuEditor, null, menuTarget, '', new Set(['ai-summarize', 'ai-transcribe', 'ai-explain-brief', 'ai-explain']));
   assert.ok(e.titles().includes('文字を読み取る・書き起こす') && !e.titles().includes('コンテンツを取り込む'));
-  assert.deepEqual(e.find('説明する').sub.titles(), ['意味のみ', '詳しく']);
+  assert.deepEqual(e.find('説明する').sub.titles(), ['簡単に', '詳しく']);
 });
 
-test('Explain (2.12.8): meaning only, briefly, in detail', () => {
+test('Explain (2.12.8, 2.12.11): briefly, in detail; meaning only is the AI dictionary', () => {
   const ctx = { web: false };
-  const meaning = ai.aiAction('ai-define').buildPrompt('x', ctx).system, brief = ai.aiAction('ai-explain-brief').buildPrompt('x', ctx).system;
-  assert.match(meaning, /only the meaning/); assert.match(meaning, /without examples/);
+  const brief = ai.aiAction('ai-explain-brief').buildPrompt('x', ctx).system;
   assert.match(brief, /briefly/); assert.doesNotMatch(brief, /Use web search/);
   assert.match(ai.aiAction('ai-explain-brief').buildPrompt('x', { web: true }).system, /Use web search/);
   assert.equal(ai.aiAction('ai-explain-brief').searchSetting, 'defineSearch');
   assert.equal(ai.aiAction('ai-explain').tools, 'websearch');
-  for (const lang of Object.keys(ai.aiText)) for (const k of ['explainMenu', 'explainLvMeaning', 'explainLvBrief', 'explainLvDetail', 'citeGroup', 'importMenu', 'savedMenu', 'quiz'])
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['explainMenu', 'dictionary', 'explainLvBrief', 'explainLvDetail', 'citeGroup', 'importMenu', 'savedMenu', 'quiz'])
     assert.doesNotMatch(ai.aiT({ lang }, k), /…$/, lang + ' ' + k);
 });
 
@@ -2357,4 +2360,51 @@ test('Commands (2.12.9): every item of the menu can be run from the command pale
   ai.aiSavedSet(p, ['表にして']);
   assert.equal(p.ndSavedCmds[0].cmd.name, 'Neurodian: 保存した指示 1: 表にして');
   assert.equal(p.ndSavedCmds[1].cmd.name, 'Neurodian: 保存した指示 2');
+});
+
+// ---------- 2.12.11 ----------
+test('AI dictionary (2.12.11): a dictionary or encyclopedia entry for a word or a vague description; no Japanese Wikipedia', () => {
+  const p = menuPlugin('ja');
+  const a = ai.aiAction('ai-define');
+  assert.equal(a.labelKey, 'dictionary'); assert.ok(a.dictPanel && a.noCommand);
+  // Sonnet and web search by default; the model and effort are those of the menu's and the settings' choices.
+  assert.equal(a.model, 'sonnet'); assert.equal(ai.aiDefaults.dictSearch, true);
+  const on = ai.aiDictPrompt(p, '空が赤くなるあれ', { web: true, context: '夕方に西の空が…' });
+  assert.match(on.system, /vague description/); assert.match(on.system, /"dictionary"/); assert.match(on.system, /"encyclopedia"/);
+  assert.match(on.system, /Never use, open or cite Japanese Wikipedia \(ja\.wikipedia\.org\)/);
+  assert.match(on.system, /blocked_domains \["ja\.wikipedia\.org"\]/);
+  assert.match(on.system, /Wiktionary in any language \(ja\.wiktionary\.org too\)/);
+  assert.match(on.system, /explanation in Japanese/);
+  assert.match(on.stdin, /<material>\n空が赤くなるあれ\n<\/material>\n<note>\n夕方に西の空が…\n<\/note>/);
+  const off = ai.aiDictPrompt(p, 'x', { web: false });
+  assert.match(off.system, /Do not search/); assert.doesNotMatch(off.system, /blocked_domains/);
+  // Japanese Wikipedia is removed from the sources and from the links of the text; Wiktionary and other Wikipedias stay.
+  const e = ai.aiDictClean({ found: true, kind: 'encyclopedia', headword: '夕焼け', reading: 'ゆうやけ',
+    markdown: '日没時に空が赤く見える現象。[ウィキペディア](https://ja.wikipedia.org/wiki/夕焼け) https://ja.m.wikipedia.org/wiki/x [EN](https://en.wikipedia.org/wiki/Sunset)',
+    candidates: ['朝焼け', '朝焼け', 'レイリー散乱'],
+    sources: [{ title: 'Wikipedia', url: 'https://ja.wikipedia.org/wiki/夕焼け' }, { title: 'ウィクショナリー', url: 'https://ja.wiktionary.org/wiki/夕焼け' }, { title: 'EN', url: 'https://en.wikipedia.org/wiki/Sunset' }, { title: 'dup', url: 'https://en.wikipedia.org/wiki/Sunset' }, { title: 'bad', url: 'javascript:alert(1)' }] });
+  assert.deepEqual(e.sources.map(s => s.url), ['https://ja.wiktionary.org/wiki/夕焼け', 'https://en.wikipedia.org/wiki/Sunset']);
+  assert.doesNotMatch(e.markdown, /ja\.(m\.)?wikipedia/); assert.match(e.markdown, /ウィキペディア/); assert.match(e.markdown, /en\.wikipedia/);
+  assert.deepEqual(e.candidates, ['朝焼け', 'レイリー散乱']);
+  for (const u of ['https://ja.wikipedia.org/x', 'https://JA.M.WIKIPEDIA.ORG/x']) assert.equal(ai.aiDictBlockedUrl(u), true, u);
+  for (const u of ['https://en.wikipedia.org/x', 'https://ja.wiktionary.org/x', 'https://ja.wikipedia.example.com/x']) assert.equal(ai.aiDictBlockedUrl(u), false, u);
+  // Kept in the note: a callout with the sources, or a note of its own.
+  const md = ai.aiDictMarkdown(p, e, false);
+  assert.match(md, /^> \[!abstract\] 夕焼け（ゆうやけ） — AI辞書\n> 日没時/);
+  assert.match(md, /> 出典: \[ウィクショナリー\]\(https:\/\/ja\.wiktionary\.org\/wiki\/夕焼け\) · \[EN\]/);
+  assert.match(ai.aiDictMarkdown(p, e, true), /^# 夕焼け（ゆうやけ）\n\n日没時/);
+  assert.match(ai.aiDictMarkdown(p, { ...e, kind: 'dictionary' }, false), /^> \[!quote\]/);
+  const s = ai.AI_DICT_SCHEMA();
+  assert.deepEqual(s.required, ['found', 'kind', 'headword', 'reading', 'markdown', 'candidates', 'sources']);
+  // In the menu at the top level, with nothing selected too; Explain is briefly or in detail.
+  assert.ok(ai.AI_MENU_FITS.none.includes('ai-define') && ai.AI_MENU_FITS.text.includes('ai-define'));
+  for (const lang of Object.keys(ai.aiText)) {
+    for (const k of ['dictionary', 'dictName', 'dictPh', 'dictLook', 'dictModel', 'dictEffort', 'dictSearch', 'dictSearchDesc', 'dictInsert', 'dictNewNote', 'dictSources', 'dictMaybe', 'dictNoSources'])
+      assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+    assert.doesNotMatch(ai.aiT({ lang }, 'dictionary'), /…$/, lang);
+  }
+  // Selected words are sent with the note around them, only where AI may read the note.
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  const from = src.slice(src.indexOf('function aiDictFromEditor('), src.indexOf('class AIDictModal'));
+  assert.ok(from.indexOf('aiBlockedFolder') < from.indexOf('o.query='));
 });

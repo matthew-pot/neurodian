@@ -843,3 +843,20 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-dc-table { max-height: 180px; overflow: auto; font-size: var(--font-ui-small); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); }
 .nd-dc-table table { border-collapse: collapse; width: 100%; }
 .nd-dc-table th, .nd-dc-table td { padding: 2px 8px; border-bottom: 1px solid var(--background-modifier-border); text-align: left; white-space: nowrap; }
+
+/* 2.12.11: AI dictionary */
+.nd-dict-modal { width: min(720px, 92vw); }
+.nd-dict-search { display: flex; gap: 8px; }
+.nd-dict-search input { flex: 1; font-size: var(--font-ui-medium); }
+.nd-dict-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 4px; font-size: var(--font-ui-small); color: var(--text-muted); }
+.nd-dict-opt { display: inline-flex; align-items: center; gap: 6px; }
+.nd-dict-status:empty, .nd-dict-cands:empty, .nd-dict-sources:empty, .nd-dict-head:empty { display: none; }
+.nd-dict-cands { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.nd-dict-cand { font-size: var(--font-ui-small); padding: 2px 10px; border-radius: var(--radius-l); }
+.nd-dict-head { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 2px; flex-wrap: wrap; }
+.nd-dict-word { font-size: 1.5em; font-weight: 700; }
+.nd-dict-reading { color: var(--text-muted); }
+.nd-dict-kind { font-size: var(--font-ui-smaller); padding: 1px 8px; border-radius: var(--radius-s); background: var(--background-modifier-hover); color: var(--text-muted); }
+.nd-dict-body { max-height: 55vh; overflow: auto; user-select: text; line-height: 1.7; }
+.nd-dict-sources { margin-top: 8px; font-size: var(--font-ui-small); color: var(--text-muted); overflow-wrap: anywhere; }
+.nd-graph-limits { margin-top: 4px; }

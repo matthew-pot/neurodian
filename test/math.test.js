@@ -403,7 +403,8 @@ test('graph: plot, missing values, ranges, and the source kept in the SVG', () =
   const r = M.gPlot(src, {}, o);
   assert.match(r.svg, /^<svg/);
   assert.match(r.svg, /π/);
-  assert.deepEqual(M.gSourceOf(r.svg), src);
+  // Since 2.12.11 the domain and range fields are kept too (empty here).
+  assert.deepEqual(M.gSourceOf(r.svg), { ...src, dom: ['', ''], ran: ['', ''] });
   // A letter without a value is drawn with 1 (2.10.1), and said so; a value given is used.
   const d = M.gPlot({ fns: ['y=a x'], x: ['-1', '1'], y: ['', ''] }, {}, o);
   assert.deepEqual(d.assumed, ['a']);
@@ -546,3 +547,42 @@ test('graph (2.12.10): colours from the first line\'s, apart for every colour vi
   const keys = r.svg.match(/<line[^>]+stroke-width="3"[^>]*>/g);
   keys.forEach((p, i) => assert.equal(/stroke-dasharray/.test(p), i >= 3));
 });
+
+test('graph (2.12.11): the domain and range of each function, and of all of them', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  const R = t => { const r = M.gRestrictOf(t, o); return [r.tex, r.dom && M.gInterval(r.dom), r.ran && M.gInterval(r.ran)]; };
+  // Written after the function: after a comma, in braces (\{ \}, \left\{ \right\}, \lbrace) or brackets.
+  assert.deepEqual(R('y=x^2, 0\\le x\\le 2'), ['y=x^2', 'x ∈ [0, 2]', null]);
+  assert.deepEqual(R('y=\\sin x \\{-1\\le y\\le 0.5\\}'), ['y=\\sin x', null, 'y ∈ [−1, 0.5]']);
+  assert.deepEqual(R('y=x\\left\\{-\\pi<x<\\pi\\right\\}'), ['y=x', 'x ∈ (−π, π)', null]);
+  assert.deepEqual(R('y=\\sqrt{x} (x>1)'), ['y=\\sqrt{x}', 'x ∈ (1, ∞)', null]);
+  assert.deepEqual(R('y=1/x, x>0, y<3'), ['y=1/x', 'x ∈ (0, ∞)', 'y ∈ (−∞, 3)']);
+  assert.deepEqual(R('y=x, 2\\ge x'), ['y=x', 'x ∈ (−∞, 2]', null]);
+  // Not conditions: kept as they are.
+  for (const t of ['y=\\sin(x)', 'y=x^2', 'f(x,y)=x']) assert.deepEqual(R(t), [t, null, null]);
+  // Conditions are not a function of their own.
+  assert.deepEqual(M.gSplitFns('y=x^2, -1\\le x\\le 2; y=x, x>0'), ['y=x^2, -1\\le x\\le 2', 'y=x, x>0']);
+  // Drawn: inside the domain only, with a filled dot where it is included and an open one where it is not.
+  const r = M.gPlot({ fns: ['y=x, -1\\le x<1'], x: ['-3', '3'], y: ['-3', '3'] }, {}, o);
+  const pts = r.curves[0].pts.filter(p => p[1] != null);
+  assert.ok(pts[0][0] >= -1 - 1e-9 && pts[pts.length - 1][0] <= 1 + 1e-9);
+  assert.deepEqual(r.curves[0].ends.map(e => [e[0], e[2]]), [[-1, true], [1, false]]);
+  assert.match(r.svg, /<circle class="nd-gf0" cx="[^"]+" cy="[^"]+" r="4" fill="#2B6CB0"/);
+  assert.match(r.svg, /<circle class="nd-gc0" cx="[^"]+" cy="[^"]+" r="4" fill="none" stroke="#2B6CB0"/);
+  assert.match(r.curves[0].label, /x ∈ \[−1, 1\)/);
+  // The range: values outside it are not drawn.
+  const q = M.gPlot({ fns: ['y=x^2'], x: ['-3', '3'], y: ['', ''], ran: ['', '4'] }, {}, o);
+  assert.ok(q.curves[0].pts.every(p => p[1] == null || p[1] <= 4 + 1e-9));
+  assert.ok(q.curves[0].pts.some(p => p[1] == null));
+  // The fields: for every function, the tighter bound winning; x = c drawn only within the range.
+  const f = M.gPlot({ fns: ['y=x, x\\le 2', 'y=-x', 'x=1'], x: ['-5', '5'], y: ['-5', '5'], dom: ['0', '3'], ran: ['-1', '4'] }, {}, o);
+  assert.match(f.curves[0].label, /x ∈ \[0, 2\]/); assert.match(f.curves[1].label, /x ∈ \[0, 3\]/);
+  assert.deepEqual(f.curves[2].span, [-1, 4]);
+  assert.deepEqual(M.gSourceOf(f.svg).dom, ['0', '3']);
+  // Bounds the wrong way round.
+  assert.throws(() => M.gPlot({ fns: ['y=x'], x: ['-1', '1'], y: ['', ''], dom: ['2', '1'] }, {}, o), e => e.kind === 'graphDomain');
+  assert.throws(() => M.gPlot({ fns: ['y=x'], x: ['-1', '1'], y: ['', ''], ran: ['2', '1'] }, {}, o), e => e.kind === 'graphRangeY');
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['gDomain', 'gRangeY', 'gLimitHint', 'mErr_graphDomain', 'mErr_graphRangeY'])
+    assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+});
+
