@@ -481,3 +481,13 @@ test('the translated texts in main.js are those of tools/text (node tools/pack-t
   const packed = JSON.parse(require('zlib').brotliDecompressSync(Buffer.from(blob, 'base64')).toString('utf8'));
   assert.deepStrictEqual(packed, require('../tools/pack-text.js').read());
 });
+
+test('graph (2.12.8): the colours of the first line follow the theme', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  const r = M.gPlot({ fns: ['y=x', 'y=2x'], x: ['-1', '1'], y: ['', ''] }, {}, o);
+  assert.match(r.svg, /<path class="nd-gc0" d="[^"]+" stroke="#2B6CB0"\/>/);
+  assert.match(r.svg, /<path d="[^"]+" stroke="#56B4E9"\/>/);
+  assert.match(r.svg, /<style>@media \(prefers-color-scheme: dark\)\{\.nd-gc0\{stroke:#E6A15C\}/);
+  // The source is still kept, so that the panel edits the same file again.
+  assert.deepEqual(M.gSourceOf(r.svg).fns, ['y=x', 'y=2x']);
+});

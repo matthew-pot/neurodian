@@ -235,7 +235,11 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   const p = { s: { ai: {} } };
   const shown = ai.aiMenuShown(p);
   assert.ok(!shown.includes('ai-link-card') && !shown.includes('ai-video') && !shown.includes('ai-map'));
-  assert.ok(shown.indexOf('ai-define') < shown.indexOf('ai-explain'));
+  // 2.12.8: Explain is one item (meaning only, briefly, in detail); so are Add or show sources and Import content.
+  assert.ok(shown.includes('ai-define') && !shown.includes('ai-explain') && !shown.includes('ai-explain-brief'));
+  assert.deepEqual(ai.aiGroupActions('ai-define').map(a => a.id), ['ai-define', 'ai-explain-brief', 'ai-explain']);
+  assert.ok(shown.includes('ai-cite') && !shown.includes('ai-sources') && shown.includes('ai-pdf-markdown') && !shown.includes('ai-transcribe'));
+  assert.ok(['ai-explain', 'ai-explain-brief', 'ai-sources', 'ai-transcribe'].every(id => ai.aiMenuIds(p).has(id)));
   // Embed content… heads the last group; Structure the note heads its group, above Add tags and links.
   assert.ok(shown.indexOf('ai-embed') < shown.indexOf('ai-diagram') && shown.indexOf('ai-diagram') < shown.indexOf('ai-code'));
   assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-structure');
@@ -249,7 +253,11 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   p.s.ai = { menu: ['ai-translate', '|', 'ai-prompt', 'ai-gone'] };
   const l = ai.aiMenuLayout(p);
   assert.ok(l.indexOf('ai-translate') < l.indexOf('|') && l.indexOf('|') < l.indexOf('ai-prompt'));
-  assert.ok(!l.includes('ai-gone') && l.includes('ai-explain') && l.indexOf('ai-explain') > l.indexOf('ai-translate'));
+  assert.ok(!l.includes('ai-gone') && l.includes('ai-define') && l.indexOf('ai-define') > l.indexOf('ai-translate'));
+  // A saved order that names an action now in a group (2.12.8) drops it; the group stays.
+  const g = ai.aiMenuLayout({ s: { ai: { menu: ['ai-translate', 'ai-define', 'ai-explain', 'ai-sources', 'ai-transcribe', 'ai-minigame'] } } });
+  assert.ok(!g.includes('ai-explain') && !g.includes('ai-sources') && !g.includes('ai-transcribe') && !g.includes('ai-minigame'));
+  assert.ok(g.includes('ai-cite') && g.includes('ai-pdf-markdown') && g.includes('ai-quiz'));
 });
 
 test('Command IDs are fixed', () => {
@@ -2120,4 +2128,141 @@ test('Highlight colors (2.7.3): #FFF3B0 in the light mode and #4A3B12 in the dar
   assert.match(css, /body\.theme-dark\{--nd-hl-bg:var\(--nd-hl-dark,#4A3B12\);/);
   assert.match(css, /mark\.nd-hl\{background-color:var\(--nd-hl-bg\);color:var\(--nd-hl-text\);/);
   for (const lang of Object.keys(ai.aiText)) assert.match(ai.aiT({ lang }, 'hlColorDesc', { def: '#FFF3B0' }), /#FFF3B0/, lang);
+});
+
+// ---------- 2.12.8 ----------
+// A stand-in for Obsidian's Menu: items with titles, icons, states and submenus.
+class FakeMenu {
+  constructor() { this.items = []; }
+  addSeparator() { this.items.push('|'); return this; }
+  addItem(cb) {
+    const it = { title: '', disabled: false, sub: null };
+    const api = {
+      setTitle: t => { it.title = t; return api; }, setIcon: i => { it.icon = i; return api; },
+      setDisabled: d => { it.disabled = !!d; return api; }, setChecked: () => api, setIsLabel: () => api,
+      onClick: f => { it.click = f; return api; }, setSubmenu: () => (it.sub = new FakeMenu()),
+    };
+    cb(api); this.items.push(it); return this;
+  }
+  titles() { return this.items.map(x => x === '|' ? '|' : x.title); }
+  find(t) { return this.items.find(x => x !== '|' && x.title === t); }
+}
+const menuPlugin = (lang, more = {}) => ({ lang, t: k => k, s: { ai: { ...ai.aiDefaults, ...more } }, save() {} });
+const menuEditor = { getValue: () => 'word', listSelections: () => [{ anchor: { line: 0, ch: 0 }, head: { line: 0, ch: 4 } }], posToOffset: p => p.ch };
+const menuTarget = { ok: true, from: 0, to: 4, text: 'word', input: 'word' };
+
+test('Menu (2.12.8): Explain, Add or show sources and Import content are items with submenus', () => {
+  const p = menuPlugin('ja'), m = new FakeMenu();
+  ai.aiMenuActions(p, m, menuEditor, null, menuTarget, '');
+  const t = m.titles();
+  for (const old of ['意味を調べる', '詳しく説明する', '出典を付ける', '関連する出典を表示する', 'PDFをMarkdownにする', '文字を読み取る・書き起こす', '選択した指示を実行', 'ミニゲームで遊ぶ…', '楽譜・コード進行を書く', 'コンテンツを埋め込む…'])
+    assert.ok(!t.includes(old), old);
+  assert.deepEqual(m.find('説明する').sub.titles(), ['意味のみ', '簡単に', '詳しく']);
+  assert.deepEqual(m.find('出典を付ける・表示する').sub.titles(), ['出典を付ける', '関連する出典を表示する']);
+  // Each source action keeps its submenu of citation styles.
+  assert.ok(m.find('出典を付ける・表示する').sub.items.every(x => x.sub));
+  assert.deepEqual(m.find('コンテンツを取り込む').sub.titles(), ['PDFをMarkdownにする', '文字を読み取る・書き起こす']);
+  assert.ok(t.includes('コンテンツを言葉から埋め込む') && t.includes('楽譜を書く') && t.includes('保存した指示'));
+  assert.deepEqual(m.find('クイズ・フラッシュカードを作る').sub.titles(), ['クイズ（選択式）', 'フラッシュカード']);
+  assert.equal(t[t.length - 1], 'クイズ・フラッシュカードを作る');
+  // The settings name the items as the menu does.
+  assert.equal(ai.aiMenuLabel(p, ai.aiAction('ai-cite')), '出典を付ける・表示する');
+  // Commands and the settings of each action keep a name that says what it does.
+  assert.equal(ai.aiT(p, 'define'), '説明する（意味のみ）');
+  assert.equal(ai.aiT(p, 'explainBrief'), '説明する（簡単に）');
+  assert.equal(ai.aiT(p, 'explain'), '説明する（詳しく）');
+  // Hidden in the settings: the whole group.
+  const h = new FakeMenu();
+  ai.aiMenuActions(menuPlugin('ja', { menuHidden: ['ai-define'] }), h, menuEditor, null, menuTarget, '');
+  assert.ok(!h.titles().includes('説明する'));
+  // The menu of an embed (only some actions): a group with one action left shows it as it is.
+  const e = new FakeMenu();
+  ai.aiMenuActions(p, e, menuEditor, null, menuTarget, '', new Set(['ai-summarize', 'ai-transcribe', 'ai-define', 'ai-explain']));
+  assert.ok(e.titles().includes('文字を読み取る・書き起こす') && !e.titles().includes('コンテンツを取り込む'));
+  assert.deepEqual(e.find('説明する').sub.titles(), ['意味のみ', '詳しく']);
+});
+
+test('Explain (2.12.8): meaning only, briefly, in detail', () => {
+  const ctx = { web: false };
+  const meaning = ai.aiAction('ai-define').buildPrompt('x', ctx).system, brief = ai.aiAction('ai-explain-brief').buildPrompt('x', ctx).system;
+  assert.match(meaning, /only the meaning/); assert.match(meaning, /without examples/);
+  assert.match(brief, /briefly/); assert.doesNotMatch(brief, /Use web search/);
+  assert.match(ai.aiAction('ai-explain-brief').buildPrompt('x', { web: true }).system, /Use web search/);
+  assert.equal(ai.aiAction('ai-explain-brief').searchSetting, 'defineSearch');
+  assert.equal(ai.aiAction('ai-explain').tools, 'websearch');
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['explainMenu', 'explainLvMeaning', 'explainLvBrief', 'explainLvDetail', 'citeGroup', 'importMenu', 'savedMenu', 'quiz'])
+    assert.doesNotMatch(ai.aiT({ lang }, k), /…$/, lang + ' ' + k);
+});
+
+test('Saved instructions (2.12.8): saved once each, named by their first line, run from the menu', () => {
+  const p = menuPlugin('ja', { savedPrompts: [] });
+  assert.equal(ai.aiSavedAdd(p, '  箇条書きにして  '), true);
+  assert.equal(ai.aiSavedAdd(p, '箇条書きにして'), false);
+  assert.equal(ai.aiSavedAdd(p, '   '), false);
+  ai.aiSavedAdd(p, 'Rewrite this for children who are eight years old, in short sentences\nand simple words');
+  assert.deepEqual(ai.aiSavedPrompts(p).length, 2);
+  assert.equal(ai.aiSavedName(ai.aiSavedPrompts(p)[1]), 'Rewrite this for children who are eight…');
+  // Settings from an older version, or changed by hand.
+  assert.deepEqual(ai.aiSavedPrompts({ s: { ai: { savedPrompts: ['a', 'a', 3, '', ' b '] } } }), ['a', 'b']);
+  assert.deepEqual(ai.aiSavedPrompts({ s: { ai: {} } }), []);
+  const m = new FakeMenu();
+  m.addItem(i => ai.aiRunMenu(p, i, menuEditor, null, menuTarget, ''));
+  assert.deepEqual(m.items[0].sub.titles().slice(0, 7), ['箇条書きにして', 'Rewrite this for children who are eight…', '保存した指示を管理', '|', '選択した指示を実行', '選択した指示を実行して置き換え', '|']);
+  // Then the model and the effort of running the selected instruction, as before.
+  assert.ok(m.items[0].sub.items.slice(7).length >= 1 && m.items[0].sub.items.slice(7).every(x => x.sub));
+  const none = new FakeMenu();
+  none.addItem(i => ai.aiRunMenu(menuPlugin('en'), i, menuEditor, null, menuTarget, ''));
+  assert.equal(none.items[0].sub.items[0].title, 'No saved instructions');
+  assert.equal(none.items[0].sub.items[0].disabled, true);
+});
+
+test('Quiz and flashcards (2.12.8): checked, shuffled, written as callouts or question::answer lines', async () => {
+  const p = menuPlugin('ja');
+  // Usable questions only: 3 to 6 different options and an answer among them.
+  const raw = [
+    { question: 'Q1', choices: ['a', 'b', 'c', 'd'], answer: 2, explanation: 'because' },
+    { question: 'Q2', choices: ['a', 'a', 'c', 'd'], answer: 0, explanation: '' },
+    { question: '', choices: ['a', 'b', 'c'], answer: 0, explanation: '' },
+    { question: 'Q4', choices: ['a', 'b'], answer: 0, explanation: '' },
+    { question: 'Q5', choices: ['a', 'b', 'c'], answer: 3, explanation: '' },
+    { question: 'Q6\nmore', choices: ['x', 'y', 'z'], answer: 1, explanation: '' },
+  ];
+  const qs = ai.aiQuizCheck(raw, 5, () => 0);
+  assert.deepEqual(qs.map(q => q.question), ['Q1', 'Q6 more']);
+  for (const [q, r] of [[qs[0], raw[0]], [qs[1], raw[5]]]) assert.equal(q.choices[q.answer], r.choices[r.answer]);
+  assert.notEqual(qs[0].answer, 2, 'shuffled');
+  assert.equal(ai.aiQuizCheck(raw, 1).length, 1);
+  const md = ai.aiQuizMarkdown(p, qs);
+  assert.match(md, /^> \[!question\] クイズ（2問） — /);
+  assert.match(md, /^> \*\*1\.\*\* Q1$/m);
+  assert.match(md, /^> - \*\*A\.\*\* /m);
+  assert.match(md, /^> > \[!success\]- 答え: [A-D]$/m);
+  assert.match(md, /^> > because$/m);
+  // Flashcards.
+  const cards = ai.aiQuizCards([{ front: 'term', back: 'meaning' }, { front: 'term', back: 'again' }, { front: '', back: 'x' }, { front: 'a::b', back: 'c\nd' }], 10);
+  assert.equal(cards.length, 2);
+  const c = ai.aiCardsMarkdown(p, cards);
+  assert.match(c, /^> \[!abstract\] フラッシュカード（2枚） — /);
+  assert.match(c, /^> > \[!question\]- term$/m);
+  assert.match(c, /^> > meaning$/m);
+  assert.equal(ai.aiCardsMarkdown(menuPlugin('ja', { cardFormat: 'sr' }), cards), '#flashcards\n\nterm::meaning\na:b::c d');
+  // The prompt asks for the number set, and the schema follows the kind.
+  assert.match(ai.aiQuizPrompt('x', { plugin: menuPlugin('en', { quizCount: 7 }) }, { kind: 'quiz' }).system, /quiz of 7 questions/);
+  assert.match(ai.aiQuizPrompt('x', { plugin: menuPlugin('en', { cardCount: 12 }) }, { kind: 'cards' }).system, /Write 12 flashcards/);
+  assert.ok(ai.AI_QUIZ.outputSchema({ kind: 'cards' }).properties.cards);
+  assert.ok(ai.AI_QUIZ.outputSchema({ kind: 'quiz' }).properties.questions);
+  assert.equal((await ai.aiQuizFinalize({ questions: [raw[1]] }, { plugin: p, option: { kind: 'quiz' } })).kind, 'fail');
+  assert.equal((await ai.aiQuizFinalize({ cards: [{ front: 'f', back: 'b' }] }, { plugin: p, option: { kind: 'cards' } })).kind, 'write');
+});
+
+test('Graph (2.12.8): the first line is #2B6CB0 on a light note and #E6A15C on a dark one', () => {
+  assert.equal(ai.G_COLORS[0], '#2B6CB0');
+  assert.equal(ai.G_COLORS_DARK[0], '#E6A15C');
+  assert.equal(new Set(ai.G_COLORS).size, 6);
+  assert.equal(new Set(ai.G_COLORS_DARK).size, 6);
+  const css = ai.gSvgThemeCss([{ i: 0, color: '#2B6CB0', dark: '#E6A15C' }, { i: 1, color: '#56B4E9', dark: '#56B4E9' }]);
+  assert.match(css, /@media \(prefers-color-scheme: dark\)\{\.nd-gc0\{stroke:#E6A15C\}\.nd-gf0\{fill:#E6A15C\}\}/);
+  assert.match(css, /\.theme-dark \.nd-gc0\{stroke:#E6A15C\}/);
+  assert.match(css, /\.theme-light \.nd-gc0\{stroke:#2B6CB0\}/);
+  assert.doesNotMatch(css, /nd-gc1/);
 });

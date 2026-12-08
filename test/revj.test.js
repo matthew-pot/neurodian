@@ -269,7 +269,8 @@ test('Tabs: files a request names, to warn when two tabs change the same file', 
 test('New actions are in the menu after Document, and the model defaults asked for', () => {
   const ids = J.AI_MENU_DEFAULT;
   const i = ids.indexOf('ai-document');
-  assert.deepEqual(ids.slice(i + 1, i + 3), ['ai-pdf-markdown', 'ai-transcribe']);
+  // 2.12.8: one item, Import content, with both in its submenu.
+  assert.deepEqual(ids.slice(i + 1, i + 3), ['ai-pdf-markdown', '|']);
   assert.ok(J.aiAction('ai-pdf-markdown').pdfPicker);
   assert.ok(J.aiAction('ai-transcribe').mediaPicker);
   // The text of images (also scanned PDF pages and video frames) is read with Opus (2.11.2).
@@ -605,7 +606,7 @@ test('yt-dlp is found by its file in the PATH, without running it', async () => 
   } finally { process.env.PATH = old; fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-// ---------- Long audio, a part at a time (2.12.7) ----------
+// ---------- Long audio, a part at a time (2.12.8) ----------
 test('Cuts of long audio: about every part, at the quietest place, the same as cutting all at once', async () => {
   const rate = 100, n = rate * 3600, s = new Float32Array(n).fill(0.5);
   for (let t = 595; t < 3600; t += 600) s.fill(0, t * rate, t * rate + 20);   // a short silence near each 600 s

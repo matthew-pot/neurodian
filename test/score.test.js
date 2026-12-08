@@ -188,7 +188,9 @@ test('Texts: 15 languages, the same keys and placeholders, no "…" in the label
     assert.deepEqual((t[lang][k].match(/\{\w+\}/g) || []).sort(), (t.en[k].match(/\{\w+\}/g) || []).sort(), lang + ' ' + k);
   }
   for (const lang of langs) assert.doesNotMatch(t[lang].score, /…$/, lang);
-  assert.equal(t.ja.score, '楽譜・コード進行を書く');
+  // 2.12.8: not "chords", which could be read as program code.
+  assert.equal(t.ja.score, '楽譜を書く');
+  assert.equal(t.en.score, 'Write a score');
   // Every error kind the code can raise has its text.
   for (const k of ['unsupported', 'over', 'under', 'badChord', 'badKey', 'badMeter', 'badNote', 'voices', 'tuplet3', 'empty']) assert.ok(t.en['scErr_' + k], k);
 });
