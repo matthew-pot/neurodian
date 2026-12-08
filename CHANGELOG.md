@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.16.0
+
+- **AI actions on a folder.** Right-click a folder in the file explorer and choose under **✨ AI actions**; each item has the same emoji as in the editor menu.
+  - 🏷️ Add tags and links, ✒️ Retitle the note, 🗄️ Structure the note, 📝 Add a summary and 🖍️ Highlight the key points run on each note of the folder (and of its subfolders with **Include subfolders**): up to 100 notes at a time, three at once, with a button to stop.
+  - The proposals for all the notes are shown in one window, and only those ticked are written. A note whose structure keeps less than 80% of its words starts unticked. After the run, **Undo** in the notice puts back at once every note not edited since; a note edited during the run is left as it is.
+  - 📂 Organize the folder sends the name, tags and first 400 characters of the notes right in the folder in one request and proposes subfolders with fitting names to sort them into, using those that exist where they fit. Only the notes ticked are moved (Obsidian updates the links); Undo also removes the folders it made, once empty.
+  - Notes in folders AI cannot access and in the memory folder are never read.
+- **New AI action: Retitle the note** (Organize, below Add tags and links). It proposes up to five names that fit what the note says and renames the file to the one chosen; Obsidian updates the links, and a first heading that was the old name follows. Also from the command palette.
+
 ## 2.15.0
 
 - **Form in Make a document** (様式): the document follows the form of a country or region, as its rules or practice prescribe: the parts and their order, the set phrases and courtesies, how dates are written (the Japanese era, the Minguo year, the Buddhist Era…), the numbering of items, the ending (以上, 끝., 特此通知…) and the notation. 24 countries and regions, by region: Japan, mainland China, Taiwan, Korea, Vietnam, Thailand, Indonesia, India, the United States, the United Kingdom, Ireland, Australia, New Zealand, Germany, Austria, Switzerland, Finland, Norway, France, Brazil, Russia, Ukraine, Kazakhstan and Türkiye. Each form names what it rests on and its edition (公用文作成の考え方, GB/T 9704-2012, 公文程式條例 and 文書處理手冊, 행정업무의 운영 및 혁신에 관한 규정, Nghị định 30/2020/NĐ-CP, ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ, Peraturan ANRI Nomor 5 Tahun 2021, CSMOP, AR 25-50, DIN 5008:2020, ÖNORM A 1080, SN 010130, SFS 2487, NS 4133, NF Z 11-001, Manual de Redação da Presidência da República, ГОСТ Р 7.0.97-2025, ДСТУ 4163:2020, Resmî Yazışma Kurallarına Dair Yönetmelik…); NS 4133 and the business letters of mainland China are marked unverified.

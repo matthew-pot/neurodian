@@ -2381,7 +2381,7 @@ test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a c
   p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
   // Make a document and Use OCR or speech recognition, right above Structure the note.
-  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 6), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タスク管理', 'タグとリンクを付ける…', '出典を付ける・表示する']);
+  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 7), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タスク管理', 'タグとリンクを付ける…', 'タイトルを付け直す', '出典を付ける・表示する']);
   const five = ['ai-structure', 'ai-tags-links', 'ai-cite', 'ai-document', 'ai-pdf-markdown'];
   const r = menuPlugin('ja', { menu: ['ai-prompt', '|', ...five, '|', 'ai-latest'] });
   assert.deepEqual(ai.aiMenuLayout(r).filter(x => five.includes(x)), ['ai-document', 'ai-pdf-markdown', 'ai-structure', 'ai-tags-links', 'ai-cite']);
