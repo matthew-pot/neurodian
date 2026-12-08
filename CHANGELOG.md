@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.14.2
+
+- **Aqua Voice for voice input**: in Settings → Neurodian → **Speech recognition**, **Aqua Voice** transcribes with its Avalon model (`avalon-2`), using an Aqua API key. It works for the microphone in the chat and for transcribing audio and video in notes, like the other cloud services. Audio is sent to Aqua, and charges follow your own agreement with it.
+
 ## 2.14.1
 
 - **Japanese Wikipedia (ja.wikipedia.org) is no longer used as a source**, because the quality of its information has serious problems. This applies to every feature that searches the web: the AI dictionary, every AI action with web search, and the chat with Claude Code and Codex. It is always on and cannot be changed in the settings. AI is told not to use, open or cite it, Claude Code in the chat cannot open its pages, and links to it are taken out of what AI actions write (links already in your text stay). A link card to Wikipedia in Japanese links to the English article. Wikipedia in other languages and Wiktionary may still be used.

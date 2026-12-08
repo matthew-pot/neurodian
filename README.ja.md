@@ -471,11 +471,12 @@ CLIが確認を求めると、操作内容と「拒否」「全ての要求を�
 - **Apple Silicon・macOS 26以降**では、SpeechAnalyzerとSpeechTranscriberを使用し、初回に必要な言語モデルをAppleから取得します。最初の文字起こしには時間がかかる場合があります。音声は端末内で処理します。
 - **その他の対応Mac**および上記の方式が利用できない言語では、Appleの従来の端末内音声認識を試みます。「Claude Note CLI Speech」の音声認識を許可してください。端末に対象言語の音声入力データが必要です。端末内での認識に対応しない言語もあります。
 - **whisper.cpp** も選択できます。`whisper-cli` と多言語モデル（例 `ggml-base.bin`）のパスをNeurodian の設定に登録します。[whisper.cpp の公式手順](https://github.com/ggml-org/whisper.cpp#quick-start)
-- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
+- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
   - **OpenAI**：既定のモデルは `gpt-transcribe` です（`whisper-1` も指定できます）。OpenAIのAPIキーは、Codex をAPIキーで使う場合と共通です。[仕様](https://developers.openai.com/api/docs/guides/speech-to-text)
   - **Google Gemini**：既定のモデルは `gemini-3.5-flash-lite` です。文字起こしの指示と音声を送り、返った文章を入力欄に入れます。[仕様](https://ai.google.dev/gemini-api/docs/audio)
   - **Groq**：既定のモデルは `whisper-large-v3-turbo` です。無料枠を使う場合はFreeプランのキーを使用してください。[仕様](https://console.groq.com/docs/speech-to-text)
   - **Deepgram**：既定のモデルは `nova-3` です。日本語に対応しています。[仕様](https://developers.deepgram.com/docs/models-languages-overview)
+  - **Aqua Voice**：既定のモデルは Avalon（`avalon-2`）です。日本語に対応しています。APIキーは Aqua の[APIダッシュボード](https://app.aquavoice.com/api-dashboard)で作成します。[仕様](https://aquavoice.com/docs/api)
   - モデルは設定の「モデル」欄で変更できます。空欄なら上記の既定値を使います。
 
 Macでマイクが使えないときは、システム設定 → プライバシーとセキュリティ → マイクでObsidianの許可を確認してください。配布物はApple公証を受けていません。macOSが同梱ヘルパーを制限する環境では、設定でwhisper.cppまたはクラウドの音声認識を選択できます。

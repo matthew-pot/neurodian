@@ -603,6 +603,31 @@ test('Japanese Wikipedia is not a source in a search: told, and its links taken 
   for (const [lang, v] of Object.entries(ai.i18n.blockedText)) assert.doesNotMatch(v, /wikipedia/i, lang);
 });
 
+test('Aqua Voice: speech recognition with the Avalon API, the recorder format sent as it is', async () => {
+  assert.equal(ai.cloudVoice.aqua.model, 'avalon-2');
+  assert.ok(ai.ND_ENGINES.includes('aqua'));
+  const seen = [];
+  const saved = obsidian.requestUrl;
+  obsidian.requestUrl = async o => { seen.push(o); return { status: 200, json: { text: 'こんにちは', usage: { type: 'duration', seconds: 2 } } }; };
+  try {
+    const p = { app: { secretStorage: { getSecret: k => k === 'claude-note-cli-aqua' ? 'KEY' : '' } }, s: { voiceModels: {} } };
+    const text = await ai.cloudTranscribe(p, new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/webm' }), 'aqua', 'ja-JP', new AbortController().signal);
+    assert.equal(text, 'こんにちは');
+    assert.equal(seen[0].url, 'https://api.aquavoice.com/v1/audio/transcriptions');
+    assert.equal(seen[0].headers.Authorization, 'Bearer KEY');
+    const body = Buffer.from(seen[0].body).toString('latin1');
+    assert.match(seen[0].contentType, /^multipart\/form-data; boundary=/);
+    for (const [k, v] of [['model', 'avalon-2'], ['language', 'ja'], ['response_format', 'json']]) assert.match(body, new RegExp('name="' + k + '"\r\n\r\n' + v + '\r\n'));
+    assert.match(body, /name="file"; filename="audio\.webm"/);
+    // An error of the API is reported with its message.
+    obsidian.requestUrl = async () => ({ status: 401, json: { error: { message: 'Invalid API key', code: 'invalid_api_key' } } });
+    await assert.rejects(ai.cloudTranscribe(p, new Blob([new Uint8Array([1])], { type: 'audio/webm' }), 'aqua', 'en', new AbortController().signal), /Aqua Voice 401: Invalid API key/);
+    // Without a key nothing is sent.
+    const none = { ...p, app: { secretStorage: { getSecret: () => '' } } };
+    await assert.rejects(ai.cloudTranscribe(none, new Blob([new Uint8Array([1])]), 'aqua', 'en', new AbortController().signal), /Aqua Voice API key/);
+  } finally { obsidian.requestUrl = saved; }
+});
+
 test('CLI failures are reported, never written', async () => {
   const p = plugin(tmp()); const sig = new AbortController().signal; delete process.env.FAKE_CLAUDE_LOG;
   process.env.FAKE_CLAUDE_MODE = 'auth';
