@@ -1,0 +1,105 @@
+<h1 align="center">Neurodian</h1>
+
+<p align="center">Tus notas, reescritas con un clic derecho. Tus chats con IA, guardados como registro en tus notas.<br>Con Claude Code, Codex u OpenRouter.</p>
+
+<p align="center">
+  <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Instalar en Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
+  <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>
+  <img alt="Obsidian para computadora" src="https://img.shields.io/badge/Obsidian-desktop%201.11.4%2B-informational">
+  <a href="https://github.com/matthew-pot/neurodian/blob/main/LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+</p>
+
+<p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · Español (Latinoamérica) · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
+
+## Funciones principales
+
+### Decenas de acciones de IA listas para usar, a un clic derecho
+
+Selecciona texto, haz clic derecho y elige una ✨ acción de IA, cada una hecha para su tarea: traducir (189 idiomas), corregir, resumir, explicar, buscar en el diccionario IA, agregar fuentes verificadas, agregar etiquetas y enlaces, estructurar la nota, crear un diagrama, una tabla, un gráfico o código, o redactar un documento de entre 146 tipos. Los resultados se comprueban antes de escribirse (los enlaces responden, las fuentes existen, los diagramas se pueden dibujar) y van directo a la nota, donde está el texto; un solo deshacer lo devuelve todo como estaba.
+
+Las acciones no necesitan el chat: úsalas por sí solas o junto al chat que ya usas.
+
+![Traducir al francés, corregir, resumir y buscar el significado, una tras otra en la misma nota](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+
+O di lo que quieres con tus propias palabras: **Ejecutar con una instrucción…** escribe el resultado debajo del texto.
+
+![Una lista de paradas convertida en una tabla con horarios sugeridos por «Ejecutar con una instrucción»](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
+
+### Tus conversaciones se quedan en tus notas
+
+Cada pregunta y cada respuesta se escriben en una nota a medida que avanza el chat: en la nota que elijas, o cada conversación en una nota nueva solo para ella, en Markdown simple, con la fecha, la hora y el modelo que respondió. Con el tiempo, tus chats se convierten en un registro que puedes buscar, enlazar y editar, no en un historial olvidado en un panel. Un clic apaga la escritura cuando solo quieres preguntar.
+
+![Una pregunta hecha en el chat y la respuesta escrita en la nota, lista para editar](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
+
+*En estas grabaciones se aceleró parte de la espera de la IA. Se hicieron con la versión 1.x, en la que el chat era un panel en la parte inferior de la ventana; desde la 2.0 es, por defecto, una barra de entrada flotante, y algunos elementos del menú cambiaron de nombre. La interfaz de las grabaciones está en inglés.*
+
+### Y además
+
+- **La IA que ya tienes.** Neurodian ejecuta los programas Claude Code y Codex que instalaste y en los que iniciaste sesión, así que se usa tu plan de Claude o de ChatGPT sin clave de API; o cualquier modelo de OpenRouter con tu propia clave. Sin cuenta de Neurodian, sin servidor y sin telemetría.
+- **Voz y archivos.** Dicta (en la propia Mac, con whisper.cpp o con el servicio de reconocimiento de voz que elijas), adjunta imágenes y PDF, transcribe audio y video, convierte un PDF en Markdown y luego resume o traduce el resultado como cualquier otro texto.
+- **Tu bóveda sigue siendo tuya.** Las acciones de IA se ejecutan en una carpeta vacía, sin acceso a tu bóveda, y los datos de las fuentes vienen de Crossref, Open Library o NDL Search, no del modelo. Las carpetas que indiques quedan fuera del alcance de la IA.
+
+## Inicio rápido
+
+1. En Obsidian, abre **Configuración → Complementos de la comunidad → Explorar**, busca **Neurodian**, instálalo y actívalo ([o ábrelo en Obsidian](https://obsidian.md/plugins?id=note-cli)).
+2. Configura al menos un proveedor:
+   - **Claude Code**: instálalo, ejecuta `claude` una vez en una terminal e inicia sesión.
+   - **Codex**: instálalo y ejecuta `codex` una vez para iniciar sesión.
+   - **OpenRouter**: pega una clave de API en la configuración de Neurodian.
+3. Selecciona cualquier texto, haz clic derecho y elige **✨ Acciones de IA**. Para chatear, haz clic en **Neurodian** en la barra de estado.
+
+En una Mac, la entrada de voz en el propio equipo también necesita `NoteSpeech.app` (consulta [Instalación y actualización](#instalación-y-actualización)).
+
+## Todas las funciones de un vistazo
+
+| | |
+| --- | --- |
+| **Pulir** | Traducir… (189 idiomas, también a braille, código Morse o un alfabeto de deletreo) · Corregir (ortografía y gramática, escritura uniforme, revisar el contenido, sugerir una reescritura) · Resumir texto o contenido · Resaltar lo importante · Añadir lecturas (ruby) |
+| **Entender** | Buscar en el diccionario IA (a partir de una palabra o solo de una descripción vaga) · Explicar, brevemente o en detalle · Añadir o mostrar fuentes, en más de 20 estilos de cita |
+| **Organizar** | Añadir etiquetas y enlaces a partir de tu bóveda · Estructurar la nota · Crear un cuestionario o tarjetas · Instrucciones guardadas, cada una con su atajo |
+| **Crear** | Diagrama o tabla (63 formatos) · Crear un gráfico a partir de una tabla o datos · Crear una imagen (infografía) · Crear un documento… (146 tipos, con investigación web y fuentes verificadas) · Escribir código y Depurar código |
+| **Traer** | Reunir lo más reciente… (noticias y videos, también con suscripción) · Insertar contenido a partir de palabras: un sitio web, video, mapa, imagen, gráfico bursátil o tarjeta de enlace · Leer texto o transcribir (imágenes, PDF escaneados, audio, video) · Convertir un PDF en Markdown |
+| **Matemáticas y música** | Escribe una fórmula… (cálculo exacto, gráficas, balanceo de ecuaciones químicas, unas 1,480 fórmulas con nombre) · Escribir partitura (notación ABC, dibujada en la nota) |
+| **Chat** | Barra flotante, barra lateral, panel inferior o página completa · voz · adjuntos · comandos de barra de Claude Code y Codex · aprobaciones · Carpetas sin acceso para la IA |
+
+Además: una vista previa vertical para la escritura japonesa, china y mongola.
+
+## Novedades de la 2.12
+
+- **Escribir en una nota nueva** (2.12.12): cada conversación del chat puede ir a una nota propia, con el nombre de su primera pregunta, para que cada conversación quede guardada como registro.
+- **Acciones de IA en PDF** (2.12.12): un clic derecho en una página sin nada seleccionado ofrece **Acción de IA en esta página**, y las acciones ya no desaparecen del menú del visor de PDF.
+- **Buscar en el diccionario IA**: una entrada de diccionario o enciclopedia a partir de una palabra o de una descripción vaga, comprobada con una búsqueda web.
+- **Crear un gráfico a partir de una tabla o datos**: líneas, barras, áreas, dispersión o pastel, guardado como SVG y legible para cualquier tipo de visión del color.
+- **Un menú que sigue al cursor**: en un bloque de código, sobre un elemento incrustado o con texto seleccionado, las acciones adecuadas aparecen primero; cada elemento también es un comando al que puedes asignar un atajo.
+- **Acciones de IA en elementos incrustados y videos**: haz clic derecho en un PDF, imagen, audio o video de una nota, o en un video de YouTube y otros sitios, para transcribirlo, resumirlo o traducirlo. Las grabaciones largas ya no traban Obsidian.
+
+Todas las versiones están en el [registro de cambios](https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md) (en inglés).
+
+## Privacidad y confianza
+
+- Neurodian se comunica con el proveedor que elijas y, solo cuando una acción lo necesita, con servicios que comprueban enlaces, fuentes y videos. La lista completa está en [What is sent where](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) (en inglés).
+- Las acciones de IA envían el texto seleccionado y, por defecto, la nota que lo rodea (10,000 caracteres por defecto; se puede desactivar). Las propiedades nunca se envían.
+- El chat solo escribe en la nota que elijas (o en una nota nueva por conversación), y nada cuando **Escribir en la nota actual** y **Escribir en una nota nueva** están desactivados.
+- Las [Carpetas sin acceso para la IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) mantienen las carpetas elegidas lejos de Claude Code, Codex y las acciones de IA.
+
+> **Sin relación con Anthropic, OpenAI ni OpenRouter.** Este es un complemento independiente. Ejecuta los programas Claude Code y Codex que tú mismo instalas, y no incluye ni redistribuye su software. Consulta [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+
+## Requisitos
+
+- Obsidian para computadora 1.11.4 o posterior. Verificado en macOS; Windows y Linux están contemplados, pero aún no se han verificado.
+- Al menos un proveedor: Claude Code 2.1.335 o posterior, Codex (una versión con `codex exec --output-schema`) o una clave de API de OpenRouter.
+- Opcional: ffmpeg (audio y video largos), yt-dlp (videos de sitios web), whisper.cpp (entrada de voz sin conexión).
+
+## Instalación y actualización
+
+**Desde Obsidian (recomendado).** Configuración → Complementos de la comunidad → Explorar → **Neurodian** → Instalar y luego Activar. Las actualizaciones llegan por el mismo lugar, con la búsqueda de actualizaciones.
+
+**A mano.** Descarga `main.js`, `manifest.json` y `styles.css` de la [versión más reciente](https://github.com/matthew-pot/neurodian/releases/latest) en `.obsidian/plugins/note-cli/` dentro de tu bóveda, reinicia Obsidian y activa Neurodian en **Complementos de la comunidad**. Conserva tu `data.json`. El ID del complemento (`note-cli`) es el mismo que en versiones anteriores, así que la configuración, los atajos y las claves de API guardadas se mantienen.
+
+**La entrada de voz en la propia Mac** también necesita `NoteSpeech.app` en esa carpeta: copia ahí la carpeta [`NoteSpeech.app`](https://github.com/matthew-pot/neurodian/tree/main/NoteSpeech.app) de este repositorio. Todo lo demás está dentro de los tres archivos: las tablas de braille, la colección de fórmulas y la tabla periódica están en `main.js`, y el complemento no descarga nada mientras funciona.
+
+**¿Vienes de la 1.x?** Tu configuración se conserva. La primera vez que abres la 2.0 o una posterior, se ofrece **Usar la disposición anterior (ancho completo abajo)**; la misma opción está en cualquier momento en Configuración → Neurodian → **Visualización**.
+
+## Documentación completa
+
+La documentación detallada está en inglés: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
