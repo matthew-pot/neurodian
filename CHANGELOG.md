@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.17.0
+
+- **Output in Obsidian’s own formats.**
+  - 🧩 **Canvas**: the window of Diagram or table has **Put it on a canvas**. Flowcharts (subgraphs as groups), mind maps, trees, WBS, org charts, relationship maps, kanban boards, timelines and the like are laid out in a .canvas file and embedded in the note. The plugin lays them out, without AI. Formats a canvas cannot show (tables, charts…) are written in the note as before; Automatic chooses among the formats a canvas shows. The command **Turn the Mermaid diagram into a canvas** does the same for a Mermaid diagram already in a note.
+  - **Tasks plugin**: **Also write an Obsidian checklist** in Manage tasks is on by default and written as the Tasks plugin reads it: priority (⏫🔼🔽…, from the quadrant of the Eisenhower matrix, MoSCoW, ABC, the frog or 1-3-5), start 🛫, scheduled ⏳ (eat the frog, most important tasks, Ivy Lee) and due 📅 dates, and the dependencies of a Gantt chart (🆔, ⛔). The Dataview format (`[due:: …]`) can be chosen in the settings. The tasks of the tables can now be gathered by the Tasks plugin and Dataview. Settings already saved keep their choice.
+  - **Bases**: with **Also write the tasks as notes (Bases)**, each task is also a note with properties (status, priority, due, start and scheduled dates, method, category, owner, the note it comes from) in one folder (Tasks by default), with a .base file with the views Open, Board (a column per status) and By method. Tasks from the same note update the same notes the next time.
+
 ## 2.16.0
 
 - **AI actions on a folder.** Right-click a folder in the file explorer and choose under **✨ AI actions**; each item has the same emoji as in the editor menu.

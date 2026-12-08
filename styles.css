@@ -597,6 +597,8 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-dg-empty { padding: 8px 12px; color: var(--text-muted); }
 .nd-dg-req { margin-top: 10px; }
 .nd-dg-req input { width: 100%; }
+.nd-dg-canvas { margin-top: 8px; }
+.nd-dg-canvas label { cursor: pointer; }
 .nd-dg-pins { display: flex; flex-direction: column; gap: 2px; margin: 0 0 12px; }
 .nd-dg-pin-row { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: var(--radius-s); }
 .nd-dg-pin-row.is-dragging { opacity: .5; }
