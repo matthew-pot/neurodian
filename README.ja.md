@@ -71,6 +71,7 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 
 ## 新機能
 
+- **音声認識サービスを9つ追加**（2.19.0）：AmiVoice、Daglo、Sarvam AI、Doubao Speech（Volcengine）、iFlytek、CLOVA Speech（NAVER）、Amberscript、Happy Scribe、DeepL Voice を、自分のキーで選べます。
 - **Wispr Flow・Superwhisper**（2.18.0）：音声認識方式に Wispr Flow（API）と Superwhisper（アプリの録音をマイクのボタンで開始・停止）を加えました。両アプリのホットキーでの入力も、ノートとチャット入力欄でそのまま使えます。
 - **Obsidian標準の形式で出力**（2.17.0）：「図解・表にする」の「Canvasに出す」で、フローチャートやマインドマップを Canvas に配置します。「タスク管理」のチェックリストは Tasksプラグイン（またはDataview）の書式で優先度・日付・依存関係を付けて書き、ほかのツールで集計できます。タスクをノートとして書き出して Bases の表とボードで一覧にもできます。コマンド「Mermaidの図をCanvasにする」で、ノートにある図も Canvas にできます。
 - **フォルダ単位のAIアクション**（2.16.0）：ファイルエクスプローラーでフォルダを右クリックし、「✨ AIアクション」から、中のノートすべてにタグとリンクを付ける・タイトルを付け直す・見出しで構造化する・要約を付ける・ハイライトする、を実行できます。提案をまとめて確認してから書き込み、まとめて元に戻せます。「フォルダを構造化する」は、ノートを適切な名前のサブフォルダに仕分けます。新しいアクション「タイトルを付け直す」は、内容に合うノート名を提案し、リンクを保ったまま名前を変えます。
@@ -167,7 +168,7 @@ Enterで送信し、Shift+Enterで改行します。日本語入力の変換確�
 
 ## 会話を続ける
 
-ノートに書く回答ごとに、その回答が属するセッションを回答の後ろの非表示コメントに記録します：`<!-- neurodian-session provider=claude id=… -->`（Claude Code）または `provider=codex`（Codex）。コマンドパレットの **「このノートの会話を続ける」** か、チャットの `/continue` で、開いているノートの会話をチャットのタブで開きます（手前のタブがまだ空ならそのタブ）。書き込み先はそのノートになり、次のメッセージから続きになります。どの方法で続けるかはパネルに表示します：
+ノートに書く回答ごとに、その回答が属するセッションを回答の後ろの非表示のHTMLコメントに記録します。コメントには `neurodian-session` と、`provider=claude` とセッションID（Claude Code）または `provider=codex`（Codex）が入ります。コマンドパレットの **「このノートの会話を続ける」** か、チャットの `/continue` で、開いているノートの会話をチャットのタブで開きます（手前のタブがまだ空ならそのタブ）。書き込み先はそのノートになり、次のメッセージから続きになります。どの方法で続けるかはパネルに表示します：
 
 1. **同じセッション。** Claude Code のセッションや Codex のスレッドがこのコンピュータに残っていれば、それまでに見たものごと続けます。Vault を移動・改名する前の場所の Claude Code のセッションは、パスを書き換えて今の場所にコピーします。
 2. **Vault に保存したセッション。** **「Claude CodeのセッションをVaultに保存する（暗号化）」**（設定 → Neurodian → 会話の継続。初期値はオフ）をオンにすると、回答のたびに Claude Code のセッションを圧縮し、AES-256-GCM で暗号化して `.neurodian/sessions/`（変更できます）に保存します。Claude Code がセッションを削除したとき（既定では30日後。`cleanupPeriodDays`）や、同じ鍵と同じ Vault を持つ別のコンピュータでは、ここから復元し、パスをこのコンピュータでの Vault の場所に書き換えます。
@@ -309,7 +310,7 @@ Codex では、プラグインは Codex のモデル名を決めていません�
 | ホスト | 用途 |
 | --- | --- |
 | `openrouter.ai` | 接続先に OpenRouter を選んだときのチャットとAIアクション、モデルの一覧。OpenRouter を選んで API キーを保存しない限り接続しません |
-| `api.openai.com`、`api.groq.com`、`api.deepgram.com`、`generativelanguage.googleapis.com` | 音声入力（選んでキーを設定した音声認識サービスだけ） |
+| `api.openai.com`、`api.groq.com`、`api.deepgram.com`、`generativelanguage.googleapis.com`、`api.aquavoice.com`、`platform-api.wisprflow.ai`、`acp-api.amivoice.com`、`apis.daglo.ai`、`api.sarvam.ai`、`openspeech.bytedance.com`、`iat-api.xfyun.cn`、CLOVA Speech の Invoke URL、`api.amberscript.com`、`www.happyscribe.com`（とそのアップロード先）、`api.deepl.com` | 音声入力（選んでキーを設定した音声認識サービスだけ） |
 | `api.crossref.org`、`openlibrary.org`、`ndlsearch.ndl.go.jp` | 「出典を付ける」「関連する出典を表示する」：論文（DOI）と書籍の実在の確認 |
 | `www.youtube.com` | 「動画を埋め込む」：YouTube の動画の実在の確認（oEmbed） |
 | リンクカード・動画のページ・出典の候補のURL | 応答の確認と題名の取得 |
@@ -478,16 +479,26 @@ CLIが確認を求めると、操作内容と「拒否」「全ての要求を�
 - **Apple Silicon・macOS 26以降**では、SpeechAnalyzerとSpeechTranscriberを使用し、初回に必要な言語モデルをAppleから取得します。最初の文字起こしには時間がかかる場合があります。音声は端末内で処理します。
 - **その他の対応Mac**および上記の方式が利用できない言語では、Appleの従来の端末内音声認識を試みます。「Claude Note CLI Speech」の音声認識を許可してください。端末に対象言語の音声入力データが必要です。端末内での認識に対応しない言語もあります。
 - **whisper.cpp** も選択できます。`whisper-cli` と多言語モデル（例 `ggml-base.bin`）のパスをNeurodian の設定に登録します。[whisper.cpp の公式手順](https://github.com/ggml-org/whisper.cpp#quick-start)
-- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice、Wispr Flow、Superwhisper（アプリ）です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
+- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice、Wispr Flow、AmiVoice、Daglo、Sarvam AI、Doubao Speech（Volcengine）、iFlytek（xfyun）、CLOVA Speech（NAVER）、Amberscript、Happy Scribe、DeepL Voice、Superwhisper（アプリ）です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
   - **OpenAI**：既定のモデルは `gpt-transcribe` です（`whisper-1` も指定できます）。OpenAIのAPIキーは、Codex をAPIキーで使う場合と共通です。[仕様](https://developers.openai.com/api/docs/guides/speech-to-text)
   - **Google Gemini**：既定のモデルは `gemini-3.5-flash-lite` です。文字起こしの指示と音声を送り、返った文章を入力欄に入れます。[仕様](https://ai.google.dev/gemini-api/docs/audio)
   - **Groq**：既定のモデルは `whisper-large-v3-turbo` です。無料枠を使う場合はFreeプランのキーを使用してください。[仕様](https://console.groq.com/docs/speech-to-text)
   - **Deepgram**：既定のモデルは `nova-3` です。日本語に対応しています。[仕様](https://developers.deepgram.com/docs/models-languages-overview)
   - **Aqua Voice**：既定のモデルは Avalon（`avalon-2`）です。日本語に対応しています。APIキーは Aqua の[APIダッシュボード](https://app.aquavoice.com/api-dashboard)で作成します。[仕様](https://aquavoice.com/docs/api)
   - **Wispr Flow**：Wispr Flow のAPIで文字起こしします（音声は16kHzのWAVに変換し、6分以内ずつ送ります）。APIは Wispr が承認した組織だけが使え、キーは [Wispr Flow Developer Platform](https://platform.wisprflow.ai) で作成します。[仕様](https://api-docs.wisprflow.ai)
+  - **AmiVoice**（アドバンスト・メディア）：日本語に強い音声認識です。エンジンは音声の言語に合わせ（日本語は `-a-general`）、ログを残さない方式で4分以内ずつ送ります。APIキーは AmiVoice API のマイページにあります（毎月60分まで無料）。[仕様](https://docs.amivoice.com/amivoice-api/)
+  - **Daglo**（ActionPower）：韓国語・英語・日本語に対応します。録音ごとにジョブとして送り、結果を待ちます。トークンは [Daglo の開発者コンソール](https://developers.daglo.ai)で発行します。[仕様](https://developers.daglo.ai)
+  - **Sarvam AI**：インドの言語に強い音声認識です（ほかの言語は自動判定）。既定のモデルは `saaras:v4` で、29秒以内ずつ送ります。[仕様](https://docs.sarvam.ai)
+  - **Doubao Speech（Volcengine）**：ByteDance の豆包音声認識（極速版）です。火山引擎の音声コンソールのAPIキーを使い、5分以内ずつ送ります。[仕様](https://docs.volcengine.com/docs/6561/1631584)
+  - **iFlytek（xfyun）**：讯飞開放プラットフォームの音声入力です（中国語・英語）。アプリの APPID・APIKey・APISecret を入力します。55秒以内ずつ送ります。[仕様](https://www.xfyun.cn/doc/asr/voicedictation/API.html)
+  - **CLOVA Speech（NAVER）**：韓国語・英語・日本語・中国語に対応します。NAVER Cloud Platform の CLOVA Speech ドメインの Invoke URL と Secret Key を入力します。[仕様](https://api.ncloud-docs.com/docs/en/ai-application-service-clovaspeech-longsentence-local)
+  - **Amberscript**：自動文字起こしのジョブとして送ります。APIキーは Amberscript への申請で発行されます。[仕様](https://amberscript.github.io/api-docs)
+  - **Happy Scribe**：アカウントのクレジットを使う自動文字起こしです（APIキーはアカウントページ）。録音ごとにアップロード・注文・書き出しを行います。[仕様](https://dev.happyscribe.com)
+  - **DeepL Voice**：DeepL の Voice API です（Voice を含む DeepL API Pro プランが必要）。ストリーミング専用のため実時間の2倍の速さで送り、1分の音声に約30秒かかります。[仕様](https://developers.deepl.com/docs/voice/real-time-voice-quickstart)
   - モデルは設定の「モデル」欄で変更できます。空欄なら上記の既定値を使います（Wispr Flow にはモデルの指定がありません）。
 - **Superwhisper（アプリ）**（macOS・Windows）：マイクのボタンで、起動中の Superwhisper の録音を開始・停止します（`superwhisper://record/start`・`/stop`）。文字は Superwhisper がチャット入力欄のカーソル位置に書き込み、モード・モデル・語彙は Superwhisper の設定に従います。Neurodian は音声を受け取りません。ノート内の音声・動画の書き起こしには既定の方式を使います。
-- **Wispr Flow アプリ・Superwhisper のホットキー**で話す場合は、設定は不要です。どちらもカーソル位置に貼り付けるので、ノートでもチャット入力欄でもそのまま入力できます（入力欄の貼り付けで特別に扱うのはファイルだけです）。
+- **Wispr Flow アプリ・Superwhisper のホットキー**で話す場合は、設定は不要です。どちらもカーソル位置に貼り付けるので、ノートでもチャット入力欄でもそのまま入力できます（入力欄の貼り付けで特別に扱うのはファイルだけです）。Dragon、訊飛輸入法、豆包輸入法など、カーソル位置に直接入力するアプリも同じです。
+- 自分のキーで呼べる公開の音声認識APIがないため、次のサービスには対応していません：Otter.ai（Enterprise 限定で、ファイルはURLでの取り込みのみ）、Notta、CLOVA Note（NAVER のAPIは上記の CLOVA Speech）、Voicy（音声配信プラットフォーム）、TexTra（翻訳と音声合成のみ）、Maqsam。Yamli はアラビア文字への変換入力で、音声入力ではありません。
 
 Macでマイクが使えないときは、システム設定 → プライバシーとセキュリティ → マイクでObsidianの許可を確認してください。配布物はApple公証を受けていません。macOSが同梱ヘルパーを制限する環境では、設定でwhisper.cppまたはクラウドの音声認識を選択できます。
 

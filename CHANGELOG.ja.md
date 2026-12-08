@@ -2,6 +2,20 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.19.0
+
+- **音声認識サービスを9つ追加しました。** 設定 → Neurodian →「音声認識方式」で選び、各社のキーを登録します。チャットのマイクと、ノート内の音声・動画の書き起こしの両方で使えます。音声は16kHzのWAVに変換し、1回の上限が短いサービスには分けて送ります。
+  - **AmiVoice**：日本語は `-a-general`。ログを残さない方式で、4分以内ずつ送ります。
+  - **Daglo**：韓国語・英語・日本語。ジョブとして送り、結果を待ちます。
+  - **Sarvam AI**：インドの言語。`saaras:v4`、29秒以内ずつ送ります。
+  - **Doubao Speech（Volcengine）**：豆包の極速版。5分以内ずつ送ります。
+  - **iFlytek（xfyun）**：中国語・英語。APPID・APIKey・APISecret を入力します。55秒以内ずつ送ります。
+  - **CLOVA Speech（NAVER）**：韓国語・英語・日本語・中国語。Invoke URL と Secret Key を入力します。
+  - **Amberscript**、**Happy Scribe**：ジョブとして送り、結果を待ちます。
+  - **DeepL Voice**：ストリーミング専用のため、実時間の2倍の速さで送ります。
+- Dragon、訊飛輸入法、豆包輸入法など、カーソル位置に直接入力するアプリは、これまでどおり設定なしでノートとチャット入力欄に使えます。Otter.ai、Notta、CLOVA Note、Voicy、TexTra、Maqsam には自分のキーで呼べる公開の音声認識APIがなく、Yamli は音声入力ではないため、対応していません（README に記載）。
+- README のセッション記録の説明から、HTMLコメントの記法そのものを除きました（プラグインのスコアカードが書きかけの文と判定していたため）。
+
 ## 2.18.0
 
 - **音声入力で Wispr Flow と Superwhisper を使えるようになりました。**

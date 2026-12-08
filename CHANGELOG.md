@@ -2,6 +2,20 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.19.0
+
+- **Nine more speech recognition services.** Choose one in Settings → Neurodian → **Speech recognition** and enter its key. For the microphone in the chat and for transcribing audio and video in notes. The audio is converted to 16 kHz WAV and sent in parts to services with a short limit per request.
+  - **AmiVoice**: Japanese uses `-a-general`; no logs kept; parts of up to 4 minutes.
+  - **Daglo**: Korean, English, Japanese; sent as a job whose result is awaited.
+  - **Sarvam AI**: Indian languages; `saaras:v4`; parts of up to 29 seconds.
+  - **Doubao Speech (Volcengine)**: flash recognition; parts of up to 5 minutes.
+  - **iFlytek (xfyun)**: Chinese, English; APPID, APIKey and APISecret; parts of up to 55 seconds.
+  - **CLOVA Speech (NAVER)**: Korean, English, Japanese, Chinese; Invoke URL and Secret Key.
+  - **Amberscript**, **Happy Scribe**: sent as jobs whose results are awaited.
+  - **DeepL Voice**: streaming only, so the audio is sent at twice real time.
+- Apps that type at the cursor, such as Dragon, iFlytek Input and Doubao Input, still need no setting in notes and in the chat input. Otter.ai, Notta, CLOVA Note, Voicy, TexTra and Maqsam have no public speech-to-text API to call with your own key, and Yamli is not voice input, so they are not supported (noted in the README).
+- The README’s note on session records no longer shows the HTML comment syntax itself, which the plugin scorecard read as placeholder text.
+
 ## 2.18.0
 
 - **Wispr Flow and Superwhisper for voice input.**
