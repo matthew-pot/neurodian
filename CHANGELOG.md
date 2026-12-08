@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.1
+
+- **Instructions can delete and rewrite text of the note.** Until now, Run selected instruction and 📢 Instruct by voice only added their result below, so an instruction such as “delete this paragraph” did nothing, and 💬 Run with instruction ended with an empty result. Now an instruction that deletes, rewrites, moves or fixes text of the note itself gets, from the AI, the passages to change and what replaces them, and they are changed in place, in one step that Undo (Ctrl/Cmd+Z) restores. A passage that is not found in the note is never guessed at: you are told.
+- In the AI menu, 📢 Instruct by voice now comes before 🎙️ Write by voice (a menu order saved with 2.20.0 is changed once too).
+
 ## 2.20.0
 
 - **Write by voice and Instruct by voice**: voice input beyond the chat.

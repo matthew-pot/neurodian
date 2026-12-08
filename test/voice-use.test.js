@@ -30,9 +30,9 @@ test('vcJoin: a space only between words of languages written with spaces', () =
   assert.equal(ai.vcJoin('メモ', 'OK'), 'OK');
 });
 
-test('the AI menu: Write by voice 🎙️ and Instruct by voice 📢 right after Run selected instruction', () => {
+test('the AI menu: Instruct by voice 📢, then Write by voice 🎙️, right after Run selected instruction', () => {
   const d = ai.AI_MENU_DEFAULT, i = d.indexOf('ai-run-instruction');
-  assert.deepEqual(d.slice(i + 1, i + 3), ['ai-voice-write', 'ai-voice']);
+  assert.deepEqual(d.slice(i + 1, i + 3), ['ai-voice', 'ai-voice-write']);
   assert.equal(ai.AI_MENU_EMOJI['ai-voice-write'], '🎙️');
   assert.equal(ai.AI_MENU_EMOJI['ai-voice'], '📢');
   const w = ai.aiAction('ai-voice-write'), v = ai.aiAction('ai-voice');
@@ -89,4 +89,58 @@ test('nothing records without the key or the model the method needs, nor without
   assert.equal(p.vc, undefined);
   await ai.vcStart(fakePlugin('superwhisper'), 'write', null, null);
   assert.equal(notices.length, 2);
+});
+
+test('aiEditPlan (2.20.1): delete a paragraph with its blank line, rewrite, the occurrence nearest the instruction', () => {
+  const doc = '# T\n\nFirst paragraph.\n\nSecond paragraph.\n\nThird.\n';
+  let pl = ai.aiEditPlan(doc, [{ find: 'Second paragraph.', replace: '' }], 0);
+  const apply = (d, pl) => { let o = d; for (const c of [...pl.changes].reverse()) o = o.slice(0, c.from) + c.insert + o.slice(c.to); return o; };
+  assert.equal(apply(doc, pl), '# T\n\nFirst paragraph.\n\nThird.\n');
+  pl = ai.aiEditPlan(doc, [{ find: 'Third.', replace: '' }], 0);
+  assert.equal(apply(doc, pl), '# T\n\nFirst paragraph.\n\nSecond paragraph.\n', 'the last paragraph');
+  pl = ai.aiEditPlan(doc, [{ find: 'First', replace: '1st' }, { find: 'Missing text', replace: 'x' }], 0);
+  assert.equal(apply(doc, pl), '# T\n\n1st paragraph.\n\nSecond paragraph.\n\nThird.\n');
+  assert.deepEqual(pl.missed, ['Missing text']);
+  // Twice in the note: the one nearest the instruction.
+  const two = 'a x b\n\nc x d';
+  pl = ai.aiEditPlan(two, [{ find: 'x', replace: 'Y' }], two.length);
+  assert.equal(apply(two, pl), 'a x b\n\nc Y d');
+  // The marker of the instruction's place is never part of what is looked for; overlapping changes are not made twice.
+  pl = ai.aiEditPlan(doc, [{ find: '⟦HERE⟧First paragraph.', replace: 'One.' }, { find: 'paragraph.\n\nSecond', replace: '' }], 0);
+  assert.equal(pl.changes.length, 1); assert.equal(pl.missed.length, 1);
+  assert.equal(ai.aiEditsResult({ lang: 'en' }, []).kind, 'fail', 'no edits: nothing to do');
+});
+
+test('Run selected instruction and Instruct by voice may change the note: the router has "edit"', async () => {
+  const sys = ai.aiRouteSystem(ai.aiRoutable());
+  assert.match(sys, /- "edit": the instruction asks to change the note itself: delete/);
+  assert.doesNotMatch(sys, /will not replace the original/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'note-cli-vc-test-')), log = dir + '.log';
+  process.env.FAKE_CLAUDE_MODE = 'ok'; process.env.FAKE_CLAUDE_LOG = log;
+  process.env.FAKE_CLAUDE_OUTPUT = JSON.stringify({ action: 'edit', text: 'Deleted the paragraph.', query: '', option: '', edits: [{ find: 'Old paragraph.', replace: '' }] });
+  try {
+    const p = { s: { claude: FAKE, claudeAuth: 'auto', ai: {} }, app: {}, lang: 'en', ai: { dir: path.join(dir, 'work'), procs: new Set(), jobs: new Map() } };
+    const job = { action: ai.aiAction('ai-voice'), text: '', input: 'Delete the paragraph above', noteText: 'Old paragraph.\n\n⟦HERE⟧', ctrl: new AbortController() };
+    const r = await ai.aiExecute(p, job);
+    assert.deepEqual(r, { kind: 'write', edits: [{ find: 'Old paragraph.', replace: '' }] });
+    const seen = JSON.parse(fs.readFileSync(log, 'utf8'));
+    assert.ok(seen.args.join(' ').includes('"edit"'), 'the schema offers edit');
+  } finally { fs.rmSync(log, { force: true }); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('Run with instruction: "delete this" gives edits instead of an empty result', async () => {
+  const a = ai.aiAction('ai-prompt'), ctx = { plugin: { lang: 'en' } };
+  assert.deepEqual(await a.finalize({ text: '', edits: [{ find: 'Remove me.', replace: '' }] }, ctx), { kind: 'write', edits: [{ find: 'Remove me.', replace: '' }] });
+  assert.deepEqual(await a.finalize({ text: 'Result', edits: [] }, ctx), { kind: 'write', markdown: 'Result' });
+  assert.equal((await a.finalize({ text: '', edits: [] }, ctx)).kind, 'fail');
+  assert.match(a.buildPrompt('Remove me.', {}, 'Delete this').system, /put the changes in "edits" instead/);
+  assert.ok(a.outputSchema.properties.edits);
+});
+
+test('a menu order saved with 2.20.0 gets Instruct by voice first, once', () => {
+  const p = { s: { ai: { menu: ['ai-prompt', 'ai-run-instruction', 'ai-voice-write', 'ai-voice', '|', 'ai-translate'], menuMoves: ai.AI_MENU_MOVES ? ai.AI_MENU_MOVES.length - 1 : 2 } }, save() {} };
+  const list = ai.aiMenuLayout ? ai.aiMenuLayout(p) : null;
+  if (!list) return;
+  const i = list.indexOf('ai-voice');
+  assert.equal(list[i + 1], 'ai-voice-write');
 });

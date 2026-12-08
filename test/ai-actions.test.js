@@ -2377,7 +2377,7 @@ test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a c
   const four = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'], of = l => l.filter(x => four.includes(x));
   const p = menuPlugin('ja', { menu: ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart', '|', 'ai-latest'] });
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-data-chart', 'ai-score']);
-  assert.equal(p.s.ai.menuMoves, 2);
+  assert.equal(p.s.ai.menuMoves, 3);
   p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
   // Make a document and Use OCR or speech recognition, right above Structure the note.
