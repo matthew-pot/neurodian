@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.14
+
+- **Look up in the AI dictionary shows a turning mark and the time since the start while it looks up** (“1:15 elapsed”, every second), as the other AI actions do; checking with web search can take a minute.
+- **The AI actions menu, in a new order:** Make a document and Use OCR or speech recognition are right above Structure the note, and Make a chart from a table or data is right below Enter a formula. A menu order saved in the settings gets the same change once, where those items are still as in the old default order; items you moved stay where you put them.
+- **Debug code has 🛠️ before its name** in the menu (it was 🐞).
+
 ## 2.12.13
 
 - **The AI actions menu keeps every action at the top level, and More AI actions is gone.** Since 2.12.9 the menu put first the actions that fit where the cursor is and moved the others into More AI actions, so with nothing selected Translate, Proofread, Summarize, Explain and the AI dictionary were in the submenu (though they work on the line with the cursor), while Make a quiz or flashcards was at the top.

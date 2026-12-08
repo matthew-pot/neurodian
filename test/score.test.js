@@ -172,7 +172,8 @@ test('Footnote of an AI score: numbered when written', () => {
 
 test('Menu, command and settings', () => {
   const m = ai.AI_MENU_DEFAULT;
-  assert.equal(m[m.indexOf('ai-math-input') + 1], 'ai-score');
+  // 2.12.14: Make a chart is between Enter a formula and Write a score.
+  assert.equal(m[m.indexOf('ai-math-input') + 2], 'ai-score');
   assert.equal(ai.aiAction('ai-score').noCommand, true);
   assert.equal(ai.aiDefaults.scoreBarsPerLine, 4);
   assert.equal(ai.aiDefaults.scoreHint, true);

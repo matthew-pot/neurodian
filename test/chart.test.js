@@ -91,7 +91,8 @@ test('text that is not a table: AI reads it into one, without inventing values',
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
   // A new action label has no "…" (it opens a window, but says what it makes).
   for (const lang of Object.keys(ai.aiText)) assert.doesNotMatch(ai.aiT({ lang }, 'dataChart'), /…$/);
-  // In the menu after Write a score, at the top level wherever the cursor is (2.12.13).
+  // In the menu right below Enter a formula (2.12.14), at the top level wherever the cursor is (2.12.13).
   const a = ai.aiAction('ai-data-chart');
   assert.ok(a && a.chartPanel);
+  assert.equal(ai.AI_MENU_DEFAULT[ai.AI_MENU_DEFAULT.indexOf('ai-math-input') + 1], 'ai-data-chart');
 });

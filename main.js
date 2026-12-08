@@ -6077,7 +6077,7 @@ const AI_MENU_GROUPS={
 const AI_MENU_EMOJI={'ai-prompt':'💬','ai-run-instruction':'🔖','ai-translate':'🌐','ai-ruby':'🔤','ai-proofread':'✏️',
   'ai-summarize':'📝','ai-highlight':'🖍️','ai-define':'📖','ai-explain-brief':'💡','ai-explain':'💡','ai-structure':'🗄️',
   'ai-tags-links':'🏷️','ai-cite':'📚','ai-sources':'📚','ai-document':'📄','ai-pdf-markdown':'✍️','ai-transcribe':'✍️',
-  'ai-embed':'▶️','ai-diagram':'📐','ai-make-image':'🎨','ai-code':'💻','ai-debug':'🐞','ai-math-input':'🧮','ai-score':'🎼',
+  'ai-embed':'▶️','ai-diagram':'📐','ai-make-image':'🎨','ai-code':'💻','ai-debug':'🛠️','ai-math-input':'🧮','ai-score':'🎼',
   'ai-data-chart':'📈','ai-latest':'📡','ai-quiz':'❔',more:'🧰'};
 const aiEmo=id=>AI_MENU_EMOJI[id]?AI_MENU_EMOJI[id]+' ':'';
 const AI_MENU_MEMBERS=new Set(Object.entries(AI_MENU_GROUPS).flatMap(([h,g])=>g.members.filter(id=>id!==h)));
@@ -6085,10 +6085,28 @@ const AI_MENU_MEMBERS=new Set(Object.entries(AI_MENU_GROUPS).flatMap(([h,g])=>g.
 const aiMenuLabel=(p,a)=>aiT(p,AI_MENU_GROUPS[a.id]?.labelKey||a.menuLabelKey||a.labelKey);
 // The actions of a group that can be shown (in `only`, when given).
 const aiGroupActions=(id,only)=>(AI_MENU_GROUPS[id]?.members||[id]).map(aiAction).filter(a=>a && a.stage<=AI_STAGE && !a.disabled && (!only||only.has(a.id)));
-const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-highlight','ai-define','ai-explain-brief','|','ai-structure','ai-tags-links','ai-cite','ai-document','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-debug','ai-math-input','ai-score','|','ai-latest','|','ai-quiz'];
+const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-highlight','ai-define','ai-explain-brief','|','ai-document','ai-structure','ai-tags-links','ai-cite','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-debug','ai-math-input','ai-score','|','ai-latest','|','ai-quiz'];
 const aiInMenu=a=>!a.modelOf && !a.inProof && !AI_EMBED_KINDS.includes(a.id) && !AI_MENU_MEMBERS.has(a.id);
+// Changes to the default order (2.12.14), as [old, new]: Make a document and Use OCR or speech recognition right above
+// Structure the note; Make a chart right below Enter a formula.
+const AI_MENU_MOVES=[
+  [['ai-structure','ai-tags-links','ai-cite','ai-document','ai-pdf-markdown'],['ai-document','ai-pdf-markdown','ai-structure','ai-tags-links','ai-cite']],
+  [['ai-math-input','ai-score','ai-data-chart'],['ai-math-input','ai-data-chart','ai-score']]
+];
 // The saved order of the menu ('|' is a separator), with actions it does not name yet added in their default place.
 function aiMenuLayout(p){
+  // 2.12.14: once, a saved order with these items still as in the old default order has them as in the new one.
+  const s=p.s.ai;
+  if(s && (s.menuMoves||0)<AI_MENU_MOVES.length){
+    let m=Array.isArray(s.menu)?[...s.menu]:null;
+    for(const [from,to] of AI_MENU_MOVES.slice(s.menuMoves||0)){
+      const i=m?m.indexOf(from[0]):-1;
+      if(i>=0 && from.every((id,k)=>m[i+k]===id))m=[...m.slice(0,i),...to,...m.slice(i+from.length)];
+    }
+    if(m)s.menu=m;
+    s.menuMoves=AI_MENU_MOVES.length;
+    p.save?.();
+  }
   const known=aiVisible().filter(aiInMenu).map(a=>a.id),set=new Set(known),saved=p.s.ai?.menu;
   const list=Array.isArray(saved)?saved.filter((x,i)=>x==='|'||(set.has(x) && saved.indexOf(x)===i)):AI_MENU_DEFAULT.filter(x=>x==='|'||set.has(x));
   for(const id of known)if(!list.includes(id)){
@@ -21894,7 +21912,8 @@ const dTableMd=m=>{const esc=s=>String(s).replace(/\|/g,'\\|');return ['| '+m.he
 const AI_DATA_CHART={id:'ai-data-chart',key:'data-chart',labelKey:'dataChart',icon:'bar-chart-3',category:'text',stage:1,noCommand:true,chartPanel:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_TEXT,
   buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')};
 AI_ACTIONS.push(AI_DATA_CHART);
-AI_MENU_DEFAULT.splice(AI_MENU_DEFAULT.indexOf('ai-score')+1,0,'ai-data-chart');
+// 2.12.14: right below Enter a formula (it was after Write a score).
+AI_MENU_DEFAULT.splice(AI_MENU_DEFAULT.indexOf('ai-math-input')+1,0,'ai-data-chart');
 
 
 /* ===== 2.12.11: AI dictionary =====
@@ -22015,13 +22034,20 @@ class AIDictModal extends Modal{
     this.input.value=query;
     this.ctrl?.abort();const ctrl=this.ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),300000);
     this.entry=null;this.paintButtons();this.cands.empty();this.head.empty();this.body.empty();this.srcEl.empty();
-    this.status.setText(T(p.s.ai.dictSearch!==false?'dictLookingWeb':'dictLooking'));this.goBtn.disabled=true;
     const started=Date.now();
+    // 2.12.14: while it looks up (with web search it can take a minute), a turning mark and the time since the start,
+    // every second, as for the other AI actions.
+    this.stopWait();this.status.empty();this.status.addClass('is-busy');
+    this.status.createSpan({cls:'cnc-ai-spinner',attr:{'aria-hidden':'true'}});
+    this.status.createSpan({text:T(p.s.ai.dictSearch!==false?'dictLookingWeb':'dictLooking')});
+    const el=this.status.createSpan({cls:'nd-dict-elapsed'}),tick=()=>el.setText(aiT(p,'jElapsed',{t:ndDur((Date.now()-started)/1000)}));
+    tick();this.waitTimer=window.setInterval(tick,1000);
+    this.goBtn.disabled=true;
     try{
       // The text around it only for the words selected in the note, not for another word typed here.
       const e=await aiDictLookup(p,query,{context:query===this.o.query?this.o.context:''},ctrl.signal);
       if(ctrl!==this.ctrl)return;
-      this.entry=e;this.status.setText('');
+      this.stopWait();this.entry=e;this.status.setText('');
       if(!e.found){this.status.setText(e.markdown||T('dictNotFound'));return;}
       if(e.web && !e.sources.length)this.status.setText(T('dictNoSources'));
       const h=this.head;
@@ -22040,10 +22066,12 @@ class AIDictModal extends Modal{
       aiLog(p,{action:'ai-define',ms:Date.now()-started,ok:true,result:'ok'});
     }catch(e){
       if(ctrl!==this.ctrl)return;
+      this.stopWait();
       this.status.setText(e?.kind==='cancelled'||ctrl.signal.aborted?T('dictCancelled'):aiT(p,'failed',{action:T('dictionary'),reason:aiErrorText(p,e)}));
       aiLog(p,{action:'ai-define',ms:Date.now()-started,ok:false,result:e?.kind||'error'});
-    }finally{clearTimeout(timer);if(ctrl===this.ctrl){this.goBtn.disabled=false;this.paintButtons();}}
+    }finally{clearTimeout(timer);if(ctrl===this.ctrl){this.stopWait();this.goBtn.disabled=false;this.paintButtons();}}
   }
+  stopWait(){if(this.waitTimer){window.clearInterval(this.waitTimer);this.waitTimer=null;}this.status?.removeClass('is-busy');}
   // Into the note: after the paragraph of the selected words, or at the cursor.
   insert(){
     const ed=this.o.editor,e=this.entry;if(!ed||!e?.found)return;
@@ -22067,7 +22095,7 @@ class AIDictModal extends Modal{
       this.close();
     }catch(err){new Notice(String(err?.message||err));}
   }
-  onClose(){this.ctrl?.abort();this.ctrl=null;this.comp?.unload();this.contentEl.empty();}
+  onClose(){this.ctrl?.abort();this.ctrl=null;this.stopWait();this.comp?.unload();this.contentEl.empty();}
 }
 function aiDictSettings(tab,h){
   const p=tab.p,s=p.s.ai,T=k=>aiT(p,k),a=aiAction('ai-define'),prov=aiProvider(p),d=aiTuneDefaults(p,a);
@@ -22082,7 +22110,7 @@ AI_CMD_ELSEWHERE.add('ai-define');
 ClaudeNoteCli.revjInternals={ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
 ClaudeNoteCli.scoreInternals={scRenderBlock,scRegisterRender,scDraw,scLabel,scHintOnce,scLayout,scSvg,scBaseOf,scBeamGroups,scTextW,scTempoText,SC_GLYPHS,ScErr,scQ,scParse,scWrite,scCheck,scPack,scGenerate,scLocalCreate,scEditRead,scApplyOps,scApplyOp,scChangedMeasures,scMeasureTexts,scChordParse,scChordText,scChordTones,scVoice,scNumeralParse,scNumeralChord,scScalePitches,scNotesRead,scChordListRead,scSyllables,scSetLyrics,scWordsRead,scKeyParse,scKeyAbc,scKeyName,scInterpText,scInterval,scFromAi,scAiMelody,scAiProgression,scAiSystem,scAiStdin,scErrMsg,scLooksAbc,scNamedFind,scMidi,scPitchParse,scPitchName,scTidyKey,scKeyBySemis,scKeyInterval,aiScoreExecute,aiScoreCreateAi,aiScoreEditAi,aiFootnoteFill,AI_SCORE,AI_SCORE_SCHEMA,AI_SCORE_EDIT_SCHEMA,SC_NAMED,SC_SCALES,SC_SCALE_IDS,SC_QUALITIES,SC_AI_LINE,SC_KEY_CHOICES};
 ClaudeNoteCli.aiInternals={ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
-Object.assign(ClaudeNoteCli.aiInternals,{aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
+Object.assign(ClaudeNoteCli.aiInternals,{AIDictModal,ndDur,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
 ClaudeNoteCli.mathInternals={gRestrictOf,gConds,gFieldRestrict,gInterval,G_COLORS_DARK,gSplitFns,mFieldWords,mWordsBefore,mOneWord,mWordsReaction,mTextEscape,mFormulaName,mRefs,mCollection,mRefsUnpacked:()=>mRefsCache!==null,mFormulaDesc,mNameKey,mRefKey,mRefKeys,mSuggestFormulas,gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 Object.defineProperties(ClaudeNoteCli.mathInternals,{M_REFS:{get:mRefs},M_COLLECTION:{get:mCollection}});
 ClaudeNoteCli.patchTurn=patchTurn;

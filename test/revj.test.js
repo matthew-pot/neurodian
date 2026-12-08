@@ -269,8 +269,9 @@ test('Tabs: files a request names, to warn when two tabs change the same file', 
 test('New actions are in the menu after Document, and the model defaults asked for', () => {
   const ids = J.AI_MENU_DEFAULT;
   const i = ids.indexOf('ai-document');
-  // 2.12.8: one item, Import content, with both in its submenu.
-  assert.deepEqual(ids.slice(i + 1, i + 3), ['ai-pdf-markdown', '|']);
+  // 2.12.8: one item, Import content (Use OCR or speech recognition since 2.12.13), with both in its submenu; 2.12.14:
+  // with Make a document, above Structure the note.
+  assert.deepEqual(ids.slice(i + 1, i + 3), ['ai-pdf-markdown', 'ai-structure']);
   assert.ok(J.aiAction('ai-pdf-markdown').pdfPicker);
   assert.ok(J.aiAction('ai-transcribe').mediaPicker);
   // The text of images (also scanned PDF pages and video frames) is read with Opus (2.11.2).

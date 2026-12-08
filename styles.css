@@ -853,6 +853,8 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-dict-search input { flex: 1; font-size: var(--font-ui-medium); }
 .nd-dict-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 4px; font-size: var(--font-ui-small); color: var(--text-muted); }
 .nd-dict-opt { display: inline-flex; align-items: center; gap: 6px; }
+.nd-dict-status.is-busy { display: flex; align-items: center; gap: 8px; }
+.nd-dict-elapsed { font-variant-numeric: tabular-nums; color: var(--text-faint); }
 .nd-dict-status:empty, .nd-dict-cands:empty, .nd-dict-sources:empty, .nd-dict-head:empty { display: none; }
 .nd-dict-cands { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
 .nd-dict-cand { font-size: var(--font-ui-small); padding: 2px 10px; border-radius: var(--radius-l); }

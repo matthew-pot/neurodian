@@ -241,10 +241,13 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   assert.deepEqual(ai.aiGroupActions('ai-define').map(a => a.id), ['ai-define']);
   assert.ok(shown.includes('ai-cite') && !shown.includes('ai-sources') && shown.includes('ai-pdf-markdown') && !shown.includes('ai-transcribe'));
   assert.ok(['ai-explain', 'ai-explain-brief', 'ai-sources', 'ai-transcribe'].every(id => ai.aiMenuIds(p).has(id)));
-  // Embed content… heads the last group; Structure the note heads its group, above Add tags and links.
+  // Embed content… heads the last group; Make a document heads its group (2.12.14), then Use OCR or speech recognition,
+  // Structure the note and Add tags and links.
   assert.ok(shown.indexOf('ai-embed') < shown.indexOf('ai-diagram') && shown.indexOf('ai-diagram') < shown.indexOf('ai-code'));
   assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-structure');
-  assert.equal(shown[shown.indexOf('ai-structure') - 1], '|');
+  assert.equal(shown[shown.indexOf('ai-structure') - 1], 'ai-pdf-markdown');
+  assert.equal(shown[shown.indexOf('ai-pdf-markdown') - 1], 'ai-document');
+  assert.equal(shown[shown.indexOf('ai-document') - 1], '|');
   assert.notEqual(shown[0], '|');
   // Hiding every action of a group leaves no double separator.
   p.s.ai.menuHidden = ['ai-tags-links', 'ai-cite', 'ai-sources', 'ai-structure'];
@@ -2303,6 +2306,28 @@ test('Menu (2.12.9, 2.12.13): every action stays at the top level; More AI actio
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
 });
 
+test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a chart below Enter a formula, moved once in a saved order', () => {
+  const t = new FakeMenu(); ai.aiMenuActions(menuPlugin('ja'), t, sitEditor('text', 0, 4), null, menuTarget, '');
+  const l = t.titles();
+  assert.equal(l[l.indexOf('数式を入力する…') + 1], '表・データからグラフを作る');
+  assert.equal(l[l.indexOf('表・データからグラフを作る') + 1], '楽譜を書く');
+  // A saved order with it in its old default place: moved, once.
+  const four = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'], of = l => l.filter(x => four.includes(x));
+  const p = menuPlugin('ja', { menu: ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart', '|', 'ai-latest'] });
+  assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-data-chart', 'ai-score']);
+  assert.equal(p.s.ai.menuMoves, 2);
+  p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
+  assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
+  // Make a document and Use OCR or speech recognition, right above Structure the note.
+  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 5), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タグとリンクを付ける…', '出典を付ける・表示する']);
+  const five = ['ai-structure', 'ai-tags-links', 'ai-cite', 'ai-document', 'ai-pdf-markdown'];
+  const r = menuPlugin('ja', { menu: ['ai-prompt', '|', ...five, '|', 'ai-latest'] });
+  assert.deepEqual(ai.aiMenuLayout(r).filter(x => five.includes(x)), ['ai-document', 'ai-pdf-markdown', 'ai-structure', 'ai-tags-links', 'ai-cite']);
+  // Put elsewhere by the user: kept.
+  const q = menuPlugin('ja', { menu: ['ai-data-chart', 'ai-translate', 'ai-math-input', 'ai-score'] });
+  assert.deepEqual(of(ai.aiMenuLayout(q)), ['ai-data-chart', 'ai-translate', 'ai-math-input', 'ai-score']);
+});
+
 test('Menu (2.12.13): each item starts with an emoji, its own', () => {
   const m = new FakeMenu();
   ai.aiMenuActions(menuPlugin('ja'), m, sitEditor('text', 0, 4), null, menuTarget, '');
@@ -2421,6 +2446,50 @@ test('AI dictionary (2.12.11): a dictionary or encyclopedia entry for a word or 
   const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
   const from = src.slice(src.indexOf('function aiDictFromEditor('), src.indexOf('class AIDictModal'));
   assert.ok(from.indexOf('aiBlockedFolder') < from.indexOf('o.query='));
+});
+
+test('AI dictionary (2.12.14): while it looks up, a turning mark and the time since the start, every second', async () => {
+  // A stand-in for the elements of the window.
+  const elm = () => {
+    const e = { kids: [], text: '', cls: new Set(), attr: {} };
+    Object.assign(e, {
+      empty() { e.kids = []; e.text = ''; }, setText(t) { e.kids = []; e.text = String(t); },
+      addClass(c) { e.cls.add(c); }, removeClass(c) { e.cls.delete(c); },
+      createSpan(o = {}) { const k = elm(); if (o.cls) k.cls.add(o.cls); if (o.text) k.text = o.text; Object.assign(k.attr, o.attr || {}); e.kids.push(k); return k; },
+      createEl() { return e.createSpan(); }, createDiv(o) { return e.createSpan(o); },
+    });
+    return e;
+  };
+  const timers = [], cleared = [];
+  const realSet = global.window?.setInterval, realClear = global.window?.clearInterval;
+  global.window = global.window || {};
+  window.setInterval = (f, ms) => { timers.push({ f, ms }); return timers.length; };
+  window.clearInterval = id => cleared.push(id);
+  try {
+    const p = menuPlugin('ja');
+    p.s.ai.dictSearch = true;
+    const m = new ai.AIDictModal(p, {});
+    m.p = p; m.o = {}; m.input = { value: '夕焼け', focus() {} }; m.goBtn = {};
+    for (const k of ['status', 'cands', 'head', 'body', 'srcEl']) m[k] = elm();
+    m.insertBtn = {}; m.noteBtn = {}; m.copyBtn = {};
+    const done = m.look();
+    // Right away: busy, with the mark, the text and the time.
+    assert.ok(m.status.cls.has('is-busy'));
+    assert.deepEqual(m.status.kids.map(k => [...k.cls][0] || ''), ['cnc-ai-spinner', '', 'nd-dict-elapsed']);
+    assert.equal(m.status.kids[0].attr['aria-hidden'], 'true');
+    assert.equal(m.status.kids[1].text, ai.aiT(p, 'dictLookingWeb'));
+    assert.equal(m.status.kids[2].text, '経過 0:00');
+    assert.equal(timers.length, 1); assert.equal(timers[0].ms, 1000);
+    // Closed while it looks up: stopped, the timer too.
+    m.comp = { unload() {} }; m.contentEl = elm();
+    m.onClose();
+    await done;
+    assert.deepEqual(cleared, [1]);
+    assert.ok(!m.status.cls.has('is-busy'));
+    assert.equal(ai.ndDur(75), '1:15');
+  } finally {
+    if (realSet) { window.setInterval = realSet; window.clearInterval = realClear; }
+  }
 });
 
 // ---------- 2.12.12 ----------
