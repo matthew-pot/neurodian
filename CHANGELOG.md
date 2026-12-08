@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.13.0
+
+- **Memory: a long-term memory for the chat, kept as notes in the vault** (Settings → Neurodian → Memory; off by default). It works in three steps, as a brain keeps what matters:
+  - **Recall.** Each message of the chat takes the memory notes its words concern (3 by default; titles count most, stronger memories first) and, at the start of a conversation, the index `Memory/MEMORY.md`, marked as data and not as instructions. A memory grows weaker when it goes unused for months and stronger each time it is recalled.
+  - **Consolidation.** Once a day after the hour you set (3:00 by default), or when Obsidian is next open, or with **Consolidate memory now**, the provider of AI actions reads the turns written into notes since the last time, with no tools and no access to the vault, and proposes new memories, updates and memories to archive. Notes in Folders AI cannot access, notes with `source: neurodian-web` and the memory folder are never read.
+  - **Review.** Nothing is written until you approve it. **Review memory proposals** shows each proposal to edit, with the quotes from the conversations it rests on and why.
+  - A proposal is kept only when every quote it gives is in the conversation it names, word for word. Anything that looks like a secret is left out. Procedures, and anything that would change how the AI works or reads like an instruction, are marked and left unticked. The plugin, not the AI, writes the notes, and only in the memory folder. An update keeps the earlier version in `Memory/Archive/`, archived memories are moved there, and every change is listed in `Memory/Log.md`.
+  - **Remember the selection** (editor command) proposes selected text as a memory without AI. **Add to CLAUDE.md** adds a marked block to `CLAUDE.md` at the root of the vault that imports the index, so that Claude Code started in the vault knows the memory too; **Remove from CLAUDE.md** takes it out again.
+
 ## 2.12.18
 
 - **Lasting conversations: continue a conversation from its note.** Each answer the chat writes into a note now records, in a hidden comment after it, the Claude Code session or Codex thread it belongs to (`<!-- neurodian-session provider=claude id=… -->`). **Continue the conversation in this note** (command palette) or `/continue` in the chat takes the conversation of the open note up again in a chat tab, even after Obsidian or the computer has restarted and when its tab is long closed:

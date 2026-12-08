@@ -64,8 +64,9 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 
 Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
-## What’s new in 2.12
+## What’s new
 
+- **Memory** (2.13.0): a long-term memory for the chat, kept as notes in the vault. Once a day, what the conversations in your notes showed is proposed with quotes as evidence, written only when you approve it, and recalled when a later message touches it. Claude Code in the terminal can read it too.
 - **Lasting conversations** (2.12.18): **Continue the conversation in this note** (or `/continue`) takes a conversation up again from its note: the same Claude Code or Codex session while it exists, a Claude Code session kept encrypted in the vault (optional; also past Claude Code’s 30 days and on another computer), or else the turns written in the note.
 - **Manage tasks** (2.12.16): 14 task management methods as tables, from a brain dump and the Eisenhower matrix to a Gantt chart and a Kanban board, empty or filled from the note, then carried over to the next day without AI.
 - **Write to a new note** (2.12.12): each chat thread can go into a note of its own, named after its first question, so every conversation is kept as a log.
@@ -83,6 +84,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - AI actions send the selected text and, by default, the note around it (10,000 characters by default; can be turned off). Properties are never sent.
 - The chat writes only to the note you pick (or a new note per thread), and nothing at all with both **Write to current note** and **Write to a new note** off.
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
+- [Memory](#memory) is off by default. When on, consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions, and nothing is remembered until you approve it.
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
@@ -94,7 +96,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 
 ## Documentation
 
-[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [Continue a conversation](#continue-a-conversation) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
+[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [Continue a conversation](#continue-a-conversation) · [Memory](#memory) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
 
 ## Install and update
 
@@ -164,6 +166,28 @@ Each answer written into a note records, in a hidden comment after it, the sessi
 - **Paths** are changed only where a path ends (`/Users/a` is not `/Users/ab`), in the session file, its tool results and its subagents. Records whose integrity a hash guards are left as they are; the first message tells the model where the vault has moved. Paths outside the vault are left as they are.
 - A session is never written over one that is there, and nothing is changed in the session the plugin copied from.
 - Codex threads are continued only on the computer where they are; elsewhere the turns of the note are sent.
+
+## Memory
+
+A long-term memory for the chat, kept as plain notes in the vault (Settings → Neurodian → Memory; off by default). It works as a brain keeps what matters: the conversation is written down as it happens, a quiet consolidation picks out what is worth keeping, and a memory comes back when a later message touches it.
+
+1. **Recall.** Each message of the chat takes the memory notes its words concern (3 by default; titles count most, stronger memories first) and, at the start of a conversation, the index `Memory/MEMORY.md`, marked as data and not as instructions. A memory grows weaker when it goes unused for months and stronger each time it is recalled; a weak one is proposed for the archive.
+2. **Consolidation.** Once a day after the hour you set (3:00 by default), or when Obsidian is next open, or with **Consolidate memory now**, the provider of AI actions reads the turns written into notes since the last time, with no tools and no access to the vault, and proposes new memories, updates and memories to archive. Notes in [Folders AI cannot access](#folders-ai-cannot-access), notes with `source: neurodian-web` and the memory folder itself are never read. It waits while a chat or an AI action is running.
+3. **Review.** Nothing is written until you approve it. **Review memory proposals** shows each proposal with its title, summary and content to edit, the quotes from the conversations it rests on, and why. Tick what to keep and choose **Apply selected**; **Later** keeps the proposals for another time.
+
+```
+Memory/
+  MEMORY.md   the index, written by the plugin
+  Facts/      one note per memory
+  Archive/    earlier versions and archived memories
+  Log.md      every change, with the notes it came from
+```
+
+- **Checks.** A proposal is kept only when every quote it gives is in the conversation it names, word for word. Anything that looks like a secret (API keys, tokens, private keys, passwords) is left out. Procedures, and anything that would change how the AI works or reads like an instruction, are marked and left unticked. The plugin, not the AI, writes the notes, and only in the memory folder.
+- **Nothing is lost.** An update keeps the earlier version in `Archive/`, archived memories are moved there rather than deleted, and every change is listed in `Log.md`. The memory notes are ordinary notes: edit them, keep one strong with `pinned: true`, or delete them.
+- **Remember the selection** (editor command) proposes the selected text as a memory, without AI.
+- **Claude Code in the terminal.** **Add to CLAUDE.md** adds a marked block to `CLAUDE.md` at the root of the vault that imports the index (`@Memory/MEMORY.md`) with short rules, so that Claude Code started in the vault knows the memory too. **Remove from CLAUDE.md** takes the block out and leaves the rest of the file as it was (a file that held only the block goes to the trash).
+- The folder (`Memory` by default) can be changed. In a folder AI cannot access, the memory is not used.
 
 ## AI actions
 
