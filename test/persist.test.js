@@ -53,6 +53,10 @@ test('Lasting conversations: turns and sessions are read back from the note', ()
   // Notes written before 1.7.2 and with Windows line ends.
   const old = '-----\n\n**You**\n\nq\n\n=====\n\n**Claude**\n\na\n\n=====\n<!-- claude-note-cli:x:complete -->\n';
   assert.equal(ps.psTurns(old.replace(/\n/g, '\r\n'))[0].answer, 'a');
+  // 2.14.1: answers are set off by seven = (=======); a note with turns of both kinds is read whole.
+  const both = turn(old, 't9', 'q2', 'b');
+  assert.match(both, /\n\n=======\n\n\*\*Claude Code/);
+  assert.deepEqual(ps.psTurns(both).map(t => t.answer), ['a', 'b']);
 });
 
 test('Lasting conversations: the newest turns that fit are sent, the oldest are said to be left out', () => {

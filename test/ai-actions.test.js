@@ -278,7 +278,11 @@ test('Link cards: targets, hosts and searches', () => {
   assert.ok(ai.aiOnHosts('https://twitter.com/nasa', ['x.com', 'twitter.com']));
   assert.ok(!ai.aiOnHosts('https://notwikipedia.org/x', ['wikipedia.org']));
   assert.ok(!ai.aiOnHosts('https://wikipedia.org.evil.com/x', ['wikipedia.org']));
-  assert.match(ai.aiLinkTargetPrompt({ lang: 'ja' }, ai.AI_LINK_BY_ID.get('wikipedia')), /ja\.wikipedia\.org/);
+  // 2.14.1: Japanese Wikipedia is never used, even when set in saved settings: the English article instead.
+  for (const s of [{}, { jaWikiOff: false }]) {
+    assert.match(ai.aiLinkTargetPrompt({ lang: 'ja', s }, ai.AI_LINK_BY_ID.get('wikipedia')), /on en\.wikipedia\.org/);
+    assert.doesNotMatch(ai.aiLinkTargetPrompt({ lang: 'ja', s }, ai.AI_LINK_BY_ID.get('wikipedia')), /ja\.wikipedia/);
+  }
   assert.match(ai.aiLinkTargetPrompt({ lang: 'pt-BR' }, ai.AI_LINK_BY_ID.get('wikipedia')), /on pt\.wikipedia\.org/);
   assert.match(ai.aiLinkTargetPrompt({ lang: 'en' }, ai.AI_LINK_BY_ID.get('x')), /never the account of a private individual/);
   const lc = ai.aiVisible().find(a => a.id === 'ai-link-card');
@@ -569,6 +573,34 @@ test('Flags, standard input (closed), empty working folder outside the vault', a
   assert.ok(seen.args.includes('--strict-mcp-config') && seen.args[seen.args.indexOf('--system-prompt') + 1] === 'SYS');
   assert.equal(p.ai.procs.size, 0);
   fs.rmSync(log, { force: true });
+});
+
+test('Japanese Wikipedia is not a source in a search: told, and its links taken out unless they were sent', async () => {
+  const dir = tmp(), log = path.join(dir, '..', path.basename(dir) + '.log');
+  const SRC = { type: 'object', properties: { text: { type: 'string' }, sources: { type: 'array', items: { type: 'object', properties: { title: { type: 'string' }, url: { type: 'string' } } } } }, required: ['text', 'sources'] };
+  process.env.FAKE_CLAUDE_MODE = 'ok'; process.env.FAKE_CLAUDE_LOG = log;
+  process.env.FAKE_CLAUDE_OUTPUT = JSON.stringify({ text: 'See [夕焼け](https://ja.wikipedia.org/wiki/夕焼け), https://ja.m.wikipedia.org/wiki/A and [mine](https://ja.wikipedia.org/wiki/Mine); [en](https://en.wikipedia.org/wiki/Sunset)',
+    sources: [{ title: 'ja', url: 'https://ja.wikipedia.org/wiki/夕焼け' }, { title: 'en', url: 'https://en.wikipedia.org/wiki/Sunset' }] });
+  const p = plugin(path.join(dir, 'work'));
+  const req = { system: 'SYS', stdin: 'my link https://ja.wikipedia.org/wiki/Mine', schema: SRC, tools: 'websearch' };
+  const out = await ai.aiCallCli(p, req, new AbortController().signal);
+  assert.equal(out.text, 'See 夕焼け,  and [mine](https://ja.wikipedia.org/wiki/Mine); [en](https://en.wikipedia.org/wiki/Sunset)');
+  assert.deepEqual(out.sources.map(x => x.title), ['en']);
+  const seen = JSON.parse(fs.readFileSync(log, 'utf8'));
+  assert.match(seen.args[seen.args.indexOf('--system-prompt') + 1], /^SYS\n.*blocked_domains \["ja\.wikipedia\.org"\]/s);
+  // It cannot be turned off, not even by a value in saved settings. Without search: nothing is added.
+  p.s.jaWikiOff = false; p.s.ai.jaWikiOff = false;
+  assert.equal((await ai.aiCallCli(p, req, new AbortController().signal)).sources.length, 1);
+  assert.equal(JSON.parse(fs.readFileSync(log, 'utf8')).args.includes('SYS'), false);
+  await ai.aiCallCli(p, { ...req, tools: 'none' }, new AbortController().signal);
+  assert.equal(JSON.parse(fs.readFileSync(log, 'utf8')).args.includes('SYS'), true);
+  fs.rmSync(log, { force: true });
+  // The chat with Claude Code does not fetch it either.
+  assert.deepEqual(JSON.parse(ai.claudeGuard('/v', [])).permissions.deny, ['WebFetch(domain:ja.wikipedia.org)', 'WebFetch(domain:ja.m.wikipedia.org)']);
+  assert.ok(JSON.parse(ai.claudeGuard('/v', ['Private'])).permissions.deny.includes('WebFetch(domain:ja.wikipedia.org)'));
+  assert.equal(ai.jaWikiUrl('https://ja.wiktionary.org/wiki/x'), false);
+  // There is no setting for it.
+  for (const [lang, v] of Object.entries(ai.i18n.blockedText)) assert.doesNotMatch(v, /wikipedia/i, lang);
 });
 
 test('CLI failures are reported, never written', async () => {
@@ -1491,7 +1523,8 @@ test('Answers in notes: the place of the answer is found after it is written', (
   const entry = { id: 'x1', user: 'You', question: 'Q', provider: 'Claude Code', answer: 'A', date: '' };
   const note = ai.patchTurn(ai.patchTurn('', { ...entry, answer: null }), entry);
   const done = note.lastIndexOf('<!-- neurodian:x1:complete -->');
-  const from = note.lastIndexOf('=====\n\n**', done);
+  const from = note.lastIndexOf('=======\n\n**', done);
+  assert.ok(note.includes('\n\n=======\n<!-- neurodian:x1:complete -->'));
   assert.ok(from > 0 && note.slice(from, done).includes('\n\nA\n\n'));
 });
 

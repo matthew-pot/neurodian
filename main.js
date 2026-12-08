@@ -170,10 +170,31 @@ function blockedFolders(list){return [...new Set((list||[]).map(f=>String(f).rep
 function rulePath(abs){const p=abs.replace(/\\/g,'/'),m=/^([A-Za-z]):\//.exec(p);return '//'+(m?m[1].toLowerCase()+p.slice(2):p.replace(/^\/+/,''));}
 // Read and Edit deny rules cover Claude Code's file tools. Commands run in Claude Code's sandbox, which cannot
 // see the folders, and may not leave it. Where that sandbox does not exist (Windows), commands are turned off.
+/* 2.14.1: Japanese Wikipedia (ja.wikipedia.org) is never a source, and this cannot be turned off. Every call that
+   searches the web is told so: the AI dictionary and every AI action with web search, and the chat with Claude Code
+   and Codex. What AI actions bring back is cleaned too: links to it that were not in what was sent are taken out.
+   Other languages' Wikipedia and Wiktionary may be used. */
+const JA_WIKI_HOST=/(^|\.)ja\.(m\.)?wikipedia\.org$/i;
+const jaWikiUrl=u=>{try{return JA_WIKI_HOST.test(new URL(String(u).replace(/^<|>$/g,'')).hostname);}catch{return false;}};
+const JA_WIKI_RULE='Never use, open or cite Japanese Wikipedia (ja.wikipedia.org, ja.m.wikipedia.org) as a source: when you search the web, pass blocked_domains ["ja.wikipedia.org"] where the search tool takes it, skip its results, and do not link to it. Use other sources instead (official, academic and reference pages; Wikipedia in other languages and Wiktionary in any language may be used).';
+// The text without links to Japanese Wikipedia that are not in keep (what was sent): a Markdown link keeps its text.
+function jaWikiStrip(text,keep=''){
+  const drop=u=>jaWikiUrl(u) && !keep.includes(u.replace(/^<|>$/g,''));
+  return String(text).replace(/\[([^\]]*)\]\((<?https?:\/\/[^)\s]+>?)\)/g,(m,t,u)=>drop(u)?t:m).replace(/<?https?:\/\/[^\s)\]>"']+>?/g,u=>drop(u)?'':u);
+}
+// An answer of AI, every string in it cleaned, and an item of a list whose url is such a link left out.
+function jaWikiClean(v,keep=''){
+  if(typeof v==='string')return jaWikiStrip(v,keep);
+  if(Array.isArray(v))return v.filter(x=>!(x && typeof x==='object' && typeof x.url==='string' && jaWikiUrl(x.url) && !keep.includes(x.url.trim()))).map(x=>jaWikiClean(x,keep));
+  if(v && typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,k==='url' && typeof x==='string' && jaWikiUrl(x) && !keep.includes(x.trim())?'':jaWikiClean(x,keep)]));
+  return v;
+}
 function claudeGuard(cwd,folders){
-  if(!folders.length)return null;
+  // 2.14.1: Japanese Wikipedia is never fetched either.
+  const web=['WebFetch(domain:ja.wikipedia.org)','WebFetch(domain:ja.m.wikipedia.org)'];
+  if(!folders.length)return JSON.stringify({permissions:{deny:web}});
   const abs=folders.map(f=>path.join(cwd,f));
-  const deny=abs.flatMap(a=>['Read','Edit'].map(t=>t+'('+rulePath(a)+'/**)'));
+  const deny=[...abs.flatMap(a=>['Read','Edit'].map(t=>t+'('+rulePath(a)+'/**)')),...web];
   const sandboxed=process.platform==='darwin'||process.platform==='linux';
   if(!sandboxed)deny.push('Bash','PowerShell');
   const settings={permissions:{deny}};
@@ -498,6 +519,7 @@ function claude(ctx){
   if(ctx.session.id) args.push('--resume',ctx.session.id);
   const guard=claudeGuard(ctx.cwd,ctx.blocked||[]);
   if(guard) args.push('--settings',guard);
+  args.push('--append-system-prompt',JA_WIKI_RULE);
   let finalText='';
   const files=ctx.files||[];
   // Images go inline; every file is also saved in the vault and listed by path for the Read tool.
@@ -566,6 +588,7 @@ function codex(ctx){
     const guard=codexGuard(ctx.blocked||[]);
     if(guard)opts.config=guard;else opts.sandbox='workspace-write';
     if(ctx.model) opts.model=ctx.model;
+    opts.developerInstructions=JA_WIKI_RULE;
     const thread=ctx.session.id?await api.rpc('thread/resume',{...opts,threadId:ctx.session.id}):await api.rpc('thread/start',opts);
     ctx.session.id=thread.thread.id;
     ctx.onModel?.(thread.model||thread.thread?.model);
@@ -1476,7 +1499,9 @@ function patchTurn(old,entry){
   if(entry.answer==null)return value;
   // 2.12.18: the CLI session of the answer, to continue the conversation from the note.
   const session=entry.session?psSessionLine(entry.session.provider,entry.session.id):'';
-  const answer='=====\n\n**'+entry.provider+'**'+(entry.date?' · '+entry.date:'')+'\n\n'+entry.answer+'\n\n=====\n'+complete+(session?'\n'+session:'');
+  // 2.14.1: the answer is set off by seven = (=======), as Git's conflict markers are; notes written before keep five,
+  // and both are read.
+  const answer='=======\n\n**'+entry.provider+'**'+(entry.date?' · '+entry.date:'')+'\n\n'+entry.answer+'\n\n=======\n'+complete+(session?'\n'+session:'');
   return value.replace(pending,()=>answer);
 }
 // Returns, when the note is open in an editor, where the turn is: {editor, from, to}, with start set when only the
@@ -1513,7 +1538,7 @@ async function writeTurn(app,file,entry,mark){
     return at<0?null:{editor,from:at,to:end<0?next.length:end,start:true};
   }
   const done=next.lastIndexOf('<!-- neurodian:'+entry.id+':complete -->');
-  const from=done<0?-1:next.lastIndexOf('=====\n\n**',done);
+  const from=done<0?-1:next.lastIndexOf('=======\n\n**',done);
   return from<0?null:{editor,from,to:done};
 }
 class NotePicker extends FuzzySuggestModal{
@@ -3671,7 +3696,9 @@ function aiOnHosts(url,hosts){
 // The search asked for a link card to a service other than the official website.
 function aiLinkTargetPrompt(p,v){
   if(v.id==='wikipedia'){
-    const w=String(p.lang||'en').split('-')[0].toLowerCase();
+    // 2.14.1: Japanese Wikipedia is never used: the English article instead.
+    let w=String(p.lang||'en').split('-')[0].toLowerCase();
+    if(w==='ja')w='en';
     return 'Use web search to find the Wikipedia article about the subject of the keywords in the material, on '+w+'.wikipedia.org; if there is no article in that language, on en.wikipedia.org. Put the URL of the article in "url". If there is none, put "".';
   }
   if(v.id==='wiktionary'){
@@ -8707,6 +8734,14 @@ async function aiCallRouter(p,req,signal){
   return v;
 }
 async function aiCallCli(p,req,signal){
+  // 2.14.1: with web search, Japanese Wikipedia is never a source.
+  if(req.tools==='websearch'){
+    const v=await aiCallCli1(p,{...req,system:String(req.system||'')+'\n'+JA_WIKI_RULE},signal);
+    return jaWikiClean(v,String(req.stdin||''));
+  }
+  return aiCallCli1(p,req,signal);
+}
+async function aiCallCli1(p,req,signal){
   // Enter a formula… may use a provider of its own (specification rev. D, 5.6.3).
   const prov=req.provider && AI_PROVIDERS.includes(req.provider)?req.provider:aiProvider(p);
   if(prov==='openrouter')return aiCallRouter(p,req,signal);
@@ -21991,7 +22026,7 @@ AI_MENU_DEFAULT.splice(AI_MENU_DEFAULT.indexOf('ai-math-input')+1,0,'ai-data-cha
    A word, a phrase, or only a vague description of something: AI finds what is meant and writes the entry of the
    reference that fits it, a dictionary's for a word, an encyclopedia's for a thing, person, place, event or idea, with
    other terms that may be meant. Web search (on by default) checks it and gives its sources; Japanese Wikipedia is
-   never one of them (Wiktionary, in any language, may be). The entry can go into the note or into a new note. The model,
+   never one of them (2.14.1: nor in any other search) (Wiktionary, in any language, may be). The entry can go into the note or into a new note. The model,
    the effort and the search are chosen in its window (and in the settings); Sonnet by default. It takes the place of
    Explain › Meaning only (ai-define, whose id it keeps). */
 const aiTextDict=ND_TEXT.aiTextDict;
@@ -21999,8 +22034,8 @@ for(const [lang,t] of Object.entries(aiTextDict))Object.assign(aiText[lang],t);
 for(const [lang,t] of Object.entries(ND_TEXT.aiTextPdfMenu))Object.assign(aiText[lang],t);
 for(const [lang,t] of Object.entries(ND_TEXT.aiTextChatNote))Object.assign(aiText[lang],t);
 Object.assign(aiDefaults,{dictSearch:true});
-const AI_DICT_BLOCKED=/(^|\.)ja\.(m\.)?wikipedia\.org$/i;
-const aiDictBlockedUrl=u=>{try{return AI_DICT_BLOCKED.test(new URL(String(u)).hostname);}catch{return false;}};
+// 2.14.1: Japanese Wikipedia is left out as in every search (JA_WIKI_HOST).
+const aiDictBlockedUrl=jaWikiUrl;
 // 2.12.14: related words and concepts, each with a short note, shown under the entry by kind and looked up by a click.
 const AI_DICT_RELATIONS=['synonym','similar','antonym','related'];
 const AI_DICT_SCHEMA=()=>aiSchema({found:{type:'boolean'},kind:{enum:['dictionary','encyclopedia']},headword:{type:'string'},reading:{type:'string'},markdown:{type:'string'},candidates:{type:'array',items:{type:'string'}},related:{type:'array',items:aiSchema({term:{type:'string'},relation:{enum:AI_DICT_RELATIONS},note:{type:'string'}},['term','relation','note'])},sources:{type:'array',items:aiSchema({title:{type:'string'},url:{type:'string'}},['title','url'])}},['found','kind','headword','reading','markdown','candidates','related','sources']);
@@ -22021,11 +22056,12 @@ function aiDictPrompt(p,query,o={}){
 }
 // The entry as AI wrote it, without what may not be a source: Japanese Wikipedia, in the list and in the text.
 function aiDictClean(out){
-  const strip=s=>String(s||'').replace(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>aiDictBlockedUrl(u)?t:m).replace(/<?https?:\/\/[^\s)>]+>?/g,u=>aiDictBlockedUrl(u.replace(/^<|>$/g,''))?'':u);
+  const blocked=aiDictBlockedUrl;
+  const strip=s=>String(s||'').replace(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>blocked(u)?t:m).replace(/<?https?:\/\/[^\s)>]+>?/g,u=>blocked(u.replace(/^<|>$/g,''))?'':u);
   const seen=new Set(),sources=[];
   for(const s of Array.isArray(out?.sources)?out.sources:[]){
     const url=String(s?.url||'').trim();
-    if(!/^https?:\/\//.test(url)||aiDictBlockedUrl(url)||seen.has(url))continue;
+    if(!/^https?:\/\//.test(url)||blocked(url)||seen.has(url))continue;
     seen.add(url);sources.push({title:String(s.title||'').trim()||url,url});
   }
   return {found:out?.found!==false,kind:out?.kind==='encyclopedia'?'encyclopedia':'dictionary',headword:String(out?.headword||'').trim(),reading:String(out?.reading||'').trim(),
@@ -23329,7 +23365,7 @@ function tkSettings(tab,h){
    Records whose integrity a hash guards (api-request-blob, api-request, api-request-shape) are left as they are. */
 const PS_ID=/^[A-Za-z0-9][A-Za-z0-9-]{7,63}$/;
 const PS_LINE=/<!-- neurodian-session provider=(claude|codex) id=([A-Za-z0-9-]{8,64}) -->/g;
-const PS_TURN=/(?:^|\n)-----\n\n\*\*([^\n]+?)\*\*\n\n([\s\S]*?)\n\n=====\n\n\*\*([^\n]+?)\*\*[^\n]*\n\n([\s\S]*?)\n\n=====\n<!-- (?:neurodian|claude-note-cli):[^ \n]+:complete -->/g;
+const PS_TURN=/(?:^|\n)-----\n\n\*\*([^\n]+?)\*\*\n\n([\s\S]*?)\n\n={5}(?:==)?\n\n\*\*([^\n]+?)\*\*[^\n]*\n\n([\s\S]*?)\n\n={5}(?:==)?\n<!-- (?:neurodian|claude-note-cli):[^ \n]+:complete -->/g;
 const PS_OPAQUE=new Set(['api-request-blob','api-request','api-request-shape']);
 const PS_MAGIC=Buffer.from('NDS1');
 const PS_FOLDER='.neurodian/sessions';
@@ -23683,7 +23719,7 @@ const MM_TYPES=['fact','preference','decision','procedure','project','person'];
 const MM_FOLDER='Memory';
 const MM_MATERIAL_MAX=50000,MM_TURN_MAX=4000,MM_FACT_MAX=2000,MM_SUMMARY_MAX=160,MM_RECALL_CHARS=1200,MM_PROPOSALS_MAX=30;
 const MM_DECAY_DAYS=90,MM_ARCHIVE_BELOW=0.1,MM_SEEN_MAX=5000,MM_MIN_SCORE=1;
-const MM_TURN=/(?:^|\n)-----\n\n\*\*([^\n]+?)\*\*\n\n([\s\S]*?)\n\n=====\n\n\*\*([^\n]+?)\*\*[^\n]*\n\n([\s\S]*?)\n\n=====\n<!-- (?:neurodian|claude-note-cli):([^ \n]+):complete -->/g;
+const MM_TURN=/(?:^|\n)-----\n\n\*\*([^\n]+?)\*\*\n\n([\s\S]*?)\n\n={5}(?:==)?\n\n\*\*([^\n]+?)\*\*[^\n]*\n\n([\s\S]*?)\n\n={5}(?:==)?\n<!-- (?:neurodian|claude-note-cli):([^ \n]+):complete -->/g;
 const MM_CJK='\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}\\p{Script=Thai}';
 const MM_STOP=new Set('the and for are but not you your with this that from have has was were will would can could should what when where which who how why into about there their them they then than also just like make made does did done any all our out use used one two its it is in on of to a an as at be by do if or so we me my no up'.split(' '));
 // Secrets never go into memory.
@@ -24278,7 +24314,7 @@ for(const [lang,t] of Object.entries(ND_TEXT.aiTextMemory))Object.assign(aiText[
 
 ClaudeNoteCli.revjInternals={aiRubyMode,AI_RUBY_MODES,ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
 ClaudeNoteCli.scoreInternals={scRenderBlock,scRegisterRender,scDraw,scLabel,scHintOnce,scLayout,scSvg,scBaseOf,scBeamGroups,scTextW,scTempoText,SC_GLYPHS,ScErr,scQ,scParse,scWrite,scCheck,scPack,scGenerate,scLocalCreate,scEditRead,scApplyOps,scApplyOp,scChangedMeasures,scMeasureTexts,scChordParse,scChordText,scChordTones,scVoice,scNumeralParse,scNumeralChord,scScalePitches,scNotesRead,scChordListRead,scSyllables,scSetLyrics,scWordsRead,scKeyParse,scKeyAbc,scKeyName,scInterpText,scInterval,scFromAi,scAiMelody,scAiProgression,scAiSystem,scAiStdin,scErrMsg,scLooksAbc,scNamedFind,scMidi,scPitchParse,scPitchName,scTidyKey,scKeyBySemis,scKeyInterval,aiScoreExecute,aiScoreCreateAi,aiScoreEditAi,aiFootnoteFill,AI_SCORE,AI_SCORE_SCHEMA,AI_SCORE_EDIT_SCHEMA,SC_NAMED,SC_SCALES,SC_SCALE_IDS,SC_QUALITIES,SC_AI_LINE,SC_KEY_CHOICES};
-ClaudeNoteCli.aiInternals={ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
+ClaudeNoteCli.aiInternals={jaWikiUrl,jaWikiStrip,jaWikiClean,JA_WIKI_RULE,claudeGuard,ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 Object.assign(ClaudeNoteCli.aiInternals,{AIDictModal,ndDur,aiDictRelated,aiDictGroups,AI_DICT_RELATIONS,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
 ClaudeNoteCli.mathInternals={gRestrictOf,gConds,gFieldRestrict,gInterval,G_COLORS_DARK,gSplitFns,mFieldWords,mWordsBefore,mOneWord,mWordsReaction,mTextEscape,mFormulaName,mRefs,mCollection,mRefsUnpacked:()=>mRefsCache!==null,mFormulaDesc,mNameKey,mRefKey,mRefKeys,mSuggestFormulas,gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 Object.defineProperties(ClaudeNoteCli.mathInternals,{M_REFS:{get:mRefs},M_COLLECTION:{get:mCollection}});

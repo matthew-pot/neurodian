@@ -70,6 +70,13 @@ test('Memory: only new turns are read, and what does not fit waits for the next 
   assert.equal(small.more, true);
 });
 
+test('Memory: turns set off by five = (before 2.14.1) and by seven are both read', () => {
+  const old = '-----\n\n**You**\n\nQ0\n\n=====\n\n**AI**\n\nA0\n\n=====\n<!-- neurodian:t0:complete -->\n';
+  const mat = mm.mmMaterial([{ path: 'a.md', text: turn(old, 't1', 'Q1', 'A1') }], new Set());
+  assert.deepEqual(mat.ids, ['t0', 't1']);
+  assert.deepEqual(mat.items.map(i => i.answer), ['A0', 'A1']);
+});
+
 test('Memory: a proposal is kept only when its quotes are in the conversation it names; secrets are left out; risky ones are marked', () => {
   const mat = { items: [
     { source: 'Chats/Plan.md', id: 't1', user: 'You', who: 'AI', question: 'From now on, write commit messages in English.', answer: 'Understood.' },

@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.14.1
+
+- **Japanese Wikipedia (ja.wikipedia.org) is no longer used as a source**, because the quality of its information has serious problems. This applies to every feature that searches the web: the AI dictionary, every AI action with web search, and the chat with Claude Code and Codex. It is always on and cannot be changed in the settings. AI is told not to use, open or cite it, Claude Code in the chat cannot open its pages, and links to it are taken out of what AI actions write (links already in your text stay). A link card to Wikipedia in Japanese links to the English article. Wikipedia in other languages and Wiktionary may still be used.
+- **Answers in notes are set off by `=======`** (seven `=`, as in Git’s conflict markers) instead of `=====`. Notes written before keep `=====`, and both are read by Lasting conversations and Memory.
+
 ## 2.14.0
 
 - **Memory can approve safe changes automatically** (Settings → Neurodian → Memory → **Apply safe changes automatically**; off by default), or **Apply selected, and safe ones automatically from now on** next to **Apply selected** in the review window. Only changes that pass every check are written without asking: new memories and updates with high confidence, nothing marked, no conflict, not a pinned memory, not a procedure, and every quote from the user’s own messages (not from the AI’s answers, which may carry text from the web); and weak memories moved to the archive. At most 10 each time (3, 5, 10 or 20). Everything else still waits for review, and a notice says what was written, with **Open the log** and **Undo**.
