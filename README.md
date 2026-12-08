@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Your AI chats, kept as a log in your notes. Your notes, reworked with a right-click.<br>With Claude Code, Codex or OpenRouter.</p>
+<p align="center">Your notes, reworked with a right-click. Your AI chats, kept as a log in your notes.<br>With Claude Code, Codex or OpenRouter.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Install in Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -13,15 +13,11 @@
 
 ## Main features
 
-### Your conversations stay in your notes
+### Dozens of ready-made AI actions, a right-click away
 
-Every question and answer is written into a note as the chat goes on: into the note you choose, or each chat thread into a new note of its own, in plain Markdown with the date and time and the model that answered. Over the weeks, your chats become a log you can search, link and edit, not a history left behind in a panel. One click turns writing off when you only want to ask.
+Select text, right-click and choose a ✨ AI action, each one built for its job: translate (189 languages), proofread, summarize, explain, look up in the AI dictionary, add checked sources, add tags and links, structure the note, make a diagram, table, chart or code, or draft one of 146 kinds of document. Results are checked before they are written (links respond, sources exist, diagrams draw) and go straight into the note, where the text is; one undo restores it.
 
-![A question asked in the chat and the answer written into the note, ready to edit](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
-
-### Any note can be reworked with a right-click
-
-Select text, right-click and choose from a wide range of ✨ AI actions: translate (189 languages), proofread, summarize, explain, look up in the AI dictionary, add checked sources, add tags and links, structure the note, make a diagram, table, chart or code, or draft one of 146 kinds of document. The result goes straight into the note, where the text is, and one undo restores it.
+The actions don’t need the chat: use them on their own, or next to the chat you already use.
 
 ![Translate into French, Proofread, Summarize and Look up meaning run in turn on one note](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
 
@@ -29,13 +25,19 @@ Or say what you want in your own words: **Run with instruction…** writes the r
 
 ![A list of stops turned into a table with suggested times by Run with instruction](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
 
+### Your conversations stay in your notes
+
+Every question and answer is written into a note as the chat goes on: into the note you choose, or each chat thread into a new note of its own, in plain Markdown with the date and time and the model that answered. Over the weeks, your chats become a log you can search, link and edit, not a history left behind in a panel. One click turns writing off when you only want to ask.
+
+![A question asked in the chat and the answer written into the note, ready to edit](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
+
 *Some waiting time for the AI is sped up in these recordings. They were made with version 1.x, where the chat was a panel at the bottom of the window; from 2.0 it is a floating input bar by default, and some menu items have new names.*
 
 ### And also
 
 - **The AI you already have.** Runs the Claude Code and Codex programs you installed and signed in to, so your Claude or ChatGPT plan is used without an API key, or any model on OpenRouter with your own key. No Neurodian account, server or telemetry.
 - **Voice and files.** Dictate (on-device on a Mac, with whisper.cpp or a speech service you choose), attach images and PDFs, transcribe audio and video, turn a PDF into Markdown, then summarize or translate the result like any other text.
-- **Checked before it’s written.** AI actions run in an empty folder with no access to your vault. Links, videos and diagrams are checked before they reach your note, and the details of sources come from Crossref, Open Library or NDL Search, not from the model. Folders you mark stay off-limits to the AI.
+- **Your vault stays yours.** AI actions run in an empty folder with no access to your vault, and the details of sources come from Crossref, Open Library or NDL Search, not from the model. Folders you mark stay off-limits to the AI.
 
 ## Quick start
 
@@ -44,7 +46,7 @@ Or say what you want in your own words: **Run with instruction…** writes the r
    - **Claude Code**: install it, run `claude` once in a terminal and sign in.
    - **Codex**: install it and run `codex` once to sign in.
    - **OpenRouter**: paste an API key in Neurodian’s settings.
-3. Click **Neurodian** in the status bar and ask something. Then select any text, right-click and choose **✨ AI actions**.
+3. Select any text, right-click and choose **✨ AI actions**. To chat, click **Neurodian** in the status bar.
 
 On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and update](#install-and-update)).
 
