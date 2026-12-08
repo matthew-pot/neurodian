@@ -35,7 +35,7 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 ### A memory that grows from your conversations
 
-Turn on **Memory** and the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
+With **Memory** (on by default), the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
 
 ### And also
 
@@ -89,7 +89,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - AI actions send the selected text and, by default, the note around it (10,000 characters by default; can be turned off). Properties are never sent.
 - The chat writes only to the note you pick (or a new note per thread), and nothing at all with both **Write to current note** and **Write to a new note** off.
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
-- [Memory](#memory) is off by default. When on, consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions, and nothing is remembered until you approve it.
+- [Memory](#memory) is on by default, and nothing is remembered until you approve it. Consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions; turn Memory off in the settings to stop it.
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
@@ -174,7 +174,7 @@ Each answer written into a note records, in a hidden comment after it, the sessi
 
 ## Memory
 
-A long-term memory for the chat, kept as plain notes in the vault (Settings → Neurodian → Memory; off by default). It works as a brain keeps what matters: the conversation is written down as it happens, a quiet consolidation picks out what is worth keeping, and a memory comes back when a later message touches it.
+A long-term memory for the chat, kept as plain notes in the vault (Settings → Neurodian → Memory; on by default). It works as a brain keeps what matters: the conversation is written down as it happens, a quiet consolidation picks out what is worth keeping, and a memory comes back when a later message touches it.
 
 1. **Recall.** Each message of the chat takes the memory notes its words concern (3 by default; titles count most, stronger memories first) and, at the start of a conversation, the index `Memory/MEMORY.md`, marked as data and not as instructions. A memory grows weaker when it goes unused for months and stronger each time it is recalled; a weak one is proposed for the archive.
 2. **Consolidation.** Once a day after the hour you set (3:00 by default), or when Obsidian is next open, or with **Consolidate memory now**, the provider of AI actions reads the turns written into notes since the last time, with no tools and no access to the vault, and proposes new memories, updates and memories to archive. Notes in [Folders AI cannot access](#folders-ai-cannot-access), notes with `source: neurodian-web` and the memory folder itself are never read. It waits while a chat or an AI action is running.

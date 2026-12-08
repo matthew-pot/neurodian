@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.13.2
+
+- **Memory is on by default**, since nothing is remembered until you approve it. It is also turned on where 2.13.0 or 2.13.1 kept it off; once you turn it off with its switch (Settings → Neurodian → Memory), it stays off. Until something is approved, nothing is added to messages and no folder is made.
+
 ## 2.13.1
 
 - The German interface of Memory and Lasting conversations addresses you formally (Sie), as the rest of the German interface does.

@@ -35,7 +35,7 @@ Chaque question et chaque réponse s’écrivent dans une note au fil du chat : 
 
 ### Une mémoire qui grandit avec vos conversations
 
-Avec **Mémoire** (Paramètres → Neurodian → Mémoire ; désactivée par défaut), le chat retient ce qui compte, comme le fait un cerveau : la conversation est écrite au moment où elle a lieu, une consolidation discrète choisit ce qui mérite d’être gardé, et un souvenir revient quand un message ultérieur le touche.
+Avec **Mémoire** (Paramètres → Neurodian → Mémoire ; activée par défaut), le chat retient ce qui compte, comme le fait un cerveau : la conversation est écrite au moment où elle a lieu, une consolidation discrète choisit ce qui mérite d’être gardé, et un souvenir revient quand un message ultérieur le touche.
 
 1. **Se souvenir.** Chaque message du chat reçoit les notes de mémoire que ses mots concernent et, au début d’une conversation, l’index, marqués comme des données et non comme des instructions. Un souvenir s’affaiblit s’il reste des mois sans servir et se renforce chaque fois qu’il est rappelé.
 2. **Consolider.** Une fois par jour après l’heure choisie (ou avec **Consolider la mémoire maintenant**), le fournisseur des actions IA lit, sans outils ni accès au coffre, les conversations écrites dans des notes depuis la dernière fois et propose de nouveaux souvenirs, des mises à jour et des souvenirs à archiver. Les notes des dossiers interdits à l’IA et les notes venant du web ne sont jamais lues.
@@ -94,7 +94,7 @@ Toutes les versions figurent dans le [journal des modifications](https://github.
 - Les actions IA envoient le texte sélectionné et, par défaut, la note autour (10 000 caractères par défaut ; désactivable). Les propriétés ne sont jamais envoyées.
 - Le chat n’écrit que dans la note que vous choisissez (ou dans une nouvelle note par fil), et rien du tout quand **Écrire dans la note actuelle** et **Écrire dans une nouvelle note** sont tous deux désactivés.
 - Les [Dossiers interdits à l’IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) tiennent les dossiers choisis à l’écart de Claude Code, de Codex et des actions IA.
-- La [Mémoire](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) est désactivée par défaut. Activée, la consolidation envoie les conversations écrites dans des notes (pas celles des dossiers interdits à l’IA) au fournisseur des actions IA, et rien n’est retenu avant votre accord.
+- La [Mémoire](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) est activée par défaut, et rien n’est retenu avant votre accord. La consolidation envoie les conversations écrites dans des notes (pas celles des dossiers interdits à l’IA) au fournisseur des actions IA ; désactivez la Mémoire dans les paramètres pour l’arrêter.
 
 > **Sans lien avec Anthropic, OpenAI ou OpenRouter.** Ce plugin est indépendant. Il lance les programmes Claude Code et Codex que vous installez vous-même, sans inclure ni redistribuer leur logiciel. Voir [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 

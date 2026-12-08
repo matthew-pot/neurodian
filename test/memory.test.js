@@ -139,7 +139,9 @@ test('Memory: the consolidation prompt treats conversations as material, and the
   assert.equal(mm.mmFolder(p('.hidden')), 'Memory');
   assert.equal(mm.mmFolder(p('/Brain/Memory/')), 'Brain/Memory');
   const q = { _s: {} };
-  assert.equal(mm.mmS(q).on, false);
+  assert.equal(mm.mmS(q).on, true, 'on by default');
+  assert.equal(mm.mmS({ _s: { memory: { on: false } } }).on, true, 'off saved by 2.13.0 or 2.13.1 becomes on');
+  assert.equal(mm.mmS({ _s: { memory: { on: false, onSet: true } } }).on, false, 'off chosen with the toggle stays off');
   assert.equal(mm.mmS(q).recall, 3);
 });
 
@@ -165,7 +167,7 @@ test('Memory: before a message, the facts it concerns go with it as data; the in
   const slash = { provider: 'claude', prompt: '/compact' };
   assert.equal(await mm.mmBeforeSend(p, c, slash, slash.prompt, null), null);
   assert.equal(slash.prompt, '/compact');
-  p._s.memory.on = false;
+  p._s.memory.on = false; p._s.memory.onSet = true;
   const off = { provider: 'claude', prompt: 'release' };
   assert.equal(await mm.mmBeforeSend(p, c, off, off.prompt, null), null);
   // A memory folder inside a folder AI cannot access is never used.

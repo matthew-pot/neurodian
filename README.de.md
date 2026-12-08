@@ -35,7 +35,7 @@ Jede Frage und jede Antwort wird während des Chats in eine Notiz geschrieben: i
 
 ### Ein Gedächtnis, das aus Ihren Unterhaltungen wächst
 
-Mit **Gedächtnis** (Einstellungen → Neurodian → Gedächtnis; standardmäßig aus) behält der Chat, was zählt, so wie ein Gehirn: Die Unterhaltung wird festgehalten, während sie geschieht, eine ruhige Festigung wählt aus, was es wert ist, und eine Erinnerung kehrt zurück, wenn eine spätere Nachricht sie berührt.
+Mit **Gedächtnis** (Einstellungen → Neurodian → Gedächtnis; standardmäßig an) behält der Chat, was zählt, so wie ein Gehirn: Die Unterhaltung wird festgehalten, während sie geschieht, eine ruhige Festigung wählt aus, was es wert ist, und eine Erinnerung kehrt zurück, wenn eine spätere Nachricht sie berührt.
 
 1. **Erinnern.** Jede Nachricht im Chat erhält die Gedächtnisnotizen, die ihre Wörter betreffen, und zu Beginn einer Unterhaltung den Index, als Daten markiert und nicht als Anweisungen. Eine Erinnerung verblasst, wenn sie monatelang nicht gebraucht wird, und wird bei jedem Erinnern stärker.
 2. **Festigen.** Einmal täglich nach der eingestellten Uhrzeit (oder mit **Gedächtnis jetzt festigen**) liest der Anbieter der KI-Aktionen, ohne Werkzeuge und ohne Zugriff auf den Tresor, die seit dem letzten Mal in Notizen geschriebenen Unterhaltungen und schlägt neue Erinnerungen, Aktualisierungen und Archivierungen vor. Notizen in Ordnern ohne KI-Zugriff und Notizen aus dem Web werden nie gelesen.
@@ -94,7 +94,7 @@ Alle Versionen stehen im [Changelog](https://github.com/matthew-pot/neurodian/bl
 - KI-Aktionen senden den markierten Text und standardmäßig die Notiz darum herum (standardmäßig 10.000 Zeichen; abschaltbar). Eigenschaften werden nie gesendet.
 - Der Chat schreibt nur in die Notiz Ihrer Wahl (oder in eine neue Notiz je Verlauf) und gar nichts, wenn **In aktuelle Notiz schreiben** und **In neue Notiz schreiben** beide aus sind.
 - [Ordner ohne KI-Zugriff](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) halten ausgewählte Ordner von Claude Code, Codex und KI-Aktionen fern.
-- Das [Gedächtnis](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) ist standardmäßig aus. Eingeschaltet sendet die Festigung die in Notizen geschriebenen Unterhaltungen (nicht die aus Ordnern ohne KI-Zugriff) an den Anbieter der KI-Aktionen, und nichts wird gemerkt, bevor Sie zustimmen.
+- Das [Gedächtnis](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) ist standardmäßig an, und nichts wird gemerkt, bevor Sie zustimmen. Die Festigung sendet die in Notizen geschriebenen Unterhaltungen (nicht die aus Ordnern ohne KI-Zugriff) an den Anbieter der KI-Aktionen; schalten Sie das Gedächtnis in den Einstellungen aus, um das zu beenden.
 
 > **Keine Verbindung zu Anthropic, OpenAI oder OpenRouter.** Dies ist ein unabhängiges Plugin. Es startet die Programme Claude Code und Codex, die Sie selbst installieren, und enthält oder verbreitet deren Software nicht. Siehe [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 

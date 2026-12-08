@@ -35,7 +35,7 @@ Cada pregunta y cada respuesta se escriben en una nota a medida que avanza el ch
 
 ### Una memoria que crece con tus conversaciones
 
-Con **Memoria** (Ajustes → Neurodian → Memoria; desactivada de forma predeterminada), el chat recuerda lo importante, como lo hace un cerebro: la conversación queda escrita mientras sucede, una consolidación tranquila elige lo que vale la pena guardar y un recuerdo vuelve cuando un mensaje posterior lo toca.
+Con **Memoria** (Ajustes → Neurodian → Memoria; activada de forma predeterminada), el chat recuerda lo importante, como lo hace un cerebro: la conversación queda escrita mientras sucede, una consolidación tranquila elige lo que vale la pena guardar y un recuerdo vuelve cuando un mensaje posterior lo toca.
 
 1. **Recordar.** Cada mensaje del chat lleva las notas de memoria a las que se refieren sus palabras y, al empezar una conversación, el índice, marcados como datos y no como instrucciones. Un recuerdo se debilita si pasa meses sin usarse y se fortalece cada vez que se recuerda.
 2. **Consolidar.** Una vez al día, pasada la hora que elijas (o con **Consolidar la memoria ahora**), el proveedor de las acciones de IA lee, sin herramientas ni acceso a la bóveda, las conversaciones escritas en notas desde la última vez y propone recuerdos nuevos, actualizaciones y recuerdos para archivar. Nunca se leen las notas de carpetas sin acceso para la IA ni las notas de la web.
@@ -94,7 +94,7 @@ Todas las versiones están en el [registro de cambios](https://github.com/matthe
 - Las acciones de IA envían el texto seleccionado y, por defecto, la nota que lo rodea (10,000 caracteres por defecto; se puede desactivar). Las propiedades nunca se envían.
 - El chat solo escribe en la nota que elijas (o en una nota nueva por conversación), y nada cuando **Escribir en la nota actual** y **Escribir en una nota nueva** están desactivados.
 - Las [Carpetas sin acceso para la IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) mantienen las carpetas elegidas lejos de Claude Code, Codex y las acciones de IA.
-- La [Memoria](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) está desactivada de forma predeterminada. Activada, la consolidación envía las conversaciones escritas en notas (no las de carpetas sin acceso para la IA) al proveedor de las acciones de IA, y no se recuerda nada hasta que lo apruebes.
+- La [Memoria](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) está activada de forma predeterminada, y no se recuerda nada hasta que lo apruebes. La consolidación envía las conversaciones escritas en notas (no las de carpetas sin acceso para la IA) al proveedor de las acciones de IA; para detenerla, desactiva la Memoria en los ajustes.
 
 > **Sin relación con Anthropic, OpenAI ni OpenRouter.** Este es un complemento independiente. Ejecuta los programas Claude Code y Codex que tú mismo instalas, y no incluye ni redistribuye su software. Consulta [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
