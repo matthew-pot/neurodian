@@ -9,7 +9,7 @@
   <a href="https://github.com/matthew-pot/neurodian/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
-<p align="center">English · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a></p>
+<p align="center">English · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
 ## Main features
 

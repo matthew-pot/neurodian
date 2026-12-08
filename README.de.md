@@ -1,0 +1,105 @@
+<h1 align="center">Neurodian</h1>
+
+<p align="center">Ihre Notizen – mit einem Rechtsklick überarbeitet. Ihre KI-Chats – als Protokoll in Ihren Notizen.<br>Mit Claude Code, Codex oder OpenRouter.</p>
+
+<p align="center">
+  <a href="https://obsidian.md/plugins?id=note-cli"><img alt="In Obsidian installieren" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
+  <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>
+  <img alt="Obsidian Desktop" src="https://img.shields.io/badge/Obsidian-desktop%201.11.4%2B-informational">
+  <a href="https://github.com/matthew-pot/neurodian/blob/main/LICENSE"><img alt="MIT-Lizenz" src="https://img.shields.io/badge/license-MIT-green"></a>
+</p>
+
+<p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · Deutsch · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
+
+## Hauptfunktionen
+
+### Dutzende fertige KI-Aktionen, nur einen Rechtsklick entfernt
+
+Markieren Sie Text, klicken Sie mit der rechten Maustaste und wählen Sie eine ✨ KI-Aktion, jede für ihre Aufgabe gebaut: übersetzen (189 Sprachen), Korrektur lesen, zusammenfassen, erklären, im KI-Wörterbuch nachschlagen, geprüfte Quellen angeben, Tags und Links hinzufügen, die Notiz strukturieren, ein Diagramm, eine Tabelle, eine Grafik oder Code erstellen oder ein Dokument in einer von 146 Arten entwerfen. Die Ergebnisse werden geprüft, bevor sie geschrieben werden (Links sind erreichbar, Quellen existieren, Diagramme lassen sich zeichnen), und landen direkt in der Notiz, dort, wo der Text steht; ein einziges Rückgängig stellt alles wieder her.
+
+Die Aktionen brauchen den Chat nicht: Nutzen Sie sie für sich allein oder neben dem Chat, den Sie schon verwenden.
+
+![Ins Französische übersetzen, Korrektur lesen, zusammenfassen und die Bedeutung nachschlagen, nacheinander in einer Notiz](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+
+Oder sagen Sie mit eigenen Worten, was Sie möchten: **Mit Anweisung ausführen…** schreibt das Ergebnis unter den Text.
+
+![Eine Liste von Stationen wird mit „Mit Anweisung ausführen“ zu einer Tabelle mit vorgeschlagenen Uhrzeiten](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
+
+### Ihre Unterhaltungen bleiben in Ihren Notizen
+
+Jede Frage und jede Antwort wird während des Chats in eine Notiz geschrieben: in die Notiz Ihrer Wahl oder jeder Chat-Verlauf in eine eigene neue Notiz, als einfaches Markdown mit Datum, Uhrzeit und dem Modell, das geantwortet hat. So werden Ihre Chats zu einem Protokoll, das Sie durchsuchen, verlinken und bearbeiten können, statt zu einem Verlauf, der in einem Bedienfeld zurückbleibt. Wenn Sie nur etwas fragen möchten, schaltet ein Klick das Schreiben aus.
+
+![Eine im Chat gestellte Frage und die Antwort, in die Notiz geschrieben und bereit zum Bearbeiten](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
+
+*In diesen Aufnahmen ist ein Teil der Wartezeit auf die KI beschleunigt. Sie stammen aus Version 1.x, in der der Chat ein Bedienfeld am unteren Fensterrand war; seit 2.0 ist er standardmäßig eine schwebende Eingabeleiste, und einige Menüpunkte heißen anders. Die Oberfläche in den Aufnahmen ist englisch.*
+
+### Außerdem
+
+- **Die KI, die Sie schon haben.** Neurodian startet die Programme Claude Code und Codex, die Sie installiert und bei denen Sie sich angemeldet haben. So wird Ihr Claude- oder ChatGPT-Abo ohne API-Schlüssel genutzt, oder ein beliebiges Modell bei OpenRouter mit Ihrem eigenen Schlüssel. Kein Neurodian-Konto, kein Server, keine Telemetrie.
+- **Sprache und Dateien.** Diktieren (auf dem Mac direkt auf dem Gerät, mit whisper.cpp oder einem Spracherkennungsdienst Ihrer Wahl), Bilder und PDFs anhängen, Audio und Video transkribieren, ein PDF in Markdown umwandeln und das Ergebnis dann wie jeden anderen Text zusammenfassen oder übersetzen.
+- **Ihr Tresor bleibt Ihrer.** KI-Aktionen laufen in einem leeren Ordner ohne Zugriff auf Ihren Tresor, und die Angaben zu Quellen stammen von Crossref, Open Library oder NDL Search, nicht vom Modell. Ordner, die Sie festlegen, bleiben für die KI gesperrt.
+
+## Schnellstart
+
+1. Öffnen Sie in Obsidian **Einstellungen → Community-Plugins → Durchsuchen**, suchen Sie nach **Neurodian**, installieren und aktivieren Sie es ([oder in Obsidian öffnen](https://obsidian.md/plugins?id=note-cli)).
+2. Richten Sie mindestens einen Anbieter ein:
+   - **Claude Code**: installieren, `claude` einmal im Terminal starten und anmelden.
+   - **Codex**: installieren und `codex` einmal starten, um sich anzumelden.
+   - **OpenRouter**: einen API-Schlüssel in den Einstellungen von Neurodian einfügen.
+3. Markieren Sie beliebigen Text, klicken Sie mit der rechten Maustaste und wählen Sie **✨ KI-Aktionen**. Zum Chatten klicken Sie in der Statusleiste auf **Neurodian**.
+
+Auf dem Mac braucht die Spracheingabe auf dem Gerät zusätzlich `NoteSpeech.app` (siehe [Installieren und aktualisieren](#installieren-und-aktualisieren)).
+
+## Alle Funktionen auf einen Blick
+
+| | |
+| --- | --- |
+| **Feinschliff** | Übersetzen… (189 Sprachen, auch in Braille, Morsecode oder ein Buchstabieralphabet) · Korrekturlesen (Rechtschreibung und Grammatik, einheitliche Schreibweise, Inhalt prüfen, Umformulierung vorschlagen) · Text oder Inhalte zusammenfassen · Wichtige Stellen markieren · Lesungen (Ruby) hinzufügen |
+| **Verstehen** | Im KI-Wörterbuch nachschlagen (von einem Wort oder nur einer vagen Beschreibung aus) · Erklären, kurz oder ausführlich · Quellen angeben oder anzeigen, in über 20 Zitierstilen |
+| **Ordnen** | Tags und Links aus Ihrem Tresor hinzufügen · Notiz strukturieren · Quiz oder Lernkarten erstellen · Gespeicherte Anweisungen mit eigenen Tastenkürzeln |
+| **Erstellen** | Als Diagramm oder Tabelle (63 Formate) · Diagramm aus Tabelle oder Daten erstellen · Bild erstellen (Infografik) · Dokument erstellen… (146 Arten, mit Webrecherche und geprüften Quellen) · Code schreiben und Code debuggen |
+| **Hereinholen** | Neueste Informationen sammeln… (Nachrichten und Videos, auch als Abo) · Website, Video, Karte, Bild, Aktienchart oder Linkkarte aus Worten einbetten · Text lesen oder transkribieren (Bilder, gescannte PDFs, Audio, Video) · PDF in Markdown umwandeln |
+| **Mathematik und Musik** | Formel eingeben… (exakte Berechnung, Graphen, Ausgleichen chemischer Gleichungen, rund 1.480 benannte Formeln) · Noten schreiben (ABC-Notation, in der Notiz gezeichnet) |
+| **Chat** | Schwebende Leiste, Seitenleiste, Bereich unten oder ganze Seite · Sprache · Anhänge · Slash-Befehle von Claude Code und Codex · Freigaben · Ordner ohne KI-Zugriff |
+
+Außerdem: eine vertikale Vorschau für japanische, chinesische und mongolische Schrift.
+
+## Neu in 2.12
+
+- **In neue Notiz schreiben** (2.12.12): Jeder Chat-Verlauf kann in eine eigene Notiz gehen, benannt nach seiner ersten Frage, sodass jede Unterhaltung als Protokoll erhalten bleibt.
+- **KI-Aktionen in PDFs** (2.12.12): Ein Rechtsklick auf eine Seite ohne Auswahl bietet **KI-Aktion auf dieser Seite**, und die Aktionen fehlen nicht mehr im Menü des PDF-Betrachters.
+- **Im KI-Wörterbuch nachschlagen**: ein Wörterbuch- oder Lexikoneintrag aus einem Wort oder einer vagen Beschreibung, mit Websuche geprüft.
+- **Diagramm aus Tabelle oder Daten erstellen**: Linien-, Balken-, Flächen-, Streu- oder Kreisdiagramm, als SVG gespeichert und für jede Art des Farbsehens lesbar.
+- **Ein Menü, das dem Cursor folgt**: In einem Codeblock, auf einer Einbettung oder bei markiertem Text stehen die passenden Aktionen oben; jeder Eintrag ist auch ein Befehl, dem Sie ein Tastenkürzel geben können.
+- **KI-Aktionen auf Einbettungen und Videos**: Rechtsklick auf ein PDF, Bild, Audio oder Video in einer Notiz oder auf ein Video von YouTube und anderen Seiten, um es zu transkribieren, zusammenzufassen oder zu übersetzen. Lange Aufnahmen bringen Obsidian nicht mehr zum Stocken.
+
+Alle Versionen stehen im [Changelog](https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md) (auf Englisch).
+
+## Datenschutz und Vertrauen
+
+- Neurodian spricht mit dem Anbieter Ihrer Wahl und, nur wenn eine Aktion es braucht, mit Diensten, die Links, Quellen und Videos prüfen. Die vollständige Liste steht unter [What is sent where](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) (auf Englisch).
+- KI-Aktionen senden den markierten Text und standardmäßig die Notiz darum herum (standardmäßig 10.000 Zeichen; abschaltbar). Eigenschaften werden nie gesendet.
+- Der Chat schreibt nur in die Notiz Ihrer Wahl (oder in eine neue Notiz je Verlauf) und gar nichts, wenn **In aktuelle Notiz schreiben** und **In neue Notiz schreiben** beide aus sind.
+- [Ordner ohne KI-Zugriff](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) halten ausgewählte Ordner von Claude Code, Codex und KI-Aktionen fern.
+
+> **Keine Verbindung zu Anthropic, OpenAI oder OpenRouter.** Dies ist ein unabhängiges Plugin. Es startet die Programme Claude Code und Codex, die Sie selbst installieren, und enthält oder verbreitet deren Software nicht. Siehe [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+
+## Voraussetzungen
+
+- Obsidian Desktop 1.11.4 oder neuer. Auf macOS geprüft; Windows und Linux sind vorgesehen, aber noch nicht geprüft.
+- Mindestens ein Anbieter: Claude Code 2.1.335 oder neuer, Codex (eine Version mit `codex exec --output-schema`) oder ein OpenRouter-API-Schlüssel.
+- Optional: ffmpeg (lange Audio- und Videodateien), yt-dlp (Videos von Websites), whisper.cpp (Spracheingabe ohne Internet).
+
+## Installieren und aktualisieren
+
+**Aus Obsidian (empfohlen).** Einstellungen → Community-Plugins → Durchsuchen → **Neurodian** → Installieren, dann Aktivieren. Updates kommen an derselben Stelle über die Suche nach Updates.
+
+**Von Hand.** Laden Sie `main.js`, `manifest.json` und `styles.css` aus dem [neuesten Release](https://github.com/matthew-pot/neurodian/releases/latest) in den Ordner `.obsidian/plugins/note-cli/` Ihres Tresors, starten Sie Obsidian neu und aktivieren Sie Neurodian unter **Community-Plugins**. Behalten Sie Ihre vorhandene `data.json`. Die Plugin-ID (`note-cli`) ist dieselbe wie in früheren Versionen, daher bleiben Einstellungen, Tastenkürzel und gespeicherte API-Schlüssel erhalten.
+
+**Spracheingabe auf dem Gerät (Mac)** braucht zusätzlich `NoteSpeech.app` in diesem Ordner: Kopieren Sie den Ordner [`NoteSpeech.app`](https://github.com/matthew-pot/neurodian/tree/main/NoteSpeech.app) dieses Repositorys dorthin. Alles andere steckt in den drei Dateien: Die Braille-Tabellen, die Formelsammlung und das Periodensystem sind in `main.js`, und das Plugin lädt beim Ausführen nichts herunter.
+
+**Sie kommen von 1.x?** Ihre Einstellungen bleiben erhalten. Beim ersten Start von 2.0 oder neuer wird **Bisherige Anzeige verwenden (volle Breite unten)** angeboten; dieselbe Wahl gibt es jederzeit unter Einstellungen → Neurodian → **Anzeige**.
+
+## Vollständige Dokumentation
+
+Die ausführliche Dokumentation ist auf Englisch: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
