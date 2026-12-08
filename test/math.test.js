@@ -240,7 +240,7 @@ test('editing again: the formula around the cursor is found, and the plugin\'s "
 
 test('7.1: the panel opens in folders AI cannot access; only Tidy and asking AI are refused there', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
-  const start = src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 800);
+  const start = src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 1200);
   assert.ok(start.indexOf('if(a.panel)') < start.indexOf('aiBlockedFolder'), 'the panel opens before the folder check');
   const panel = src.slice(src.indexOf('class MathPanel{'), src.indexOf('function mErrText('));
   for (const fn of ['async tidy(){', 'async askAi(){'])
@@ -486,8 +486,63 @@ test('graph (2.12.8): the colours of the first line follow the theme', () => {
   const o = { mark: '.', times: '\\cdot', angle: 'rad' };
   const r = M.gPlot({ fns: ['y=x', 'y=2x'], x: ['-1', '1'], y: ['', ''] }, {}, o);
   assert.match(r.svg, /<path class="nd-gc0" d="[^"]+" stroke="#2B6CB0"\/>/);
-  assert.match(r.svg, /<path d="[^"]+" stroke="#56B4E9"\/>/);
+  assert.match(r.svg, /<path class="nd-gc1" d="[^"]+" stroke="#7C2243"\/>/);
   assert.match(r.svg, /<style>@media \(prefers-color-scheme: dark\)\{\.nd-gc0\{stroke:#E6A15C\}/);
   // The source is still kept, so that the panel edits the same file again.
   assert.deepEqual(M.gSourceOf(r.svg).fns, ['y=x', 'y=2x']);
+});
+
+test('graph (2.12.10): several functions in one field, each in a colour of its own', () => {
+  // Separated by ; or a comma, outside brackets; a decimal comma (1,5) and the comma of f(x,y) split nothing.
+  assert.deepEqual(M.gSplitFns('y=\\sin x, y=\\cos x'), ['y=\\sin x', 'y=\\cos x']);
+  assert.deepEqual(M.gSplitFns('y=\\sin x;y=\\cos x;x=2'), ['y=\\sin x', 'y=\\cos x', 'x=2']);
+  assert.deepEqual(M.gSplitFns('y=x\\,,\\,y=2x'), ['y=x', 'y=2x']);
+  assert.deepEqual(M.gSplitFns('y=x^{2},\\ y=2x'), ['y=x^{2}', 'y=2x']);
+  assert.deepEqual(M.gSplitFns('y=\\left(x,1\\right), y=x'), ['y=\\left(x,1\\right)', 'y=x']);
+  for (const one of ['y=1,5x', 'f(x,y)=x', 'y=1{,}5x', 'y=x']) assert.deepEqual(M.gSplitFns(one), [one]);
+  // Six on one graph: six colours on a light note and six on a dark one, the key in the same colours.
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  const fns = M.gSplitFns('y=x; y=2x; y=3x; y=-x; y=x^2; x=0.5');
+  const r = M.gPlot({ fns, x: ['-1', '1'], y: ['', ''] }, {}, o);
+  const light = r.curves.map(c => c.color), dark = r.curves.map(c => c.dark);
+  assert.equal(new Set(light).size, 6); assert.equal(new Set(dark).size, 6);
+  for (const c of light) assert.equal(r.svg.split('stroke="' + c + '"').length - 1, 2, c);  // the line and its key
+  for (const c of r.curves) if (c.dark !== c.color) assert.ok(r.svg.includes('.nd-gc' + c.i + '{stroke:' + c.dark + '}'), c.dark);
+  assert.deepEqual(M.gSourceOf(r.svg).fns, fns);
+});
+
+test('graph (2.12.10): colours from the first line\'s, apart for every colour vision; lines 4–6 dashed', () => {
+  const o = { mark: '.', times: '\\cdot', angle: 'rad' };
+  assert.equal(M.G_COLORS[0], '#2B6CB0'); assert.equal(M.G_COLORS_DARK[0], '#E6A15C');
+  const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  const rgb = h => [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16)));
+  const Y = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b, ratio = (a, b) => (Math.max(Y(a), Y(b)) + 0.05) / (Math.min(Y(a), Y(b)) + 0.05);
+  const lab = ([r, g, b]) => {
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  };
+  const dE = (x, y) => { const a = lab(x), b = lab(y); return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
+  const sims = [null, [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]], [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]]];
+  const sim = (Mx, v) => Mx ? Mx.map(r => Math.min(1, Math.max(0, r[0] * v[0] + r[1] * v[1] + r[2] * v[2]))) : v;
+  for (const [pal, bg] of [[M.G_COLORS, '#FFFFFF'], [M.G_COLORS_DARK, '#1E1E1E']]) {
+    const c = pal.map(rgb);
+    // Readable on the note, and not glaring.
+    for (const x of c) { const k = ratio(x, rgb(bg)); assert.ok(k >= 3 && k <= 11, pal + ' ' + k); }
+    // Lightness within 0.12 and chroma no higher than the first line's (OKLCH).
+    const [L0, a0, b0] = lab(c[0]);
+    for (const x of c) { const [L, a, b] = lab(x); assert.ok(Math.abs(L - L0) <= 0.125 && Math.hypot(a, b) <= Math.hypot(a0, b0) + 0.01, pal.join()); }
+    // Apart: every pair for normal vision; the lines drawn alike (1–3 solid, 4–6 dashed) for every colour vision.
+    sims.forEach((Mx, k) => {
+      for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++)
+        if (!Mx || (i < 3) === (j < 3)) assert.ok(dE(sim(Mx, c[i]), sim(Mx, c[j])) >= 0.09, pal[i] + ' ' + pal[j] + ' sim ' + k);
+    });
+  }
+  const r = M.gPlot({ fns: M.gSplitFns('y=x;y=2x;y=3x;y=-x;y=x^2;y=-2x'), x: ['-1', '1'], y: ['', ''] }, {}, o);
+  const paths = r.svg.match(/<path [^>]+>/g);
+  assert.equal(paths.length, 6);
+  paths.forEach((p, i) => assert.equal(/stroke-dasharray="7 6"/.test(p), i >= 3, p.slice(0, 60)));
+  // The key shows each line as it is drawn.
+  const keys = r.svg.match(/<line[^>]+stroke-width="3"[^>]*>/g);
+  keys.forEach((p, i) => assert.equal(/stroke-dasharray/.test(p), i >= 3));
 });

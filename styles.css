@@ -705,7 +705,8 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-graph-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
 .nd-graph-list:empty { display: none; }
 .nd-graph-chip { display: inline-flex; align-items: center; gap: var(--size-4-1); padding: 2px 4px 2px 8px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); background: var(--background-secondary); }
-.nd-graph-swatch { width: 14px; height: 4px; border-radius: 2px; flex: none; }
+.nd-graph-swatch { width: 14px; height: 4px; border-radius: 2px; flex: none; background: var(--nd-g); }
+.nd-graph-swatch.is-dashed { background: repeating-linear-gradient(90deg, var(--nd-g) 0 5px, transparent 5px 8px); }
 .nd-graph-edit { background: none; box-shadow: none; padding: 0 4px; height: auto; font-size: var(--font-ui-small); }
 .nd-graph-del { padding: 2px; }
 .nd-graph-ranges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
@@ -833,3 +834,12 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-saved-text{flex:1;min-height:3em;resize:vertical;font-size:var(--font-ui-small)}
 .nd-saved-btns{display:flex;flex-direction:column;gap:2px}
 .nd-saved-pick{width:100%;margin-bottom:8px}
+
+/* 2.12.10: Make a chart from a table or data */
+.nd-dc .nd-dc-series { flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
+.nd-dc-preview { margin: 8px 0; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); padding: 6px; background: var(--background-primary); }
+.nd-dc-preview svg { display: block; max-width: 100%; height: auto; }
+.nd-dc-ai { margin: 8px 0 4px; color: var(--text-warning); font-size: var(--font-ui-small); }
+.nd-dc-table { max-height: 180px; overflow: auto; font-size: var(--font-ui-small); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); }
+.nd-dc-table table { border-collapse: collapse; width: 100%; }
+.nd-dc-table th, .nd-dc-table td { padding: 2px 8px; border-bottom: 1px solid var(--background-modifier-border); text-align: left; white-space: nowrap; }

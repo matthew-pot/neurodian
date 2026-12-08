@@ -1,4 +1,4 @@
-# Neurodian 2.12.9
+# Neurodian 2.12.10
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, explain (meaning only, briefly or in detail), add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,20 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.10
+
+- **New: Make a chart from a table or data.** With the cursor in a table, or with data selected, it makes a line, bar, area, scatter or pie chart and inserts it under the data as an SVG file.
+  - A Markdown table, CSV or TSV (selected, or in a ```csv code block), JSON, a list of “label: number”, or a .csv, .tsv or .json file embedded or linked on the line is read **without AI**, so its values are exact and it works in folders AI cannot access. Numbers such as 1,234.5, 1.234,5, 12%, ¥1,200 and 3万 are read.
+  - Text that is not a table (“January sales were 1.2 million, February…”) is **read into a table by AI**, which also suggests the kind of chart and a title. The values AI read are shown in a table to check before inserting; Insert with the table puts that table in the note too.
+  - The kind fits the data (a line for months or years, bars to compare items, points for two measures), and the kind, the horizontal axis, the series and the title can be changed. Run on the line of a chart made here, it edits the same file again.
+  - The colours are those of the formula graphs. For colour vision of every kind, colour is not the only cue: lines 4–6 are dashed, each series has a marker of its own, bars, areas and slices 4–6 are hatched, and each slice of a pie is labelled with its name and share.
+- **Several formulas on one graph in Enter a formula…** Type them in the field separated by ; or a comma, as in `y = \sin x; y = \cos x`, and all are drawn on the same graph (a decimal comma, 1,5, and the comma of f(x, y) split nothing). Enter as a graph takes several formulas at once too. Add is now + Add a function.
+- **The colours of the graphs start from the first line’s** (#2B6CB0 on a light note, #E6A15C on a dark one).
+  - Easy on the eyes: the others keep about its lightness and chroma, with no harsh or glaring colour.
+  - Readable: every colour has a contrast of 3:1 or more with the note, and at most 11:1 on a dark one.
+  - Colour vision: lines 1–3 are solid and 4–6 dashed (in the key too), and the three lines drawn alike differ in colour for protanopia, deuteranopia and tritanopia as well.
+  - The colours: light #2B6CB0, #7C2243, #A06802, #473988, #A466AD, #036E63; dark #E6A15C, #58E2EF, #649CE1, #DFB9FE, #DA86B7, #9ECF80.
 
 ## What’s new in 2.12.9
 
@@ -498,6 +512,15 @@ Settings stay in the vault (`.obsidian/plugins/note-cli/data.json`); API keys ar
 Not yet: handwriting and images, structural formulas (SMILES), and a setting to choose the notation of logic.
 
 MathLive (MIT) is bundled in `main.js`, and its KaTeX fonts in `styles.css`; it fetches no fonts or sounds and starts only when the panel first opens. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Make a chart from a table or data
+
+**Make a chart from a table or data** (in the editor menu, **AI actions…** and the command palette, right after **Write a score**) makes a line, bar, area, scatter or pie chart from a table or data and inserts it under the data as an SVG file.
+
+- Run it with the cursor in a table or in a CSV or JSON code block, or with the data selected. A .csv, .tsv or .json file embedded or linked on the line is read too.
+- Tables, CSV, TSV, JSON and lists of “label: number” are read without AI. Text that is not a table is read into one by AI, and its values are shown to check before inserting (not in folders AI cannot access).
+- Choose the kind, the horizontal axis, the series (up to 6) and the title. Run on the line of a chart made here, it edits the same file again.
+- The colours are those of the formula graphs, and dashes, markers, hatching and the labels of the slices tell the series apart without relying on colour.
 
 ## Write a score
 
