@@ -479,7 +479,7 @@ CLIが確認を求めると、操作内容と「拒否」「全ての要求を�
 - **Apple Silicon・macOS 26以降**では、SpeechAnalyzerとSpeechTranscriberを使用し、初回に必要な言語モデルをAppleから取得します。最初の文字起こしには時間がかかる場合があります。音声は端末内で処理します。
 - **その他の対応Mac**および上記の方式が利用できない言語では、Appleの従来の端末内音声認識を試みます。「Claude Note CLI Speech」の音声認識を許可してください。端末に対象言語の音声入力データが必要です。端末内での認識に対応しない言語もあります。
 - **whisper.cpp** も選択できます。`whisper-cli` と多言語モデル（例 `ggml-base.bin`）のパスをNeurodian の設定に登録します。[whisper.cpp の公式手順](https://github.com/ggml-org/whisper.cpp#quick-start)
-- **クラウドの音声認識**も選択できます。設定の「音声認識方式」での表示順は、macOS（Apple Speech）、OpenAI、Google Gemini、whisper.cpp、Groq、Deepgram、Aqua Voice、Wispr Flow、AmiVoice、Daglo、Sarvam AI、Doubao Speech（Volcengine）、iFlytek（xfyun）、CLOVA Speech（NAVER）、Amberscript、Happy Scribe、DeepL Voice、Superwhisper（アプリ）です。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
+- **クラウドの音声認識**も選択できます。既定の方式は、Macでは Apple Speech、Windows・Linuxでは Wispr Flow です。ただし Obsidian の言語が簡体字中国語なら、Windows・Linuxでは iFlytek を既定にします（2.19.1 より前から whisper.cpp のモデルを設定している場合は whisper.cpp のまま）。設定の「音声認識方式」では既定の方式を先頭に、ほかはアルファベット順に並びます：Amberscript、AmiVoice、Aqua Voice、CLOVA Speech（NAVER）、Daglo、Deepgram、DeepL Voice、Doubao Speech（Volcengine）、Google Gemini、Groq、Happy Scribe、iFlytek（xfyun）、OpenAI、Sarvam AI、Superwhisper（アプリ）、VoiceInk（アプリ、Macのみ）、whisper.cpp、Wispr Flow。いずれも各社のAPIキーを設定に登録します。音声は選んだ会社へ送信され、料金・上限はご自身の契約に従います。ローカル方式からクラウドへの自動切替はありません。
   - **OpenAI**：既定のモデルは `gpt-transcribe` です（`whisper-1` も指定できます）。OpenAIのAPIキーは、Codex をAPIキーで使う場合と共通です。[仕様](https://developers.openai.com/api/docs/guides/speech-to-text)
   - **Google Gemini**：既定のモデルは `gemini-3.5-flash-lite` です。文字起こしの指示と音声を送り、返った文章を入力欄に入れます。[仕様](https://ai.google.dev/gemini-api/docs/audio)
   - **Groq**：既定のモデルは `whisper-large-v3-turbo` です。無料枠を使う場合はFreeプランのキーを使用してください。[仕様](https://console.groq.com/docs/speech-to-text)
@@ -497,7 +497,8 @@ CLIが確認を求めると、操作内容と「拒否」「全ての要求を�
   - **DeepL Voice**：DeepL の Voice API です（Voice を含む DeepL API Pro プランが必要）。ストリーミング専用のため実時間の2倍の速さで送り、1分の音声に約30秒かかります。[仕様](https://developers.deepl.com/docs/voice/real-time-voice-quickstart)
   - モデルは設定の「モデル」欄で変更できます。空欄なら上記の既定値を使います（Wispr Flow にはモデルの指定がありません）。
 - **Superwhisper（アプリ）**（macOS・Windows）：マイクのボタンで、起動中の Superwhisper の録音を開始・停止します（`superwhisper://record/start`・`/stop`）。文字は Superwhisper がチャット入力欄のカーソル位置に書き込み、モード・モデル・語彙は Superwhisper の設定に従います。Neurodian は音声を受け取りません。ノート内の音声・動画の書き起こしには既定の方式を使います。
-- **Wispr Flow アプリ・Superwhisper のホットキー**で話す場合は、設定は不要です。どちらもカーソル位置に貼り付けるので、ノートでもチャット入力欄でもそのまま入力できます（入力欄の貼り付けで特別に扱うのはファイルだけです）。Dragon、訊飛輸入法、豆包輸入法など、カーソル位置に直接入力するアプリも同じです。
+- **VoiceInk（アプリ）**（macOS）：VoiceInk にはURLでの操作がないため、ショートカットアプリで VoiceInk の「Toggle VoiceInk Recorder」アクションを使ったショートカットを作り、その名前を設定に入力します（既定は「VoiceInk Toggle」）。マイクのボタンでそのショートカットを実行して録音を開始・停止し、文字は VoiceInk がチャット入力欄のカーソル位置に書き込みます。
+- **Wispr Flow アプリ・Superwhisper のホットキー**で話す場合は、設定は不要です。どちらもカーソル位置に貼り付けるので、ノートでもチャット入力欄でもそのまま入力できます（入力欄の貼り付けで特別に扱うのはファイルだけです）。Typeless、Willow Voice、Dragon、訊飛輸入法、豆包輸入法など、カーソル位置に直接入力するアプリも同じです（Typeless と Willow Voice には外部から操作するAPIやURLがないため、各アプリのホットキーで使います）。
 - 自分のキーで呼べる公開の音声認識APIがないため、次のサービスには対応していません：Otter.ai（Enterprise 限定で、ファイルはURLでの取り込みのみ）、Notta、CLOVA Note（NAVER のAPIは上記の CLOVA Speech）、Voicy（音声配信プラットフォーム）、TexTra（翻訳と音声合成のみ）、Maqsam。Yamli はアラビア文字への変換入力で、音声入力ではありません。
 
 Macでマイクが使えないときは、システム設定 → プライバシーとセキュリティ → マイクでObsidianの許可を確認してください。配布物はApple公証を受けていません。macOSが同梱ヘルパーを制限する環境では、設定でwhisper.cppまたはクラウドの音声認識を選択できます。

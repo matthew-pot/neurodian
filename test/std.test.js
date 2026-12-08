@@ -210,12 +210,12 @@ test('Superwhisper (2.18.0): the microphone starts and stops the app, which past
     const P = { repaintAll() {} }, focus = [];
     const view = { voiceEngine: () => 'superwhisper', P, S: {}, input: { focus: () => focus.push(1) }, t: k => k, lang: 'en', s: {} };
     await main.prototype.voice.call(view);
-    assert.equal(view.extVoice, true); assert.equal(view.voicePhase, 'recording');
+    assert.equal(view.extVoice, 'superwhisper'); assert.equal(view.voicePhase, 'recording');
     await main.prototype.voice.call(view);
     assert.equal(view.extVoice, false); assert.equal(view.voicePhase, null);
     if (process.platform === 'darwin') assert.deepEqual(calls, [['/usr/bin/open', '-g', 'superwhisper://record/start'], ['/usr/bin/open', '-g', 'superwhisper://record/stop']]);
     assert.equal(focus.length, 2, 'the input keeps the cursor');
   } finally { cp.execFile = saved; }
-  assert.equal(ai.ndFileEngine({ voiceEngine: () => 'superwhisper' }), process.platform === 'darwin' ? 'mac' : 'whisper');
+  assert.equal(ai.ndFileEngine({ voiceEngine: () => 'superwhisper', s: {} }), process.platform === 'darwin' ? 'mac' : 'wispr');
   assert.equal(ai.ndFileEngine({ voiceEngine: () => 'wispr' }), 'wispr');
 });

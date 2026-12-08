@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.19.1
+
+- **VoiceInk (app, macOS).** Make a shortcut in the Shortcuts app with VoiceInk’s **Toggle VoiceInk Recorder** action and enter its name in the settings: the microphone button then starts and stops VoiceInk’s recording, and VoiceInk writes the text at the cursor in the chat input.
+- **Typeless and Willow Voice** offer no API or URL to control them, but they type at the cursor, so their own hotkeys work in notes and in the chat input as they are. The voice input settings now say so.
+- **The default speech recognition method** is Apple Speech on a Mac; on Windows and Linux it is iFlytek when Obsidian is in Simplified Chinese and Wispr Flow otherwise (a whisper.cpp model set up before keeps whisper.cpp).
+- The methods in **Speech recognition** in the settings, and in the method choice for transcribing audio and video, list the default first and the others in alphabetical order.
+
 ## 2.19.0
 
 - **Nine more speech recognition services.** Choose one in Settings → Neurodian → **Speech recognition** and enter its key. For the microphone in the chat and for transcribing audio and video in notes. The audio is converted to 16 kHz WAV and sent in parts to services with a short limit per request.

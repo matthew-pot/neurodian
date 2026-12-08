@@ -219,3 +219,52 @@ test('an error the API gives as a string is shown as it is (Happy Scribe)', asyn
   obsidian.requestUrl = async () => ({ status: 401, json: { error: 'Invalid API key.', status: 401 }, text: '{}' });
   await assert.rejects(ai.xvTranscribe(plugin, 'happyscribe', wav(1), 'en', 'en', 'HK', sig()), /Happy Scribe 401: Invalid API key\./);
 });
+
+test('voiceSort (2.19.1): the default first (Apple Speech on macOS, Wispr Flow elsewhere), the others in alphabetical order whatever their case', () => {
+  const list = [['whisper', 'whisper.cpp'], ['openai', 'OpenAI'], ['amberscript', 'Amberscript'], ['wispr', 'Wispr Flow']];
+  assert.deepEqual(ai.voiceSort(list, 'wispr').map(x => x[0]), ['wispr', 'amberscript', 'openai', 'whisper']);
+  const plat = Object.getOwnPropertyDescriptor(process, 'platform');
+  try {
+    Object.defineProperty(process, 'platform', { value: 'win32' });
+    assert.equal(ai.voiceDefault({}), 'wispr', 'Wispr Flow on Windows and Linux');
+    assert.equal(ai.voiceDefault({ voiceModel: '/m/ggml-base.bin' }), 'whisper', 'a whisper.cpp set up before stays');
+    assert.equal(ai.voiceSort(list)[0][0], 'wispr');
+    // Obsidian in Simplified Chinese: iFlytek; Traditional Chinese keeps Wispr Flow.
+    const lang = obsidian.getLanguage;
+    try {
+      obsidian.getLanguage = () => 'zh';
+      assert.equal(ai.voiceDefault({}), 'iflytek');
+      assert.equal(ai.voiceSort([...list, ['iflytek', 'iFlytek (xfyun)']])[0][0], 'iflytek');
+      assert.equal(ai.voiceDefault({ voiceModel: 'x' }), 'whisper');
+      obsidian.getLanguage = () => 'zh-TW';
+      assert.equal(ai.voiceDefault({}), 'wispr');
+      Object.defineProperty(process, 'platform', { value: 'darwin' });
+      obsidian.getLanguage = () => 'zh';
+      assert.equal(ai.voiceDefault({}), 'mac', 'macOS keeps Apple Speech');
+      Object.defineProperty(process, 'platform', { value: 'win32' });
+    } finally { obsidian.getLanguage = lang; }
+    Object.defineProperty(process, 'platform', { value: 'darwin' });
+    assert.equal(ai.voiceDefault({ voiceModel: 'x' }), 'mac');
+  } finally { Object.defineProperty(process, 'platform', plat); }
+  const sorted = ai.voiceSort([['whisper', 'whisper.cpp'], ['openai', 'OpenAI'], ['mac', 'macOS: Apple Speech'], ['amivoice', 'AmiVoice'], ['amberscript', 'Amberscript'], ['iflytek', 'iFlytek (xfyun)'], ['deepl', 'DeepL Voice'], ['deepgram', 'Deepgram'], ['wispr', 'Wispr Flow'], ['superwhisper', 'Superwhisper (app)']], 'mac');
+  assert.deepEqual(sorted.map(x => x[0]), ['mac', 'amberscript', 'amivoice', 'deepgram', 'deepl', 'iflytek', 'openai', 'superwhisper', 'whisper', 'wispr']);
+});
+
+test('VoiceInk (2.19.1): the microphone runs the shortcut that toggles its recorder, twice to stop', async () => {
+  const cp = require('child_process'), saved = cp.execFile, calls = [];
+  cp.execFile = (f, args, o, cb) => { calls.push([f, ...args]); (cb || o)(null); };
+  try {
+    const P = { repaintAll() {} }, focus = [];
+    const view = { voiceEngine: () => 'voiceink', P, S: {}, input: { focus: () => focus.push(1) }, s: { voiceInkShortcut: 'My VI' } };
+    await main.prototype.voice.call(view);
+    assert.equal(view.extVoice, 'voiceink'); assert.equal(view.voicePhase, 'recording');
+    await main.prototype.voice.call(view);
+    assert.equal(view.extVoice, false); assert.equal(view.voicePhase, null);
+    assert.deepEqual(calls, [['/usr/bin/shortcuts', 'run', 'My VI'], ['/usr/bin/shortcuts', 'run', 'My VI']]);
+    assert.equal(focus.length, 2);
+    calls.length = 0; delete view.s.voiceInkShortcut;
+    await main.prototype.voice.call(view);
+    assert.deepEqual(calls[0], ['/usr/bin/shortcuts', 'run', 'VoiceInk Toggle'], 'the default name');
+  } finally { cp.execFile = saved; }
+  assert.equal(ai.ndFileEngine ? ai.ndFileEngine({ voiceEngine: () => 'voiceink', s: {} }) : 'mac', process.platform === 'darwin' ? 'mac' : 'wispr');
+});
