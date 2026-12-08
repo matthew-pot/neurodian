@@ -2408,3 +2408,49 @@ test('AI dictionary (2.12.11): a dictionary or encyclopedia entry for a word or 
   const from = src.slice(src.indexOf('function aiDictFromEditor('), src.indexOf('class AIDictModal'));
   assert.ok(from.indexOf('aiBlockedFolder') < from.indexOf('o.query='));
 });
+
+// ---------- 2.12.12 ----------
+test('PDF (2.12.12): the actions on a right-click in a PDF, its menu late or not shown, nothing selected, a canvas', () => {
+  // Control characters some PDFs put between words are spaces.
+  assert.equal(ai.ndSelClean('Photo\u0001synthesis\u0001is   green \n x'), 'Photo synthesis is green\n x');
+  assert.equal(ai.ndSelClean(null), '');
+  // The PDF's own menu is waited for a moment, then the actions show their own; the PDF's may still come and get them.
+  assert.ok(ai.ND_SEL_LATE >= 300 && ai.ND_SEL_LATE <= 1000 && ai.ND_SEL_WAIT > ai.ND_SEL_LATE);
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  const setup = src.slice(src.indexOf('function ndSelSetup('), src.indexOf('// ---- AI actions on images, audio and video'));
+  assert.match(setup, /x\.fallback=ndSelShow\(x,e\.clientX,e\.clientY\)/);
+  assert.match(setup, /if\(x\.fallback\)\{x\.fallback\.hide\?\.\(\);x\.fallback=null;\}/);
+  assert.match(setup, /x\.late\?ND_SEL_WAIT:500/);
+  // Nothing selected: the page right-clicked, its text read when an action is chosen; no AI dictionary for a page.
+  assert.match(setup, /const pg=ndSelPage\(p,e\.target\)/);
+  const items = src.slice(src.indexOf('function ndSelMenuItems('), src.indexOf('function ndSelSetup('));
+  assert.match(items, /sel\.wholePage && a\.dictPanel/);
+  // A page node of a PDF view found by its page number; any other node gives nothing.
+  const pdfView = { file: { path: 'a.pdf', extension: 'pdf' }, getViewType: () => 'pdf', containerEl: { contains: () => true } };
+  const p = { app: { workspace: { iterateAllLeaves: f => f({ view: pdfView }) } } };
+  const node = { nodeType: 1, closest: q => (q.includes('data-page-number') ? { getAttribute: () => '3' } : null) };
+  const pg = ai.ndSelPage(p, node);
+  assert.equal(pg.page, 3); assert.equal(pg.kind, 'pdf'); assert.equal(pg.wholePage, true); assert.equal(pg.file, pdfView.file);
+  assert.equal(ai.ndSelPage(p, { nodeType: 1, closest: () => null }), null);
+  for (const lang of Object.keys(ai.aiText)) {
+    for (const k of ['jSelPageMenu', 'jSelPageNoText']) assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+    assert.doesNotMatch(ai.aiT({ lang }, 'jSelPageMenu'), /…$/, lang);
+  }
+});
+
+test('Chat (2.12.12): Write to current note, and below it Write to a new note for each thread, off by default', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  assert.match(src, /provider:'claude',history:true,newNote:false,/);
+  assert.match(src, /const ND_TAB_KEYS=new Set\(\['provider','models','efforts','history','newNote'\]\);/);
+  // One or the other: turning one on turns the other off.
+  const sw = src.slice(src.indexOf('  historySwitch(parent){'), src.indexOf('  async threadNote('));
+  assert.match(sw, /if\(v\)s\[other\]=false;/);
+  assert.ok(sw.indexOf("one('history'") < sw.indexOf("one('newNote'"));
+  // A thread's note is made for its first message and kept; a new conversation makes another.
+  const sub = src.slice(src.indexOf('  async submit(){'), src.indexOf('    const pendingFiles=S.files;'));
+  assert.match(sub, /log=\(S\.history\|\|S\.newNote\)/); assert.match(sub, /target=await this\.threadNote\(S,text\)/);
+  assert.match(src, /c\.rows=\[\];this\.S\.firstQ='';this\.S\.own=null;/);
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['chatNewNote', 'chatNewNoteName', 'chatNewNoteTip'])
+    assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'chatNewNote'), '新しいノートに書く');
+});

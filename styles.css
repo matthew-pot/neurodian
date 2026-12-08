@@ -145,6 +145,9 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .cnc-note-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cnc-switch { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); white-space: nowrap; }
 .cnc-switch > span { cursor: pointer; }
+/* 2.12.12: Write to the current note, and below it Write to a new note. */
+.cnc-switches { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.cnc-switches .cnc-switch { font-size: var(--font-ui-smaller); }
 .cnc-tools { display: inline-flex; gap: 2px; }
 
 /* Conversation */

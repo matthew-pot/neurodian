@@ -1,4 +1,4 @@
-# Neurodian 2.12.11
+# Neurodian 2.12.12
 
 AI actions on the text of your notes, with Claude Code, Codex or OpenRouter: translate, proofread, summarize, the AI dictionary, explain (briefly or in detail), add tags, links and sources, structure a note, turn text into a diagram, a table or code, embed a link card, a video or a map, or run an instruction you wrote in the note. Results are checked before they are written, the AI never gets access to your vault, and your instructions stay in the note. A chat is at hand too, in a floating input bar, and can write the conversation into your notes.
 
@@ -21,6 +21,15 @@ For Obsidian desktop 1.11.4 or later. Open and close the chat with the **Neurodi
 A Japanese version of this document is in [README.ja.md](README.ja.md).
 
 > **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](NOTICE).
+
+## What’s new in 2.12.12
+
+- **AI actions sometimes missing from the right-click menu of a PDF: fixed.**
+  - The PDF viewer takes the right-click and shows its menu a moment later. When that menu was late, or did not come, the AI actions were not shown. They now wait for it, and after 0.7 seconds show a menu of their own (joining the PDF’s if it still comes).
+  - With nothing selected, a right-click on a page of a PDF offers **AI action on this page**, on all the text of that page (a scanned page without text says so).
+  - Text selected in a PDF or a note placed on a canvas works too.
+  - The invisible control characters some PDFs put between words count as spaces.
+- **Chat: Write to note is now Write to current note, with a Write to a new note switch below it** (off by default). When it is on, each chat thread gets a new note of its own (named after its first question) and all of that thread goes there; a new conversation makes the next note. Only one of the two switches is on at a time.
 
 ## What’s new in 2.12.11
 
@@ -347,7 +356,7 @@ Switching keeps what you are typing, the attached files and an answer that is on
 - The bar starts at the bottom right: there it sits beside the ends of lines rather than their beginnings, away from the file list, and where chat bars usually are. With **Right-to-left** on in Obsidian’s editor settings it starts at the bottom left instead. You can move it anywhere.
 - The input grows a line at a time up to six lines, then scrolls; the bar grows upwards. After sending it is one line again.
 - While waiting it shows “Thinking… 12s”, the tool being run when Claude Code or Codex reports it, or a warning icon while an approval is waiting. A failure shows **Retry**. You can keep typing the next message meanwhile. With reduced motion turned on in the system, nothing moves.
-- The conversation opens by itself for an approval, a failure or the output of a panel command such as `/help`, and stays open while **Write to note** is off. When the writing into the note starts, the note scrolls to that line; when an answer is written into the note, the editor scrolls to it and highlights it for a moment (or a notice says where it went, if you were editing elsewhere or the note is not open).
+- The conversation opens by itself for an approval, a failure or the output of a panel command such as `/help`, and stays open while **Write to current note** is off. When the writing into the note starts, the note scrolls to that line; when an answer is written into the note, the editor scrolls to it and highlights it for a moment (or a notice says where it went, if you were editing elsewhere or the note is not open).
 - Drag the Move handle to place the bar; near an edge it snaps to it, and it keeps its distance from the nearest corner when the window changes size. With the keyboard: Tab to the Move button, arrow keys move it by 16 px (64 px with Shift), Home puts it back. Esc in an empty input minimizes it to a round button. The corner handle changes its size.
 - With **Readable line length** on, the bar narrows into the margin next to the text when 320 px or more are free there; otherwise it covers the text, and the note gets room at its end so its last lines can scroll above the bar. Once you move or resize the bar by hand, it stays as you left it.
 
@@ -355,11 +364,11 @@ Switching keeps what you are typing, the attached files and an answer that is on
 
 Press Enter to send and Shift+Enter for a new line. Confirming a Japanese (or other IME) conversion does not send. While an answer is being generated, **Stop** interrupts it.
 
-**Write to note** is on by default. Click the note name (at the top of the chat, or in the second row of the floating bar) to search for and choose any Markdown note in the vault. If you open another note while waiting for an answer, the plugin still writes to the note chosen when you sent. The question is added to the end of the note when you send, and the answer is added right after that question when it is complete. In a note that is open in the editor, text is inserted through the editor and saved. So that the insertion point is not lost while you edit during a wait, a hidden marker comment is added to the Markdown. If you stop or a connection error occurs, the question already sent stays in the note. If writing fails, use **Retry saving** in the panel.
+**Write to current note** is on by default (with **Write to a new note** on instead, each thread is written to a new note). Click the note name (at the top of the chat, or in the second row of the floating bar) to search for and choose any Markdown note in the vault. If you open another note while waiting for an answer, the plugin still writes to the note chosen when you sent. The question is added to the end of the note when you send, and the answer is added right after that question when it is complete. In a note that is open in the editor, text is inserted through the editor and saved. So that the insertion point is not lost while you edit during a wait, a hidden marker comment is added to the Markdown. If you stop or a connection error occurs, the question already sent stays in the note. If writing fails, use **Retry saving** in the panel.
 
 `-----` is placed before each question, and `=====` before and after each answer. Your messages are headed with **You** (in Obsidian’s language), or with the name set in **Your name** in the settings. Each answer is headed with the provider and the model that answered, by the name the provider gives it (for example **Claude Code · Opus 5.5**). The model box also shows Claude Code’s names for its models (Opus 5.5, Fable 5.2, …), while the alias (`opus`, `fable`) is what is passed to Claude Code. The time shown is the local time on your computer when the answer finished, followed by its time zone, for example (JST). By default each answer shows its date and time, both in the panel and in the note; turn this off with **Answer timestamps** in the settings. With English (GB), dates are day/month/year and times use the 24-hour clock.
 
-The conversation in the panel is kept per note and per provider, and is cleared when the plugin restarts. With **Write to note** off, nothing is written to the Markdown. Claude Code and Codex save their sessions according to each CLI's own settings.
+The conversation in the panel is kept per note and per provider, and is cleared when the plugin restarts. With both **Write to current note** and **Write to a new note** off, nothing is written to the Markdown. Claude Code and Codex save their sessions according to each CLI's own settings.
 
 ## AI actions
 
