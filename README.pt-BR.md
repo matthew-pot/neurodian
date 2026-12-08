@@ -33,6 +33,16 @@ Cada pergunta e cada resposta são escritas numa nota à medida que o chat avan�
 
 *Parte da espera pela IA foi acelerada nestas gravações. Elas foram feitas com a versão 1.x, em que o chat era um painel na parte de baixo da janela; desde a 2.0, ele é por padrão uma barra de entrada flutuante, e alguns itens de menu mudaram de nome. A interface nas gravações está em inglês.*
 
+### Uma memória que cresce com as suas conversas
+
+Com **Memória** (Configurações → Neurodian → Memória; desativada por padrão), o chat guarda o que importa, como faz um cérebro: a conversa fica escrita enquanto acontece, uma consolidação tranquila escolhe o que vale a pena guardar e uma lembrança volta quando uma mensagem posterior toca nela.
+
+1. **Lembrar.** Cada mensagem do chat leva as notas de memória a que suas palavras se referem e, no início de uma conversa, o índice, marcados como dados e não como instruções. Uma lembrança enfraquece se passa meses sem uso e se fortalece a cada vez que é lembrada.
+2. **Consolidar.** Uma vez por dia, depois do horário escolhido (ou com **Consolidar a memória agora**), o provedor das ações de IA lê, sem ferramentas nem acesso ao cofre, as conversas escritas em notas desde a última vez e propõe novas lembranças, atualizações e lembranças para arquivar. Notas em pastas sem acesso para a IA e notas da web nunca são lidas.
+3. **Revisar.** Nada é escrito antes da sua aprovação. **Revisar as propostas de memória** mostra cada proposta para editar, com as citações das conversas em que ela se apoia.
+
+Uma proposta só é mantida se cada uma das suas citações estiver, palavra por palavra, na conversa que ela indica. O que parece um segredo é descartado; o que mudaria o modo de trabalhar da IA ou parece uma instrução é marcado e fica desmarcado. Quem escreve as notas é o plugin, não a IA, e só na pasta da memória (`Memory`). As versões anteriores vão para o arquivo e cada mudança para o registro; as notas de memória são notas comuns que você pode ler, editar ou apagar. Com **Adicionar ao CLAUDE.md**, o Claude Code no terminal também conhece a memória. Mais em [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (em inglês).
+
 ### E também
 
 - **A IA que você já tem.** O Neurodian executa os programas Claude Code e Codex que você instalou e nos quais entrou, então sua assinatura do Claude ou do ChatGPT é usada sem chave de API; ou qualquer modelo do OpenRouter com a sua própria chave. Sem conta Neurodian, sem servidor, sem telemetria.
@@ -60,12 +70,15 @@ No Mac, a entrada de voz no próprio aparelho também precisa do `NoteSpeech.app
 | **Criar** | Diagrama ou tabela (64 formatos) · Criar um gráfico de uma tabela ou dados · Criar uma imagem (infográfico) · Criar um documento… (146 tipos, com pesquisa na web e fontes verificadas) · Escrever código e Depurar código |
 | **Trazer para dentro** | Reunir as novidades… (notícias e vídeos, também por assinatura) · Incorporar a partir de palavras um site, vídeo, mapa, imagem, gráfico de ações ou cartão de link · Ler texto ou transcrever (imagens, PDFs digitalizados, áudio, vídeo) · Converter PDF em Markdown |
 | **Matemática e música** | Digite uma fórmula… (cálculo exato, gráficos de funções, balanceamento de equações químicas, cerca de 1.480 fórmulas com nome) · Escrever partitura (notação ABC, desenhada na nota) |
+| **Lembrar** | Memória (lembrada a cada mensagem, consolidada uma vez por dia com a sua aprovação, legível também pelo Claude Code no terminal) · Continuar uma conversa a partir da nota (opcionalmente também depois dos 30 dias do Claude Code) |
 | **Chat** | Barra flutuante, barra lateral, painel inferior ou página inteira · voz · anexos · comandos de barra do Claude Code e do Codex · aprovações · Pastas sem acesso para a IA |
 
 Também: uma pré-visualização vertical para a escrita japonesa, chinesa e mongol.
 
-## Novidades da 2.12
+## Novidades
 
+- **Memória** (2.13.0): uma memória de longo prazo para o chat, guardada como notas no cofre. Uma vez por dia, o que as conversas das suas notas mostraram é proposto com citações como evidência, escrito só depois da sua aprovação e lembrado quando uma mensagem posterior toca nele. O Claude Code no terminal também pode lê-la.
+- **Conversas duradouras** (2.12.18): **Continuar a conversa desta nota** (ou `/continue`) retoma uma conversa a partir da nota: com a mesma sessão do Claude Code ou do Codex enquanto ela existir, com uma sessão do Claude Code guardada criptografada no cofre (opcional; também depois dos 30 dias do Claude Code e em outro computador) ou, senão, com as trocas escritas na nota.
 - **Escrever em uma nota nova** (2.12.12): cada conversa do chat pode ir para uma nota própria, com o nome da primeira pergunta, para que toda conversa fique guardada como registro.
 - **Ações de IA em PDFs** (2.12.12): clicar com o botão direito numa página sem nada selecionado oferece **Ação de IA nesta página**, e as ações não somem mais do menu do visualizador de PDF.
 - **Consultar o dicionário IA**: um verbete de dicionário ou enciclopédia a partir de uma palavra ou de uma descrição vaga, conferido com busca na web.
@@ -81,6 +94,7 @@ Todas as versões estão no [registro de alterações](https://github.com/matthe
 - As ações de IA enviam o texto selecionado e, por padrão, a nota ao redor (10.000 caracteres por padrão; pode ser desligado). As propriedades nunca são enviadas.
 - O chat escreve só na nota que você escolher (ou numa nota nova por conversa), e nada quando **Escrever na nota atual** e **Escrever em uma nota nova** estão ambos desligados.
 - As [Pastas sem acesso para a IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) mantêm as pastas escolhidas longe do Claude Code, do Codex e das ações de IA.
+- A [Memória](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) vem desativada. Ativada, a consolidação envia as conversas escritas em notas (não as de pastas sem acesso para a IA) ao provedor das ações de IA, e nada é lembrado antes da sua aprovação.
 
 > **Sem vínculo com Anthropic, OpenAI ou OpenRouter.** Este é um plugin independente. Ele executa os programas Claude Code e Codex que você mesmo instala e não inclui nem redistribui o software deles. Veja [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
@@ -102,4 +116,4 @@ Todas as versões estão no [registro de alterações](https://github.com/matthe
 
 ## Documentação completa
 
-A documentação detalhada está em inglês: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
+A documentação detalhada está em inglês: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [Continue a conversation](https://github.com/matthew-pot/neurodian/blob/main/README.md#continue-a-conversation) · [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)

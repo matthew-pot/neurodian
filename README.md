@@ -33,6 +33,10 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 *Some waiting time for the AI is sped up in these recordings. They were made with version 1.x, where the chat was a panel at the bottom of the window; from 2.0 it is a floating input bar by default, and some menu items have new names.*
 
+### A memory that grows from your conversations
+
+Turn on **Memory** and the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
+
 ### And also
 
 - **The AI you already have.** Runs the Claude Code and Codex programs you installed and signed in to, so your Claude or ChatGPT plan is used without an API key, or any model on OpenRouter with your own key. No Neurodian account, server or telemetry.
@@ -60,6 +64,7 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 | **Create** | Diagram or table (64 formats) · Make a chart from a table or data · Make an image (infographic) · Make a document… (146 kinds, with web research and checked sources) · Write code and Debug code |
 | **Bring in** | Collect the latest… news and videos, and subscribe · Embed a website, video, map, image, stock chart or link card from words · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
 | **Math and music** | Enter a formula (exact computing, graphs, balancing chemical equations, about 1,480 named formulas) · Write a score (ABC notation, drawn in the note) |
+| **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
 | **Chat** | Floating bar, sidebar, bottom pane or full page · voice · attachments · Claude Code and Codex slash commands · approvals · folders AI cannot access |
 
 Also: a vertical preview for Japanese, Chinese and Mongolian writing.

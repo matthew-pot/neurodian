@@ -33,6 +33,16 @@
 
 *录屏中 AI 的部分等待时间做了加速处理。录屏来自 1.x 版本，当时聊天是窗口底部的面板；从 2.0 起默认是浮动输入栏，部分菜单项也已改名。录屏中的界面为英文。*
 
+### 在对话中成长的记忆
+
+开启 **记忆**（设置 → Neurodian → 记忆；默认关闭）后，聊天会像大脑一样记住重要的事：对话在发生时就被写下，安静的整理挑出值得保留的内容，之后的消息触及它时，记忆就会重现。
+
+1. **想起。** 聊天的每条消息都会附上与其用词相关的记忆笔记，对话开始时还会附上索引，并标明是数据而非指令。几个月不用的记忆会变弱，每次被想起都会变强。
+2. **整理。** 每天在你设定的时间之后整理一次（也可以用 **立即整理记忆**）：AI 操作的提供方在没有工具、也无法访问仓库的情况下，读取自上次以来写入笔记的对话，并提议新的记忆、更新和要归档的记忆。AI 无法访问的文件夹中的笔记和来自网络的笔记从不读取。
+3. **查看。** 在你批准之前什么也不写入。**查看记忆提议** 会逐条显示提议，可以修改，并附有其依据的对话原文。
+
+只有当提议给出的每段引文都逐字出现在它所指明的对话中时，提议才会保留。看起来像机密的内容会被排除；会改变 AI 工作方式或读起来像指令的内容会被标出，并且默认不勾选。写入笔记的是插件而不是 AI，而且只写入记忆文件夹（`Memory`）。旧版本保存在归档中，每次更改都记入日志；记忆笔记是普通笔记，你可以阅读、修改或删除。使用 **加入 CLAUDE.md** 后，终端中的 Claude Code 也能知道这些记忆。详见 [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)（英文）。
+
 ### 此外
 
 - **用你已有的 AI。** Neurodian 启动你自己安装并登录的 Claude Code 和 Codex 程序，因此无需 API 密钥即可使用你的 Claude 或 ChatGPT 订阅；也可以用自己的密钥调用 OpenRouter 上的任意模型。没有 Neurodian 账号，没有服务器，也不收集遥测数据。
@@ -60,12 +70,15 @@
 | **创作** | 图解或表格（64 种格式）· 从表格或数据生成图表 · 生成图片（信息图）· 制作资料…（146 种，可联网调研并核实出处）· 编写代码和调试代码 |
 | **引入** | 收集最新信息…（新闻和视频，也可订阅）· 根据文字嵌入网站、视频、地图、图片、股票图表或链接卡片 · 读取文字或转写（图片、扫描 PDF、音频、视频）· 将 PDF 转为 Markdown |
 | **数学与音乐** | 输入公式…（精确计算、函数图像、配平化学方程式、约 1,480 个有名称的公式）· 写乐谱（ABC 记谱法，在笔记中绘制） |
+| **记住** | 记忆（每条消息都会想起，经你批准后每天整理一次，终端中的 Claude Code 也能读取）· 从笔记继续对话（可选：超过 Claude Code 的 30 天也可以） |
 | **聊天** | 浮动栏、侧边栏、底部面板或整页 · 语音 · 附件 · Claude Code 与 Codex 的斜杠命令 · 审批 · AI 无法访问的文件夹 |
 
 另外还有：适用于日文、中文和传统蒙古文的竖排预览。
 
-## 2.12 的新功能
+## 新功能
 
+- **记忆**（2.13.0）：以仓库中的笔记保存聊天的长期记忆。每天一次，把笔记中的对话所显示的内容连同引文依据一起提议，经你批准后才写入，并在之后的消息触及时想起。终端中的 Claude Code 也能读取。
+- **持久对话**（2.12.18）：**继续此笔记中的对话**（或 `/continue`）从笔记中重新接续对话：会话还在时沿用同一个 Claude Code 或 Codex 会话；其次使用加密保存在仓库中的 Claude Code 会话（可选；超过 Claude Code 的 30 天或在另一台电脑上也可以）；否则使用笔记中写下的对话轮次。
 - **写入新笔记**（2.12.12）：每个聊天会话都可以写入一篇自己的笔记，以第一个问题命名，让每段对话都作为记录保存下来。
 - **PDF 上的 AI 操作**（2.12.12）：不选中任何内容时右键点击页面，可以使用 **对此页执行 AI 操作**；PDF 查看器的菜单中也不会再缺少 AI 操作。
 - **查 AI 词典**：从一个词或一段模糊的描述，生成词典或百科条目，并通过网络搜索核实。
@@ -81,6 +94,7 @@
 - AI 操作会发送选中的文字，默认还会发送其周围的笔记内容（默认最多 10,000 个字符，可以关闭）。属性（Properties）从不发送。
 - 聊天只写入你选择的笔记（或每个会话一篇新笔记）；**写入当前笔记** 和 **写入新笔记** 都关闭时，什么也不写入。
 - [AI 无法访问的文件夹](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) 让指定的文件夹远离 Claude Code、Codex 和 AI 操作。
+- [记忆](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) 默认关闭。开启后，整理时会把写入笔记的对话（AI 无法访问的文件夹中的除外）发送给 AI 操作的提供方；在你批准之前不会记住任何内容。
 
 > **与 Anthropic、OpenAI 或 OpenRouter 无关。** 这是一个独立插件。它启动你自己安装的 Claude Code 和 Codex 程序，既不包含也不再分发它们的软件。见 [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)。
 
@@ -102,4 +116,4 @@
 
 ## 完整文档
 
-详细文档为英文：[Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
+详细文档为英文：[Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [Continue a conversation](https://github.com/matthew-pot/neurodian/blob/main/README.md#continue-a-conversation) · [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)

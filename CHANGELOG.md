@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.13.1
+
+- The German interface of Memory and Lasting conversations addresses you formally (Sie), as the rest of the German interface does.
+
 ## 2.13.0
 
 - **Memory: a long-term memory for the chat, kept as notes in the vault** (Settings → Neurodian → Memory; off by default). It works in three steps, as a brain keeps what matters:

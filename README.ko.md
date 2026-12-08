@@ -33,6 +33,16 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 
 *녹화에서는 AI를 기다리는 시간 일부를 빠르게 처리했습니다. 이 녹화는 채팅이 창 아래쪽 패널이던 1.x 버전으로 만들었으며, 2.0부터는 떠 있는 입력 바가 기본이고 일부 메뉴 이름도 바뀌었습니다. 녹화 속 화면은 영어입니다.*
 
+### 대화에서 자라는 기억
+
+**기억**(설정 → Neurodian → 기억, 기본값은 꺼짐)을 켜면 채팅이 뇌처럼 중요한 것을 기억합니다. 대화는 일어나는 대로 노트에 기록되고, 조용한 정리가 남길 가치가 있는 것을 고르며, 나중의 메시지가 그 기억에 닿으면 다시 떠오릅니다.
+
+1. **떠올리기.** 채팅의 메시지마다 그 말과 관련된 기억 노트를, 대화를 시작할 때는 색인도, 지시가 아닌 데이터로 표시해 덧붙입니다. 기억은 몇 달 동안 쓰이지 않으면 약해지고, 떠올릴 때마다 강해집니다.
+2. **정리하기.** 하루 한 번 설정한 시각이 지나면(또는 **지금 기억 정리**로) AI 작업의 연결 대상이 도구도 보관소 접근도 없이 지난번 이후 노트에 쓰인 대화를 읽고, 새 기억·업데이트·보관할 기억을 제안합니다. AI가 접근할 수 없는 폴더의 노트와 웹에서 온 노트는 읽지 않습니다.
+3. **검토하기.** 승인하기 전에는 아무것도 쓰지 않습니다. **기억 제안 검토**에서 제안마다 내용을 고칠 수 있고, 그 근거가 된 대화의 인용을 볼 수 있습니다.
+
+제안은 그 인용이 모두 지목한 대화에 글자 그대로 있을 때만 남깁니다. 비밀 정보로 보이는 것은 빼고, AI의 작동 방식을 바꾸거나 지시처럼 읽히는 것은 표시한 뒤 체크하지 않은 상태로 둡니다. 노트를 쓰는 것은 AI가 아니라 플러그인이며, 기억 폴더(`Memory`)에만 씁니다. 이전 버전은 보관 폴더에, 모든 변경은 기록에 남고, 기억 노트는 읽고 고치고 지울 수 있는 일반 노트입니다. **CLAUDE.md에 추가**를 쓰면 터미널의 Claude Code도 기억을 압니다. 자세한 내용은 [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)(영어)를 참고하세요.
+
 ### 그 밖에
 
 - **이미 쓰고 있는 AI 그대로.** 직접 설치하고 로그인한 Claude Code와 Codex 프로그램을 실행하므로 API 키 없이 Claude 또는 ChatGPT 요금제를 그대로 쓸 수 있습니다. 자신의 키로 OpenRouter의 어떤 모델이든 쓸 수도 있습니다. Neurodian 계정도, 서버도, 원격 측정도 없습니다.
@@ -60,12 +70,15 @@ Mac에서 기기 내 음성 입력을 쓰려면 `NoteSpeech.app`도 필요합니
 | **만들기** | 도해·표로(64가지 형식) · 표·데이터로 그래프 만들기 · 이미지 만들기(인포그래픽) · 자료 만들기…(146종, 웹 조사와 확인된 출처 포함) · 코드 작성과 코드 디버그 |
 | **가져오기** | 최신 정보 모으기…(뉴스와 동영상, 구독 가능) · 말로 콘텐츠 삽입(웹사이트, 동영상, 지도, 이미지, 주가 차트, 링크 카드) · 텍스트 읽기 또는 받아쓰기(이미지, 스캔한 PDF, 오디오, 동영상) · PDF를 Markdown으로 바꾸기 |
 | **수학과 음악** | 수식 입력…(정확한 계산, 그래프, 화학 반응식 계수 맞추기, 이름 붙은 공식 약 1,480개) · 악보 쓰기(ABC 기보법, 노트 안에 그려짐) |
+| **기억하기** | 기억(메시지마다 떠올림, 승인을 거쳐 하루 한 번 정리, 터미널의 Claude Code에서도 읽기 가능) · 노트에서 대화 이어가기(선택하면 Claude Code의 30일이 지나도) |
 | **채팅** | 떠 있는 바, 사이드바, 아래쪽 창 또는 전체 페이지 · 음성 · 첨부 파일 · Claude Code와 Codex의 슬래시 명령 · 승인 · AI가 접근할 수 없는 폴더 |
 
 그 밖에: 일본어, 중국어, 몽골 문자를 위한 세로쓰기 미리보기.
 
-## 2.12의 새 기능
+## 새 기능
 
+- **기억**(2.13.0): 채팅의 장기 기억을 보관소의 노트로 둡니다. 하루 한 번, 노트에 남은 대화에서 알게 된 것을 인용을 근거로 제안하고, 승인한 것만 쓰며, 나중의 메시지가 그것에 닿으면 떠올립니다. 터미널의 Claude Code도 읽을 수 있습니다.
+- **대화 이어가기**(2.12.18): **이 노트의 대화 이어가기**(또는 `/continue`)로 노트에서 대화를 다시 시작합니다. Claude Code나 Codex의 세션이 남아 있으면 그 세션으로, 보관소에 암호화해 보관한 Claude Code 세션으로(선택 사항. Claude Code의 30일이 지나도, 다른 컴퓨터에서도), 그것도 없으면 노트에 쓰인 대화로 이어갑니다.
 - **새 노트에 쓰기**(2.12.12): 채팅 대화마다 첫 질문을 이름으로 한 자기만의 노트에 쓸 수 있어, 모든 대화가 기록으로 남습니다.
 - **PDF에서 AI 작업**(2.12.12): 아무것도 선택하지 않고 페이지를 오른쪽 클릭하면 **이 페이지에 AI 작업**을 쓸 수 있고, PDF 뷰어 메뉴에서 AI 작업이 빠지는 일도 없어졌습니다.
 - **AI 사전 찾기**: 단어나 막연한 설명으로 사전 또는 백과사전 항목을 만들고, 웹 검색으로 확인합니다.
@@ -81,6 +94,7 @@ Mac에서 기기 내 음성 입력을 쓰려면 `NoteSpeech.app`도 필요합니
 - AI 작업은 선택한 텍스트와, 기본적으로 그 주변의 노트 내용(기본 10,000자, 끌 수 있음)을 보냅니다. 속성(properties)은 절대 보내지 않습니다.
 - 채팅은 고른 노트(또는 대화마다 새 노트)에만 쓰며, **현재 노트에 쓰기**와 **새 노트에 쓰기**를 모두 끄면 아무것도 쓰지 않습니다.
 - [AI가 접근할 수 없는 폴더](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access)로 지정한 폴더는 Claude Code, Codex, AI 작업에서 제외됩니다.
+- [기억](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)은 기본값이 꺼짐입니다. 켜면 정리할 때 노트에 쓰인 대화(AI가 접근할 수 없는 폴더의 것은 제외)를 AI 작업의 연결 대상에 보내며, 승인하기 전에는 아무것도 기억하지 않습니다.
 
 > **Anthropic, OpenAI, OpenRouter와 관계가 없습니다.** 독립적인 플러그인입니다. 사용자가 직접 설치한 Claude Code와 Codex 프로그램을 실행할 뿐, 그 소프트웨어를 포함하거나 재배포하지 않습니다. [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)를 참고하세요.
 
@@ -102,4 +116,4 @@ Mac에서 기기 내 음성 입력을 쓰려면 `NoteSpeech.app`도 필요합니
 
 ## 전체 문서
 
-자세한 문서는 영어로 되어 있습니다: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
+자세한 문서는 영어로 되어 있습니다: [Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [Continue a conversation](https://github.com/matthew-pot/neurodian/blob/main/README.md#continue-a-conversation) · [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
