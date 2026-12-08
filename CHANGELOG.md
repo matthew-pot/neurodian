@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.18
+
+- **Lasting conversations: continue a conversation from its note.** Each answer the chat writes into a note now records, in a hidden comment after it, the Claude Code session or Codex thread it belongs to (`<!-- neurodian-session provider=claude id=… -->`). **Continue the conversation in this note** (command palette) or `/continue` in the chat takes the conversation of the open note up again in a chat tab, even after Obsidian or the computer has restarted and when its tab is long closed:
+  - the CLI session itself when it is still on this computer, with everything it saw. A Claude Code session of the vault’s earlier place on this computer (a vault moved or renamed) is copied to the vault’s place, with its paths changed;
+  - with **Keep Claude Code sessions in the vault (encrypted)** on (Settings → Neurodian → Lasting conversations; off by default), each answer also keeps the Claude Code session, compressed and encrypted with AES-256-GCM, in `.neurodian/sessions/` (changeable). A session Claude Code has deleted (after 30 days by default), or one made on another computer that has the same key, is brought back from there, with its paths changed to where the vault is on this computer. The key is made on this computer and kept in Obsidian’s secret storage; **Copy key** and a field for a key from another computer are in the same place;
+  - otherwise the turns written in the note (the newest that fit in 60,000 characters) go with the next message, and a new session starts from them; with OpenRouter they become its messages.
+  - The panel says which of these it is. Paths are changed only where a path ends, in the session file, its tool results and its subagents; records whose integrity a hash guards are left as they are. A session is never written over one that is there.
+
 ## 2.12.17
 
 - **Diagram or table… has a new format, Schedule**, right after Table: “Lay out plans by date and time, in time order.” One row per event with its date, time, what happens, and the place, the people and notes when the text gives them; columns that would stay empty are left out. Dates and times are copied as the text writes them (nothing is written when one is not in the text), and the plugin puts the rows in time order. 64 formats now.

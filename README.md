@@ -66,6 +66,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new in 2.12
 
+- **Lasting conversations** (2.12.18): **Continue the conversation in this note** (or `/continue`) takes a conversation up again from its note: the same Claude Code or Codex session while it exists, a Claude Code session kept encrypted in the vault (optional; also past Claude Code’s 30 days and on another computer), or else the turns written in the note.
 - **Manage tasks** (2.12.16): 14 task management methods as tables, from a brain dump and the Eisenhower matrix to a Gantt chart and a Kanban board, empty or filled from the note, then carried over to the next day without AI.
 - **Write to a new note** (2.12.12): each chat thread can go into a note of its own, named after its first question, so every conversation is kept as a log.
 - **AI actions on PDFs** (2.12.12): right-click a page with nothing selected for **AI action on this page**, and the actions no longer go missing from the PDF viewer’s menu.
@@ -93,7 +94,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 
 ## Documentation
 
-[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
+[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [Continue a conversation](#continue-a-conversation) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
 
 ## Install and update
 
@@ -148,7 +149,21 @@ Press Enter to send and Shift+Enter for a new line. Confirming a Japanese (or ot
 
 `-----` is placed before each question, and `=====` before and after each answer. Your messages are headed with **You** (in Obsidian’s language), or with the name set in **Your name** in the settings. Each answer is headed with the provider and the model that answered, by the name the provider gives it (for example **Claude Code · Opus 5.5**). The model box also shows Claude Code’s names for its models (Opus 5.5, Fable 5.2, …), while the alias (`opus`, `fable`) is what is passed to Claude Code. The time shown is the local time on your computer when the answer finished, followed by its time zone, for example (JST). By default each answer shows its date and time, both in the panel and in the note; turn this off with **Answer timestamps** in the settings. With English (GB), dates are day/month/year and times use the 24-hour clock.
 
-The conversation in the panel is kept per note and per provider, and is cleared when the plugin restarts. With both **Write to current note** and **Write to a new note** off, nothing is written to the Markdown. Claude Code and Codex save their sessions according to each CLI's own settings.
+The conversation in the panel is kept per note and per provider, and is cleared when the plugin restarts; the conversation written in a note can be continued later (see [Continue a conversation](#continue-a-conversation)). With both **Write to current note** and **Write to a new note** off, nothing is written to the Markdown. Claude Code and Codex save their sessions according to each CLI's own settings.
+
+## Continue a conversation
+
+Each answer written into a note records, in a hidden comment after it, the session it belongs to: `<!-- neurodian-session provider=claude id=… -->` (Claude Code) or `provider=codex` (Codex). **Continue the conversation in this note** in the command palette, or `/continue` in the chat, opens the conversation of the open note in a chat tab (the tab in front when it is still empty), set to write to that note, and the next message continues it. The panel says which way it goes on:
+
+1. **The same session.** When the Claude Code session or the Codex thread is still on this computer, it goes on with everything it saw. A Claude Code session of the vault’s earlier place on this computer (after the vault was moved or renamed) is copied to the vault’s place, with its paths changed.
+2. **A session kept in the vault.** With **Keep Claude Code sessions in the vault (encrypted)** on (Settings → Neurodian → Lasting conversations; off by default), each answer also saves the Claude Code session, compressed and encrypted with AES-256-GCM, in `.neurodian/sessions/` (changeable). When Claude Code has deleted the session (after 30 days by default, its `cleanupPeriodDays`), or on another computer that has the same key and the same vault, it is brought back from there, with its paths changed to where the vault is on this computer.
+3. **The turns of the note.** Otherwise the turns written in the note (the newest that fit in 60,000 characters, as the note has them now) go with the next message, and a new session starts from them. With OpenRouter they become its messages. What the CLI read or ran is not in the note, so this way knows only what was written.
+
+- **The key** is made on this computer the first time and kept in Obsidian’s secret storage. **Copy key** copies it; paste it on your other computers in the field next to it. Keep a copy: kept sessions cannot be opened without it.
+- **Syncing.** Obsidian Sync does not sync folders whose names start with a dot. To sync kept sessions with it, choose another folder and sync all other file types; iCloud, Dropbox or Git sync the default folder too. A kept session holds everything Claude Code saw and ran in that conversation, which is why it is encrypted.
+- **Paths** are changed only where a path ends (`/Users/a` is not `/Users/ab`), in the session file, its tool results and its subagents. Records whose integrity a hash guards are left as they are; the first message tells the model where the vault has moved. Paths outside the vault are left as they are.
+- A session is never written over one that is there, and nothing is changed in the session the plugin copied from.
+- Codex threads are continued only on the computer where they are; elsewhere the turns of the note are sent.
 
 ## AI actions
 
@@ -288,6 +303,8 @@ The plugin reads and writes these files outside your vault, for these reasons on
 | `claude-note-cli-….command` in the temporary folder (macOS) | The script that opens **Run in Terminal** in the Terminal app | It removes itself when Terminal starts it |
 | `~/.claude-note-cli/codex` | A private `CODEX_HOME` for Codex with an API key, so that your ChatGPT sign-in in `~/.codex` stays untouched; your `config.toml` is copied there | When you delete it |
 | `Partitions/neurodian-web` in Obsidian’s own data folder | Cookies and cache of websites embedded with Website, kept apart from Obsidian’s Web viewer, as a browser keeps them | When you clear it (or remove the folder) |
+| Claude Code’s `~/.claude/projects/` (or `$CLAUDE_CONFIG_DIR/projects/`) | [Continue a conversation](#continue-a-conversation): finding a session by its ID; reading it to keep it in the vault (with the setting on); writing a session brought back from the vault or from the vault’s earlier place into the folder of this vault | By Claude Code, as its own sessions |
+| Codex’s `sessions/` (read only) | Continue a conversation: finding a thread by its ID | — |
 | `~/.codex/config.toml` (read only) | Copied into the folder above when it is newer | — |
 | The `claude`, `codex`, `whisper-cli` programs you set or that are on your `PATH` (run, not changed) | The providers and voice input | — |
 
@@ -383,7 +400,7 @@ Use the **+** on the left of the input field to attach one or more files. You ca
 
 `/` and `--` show all suggestions for the current provider; `claude` and `codex` show them for the named provider. Typing just the first two or more letters, such as `cl` or `co`, shows commands that start with `claude` or `codex`. If you type a provider name followed by a slash command, such as `claude /compact`, the panel switches to that provider and sends it. The suggestion list scrolls; use the Down arrow to choose a suggestion and Enter to confirm.
 
-The panel's own commands are `/new`, `/help`, `/note`, `/model`, `/effort`, `/history on|off`, `/timestamps on|off`, `/voice` and `/terminal`. `/new` resets the current panel conversation. The **New chat** button (a speech bubble with a plus sign) at the top right of the panel does the same. The slash commands Claude Code exposes are fetched from the CLI. Codex's `/review` and `/compact` call their dedicated APIs. Launch options and subcommands of both CLIs, and items that need Codex's own screens, are also shown as reference suggestions. Each suggestion has a short description. Choosing a launch option or a reference item for Codex's own screens shows its details in the panel.
+The panel's own commands are `/new`, `/continue`, `/help`, `/note`, `/model`, `/effort`, `/history on|off`, `/timestamps on|off`, `/voice` and `/terminal`. `/new` resets the current panel conversation. The **New chat** button (a speech bubble with a plus sign) at the top right of the panel does the same. The slash commands Claude Code exposes are fetched from the CLI. Codex's `/review` and `/compact` call their dedicated APIs. Launch options and subcommands of both CLIs, and items that need Codex's own screens, are also shown as reference suggestions. Each suggestion has a short description. Choosing a launch option or a reference item for Codex's own screens shows its details in the panel.
 
 When a CLI asks for confirmation, the panel shows the operation and three buttons: **Deny**, **Allow all requests** and **Allow**. **Allow all requests** is coloured as a warning: from then on every request from Claude Code and Codex is allowed without asking, until you turn off **Allow all requests** in the settings. Approvals remembered by versions 1.4.0 to 1.4.2 still apply, and **Forget approvals** in the settings clears them.
 
