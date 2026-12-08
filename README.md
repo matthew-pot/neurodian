@@ -56,7 +56,7 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 | --- | --- |
 | **Polish** | Translate… (189 languages, also into braille, Morse code or a spelling alphabet) · Proofread (spelling and grammar, consistent notation, check the content, suggest a rewrite) · Summarize · Highlight the key points · Add readings (ruby) |
 | **Understand** | Look up in the AI dictionary (from a word or only a vague description) · Explain, briefly or in detail · Add or show sources, in 20+ citation styles |
-| **Organize** | Add tags and links from your vault · Structure the note · Make a quiz or flashcards · Saved instructions with their own hotkeys |
+| **Organize** | Add tags and links from your vault · Structure the note · Manage tasks (14 methods, from the Eisenhower matrix to a Gantt chart, as tables) · Make a quiz or flashcards · Saved instructions with their own hotkeys |
 | **Create** | Diagram or table (63 formats) · Make a chart from a table or data · Make an image (infographic) · Make a document… (146 kinds, with web research and checked sources) · Write code and Debug code |
 | **Bring in** | Collect the latest… news and videos, and subscribe · Embed a website, video, map, image, stock chart or link card from words · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
 | **Math and music** | Enter a formula (exact computing, graphs, balancing chemical equations, about 1,480 named formulas) · Write a score (ABC notation, drawn in the note) |
@@ -66,6 +66,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new in 2.12
 
+- **Manage tasks** (2.12.16): 14 task management methods as tables, from a brain dump and the Eisenhower matrix to a Gantt chart and a Kanban board, empty or filled from the note, then carried over to the next day without AI.
 - **Write to a new note** (2.12.12): each chat thread can go into a note of its own, named after its first question, so every conversation is kept as a log.
 - **AI actions on PDFs** (2.12.12): right-click a page with nothing selected for **AI action on this page**, and the actions no longer go missing from the PDF viewer’s menu.
 - **Look up in the AI dictionary**: a dictionary or encyclopedia entry from a word, or from a vague description, checked with web search.
@@ -92,7 +93,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 
 ## Documentation
 
-[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
+[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
 
 ## Install and update
 
@@ -185,6 +186,7 @@ With Codex the plugin names no model of Codex itself, since Codex’s models are
 | Add or show sources › Add sources | Finds sources for the claims of the text with web search; the plugin checks each one (a DOI with Crossref, a book with Open Library or NDL Search, a web page by fetching it) and writes only those found, with the details from the catalogue or page, never from the model. Choose the footnotes in a window. The submenu Citation style chooses Automatic, Chicago, APA, MLA, Harvard, Vancouver, IEEE, ISO 690, MHRA, OSCOLA, the EU style (Interinstitutional Style Guide), the Zitierfibel für Juristen, ГОСТ Р 7.0.5-2008, ГОСТ Р 7.0.100-2018, ГОСТ Р 7.0.11-2011, ГОСТ Р 7.0.108-2022, NF ISO 690:2010, UNE-ISO 690, ABNT NBR 6023 / 10520, ILI, Japanese Sociological Review style, SIST 02 or GB/T 7714. As with the target language, the submenu lists only the default of the settings, Automatic, the pinned styles and the recent ones (five at most); All citation styles… opens every style in groups (International, Europe, Russia, Latin America, Asia) with a search, each with a short line on where it is used. A recent style can be taken off the history with its × in the submenu or the list. Automatic (the default) follows the standard of the note’s field (Vancouver for medicine, APA for psychology and the social sciences, MLA for literature, IEEE for electrical engineering and computing, MHRA for the humanities in the UK, OSCOLA for law in the UK and Ireland, the Zitierfibel for law in German, the EU style for EU matters, ГОСТ Р 7.0.100 for Russian (7.0.11 for dissertations, 7.0.108 for online sources), NF ISO 690 for French, UNE-ISO 690 for Spanish from Spain, NBR 6023 for Brazilian Portuguese, ILI for Indian law, ISO 690 for libraries and universities of continental Europe; for a note in Japanese, the Japanese Sociological Review style in the humanities and social sciences and SIST 02 in the natural sciences; GB/T 7714 for one in Simplified Chinese) and Chicago where the field has none; the default is set in Settings → Citation style | `[^n]` in the text, definitions at the end of the note, marked （AI） |
 | Add or show sources › Show related sources | Books, papers and pages on the topic, checked the same way, in the citation style chosen as for Add sources | Below, as `> [!quote]` |
 | Structure the note | Reorganizes the text with headings, paragraphs and lists, keeping every fact. A window shows the text before and after, and warns when less than 80% of its words and numbers are kept. Headings start below the headings around it | Replace (one undo) |
+| Manage tasks | A table for one of 14 task management methods: empty, filled from the selection or the whole note (checked before it is written), or an update of a table made here. See [Manage tasks](#manage-tasks) | Below |
 | Diagram or table… | 63 formats in 9 groups, or Automatic, from a picker with a filter, pins, recent formats and a request field. Under each name, a short line says what the diagram or table is for (the filter searches it too). A recent format can be taken off the history with its × or ⌘⌫. Numbers and dates must be in the text; totals, shares and critical paths are computed by the plugin. Mermaid is checked; what can’t be drawn becomes a list | Below |
 | Make an image… | **Infographic** (every provider): the AI chooses the visual that shows the text best (timeline, steps, comparison, key figures with icons, chart…) and draws it as an SVG; numbers not in the text are drawn again or reported. **Image** (Codex only): a picture made with Codex’s image generation. An optional field takes instructions (layout, style, colours, language). Saved in the attachment folder of the note; four sizes | Below |
 | Write code… | A piece of code in the language you choose (54 languages and data formats in ten groups, chosen like a video site): a regular expression, a query, a shell command, a configuration file, a function | Replace |
@@ -330,6 +332,24 @@ Not yet: handwriting and images, structural formulas (SMILES), and a setting to 
 
 MathLive (MIT) is bundled in `main.js`, and its KaTeX fonts in `styles.css`; it fetches no fonts or sounds and starts only when the panel first opens. See [THIRD_PARTY_NOTICES.md](https://github.com/matthew-pot/neurodian/blob/main/THIRD_PARTY_NOTICES.md).
 
+## Manage tasks
+
+**Manage tasks** (🗓️, in the editor menu right after **Structure the note**, in the ✨ **AI actions** menu of the chat and in the command palette) makes a table for one of 14 task management methods. Choose the method in its submenu, where a short line under each name says what it is for; a window opens with the method, what to work from, its options and a request (optional).
+
+| Group | Methods |
+| --- | --- |
+| Capture and sort | Brain dump · ZTD (Zen To Done) · Closed list (Mañana principle) |
+| Prioritize | Eisenhower matrix · ABC method (ABCDE) · MoSCoW analysis · Pareto principle (80/20) · Eat the frog · Most important tasks · Ivy Lee method · 1-3-5 rule |
+| Break down and plan | WBS |
+| Track progress | Gantt chart · Kanban board |
+
+- **Three ways.** **Nothing (empty table)** writes the table empty, ready to fill in, and sends nothing. **Selection** or **Whole note** has AI pick out the tasks and sort them into the method’s groups, in one call. A table made here can be selected and run through the next method (a brain dump through ZTD, for example).
+- **AI sorts, the plugin counts.** AI only picks out the tasks and sorts them. The plugin keeps each method’s limit (3 most important tasks, 6 for Ivy Lee, 1-3-5, one frog) and lists the rest under the table, and it numbers, orders and computes the dates, lengths, shares and totals. Dates, lengths and numbers come only from the text, and a row whose words are not in it is left out; only a WBS may add work that AI proposes, marked “(proposed)”.
+- **Checked before writing.** Where AI sorted, a window shows the rows first: change a category, untick a row, or drag a row over the limit up. With the check turned off in the settings, the columns AI sorted are marked “(AI)”.
+- **Updates without AI.** With the cursor in a table made here, the submenu starts with what can be done to it: Make the next day’s list (Ivy Lee), Make tomorrow’s (most important tasks, eat the frog), Make tomorrow’s list (closed list), Reviewed and Make tomorrow’s most important tasks (ZTD), Switch layout and Check WIP (Kanban board), Redraw the bars (Gantt chart), and Count what is done. With text selected outside it, **Move the selection to tomorrow** adds it to Tomorrow of the newest closed list in the note, never to today’s list.
+- The Gantt chart draws its bars in the table with ■, by day, week or month, and the first day of the week can be set (Monday by default). Done is written ☐, to be changed to ☑ or x; **Also write an Obsidian checklist** adds the same tasks under the table as `- [ ]` lines, with due dates as 📅.
+- Every number of the methods (the limits, the 80% of Pareto, the WIP limit, the days within which a task is urgent…) can be changed in **Settings → AI actions → Manage tasks**; a changed one is written in the table’s heading.
+
 ## Make a chart from a table or data
 
 **Make a chart from a table or data** (in the editor menu, **AI actions…** and the command palette, right after **Write a score**) makes a line, bar, area, scatter or pie chart from a table or data and inserts it under the data as an SVG file.
@@ -388,6 +408,7 @@ Under **Folders AI cannot access** in the settings, add the vault folders that C
 - **OpenRouter** cannot open files in the vault; it receives only what you type and the files you attach.
 - **AI actions** (2.0) cannot be chosen in a note inside one of the folders: the editor menu shows them greyed out under the reason, and the commands only show a notice. Nothing in those folders is sent to an action started from another note.
 - The folder of collected notes (`Neurodian Feed ✨/` by default, 2.4) is kept from chats in the same way once it exists, without being listed here; AI actions still work there. See [Text from the web in your vault](#text-from-the-web-in-your-vault).
+- **Manage tasks** (2.12.16) makes empty tables there and updates the tables made there, which send nothing; a table filled from the note cannot be made there.
 - **Enter a formula…** (2.2) still opens there, because the fields, computing, balancing, the hints by rules and the formula collection send nothing; **Tidy with AI** and **Ask AI** are turned off in those notes.
 
 The folders are hidden from the AI, not encrypted: a note you write the conversation to, or a file you attach yourself, is still sent.

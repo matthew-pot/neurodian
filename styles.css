@@ -874,3 +874,23 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-dict-rel-note { font-size: var(--font-ui-small); color: var(--text-muted); }
 .nd-dict-sources { margin-top: 8px; font-size: var(--font-ui-small); color: var(--text-muted); overflow-wrap: anywhere; }
 .nd-graph-limits { margin-top: 4px; }
+/* 2.12.16: Manage tasks */
+.menu-item .nd-tk-sep { display: none; }
+.nd-tk-method { max-width: 100%; }
+.nd-tk-long { margin: 0 0 8px; color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; }
+.nd-tk-request { width: 100%; }
+.nd-tk-num { width: 5em; }
+.nd-tk-set-head .setting-item-name { font-weight: 600; }
+.nd-tk-rows { max-height: 50vh; overflow: auto; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); margin: 8px 0; }
+.nd-tk-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid var(--background-modifier-border); flex-wrap: wrap; }
+.nd-tk-row:last-child { border-bottom: none; }
+.nd-tk-row.is-off .nd-tk-text { opacity: 0.5; text-decoration: line-through; }
+.nd-tk-row.is-over { background: var(--background-modifier-hover); }
+.nd-tk-row.is-dragging { opacity: 0.4; }
+.nd-tk-drag { cursor: grab; color: var(--text-faint); display: inline-flex; }
+.nd-tk-text { flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
+.nd-tk-ctl { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.nd-tk-ctl .dropdown { font-size: var(--font-ui-small); }
+.nd-tk-fixed { font-size: var(--font-ui-small); color: var(--text-muted); }
+.nd-tk-over { font-size: var(--font-ui-smaller); color: var(--text-warning); }
+.nd-tk-preview pre { max-height: 30vh; overflow: auto; font-size: var(--font-ui-smaller); white-space: pre; user-select: text; }

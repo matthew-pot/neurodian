@@ -55,7 +55,7 @@ test('Judging a claude run, in order', () => {
 
 test('Routing answers: unknown action, missing structured_output, wrong shape', () => {
   const names = ['none', ...ai.aiRoutable().map(a => a.key)];
-  assert.deepEqual(names, ['none', 'translate', 'proofread', 'summarize', 'diagram', 'video', 'map', 'link-card']);
+  assert.deepEqual(names, ['none', 'translate', 'proofread', 'summarize', 'diagram', 'tasks', 'video', 'map', 'link-card']);
   const schema = { type: 'object', properties: { action: { enum: names }, query: { type: 'string' }, option: { type: 'string' }, text: { type: 'string' } }, required: ['action', 'text'] };
   assert.equal(ai.aiCheckSchema(schema, { action: 'none', text: 'x' }), true);
   assert.equal(ai.aiCheckSchema(schema, { action: 'image', text: '' }), false);
@@ -244,7 +244,9 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   // Embed content… heads the last group; Make a document heads its group (2.12.14), then Use OCR or speech recognition,
   // Structure the note and Add tags and links.
   assert.ok(shown.indexOf('ai-embed') < shown.indexOf('ai-diagram') && shown.indexOf('ai-diagram') < shown.indexOf('ai-code'));
-  assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-structure');
+  // Manage tasks (2.12.16) right after Structure the note.
+  assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-tasks');
+  assert.equal(shown[shown.indexOf('ai-tasks') - 1], 'ai-structure');
   assert.equal(shown[shown.indexOf('ai-structure') - 1], 'ai-pdf-markdown');
   assert.equal(shown[shown.indexOf('ai-pdf-markdown') - 1], 'ai-document');
   assert.equal(shown[shown.indexOf('ai-document') - 1], '|');
@@ -2319,7 +2321,7 @@ test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a c
   p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
   // Make a document and Use OCR or speech recognition, right above Structure the note.
-  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 5), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タグとリンクを付ける…', '出典を付ける・表示する']);
+  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 6), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タスク管理', 'タグとリンクを付ける…', '出典を付ける・表示する']);
   const five = ['ai-structure', 'ai-tags-links', 'ai-cite', 'ai-document', 'ai-pdf-markdown'];
   const r = menuPlugin('ja', { menu: ['ai-prompt', '|', ...five, '|', 'ai-latest'] });
   assert.deepEqual(ai.aiMenuLayout(r).filter(x => five.includes(x)), ['ai-document', 'ai-pdf-markdown', 'ai-structure', 'ai-tags-links', 'ai-cite']);

@@ -2,6 +2,16 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.16
+
+- **New AI action: 🗓️ Manage tasks**, right after Structure the note in the AI actions menu (a menu order saved in the settings gets it there too), in the ✨ AI actions menu of the chat and in the command palette (Manage tasks, and one command for each method). It makes a table for one of 14 task management methods, in four groups: Capture and sort (Brain dump, ZTD (Zen To Done), Closed list (Mañana principle)), Prioritize (Eisenhower matrix, ABC method (ABCDE), MoSCoW analysis, Pareto principle (80/20), Eat the frog, Most important tasks, Ivy Lee method, 1-3-5 rule), Break down and plan (WBS) and Track progress (Gantt chart, Kanban board). Under each name in the submenu, a short line says what the method is for.
+  - **Empty table**: sends nothing, and also works in folders AI cannot access.
+  - **From the selection or the whole note**: AI picks out the tasks and sorts them into the method’s groups, in one call. The plugin keeps each method’s limit and lists the rest under the table, and it numbers, orders and computes dates, lengths, shares and totals; dates, lengths and numbers come only from the text, and rows whose words are not in it are left out. Where AI sorted, a window shows the rows to change, untick or drag before writing (it can be turned off; the sorted columns are then marked “(AI)”).
+  - **Updates without AI** of a table made here, at the top of the submenu with the cursor in it: Make the next day’s list, Make tomorrow’s, Make tomorrow’s list, Reviewed, Make tomorrow’s most important tasks, Switch layout, Check WIP, Redraw the bars, and Count what is done. **Move the selection to tomorrow** adds selected text to Tomorrow of the newest closed list in the note, never to today’s list.
+  - The Gantt chart draws its bars in the table, by day, week or month; the first day of the week can be set. Every number of the methods can be changed in Settings → AI actions → Manage tasks, and a changed one is written in the table’s heading. **Also write an Obsidian checklist** adds the tasks as `- [ ]` lines.
+  - **Run selected instruction** sends an instruction that names one of the methods (“make this an Ivy Lee list”) to Manage tasks.
+- **Diagram or table…**: the six formats that a method also makes (checklist, Gantt chart, Kanban, Eisenhower matrix, WBS, Pareto chart) say so under their names.
+
 ## 2.12.15
 
 - **Look up in the AI dictionary shows related words and concepts, each with a short note, and a click looks one up.** Under the entry, by kind: synonyms, similar words and antonyms for a word, and related concepts. They are kept too when the entry is inserted into the note, saved as a note or copied.

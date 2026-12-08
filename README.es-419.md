@@ -56,7 +56,7 @@ En una Mac, la entrada de voz en el propio equipo también necesita `NoteSpeech.
 | --- | --- |
 | **Pulir** | Traducir… (189 idiomas, también a braille, código Morse o un alfabeto de deletreo) · Corregir (ortografía y gramática, escritura uniforme, revisar el contenido, sugerir una reescritura) · Resumir texto o contenido · Resaltar lo importante · Añadir lecturas (ruby) |
 | **Entender** | Buscar en el diccionario IA (a partir de una palabra o solo de una descripción vaga) · Explicar, brevemente o en detalle · Añadir o mostrar fuentes, en más de 20 estilos de cita |
-| **Organizar** | Añadir etiquetas y enlaces a partir de tu bóveda · Estructurar la nota · Crear un cuestionario o tarjetas · Instrucciones guardadas, cada una con su atajo |
+| **Organizar** | Añadir etiquetas y enlaces a partir de tu bóveda · Estructurar la nota · Gestionar tareas (14 métodos, de la matriz de Eisenhower al diagrama de Gantt, en tablas) · Crear un cuestionario o tarjetas · Instrucciones guardadas, cada una con su atajo |
 | **Crear** | Diagrama o tabla (63 formatos) · Crear un gráfico a partir de una tabla o datos · Crear una imagen (infografía) · Crear un documento… (146 tipos, con investigación web y fuentes verificadas) · Escribir código y Depurar código |
 | **Traer** | Reunir lo más reciente… (noticias y videos, también con suscripción) · Insertar contenido a partir de palabras: un sitio web, video, mapa, imagen, gráfico bursátil o tarjeta de enlace · Leer texto o transcribir (imágenes, PDF escaneados, audio, video) · Convertir un PDF en Markdown |
 | **Matemáticas y música** | Escribe una fórmula… (cálculo exacto, gráficas, balanceo de ecuaciones químicas, unas 1,480 fórmulas con nombre) · Escribir partitura (notación ABC, dibujada en la nota) |
