@@ -537,6 +537,33 @@ test('Ruby: Latin first, then hiragana; the prompt says which', () => {
   assert.match(J.aiRubySystem('kana'), /hiragana/);
   assert.ok(J.AI_RUBY.rubyMenu && J.AI_RUBY.applyMode === 'replace');
 });
+test('Ruby (2.12.15): kana by default in Japanese, once for a Japanese interface still on Latin; kana for other languages', () => {
+  const pl = (lang, ai = {}) => ({ lang, s: { ai: { ...ai } }, saved: 0, save() { this.saved++; } });
+  // No mode chosen: kana in Japanese, Latin in other languages.
+  assert.equal(J.aiRubyMode(pl('ja')), 'kana');
+  assert.equal(J.aiRubyMode(pl('en')), 'latin');
+  assert.equal(J.aiRubyMode(pl('ko')), 'latin');
+  // Latin, the old default, in Japanese: kana, once; chosen again afterwards, kept.
+  const p = pl('ja', { rubyMode: 'latin' });
+  assert.equal(J.aiRubyMode(p), 'kana'); assert.equal(p.s.ai.rubyKanaDefault, true); assert.equal(p.saved, 1);
+  p.s.ai.rubyMode = 'latin';
+  assert.equal(J.aiRubyMode(p), 'latin');
+  assert.equal(J.aiRubyMode(pl('en', { rubyMode: 'latin' })), 'latin');
+  assert.equal(J.aiRubyMode(pl('en', { rubyMode: 'kana' })), 'kana');
+  // Kana: hiragana for Japanese kanji, katakana for the words of other scripts.
+  const k = J.aiRubySystem('kana');
+  assert.match(k, /hiragana/); assert.match(k, /katakana/);
+  // Hiragana for Japanese and Korean, katakana for the other languages; Chinese: its pinyin in katakana.
+  assert.match(k, /Korean \(2\.12\.15\): its pronunciation in hiragana \(안녕하세요 あんにょんはせよ/);
+  assert.match(k, /Hanja in Korean text get their Korean reading in hiragana/);
+  assert.match(k, /Thai.*in katakana.*สวัสดี サワッディー/s);
+  assert.match(k, /Chinese: its Hanyu Pinyin, the reading the Latin mode gives, written in katakana syllable by syllable/);
+  assert.match(k, /你好 nǐ hǎo: ニーハオ/);
+  assert.doesNotMatch(k, /アンニョンハセヨ|にーはお/);
+  assert.match(J.aiRubySystem('latin'), /Chinese in Hanyu Pinyin with tone marks/);
+  assert.doesNotMatch(k, /text that is not Japanese gets none/);
+  assert.match(J.aiRubySystem(undefined), /katakana/);
+});
 
 // ---------- Read text or transcribe on a PDF or a note embed (2.12.3) ----------
 test('Right-click on a PDF or a note embed: Read text or transcribe is offered', () => {

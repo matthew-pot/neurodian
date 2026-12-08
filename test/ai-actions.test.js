@@ -2435,7 +2435,7 @@ test('AI dictionary (2.12.11): a dictionary or encyclopedia entry for a word or 
   assert.match(ai.aiDictMarkdown(p, e, true), /^# 夕焼け（ゆうやけ）\n\n日没時/);
   assert.match(ai.aiDictMarkdown(p, { ...e, kind: 'dictionary' }, false), /^> \[!quote\]/);
   const s = ai.AI_DICT_SCHEMA();
-  assert.deepEqual(s.required, ['found', 'kind', 'headword', 'reading', 'markdown', 'candidates', 'sources']);
+  assert.deepEqual(s.required, ['found', 'kind', 'headword', 'reading', 'markdown', 'candidates', 'related', 'sources']);
   // In the menu at the top level, with nothing selected too; Explain is briefly or in detail.
   for (const lang of Object.keys(ai.aiText)) {
     for (const k of ['dictionary', 'dictName', 'dictPh', 'dictLook', 'dictModel', 'dictEffort', 'dictSearch', 'dictSearchDesc', 'dictInsert', 'dictNewNote', 'dictSources', 'dictMaybe', 'dictNoSources'])
@@ -2490,6 +2490,67 @@ test('AI dictionary (2.12.14): while it looks up, a turning mark and the time si
   } finally {
     if (realSet) { window.setInterval = realSet; window.clearInterval = realClear; }
   }
+});
+
+test('AI dictionary (2.12.14): related words and concepts, each with a short note, looked up by a click', async () => {
+  const p = menuPlugin('ja');
+  // Asked for: synonyms, similar words, antonyms and related concepts, each with a note; not in the text of the entry.
+  const sys = ai.aiDictPrompt(p, '静か', { web: false }).system;
+  assert.match(sys, /"related" 3 to 10 real terms/);
+  // 2.12.15: every sense of a dictionary entry with 1 to 3 example sentences, each on a line of its own; asked for a
+  // meaning, always a dictionary entry.
+  assert.match(sys, /below each sense, 1 to 3 example sentences, each on a line of its own as an indented list item/);
+  assert.match(sys, /\*例\*: in Japanese/);
+  assert.match(sys, /asks what a word or phrase means .* always "dictionary"/);
+  assert.doesNotMatch(sys, /followed by a short example in quotation marks/);
+  assert.match(sys, /"synonym".*"similar".*"antonym".*"related"/s);
+  assert.match(sys, /Do not list synonyms, antonyms or related terms in "markdown"/);
+  assert.doesNotMatch(sys, /synonyms and antonyms, related words/);
+  const sch = ai.AI_DICT_SCHEMA().properties.related.items;
+  assert.deepEqual(sch.required, ['term', 'relation', 'note']);
+  assert.deepEqual(sch.properties.relation.enum, ['synonym', 'similar', 'antonym', 'related']);
+  // Cleaned: one line each, once each, never the headword or a candidate, an unknown kind is related, ordered by kind.
+  const e = ai.aiDictClean({ found: true, kind: 'dictionary', headword: '静か', reading: 'しずか', markdown: '形容動詞。', candidates: ['閑か'], sources: [],
+    related: [
+      { term: '騒がしい', relation: 'antonym', note: '音や声が多くてうるさい。' },
+      { term: '閑静', relation: 'synonym', note: '住まいなどが\nひっそりしている' },
+      { term: '静か', relation: 'synonym', note: 'x' }, { term: '閑か', relation: 'similar', note: 'x' },
+      { term: '閑静', relation: 'similar', note: 'dup' }, { term: '  ', relation: 'related', note: 'x' },
+      { term: '穏やか', relation: 'similar', note: '荒れたところがない' },
+      { term: '静寂', relation: 'other', note: '物音ひとつしない状態' },
+    ] });
+  assert.deepEqual(e.related, [
+    { term: '閑静', relation: 'synonym', note: '住まいなどが ひっそりしている' },
+    { term: '穏やか', relation: 'similar', note: '荒れたところがない' },
+    { term: '騒がしい', relation: 'antonym', note: '音や声が多くてうるさい' },
+    { term: '静寂', relation: 'related', note: '物音ひとつしない状態' },
+  ]);
+  assert.deepEqual(ai.aiDictClean({ markdown: 'x' }).related, []);
+  // In the note: by kind, a bold label and one line each.
+  const md = ai.aiDictMarkdown(p, e, true);
+  assert.match(md, /^# 静か（しずか）\n\n形容動詞。\n\n\*\*同義語\*\*\n- 閑静 — 住まいなどが ひっそりしている\n\n\*\*類義語\*\*\n- 穏やか — 荒れたところがない\n\n\*\*対義語\*\*\n- 騒がしい — 音や声が多くてうるさい\n\n\*\*関連する概念\*\*\n- 静寂 — 物音ひとつしない状態\n$/);
+  assert.match(ai.aiDictMarkdown(p, e, false), /^> \*\*対義語\*\*\n> - 騒がしい/m);
+  assert.doesNotMatch(ai.aiDictMarkdown(p, { ...e, related: [] }, true), /同義語/);
+  // In the window: a heading, then each kind with its terms; a click looks the term up.
+  const elm = (tag = 'div') => {
+    const x = { tag, kids: [], text: '', cls: new Set(), attr: {} };
+    const add = (t, o = {}) => { const k = elm(t); if (o.cls) k.cls.add(o.cls); if (o.text) k.text = o.text; Object.assign(k.attr, o.attr || {}); x.kids.push(k); return k; };
+    Object.assign(x, { empty() { x.kids = []; }, createDiv: o => add('div', o), createSpan: o => add('span', o), createEl: (t, o) => add(t, o) });
+    return x;
+  };
+  const m = new ai.AIDictModal(p, {}); m.p = p; m.relEl = elm();
+  const looked = []; m.look = t => looked.push(t);
+  m.paintRelated(e.related);
+  const k = m.relEl.kids;
+  assert.equal(k[0].text, '関連する語・概念');
+  assert.deepEqual(k.slice(1).map(g => g.kids[0].text), ['同義語', '類義語', '対義語', '関連する概念']);
+  const li = k[3].kids[1].kids[0], btn = li.kids[0];
+  assert.equal(btn.tag, 'button'); assert.equal(btn.text, '騒がしい'); assert.equal(btn.attr['aria-label'], '「騒がしい」を調べる');
+  assert.equal(li.kids[1].text, '音や声が多くてうるさい');
+  btn.onclick(); assert.deepEqual(looked, ['騒がしい']);
+  m.paintRelated([]); assert.equal(m.relEl.kids.length, 0);
+  for (const lang of Object.keys(ai.aiText)) for (const k2 of ['dictRelated', 'dictRel_synonym', 'dictRel_similar', 'dictRel_antonym', 'dictRel_related', 'dictRelLook'])
+    assert.ok(ai.aiT({ lang }, k2) && ai.aiT({ lang }, k2) !== k2, lang + ' ' + k2);
 });
 
 // ---------- 2.12.12 ----------

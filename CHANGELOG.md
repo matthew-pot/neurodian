@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.12.15
+
+- **Look up in the AI dictionary shows related words and concepts, each with a short note, and a click looks one up.** Under the entry, by kind: synonyms, similar words and antonyms for a word, and related concepts. They are kept too when the entry is inserted into the note, saved as a note or copied.
+- **The AI dictionary gives example sentences.** Below each sense of a dictionary entry, 1 to 3 example sentences, each on a line of its own, with the word in bold (for a foreign word, with its translation). Asked what a word means, it always writes a dictionary entry.
+- **Add readings (ruby): Hiragana is now Kana, the default when Obsidian is in Japanese, and works for other languages too.**
+  - Kana: Japanese kanji and Korean get their reading in hiragana; Chinese gets its pinyin in katakana (你好 ニーハオ); Thai, Russian, Arabic and the other scripts get their pronunciation in katakana. Before, Kana gave readings to Japanese only.
+  - Latin is as before (Chinese in pinyin).
+  - When Obsidian is in Japanese, Kana is the default; a setting still on Latin, the default before, is set to Kana once, and Latin chosen again is kept.
+
 ## 2.12.14
 
 - **Look up in the AI dictionary shows a turning mark and the time since the start while it looks up** (“1:15 elapsed”, every second), as the other AI actions do; checking with web search can take a minute.
