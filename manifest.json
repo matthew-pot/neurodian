@@ -3,7 +3,7 @@
   "name": "Neurodian",
   "version": "2.12.12",
   "minAppVersion": "1.11.4",
-  "description": "AI actions with Claude Code, Codex or OpenRouter: translate, proofread, summarize, make documents with checked sources, collect the latest news, add tags, links and sources, embed, enter formulas or run instructions. A floating chat writes to notes.",
+  "description": "Rework your notes with dozens of ready-made AI actions, a right-click away, and keep every AI chat as a log in your notes. Works with Claude Code/Codex plans, OpenRouter, voice, and files.",
   "author": "Matthew",
   "isDesktopOnly": true
 }
