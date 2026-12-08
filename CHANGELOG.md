@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.0
+
+- **Write by voice and Instruct by voice**: voice input beyond the chat.
+  - **🎙️ Write by voice**: what you say is written at the cursor of the note (up to 10 minutes; no AI).
+  - **📢 Instruct by voice**: what you say runs as an instruction; the AI picks an AI action (translate, summarize, proofread …) or writes the result itself, below the text. It works on the selection, or around the cursor. The instruction is shown to check before it runs, unless **Run voice instructions at once** is on in Settings → Voice input.
+  - From the editor's AI menu, the command palette (hotkeys too), the microphone in the left ribbon and the one in the status bar. While recording, a notice shows the time with Stop and Discard, and the microphones turn red.
+  - They use the method of **Speech recognition**; with Superwhisper or VoiceInk, the app's recording is started and stopped.
+
 ## 2.19.1
 
 - **VoiceInk (app, macOS).** Make a shortcut in the Shortcuts app with VoiceInk’s **Toggle VoiceInk Recorder** action and enter its name in the settings: the microphone button then starts and stops VoiceInk’s recording, and VoiceInk writes the text at the cursor in the chat input.

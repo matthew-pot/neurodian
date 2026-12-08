@@ -918,3 +918,8 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-mm-list { max-height: 60vh; overflow-y: auto; }
 .nd-mm-strength { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .nd-mm-actions { display: flex; gap: var(--size-4-2); justify-content: flex-end; }
+
+/* 2.20.0: Write by voice and Instruct by voice: the microphone of the ribbon and of the status bar while recording, and the notice. */
+.side-dock-ribbon-action.nd-vc-live,.nd-vc-bar.nd-vc-live{color:var(--color-red)}
+.nd-vc-bar{cursor:pointer}
+.nd-vc-notice .nd-vc-buttons{display:flex;gap:8px;margin-top:8px}

@@ -71,6 +71,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **Write by voice, Instruct by voice** (2.20.0): dictate at the cursor of a note, and run AI actions by saying what to do. From the AI menu, commands, and the microphones of the ribbon and the status bar.
 - **Nine more speech recognition services** (2.19.0): AmiVoice, Daglo, Sarvam AI, Doubao Speech (Volcengine), iFlytek, CLOVA Speech (NAVER), Amberscript, Happy Scribe and DeepL Voice, each with your own key.
 - **Wispr Flow and Superwhisper** (2.18.0): Speech recognition can be Wispr Flow (its API) or Superwhisper (the microphone button starts and stops the app’s recording). Dictating with either app’s own hotkey works in notes and in the chat input as it is.
 - **Obsidian’s own formats** (2.17.0): **Put it on a canvas** in Diagram or table lays out flowcharts, mind maps and more on a Canvas. The checklist of Manage tasks is written in the Tasks plugin’s format (or Dataview’s), with priorities, dates and dependencies, so other tools can gather the tasks; tasks can also be written as notes and listed in Bases, as tables and a board. **Turn the Mermaid diagram into a canvas** does the same for a diagram already in a note.
@@ -500,6 +501,16 @@ The folders are hidden from the AI, not encrypted: a note you write the conversa
 - **VoiceInk (app)** (macOS): VoiceInk has no URL scheme, so make a shortcut in the Shortcuts app with VoiceInk’s **Toggle VoiceInk Recorder** action and enter its name in the settings (default `VoiceInk Toggle`). The microphone button runs that shortcut to start and stop recording, and VoiceInk writes the text at the cursor in the chat input.
 - **Dictating with the Wispr Flow app or Superwhisper’s own hotkey** needs no setting: both paste at the cursor, so they work in notes and in the chat input alike (the input handles only pasted files specially). The same goes for apps that type into the focused field, such as Typeless, Willow Voice, Dragon, iFlytek Input and Doubao Input (Typeless and Willow Voice offer no API or URL to control them, so use their own hotkeys).
 - Not available, because they offer no public speech-to-text API to call with your own key: Otter.ai (Enterprise only, and it imports files by URL), Notta, CLOVA Note (CLOVA Speech above is NAVER’s API), Voicy (a broadcasting platform), TexTra (translation and speech synthesis only) and Maqsam. Yamli is Arabic transliteration typing, not voice input.
+
+### Write by voice, Instruct by voice
+
+Voice also works in notes, not only in the chat. It uses the method chosen in **Speech recognition** above.
+
+- **🎙️ Write by voice**: what you say is written at the cursor of the note (replacing the selection, if any). Up to 10 minutes; no AI is used.
+- **📢 Instruct by voice**: what you say runs as an instruction. Say "translate this paragraph into English" or "sum this up in three points": the AI picks an AI action (translate, summarize, proofread …) or writes the result itself, below the text (the same way as Run selected instruction). It works on the selection, or around the cursor when nothing is selected. The instruction is first shown in a field to correct, and runs with Enter or Run; turn on **Run voice instructions at once** in the settings to run it as soon as you stop.
+- **Where to start**: **✨ AI actions** in the editor's right-click menu, the command palette (hotkeys can be assigned), the microphone in the left ribbon (click to write by voice, right-click to choose), and the microphone in the status bar (click to choose).
+- **Stopping**: while recording, a notice shows the time with Stop and Discard, and the microphones of the ribbon and the status bar turn red. The same command, ribbon or status bar button stops it too; **Cancel voice recording** discards it.
+- With **Superwhisper** or **VoiceInk** as the method, their recording is started and stopped, and the app writes the text at the cursor (for Instruct by voice, in the field of the instruction).
 
 If the microphone doesn't work on a Mac, check Obsidian's permission in System Settings → Privacy & Security → Microphone. The included helper is not notarized by Apple. Where macOS restricts it, choose whisper.cpp or a cloud service in the settings instead. The helper's source code is in [native-src](https://github.com/matthew-pot/neurodian/tree/main/native-src).
 
