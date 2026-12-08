@@ -175,3 +175,98 @@ test('Memory: before a message, the facts it concerns go with it as data; the in
   const hidden = { provider: 'claude', prompt: 'release' };
   assert.equal(await mm.mmBeforeSend(p, c, hidden, hidden.prompt, null), null);
 });
+
+// ---- 2.14.0: automatic approval, undo, forget, delete all ----
+function fakeVault(init = {}) {
+  const files = new Map(Object.entries(init)), folders = new Set(), trash = [];
+  let tick = 10;
+  const file = path => { const f = new TFile(path, files.get(path + '\u0000mtime') || 1); return f; };
+  const mtimes = new Map();
+  const mk = path => { const f = new TFile(path, mtimes.get(path) || 1); return f; };
+  const vault = {
+    getAbstractFileByPath: p => files.has(p) ? mk(p) : folders.has(p) ? { path: p, children: [] } : null,
+    getMarkdownFiles: () => [...files.keys()].filter(p => p.endsWith('.md')).map(mk),
+    getFiles: () => [...files.keys()].map(mk),
+    cachedRead: async f => files.get(f.path), read: async f => files.get(f.path),
+    modify: async (f, t) => { files.set(f.path, t); mtimes.set(f.path, ++tick); },
+    create: async (p, t) => { if (files.has(p)) throw new Error('exists ' + p); files.set(p, t); mtimes.set(p, ++tick); return mk(p); },
+    append: async (f, t) => { files.set(f.path, files.get(f.path) + t); },
+    createFolder: async p => { folders.add(p); },
+  };
+  const fileManager = {
+    trashFile: async f => { if (files.has(f.path)) { trash.push(f.path); files.delete(f.path); } else if (folders.has(f.path)) { trash.push(f.path + '/'); folders.delete(f.path); } },
+    renameFile: async (f, to) => { files.set(to, files.get(f.path)); files.delete(f.path); mtimes.set(to, ++tick); },
+    processFrontMatter: async (f, fn) => { const fm = mm.mmParseFm(files.get(f.path)); fn(fm); const t = files.get(f.path); const end = t.indexOf('\n---\n', 4) + 5; files.set(f.path, '---\n' + Object.entries(fm).map(([k, v]) => k + ': ' + (Array.isArray(v) ? '\n' + v.map(x => '  - ' + JSON.stringify(x)).join('\n') : JSON.stringify(v))).join('\n') + '\n---\n' + t.slice(end)); mtimes.set(f.path, ++tick); },
+  };
+  return { files, folders, trash, app: { vault, fileManager, metadataCache: { getFileCache: () => null }, workspace: {} } };
+}
+const plugin = (v, memory = {}) => ({ app: v.app, _s: { memory: { on: true, ...memory }, blocked: [] }, s: { blocked: [], ai: {} }, lang: 'en', save: async () => {} });
+const prop = o => ({ op: 'create', title: 'T', type: 'fact', summary: 's', body: 'b', salience: 0.6, confidence: 'high', evidence: [{ source: 'a.md', quote: 'q', user: true }], reason: '', risky: false, fromUser: true, ...o });
+
+test('Memory: only changes that pass every check are applied automatically, up to the limit', () => {
+  const facts = [{ title: 'Pinned one', pinned: true }, { title: 'Plain one', pinned: false }];
+  const all = [
+    prop({ title: 'Safe' }),
+    prop({ title: 'Procedure', type: 'procedure' }),
+    prop({ title: 'Marked', risky: true }),
+    prop({ title: 'Medium', confidence: 'medium' }),
+    prop({ title: 'From the answer', fromUser: false }),
+    prop({ title: 'In conflict' }),
+    prop({ op: 'update', title: 'Pinned one' }),
+    prop({ op: 'update', title: 'Plain one' }),
+    { op: 'archive', title: 'Weak', evidence: [] },
+  ];
+  const r = mm.mmAutoSplit(all, facts, [{ titles: ['In conflict'], note: 'x' }], 10);
+  assert.deepEqual(r.auto.map(x => x.title), ['Safe', 'Plain one', 'Weak']);
+  assert.deepEqual(r.rest.map(x => x.title), ['Procedure', 'Marked', 'Medium', 'From the answer', 'In conflict', 'Pinned one']);
+  assert.deepEqual(mm.mmAutoSplit(all, facts, [], 1).auto.map(x => x.title), ['Safe']);
+  assert.equal(mm.mmAutoSafe(null), false);
+});
+
+test('Memory: a quote counts as the user’s own only when it is in the question, not only in the answer', () => {
+  const mat = { items: [{ source: 'a.md', id: 't', user: 'You', who: 'AI', question: 'My cat is called Mochi.', answer: 'The web says cats sleep 15 hours.' }] };
+  const p = (q) => ({ op: 'create', target: '', title: q, type: 'fact', summary: 's', body: 'b', salience: 0.5, confidence: 'high', evidence: [{ source: 'a.md', quote: q }], reason: '' });
+  const r = mm.mmValidate({ proposals: [p('My cat is called Mochi'), p('cats sleep 15 hours')], conflicts: [] }, mat, []);
+  assert.deepEqual(r.accepted.map(x => [x.title, x.fromUser]), [['My cat is called Mochi', true], ['cats sleep 15 hours', false]]);
+});
+
+test('Memory: the last change is undone: new notes to the trash, updates back to their earlier version, archived notes back', async () => {
+  const v = fakeVault({ 'Memory/Facts/Old.md': '---\nmemory: fact\nsummary: "old"\n---\n\nold body\n', 'Memory/Facts/Weak.md': '---\nmemory: fact\n---\n\nweak\n' });
+  v.folders.add('Memory'); v.folders.add('Memory/Facts');
+  const p = plugin(v);
+  const n = await mm.mmApply(p, [prop({ title: 'New one', body: 'new body' }), prop({ op: 'update', title: 'Old', body: 'new old body' }), { op: 'archive', title: 'Weak', evidence: [] }], { auto: true });
+  assert.equal(n, 3);
+  assert.ok(v.files.has('Memory/Facts/New one.md'));
+  assert.match(v.files.get('Memory/Facts/Old.md'), /new old body/);
+  assert.ok(v.files.has('Memory/Archive/Weak.md') && !v.files.has('Memory/Facts/Weak.md'));
+  assert.match(v.files.get('Memory/Log.md'), /automatically created .*New one/);
+  assert.equal(p._s.memory.lastApply.auto, true);
+  assert.equal(p._s.memory.lastApply.changes.length, 3);
+  assert.equal(await mm.mmUndo(p), 3);
+  assert.ok(!v.files.has('Memory/Facts/New one.md') && v.trash.includes('Memory/Facts/New one.md'));
+  assert.match(v.files.get('Memory/Facts/Old.md'), /old body/);
+  assert.doesNotMatch(v.files.get('Memory/Facts/Old.md'), /new old body/);
+  assert.ok(v.files.has('Memory/Facts/Weak.md') && !v.files.has('Memory/Archive/Weak.md'));
+  assert.equal(p._s.memory.lastApply, null);
+  assert.equal(await mm.mmUndo(p), 0, 'nothing left to undo');
+  assert.match(v.files.get('Memory/MEMORY.md'), /Old/);
+});
+
+test('Memory: a memory is forgotten into the trash; delete all empties the memory and keeps the log', async () => {
+  const v = fakeVault({ 'Memory/Facts/A.md': '---\nmemory: fact\n---\n\na\n', 'Memory/Facts/B.md': '---\nmemory: fact\n---\n\nb\n', 'Memory/Archive/C.md': 'c', 'Memory/Log.md': '# Memory log\n\n', 'Notes/Other.md': 'x' });
+  v.folders.add('Memory'); v.folders.add('Memory/Facts'); v.folders.add('Memory/Archive');
+  const p = plugin(v, { pending: { proposals: [] }, lastApply: { changes: [{ op: 'create', path: 'Memory/Facts/A.md' }] } });
+  global.Notice = class {};
+  assert.equal(mm.mmIsFact(p, v.app.vault.getAbstractFileByPath('Notes/Other.md')), false);
+  assert.equal(await mm.mmForget(p, v.app.vault.getAbstractFileByPath('Notes/Other.md')), false, 'only memory notes are forgotten');
+  assert.ok(await mm.mmForget(p, v.app.vault.getAbstractFileByPath('Memory/Facts/A.md')));
+  assert.ok(v.trash.includes('Memory/Facts/A.md'));
+  assert.match(v.files.get('Memory/Log.md'), /forgotten A/);
+  assert.equal(await mm.mmDeleteAll(p), 2);
+  assert.ok(!v.files.has('Memory/Facts/B.md') && !v.files.has('Memory/Archive/C.md'));
+  assert.ok(v.files.has('Notes/Other.md'), 'nothing outside the memory folder');
+  assert.match(v.files.get('Memory/Log.md'), /deleted all memories \(2 notes\)/);
+  assert.match(v.files.get('Memory/MEMORY.md'), /\*\(empty\)\*/);
+  assert.equal(p._s.memory.pending, null);
+  assert.equal(p._s.memory.lastApply, null);
+});

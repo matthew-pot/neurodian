@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.14.0
+
+- **Memory can approve safe changes automatically** (Settings → Neurodian → Memory → **Apply safe changes automatically**; off by default), or **Apply selected, and safe ones automatically from now on** next to **Apply selected** in the review window. Only changes that pass every check are written without asking: new memories and updates with high confidence, nothing marked, no conflict, not a pinned memory, not a procedure, and every quote from the user’s own messages (not from the AI’s answers, which may carry text from the web); and weak memories moved to the archive. At most 10 each time (3, 5, 10 or 20). Everything else still waits for review, and a notice says what was written, with **Open the log** and **Undo**.
+- **Keeping the memory in your hands**, in Settings → Neurodian → Memory and as commands:
+  - **Undo the last change to memory**: the last change, automatic or approved, is taken back (new notes to the trash, updated ones to their earlier version, archived ones back to where they were).
+  - **Manage memories**: every memory, strongest first, to search, pin (a pinned memory does not fade and is never updated automatically) or forget (to the trash).
+  - **Forget this memory**: the open memory note goes to the trash.
+  - **Delete all memories**: after you confirm, every memory note and the archive go to the trash and the index is emptied; the log is kept, and conversations already read are not read again.
+
 ## 2.13.2
 
 - **Memory is on by default**, since nothing is remembered until you approve it. It is also turned on where 2.13.0 or 2.13.1 kept it off; once you turn it off with its switch (Settings → Neurodian → Memory), it stays off. Until something is approved, nothing is added to messages and no folder is made.
