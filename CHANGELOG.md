@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.7
+
+- Proofread › Type of document is a window instead of a long submenu: the groups (Everyday, Work, Professional and official, Creative) are small headings, and the types below them larger choices in two columns, the current one marked; one click (or the arrow keys and Enter) chooses. Detect from the text is there too.
+
 ## 2.20.6
 
 - Add readings now puts readings over numbers in Arabic numerals too, as they are read in the sentence, together with the counter or unit after them (in kana: 2024年 にせんにじゅうよねん, 3人 さんにん, 1人 ひとり, 5万円 ごまんえん). In Latin letters, numbers get one in text of languages not written in the Latin alphabet.

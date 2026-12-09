@@ -935,3 +935,16 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 
 /* 2.20.6: readings (Add readings) were the browser's half size, too small to read; a little larger. */
 .markdown-rendered rt, .markdown-source-view rt, .nd-tg-host rt { font-size: 0.65em; }
+
+/* 2.20.7: Proofread › Type of document, in a window: small group headings, larger choices, the current one marked. */
+.nd-pfg-modal { width: min(520px, 92vw); }
+.nd-pfg-cat { font-size: var(--font-ui-smaller); font-weight: var(--font-semibold, 600); color: var(--text-muted); letter-spacing: .04em; margin: 14px 2px 6px; }
+.nd-pfg-cat:first-child { margin-top: 0; }
+.nd-pfg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.nd-pfg-item { display: flex; align-items: center; justify-content: flex-start; gap: 6px; height: auto; min-height: 36px; padding: 6px 12px; font-size: var(--font-ui-medium); text-align: start; white-space: normal; box-shadow: none; border: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+.nd-pfg-item:hover { background: var(--background-modifier-hover); }
+.nd-pfg-item.is-current { border-color: var(--interactive-accent); background: color-mix(in srgb, var(--interactive-accent) 12%, transparent); font-weight: var(--font-semibold, 600); }
+.nd-pfg-check { display: inline-flex; width: 16px; flex: none; color: var(--interactive-accent); }
+.nd-pfg-check svg { width: 16px; height: 16px; }
+.nd-pfg-btn-icon { display: inline-flex; margin-inline-end: 6px; }
+.nd-pfg-btn-icon svg { width: 14px; height: 14px; }
