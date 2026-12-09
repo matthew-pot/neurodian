@@ -7122,6 +7122,8 @@ class AIPfRunModal extends Modal{
     this.titleEl.setText(T(rw?'pfRewriteTitle':'pfReviewTitle'));
     // 2.22.1: Check the content has a type of its own (Automatic at first, then the one last run), not Proofread's.
     if(!rw)this.genreOf=()=>aiCheckGenre(p);
+    // 2.22.1: what Check the content does, first, under the title (not between the type and the points to check).
+    if(!rw)c.createEl('p',{cls:'setting-item-description nd-pf-note',text:T('pfReviewNote')});
     aiPfGenreField(this,c,()=>this.paint());
     this.warn=c.createDiv({cls:'nd-pf-warn'});
     if(rw){
@@ -7129,8 +7131,8 @@ class AIPfRunModal extends Modal{
       new Setting(c).setName(T('pfRequest')).addText(t=>{this.req=t.inputEl;t.setPlaceholder(T('pfRequestPh'));t.inputEl.maxLength=200;});
       this.req.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.isComposing){e.preventDefault();this.run();}});
     }else{
-      c.createEl('p',{cls:'setting-item-description',text:T('pfReviewNote')});
-      new Setting(c).setName(T('pfChecks')).setHeading();
+      // A small label over the switches, as the groups of the types of document (not a heading in large type).
+      c.createDiv({cls:'nd-pfg-cat nd-pf-checks',text:T('pfChecks')});
       for(const k of AI_PF_CHECKS)new Setting(c).setName(T('pfc_'+k)).addToggle(t=>t.setValue(s.proofChecks.includes(k)).onChange(v=>{
         s.proofChecks=AI_PF_CHECKS.filter(x=>x===k?v:s.proofChecks.includes(x));p.save();this.paint();
       }));

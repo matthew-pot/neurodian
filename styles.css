@@ -674,6 +674,8 @@ body.nd-dg-cud, body.nd-dg-cud .mermaid {
 .nd-pf-modal .nd-pf-genre { flex: 0 1 16em; min-width: 12em; }
 .nd-pf-warn:empty { display: none; }
 .nd-pf-warn { margin-bottom: var(--size-4-2); }
+.nd-pf-modal .nd-pf-note { margin-top: 0; }
+.nd-pf-modal .nd-pf-checks { margin-top: var(--size-4-4); }
 .nd-confirm-warn.nd-pf-strong { background: rgba(var(--color-red-rgb), .12); border-left-color: var(--color-red); font-weight: var(--font-semibold); }
 .nd-pf-dict textarea { width: 100%; min-width: 14em; font-family: var(--font-monospace); }
 
