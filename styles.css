@@ -948,3 +948,21 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-pfg-check svg { width: 16px; height: 16px; }
 .nd-pfg-btn-icon { display: inline-flex; margin-inline-end: 6px; }
 .nd-pfg-btn-icon svg { width: 14px; height: 14px; }
+
+/* 2.21.0: Make a web page and embed it: a bar (title, date, update, open), the page in a sandboxed frame below. */
+.nd-page { margin: 8px 0; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 8px); overflow: hidden; }
+.nd-page-bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; background: var(--background-secondary); border-bottom: 1px solid var(--background-modifier-border); font-size: var(--font-ui-smaller); line-height: 1.3; }
+.nd-page-title { flex: none; max-width: 45%; font-weight: var(--font-semibold, 600); color: var(--text-normal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nd-page-info { flex: 1; min-width: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nd-page-bar .dropdown.nd-page-refresh { flex: none; height: 24px; padding-block: 0; font-size: var(--font-ui-smaller); }
+.nd-page-btn { flex: none; width: 26px; height: 26px; padding: 4px; }
+.nd-page-btn:disabled { opacity: .4; }
+.nd-page-frame { position: relative; }
+.nd-page-view { display: block; width: 100%; height: 320px; min-height: 80px; border: 0; background: transparent; }
+.nd-page.is-updating .nd-page-frame { opacity: .5; }
+.nd-page.is-updating .nd-page-btn:first-of-type svg { animation: nd-spin-r 1s linear infinite; }
+@keyframes nd-spin-r { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nd-page.is-updating .nd-page-btn:first-of-type svg { animation: none; } }
+.nd-page-modal .nd-page-label { font-weight: var(--font-semibold, 600); margin-bottom: 6px; }
+.nd-page-modal .nd-page-request { width: 100%; resize: vertical; }
+.nd-pfg-auto { grid-template-columns: 1fr; }

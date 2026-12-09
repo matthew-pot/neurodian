@@ -1,0 +1,17 @@
+{
+  "en": {"pfg_auto":"Automatic (judged from the text)"},
+  "ja": {"pfg_auto":"おまかせ（自動判定）"},
+  "de": {"pfg_auto":"Automatisch (aus dem Text bestimmt)"},
+  "es": {"pfg_auto":"Automático (según el texto)"},
+  "fr": {"pfg_auto":"Automatique (d’après le texte)"},
+  "id": {"pfg_auto":"Otomatis (dinilai dari teks)"},
+  "it": {"pfg_auto":"Automatico (in base al testo)"},
+  "ko": {"pfg_auto":"자동 (본문으로 판단)"},
+  "pt-BR": {"pfg_auto":"Automático (pelo texto)"},
+  "tr": {"pfg_auto":"Otomatik (metinden belirlenir)"},
+  "uk": {"pfg_auto":"Автоматично (за текстом)"},
+  "ru": {"pfg_auto":"Автоматически (по тексту)"},
+  "vi": {"pfg_auto":"Tự động (xác định từ văn bản)"},
+  "zh-CN": {"pfg_auto":"自动（根据正文判断）"},
+  "zh-TW": {"pfg_auto":"自動（依內文判斷）"}
+}

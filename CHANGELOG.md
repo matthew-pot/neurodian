@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.21.0
+
+- New AI action **🪟 Make a web app and embed it** (after Embed content from words): ask for a page (Spotify’s weekly chart in South Korea, a household budget…) and the AI makes it from a web search, the note or both, saves it next to the note and embeds it. It can be an app that keeps what you enter in a data file of its own, and it can be made again daily or weekly. The page runs in an isolated frame with no access to Obsidian, the vault, the computer or the network; it reads and writes only its own data file. The bar above it updates it now (the previous version goes to the trash), opens it in a browser or shows the file. Settings › Make a web app and embed it: images from the web (on by default) and the pages updated automatically.
+- Proofread › Type of document: the new **Automatic (judged from the text)** is the default and first in the window; the type is judged from the text at each run and its conventions followed. Those who had the old default (General audience) get Automatic once; a type chosen afterwards is kept. Detect from the text, no longer needed, is gone from the window.
+
 ## 2.20.7
 
 - Proofread › Type of document is a window instead of a long submenu: the groups (Everyday, Work, Professional and official, Creative) are small headings, and the types below them larger choices in two columns, the current one marked; one click (or the arrow keys and Enter) chooses. Detect from the text is there too.

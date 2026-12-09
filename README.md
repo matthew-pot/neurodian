@@ -62,7 +62,7 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 | **Understand** | Look up in the AI dictionary (from a word or only a vague description) · Explain, briefly or in detail · Add or show sources, in 20+ citation styles |
 | **Organize** | Add tags and links from your vault · Retitle the note · Run on a whole folder (and organize it into subfolders) · Structure the note · Manage tasks (14 methods, from the Eisenhower matrix to a Gantt chart, as tables) · Make a quiz or flashcards · Saved instructions with their own hotkeys |
 | **Create** | Diagram or table (64 formats) · Make a chart from a table or data · Make an image (infographic) · Make a document… (147 kinds, with web research and checked sources) · Write code and Debug code |
-| **Bring in** | Collect the latest… news and videos, and subscribe · Embed a website, video, map, image, stock chart or link card from words · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
+| **Bring in** | Collect the latest… news and videos, and subscribe · Make a web app and embed it (a page with data, or an app that keeps what you enter) · Embed a website, video, map, image, stock chart or link card from words · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
 | **Math and music** | Enter a formula (exact computing, graphs, balancing chemical equations, about 1,480 named formulas) · Write a score (ABC notation, drawn in the note) |
 | **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
 | **Chat** | Floating bar, sidebar, bottom pane or full page · voice · attachments · Claude Code and Codex slash commands · approvals · folders AI cannot access |
@@ -71,6 +71,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🪟 Make a web app and embed it** (2.21.0): ask for, say, “Spotify’s weekly chart in South Korea” or “a simple household budget”, and the AI makes a page with the data (from the web or from the note) and embeds it in the note. It can be an app that keeps what you enter, and it can be made again every day or week. The page runs in an isolated frame and cannot reach the vault or the computer.
 - **Write by voice, Instruct by voice** (2.20.0): dictate at the cursor of a note, and run AI actions by saying what to do. From the AI menu, commands, and the microphones of the ribbon and the status bar.
 - **Nine more speech recognition services** (2.19.0): AmiVoice, Daglo, Sarvam AI, Doubao Speech (Volcengine), iFlytek, CLOVA Speech (NAVER), Amberscript, Happy Scribe and DeepL Voice, each with your own key.
 - **Wispr Flow and Superwhisper** (2.18.0): Speech recognition can be Wispr Flow (its API) or Superwhisper (the microphone button starts and stops the app’s recording). Dictating with either app’s own hotkey works in notes and in the chat input as it is.
@@ -325,6 +326,20 @@ With Codex the plugin names no model of Codex itself, since Codex’s models are
 </details>
 
 Claude Code and Codex are separate programs on your computer; they make their own connections to their providers. Maps, video players, stock charts (`s.tradingview.com`), images (`upload.wikimedia.org`) and embedded websites written into a note load from their services when the note is shown; an embedded website runs as in a browser (its own scripts, cookies and connections), apart from Obsidian and the vault. Formulas are drawn by the MathJax that comes with Obsidian, without a connection. The plugin has no telemetry.
+
+### Make a web app and embed it
+
+**🪟 Make a web app and embed it** in the AI menu makes a page (HTML) of what you ask for, saves it next to the note and embeds it at the cursor with a `neurodian-page` code block. In its window:
+
+- **What to make**: say, “Spotify’s top 10 weekly songs in South Korea” or “a household budget: date, item and amount, with the total”. Selected text is there to begin with.
+- **Data from**: web search (the default), the note, or both.
+- **Look**: automatic, table, chart or cards.
+- **Update**: manually only (the default), daily or weekly, while Obsidian is open.
+- **Keep what is entered (app)**: when on, what you enter is kept in a data file of the app’s own next to it (`<name>.data.json`). When the app is made again, it is made to read the data already kept.
+
+The bar above the embed shows the title, when the data is as of, the update frequency, **Update now**, **Open in browser** and **Show file**. When a page is made again, the previous version goes to the trash.
+
+For safety the page runs in an isolated frame (a sandbox): it cannot reach Obsidian, the vault, the files of the computer or the network. The only file it can read and write is its own data file. Images from the web are shown by default; turn them off under **Make a web app and embed it** in the settings, where the pages updated automatically are listed and their frequency can be changed.
 
 ### Text from the web in your vault
 
