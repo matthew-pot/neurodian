@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.22.0
+
+- **🔎 Check the content** is a menu of its own, right after Proofread: what it does is not proofreading, and the text checked may be someone else’s (a web page, a PDF, an embedded note, text selected in a PDF or in reading view, where it is now offered too). Check the content… of Proofread became its first item, **Check facts, numbers and logic** (its command ID and settings unchanged); logic now covers the unstated premises an argument rests on, and its corrections read well when the text cannot be edited. Three new actions follow, each with a window for wishes and, if you like, web research (off by default): **Think of counterarguments** (the strongest objections, with how they could be answered), **Look for ways it could fail** (a pre-mortem: causes, early signs, prevention) and **Consider how each side would take it** (a table of who cares about what and how they are likely to react).
+- New menu **💭 Come up with ideas**, right after Make a document…: **Propose ideas**, **Look from other angles** and **Raise questions**. Choose how many (3, 5, 7 or 10) and add wishes in the window; the ones to keep are chosen before anything is written.
+- None of them changes the text: the result is added below it, marked as AI’s. Numbers, names and facts come only from the text or from the pages found on the web (linked); estimates are given in words, and the assumptions an answer relies on are listed.
+
 ## 2.21.1
 
 - Make a web app and embed it can be chosen in an empty note too (it was disabled when the note had no text).

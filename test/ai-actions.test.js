@@ -248,7 +248,9 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-tasks');
   assert.equal(shown[shown.indexOf('ai-tasks') - 1], 'ai-structure');
   assert.equal(shown[shown.indexOf('ai-structure') - 1], 'ai-pdf-markdown');
-  assert.equal(shown[shown.indexOf('ai-pdf-markdown') - 1], 'ai-document');
+  // 2.22.0: Come up with ideas between Make a document and Use OCR or speech recognition.
+  assert.equal(shown[shown.indexOf('ai-pdf-markdown') - 1], 'ai-ideas');
+  assert.equal(shown[shown.indexOf('ai-ideas') - 1], 'ai-document');
   assert.equal(shown[shown.indexOf('ai-document') - 1], '|');
   assert.notEqual(shown[0], '|');
   // Hiding every action of a group leaves no double separator.
@@ -267,7 +269,7 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
 });
 
 test('Command IDs are fixed', () => {
-  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-video', 'ai-map', 'ai-link-card']);
+  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-ideas', 'ai-angles', 'ai-questions', 'ai-video', 'ai-map', 'ai-link-card']);
   // The IDs of the new actions are not decided yet: they get no command.
   assert.deepEqual(ai.AI_ACTIONS_V2.map(a => !!a.noCommand), ai.AI_ACTIONS_V2.map(() => true));
 });
@@ -1597,7 +1599,9 @@ test('Proofread: one menu item, its actions inside it, types of document in grou
   const p = { s: { ai: {} } };
   const shown = ai.aiMenuShown(p);
   assert.ok(shown.includes('ai-proofread'));
-  for (const id of ['ai-notation', 'ai-review', 'ai-rewrite']) assert.ok(!shown.includes(id), id);
+  for (const id of ['ai-notation', 'ai-rewrite']) assert.ok(!shown.includes(id), id);
+  // 2.22.0: Check the content is a menu of its own, right after Proofread.
+  assert.equal(shown[shown.indexOf('ai-proofread') + 1], 'ai-review');
   assert.deepEqual(ai.AI_PF_GENRES.map(g => g.id), ['casual', 'general', 'business', 'press', 'technical', 'academic', 'official', 'legal', 'creative']);
   assert.deepEqual([...new Set(ai.AI_PF_GENRES.map(g => g.cat))], ['daily', 'work', 'formal', 'creative']);
   assert.ok(ai.AI_PF_BY.get('legal').strict && ai.AI_PF_BY.get('creative').noNotation);
@@ -1652,7 +1656,7 @@ test('Proofread: results', async () => {
     { quote: '晴れ', check: 'facts', comment: '天気予報と合いません。', suggestion: '曇り' },
     { quote: '雨', check: 'facts', comment: '本文にない語', suggestion: '' },
     { quote: '晴れ', check: 'facts', comment: '天気予報と合いません。', suggestion: '' }] }, { plugin: p, input: '今日は 晴れです。' });
-  assert.equal(rv.markdown, '> [!warning] 内容の確認 ' + ai.aiT(p, 'aiMark') + '\n> - **事実関係** 「晴れ」\n>   天気予報と合いません。\n>   → 曇り');
+  assert.equal(rv.markdown, '> [!warning] 内容を確かめた結果 ' + ai.aiT(p, 'aiMark') + '\n> - **事実関係** 「晴れ」\n>   天気予報と合いません。\n>   → 曇り');
   assert.equal(ai.aiPfReviewFinalize({ issues: [] }, { plugin: p, input: 'x' }).markdown, null);
   // Suggest a rewrite…: the changes are confirmed, always for legal documents.
   const legal = ai.aiPfRewriteFinalize({ text: '新しい文' }, { plugin: pfPlugin({ proofDiff: false }), input: '古い文', option: { genre: 'legal' } });
@@ -2381,7 +2385,7 @@ test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a c
   p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
   // Make a document and Use OCR or speech recognition, right above Structure the note.
-  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 7), ['資料を作る…', 'OCR・音声認識を使う', 'ノートを構造化する', 'タスク管理', 'タグとリンクを付ける…', 'タイトルを付け直す', '出典を付ける・表示する']);
+  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 7), ['資料を作る…', 'アイディアを出す', 'OCR・音声認識を使う', 'ノートを構造化する', 'タスク管理', 'タグとリンクを付ける…', 'タイトルを付け直す']);
   const five = ['ai-structure', 'ai-tags-links', 'ai-cite', 'ai-document', 'ai-pdf-markdown'];
   const r = menuPlugin('ja', { menu: ['ai-prompt', '|', ...five, '|', 'ai-latest'] });
   assert.deepEqual(ai.aiMenuLayout(r).filter(x => five.includes(x)), ['ai-document', 'ai-pdf-markdown', 'ai-structure', 'ai-tags-links', 'ai-cite']);
@@ -2406,7 +2410,7 @@ test('Menu (2.12.13): each item starts with an emoji, its own', () => {
   assert.equal(by('説明する'), '💡 説明する');
   assert.deepEqual(m.find('説明する').sub.items.map(x => x.title), ['簡単に', '詳しく']);
   // One emoji per action, the actions of a group sharing theirs.
-  const own = Object.entries(ai.AI_MENU_EMOJI).filter(([id]) => !['ai-explain', 'ai-sources', 'ai-transcribe'].includes(id)).map(([, e]) => e);
+  const own = Object.entries(ai.AI_MENU_EMOJI).filter(([id]) => !['ai-explain', 'ai-sources', 'ai-transcribe', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-angles', 'ai-questions'].includes(id)).map(([, e]) => e);
   assert.equal(new Set(own).size, own.length);
   for (const id of Object.keys(ai.AI_MENU_EMOJI)) if (id !== 'more') assert.ok(ai.aiAction(id), id);
   for (const lang of Object.keys(ai.aiText)) assert.match(ai.aiT({ lang }, 'importMenu'), /OCR/, lang);
