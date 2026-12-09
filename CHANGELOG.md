@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.21.1
+
+- Make a web app and embed it can be chosen in an empty note too (it was disabled when the note had no text).
+
 ## 2.21.0
 
 - New AI action **🪟 Make a web app and embed it** (after Embed content from words): ask for a page (Spotify’s weekly chart in South Korea, a household budget…) and the AI makes it from a web search, the note or both, saves it next to the note and embeds it. It can be an app that keeps what you enter in a data file of its own, and it can be made again daily or weekly. The page runs in an isolated frame with no access to Obsidian, the vault, the computer or the network; it reads and writes only its own data file. The bar above it updates it now (the previous version goes to the trash), opens it in a browser or shows the file. Settings › Make a web app and embed it: images from the web (on by default) and the pages updated automatically.
