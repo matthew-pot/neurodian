@@ -153,3 +153,25 @@ test('Check the content: its own type of document, Automatic at first, then the 
   assert.equal(ai.aiCheckGenre(plugin('ja', { checkGenre: 'gone' })), 'auto');
   assert.equal(ai.aiDefaults.checkGenre, 'auto');
 });
+
+test('Check facts, numbers and logic: Legal risks among the points to check, on once for saved settings (2.22.1)', () => {
+  assert.deepEqual(ai.AI_PF_CHECKS, ['facts', 'numbers', 'logic', 'legal', 'sensitive']);
+  assert.ok(ai.aiDefaults.proofChecks.includes('legal'));
+  const sys = ai.aiPfPrompt('review', 'x', { plugin: plugin(), web: false }, { checks: ['legal'] }).system;
+  assert.match(sys, /"legal": statements that may carry a legal risk/);
+  assert.match(sys, /defamation/);
+  assert.ok(!ai.aiPfPrompt('review', 'x', { plugin: plugin(), web: false }, { checks: ['facts'] }).system.includes('defamation'));
+  // Saved before 2.22.1: turned on once, in its place; turned off afterwards, it stays off.
+  const S = { proofChecks: ['facts', 'sensitive'] };
+  ai.aiMigrate(S);
+  assert.deepEqual(S.proofChecks, ['facts', 'legal', 'sensitive']);
+  S.proofChecks = ['facts'];
+  ai.aiMigrate(S);
+  assert.deepEqual(S.proofChecks, ['facts']);
+  for (const lang of Object.keys(ai.aiText)) assert.ok(ai.aiT({ lang }, 'pfc_legal').trim() && ai.aiT({ lang }, 'pfc_legal') !== 'pfc_legal', lang);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'pfc_legal'), '法的リスク');
+  // Its comments are labelled with it.
+  const p = plugin();
+  const md = ai.aiPfReviewFinalize({ issues: [{ quote: '必ず治る', check: 'legal', comment: '効果の保証は景品表示法に触れるおそれがあります。', suggestion: '' }] }, { plugin: p, input: 'この薬で必ず治る。' }).markdown;
+  assert.ok(md.includes('- **法的リスク** 「必ず治る」'), md);
+});

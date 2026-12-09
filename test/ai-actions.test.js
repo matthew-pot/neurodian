@@ -1609,7 +1609,7 @@ test('Proofread: one menu item, its actions inside it, types of document in grou
 });
 
 test('Proofread: saved settings are checked; notation is off for fiction unless turned on', () => {
-  const p = pfPlugin({ proofGenre: 'gone', proofGenrePinned: ['legal', 'x', 'legal'], proofGenreRecent: 5, proofGuides: { press: 'A', x: 'B', legal: 3 }, proofNotation: { creative: true, business: 'no' }, proofChecks: ['logic', 'x'], proofLevel: 'huge' });
+  const p = pfPlugin({ proofGenre: 'gone', proofGenrePinned: ['legal', 'x', 'legal'], proofGenreRecent: 5, proofGuides: { press: 'A', x: 'B', legal: 3 }, proofNotation: { creative: true, business: 'no' }, proofChecks: ['logic', 'x'], proofLegal: true, proofLevel: 'huge' });
   const S = p.s.ai;
   assert.equal(S.proofGenre, 'general');
   assert.deepEqual(S.proofGenrePinned, ['legal']);

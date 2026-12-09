@@ -5,6 +5,7 @@ All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `n
 ## 2.22.1
 
 - Check the content › Check facts, numbers and logic has a type of document of its own: Automatic at first, then the one last run. It no longer shows (or changes) the type chosen in Proofread.
+- New point to check, **Legal risks** (on by default, and turned on once for saved settings): possible defamation, infringement of copyright, trademarks, portrait rights or privacy, disclosure of personal or confidential information, misleading claims about products and services, binding promises, and wording that may breach laws or regulations, with the kind of risk and the law concerned where it is clear.
 - Its window: what it does is said first, under the title, and What to check is a small label over the switches instead of a heading in large type.
 
 ## 2.22.0
