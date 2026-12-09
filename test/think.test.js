@@ -137,3 +137,19 @@ test('Someone else’s text: in the menus of embeds, PDFs and web pages, and of 
   const p = plugin();
   assert.deepEqual(J.ndSelActions(p).map(a => a.id).filter(id => CHECKS.includes(id) || IDEAS.includes(id)), [...CHECKS, ...IDEAS]);
 });
+
+test('Check the content: its own type of document, Automatic at first, then the one last run (2.22.1)', () => {
+  // Proofread set to Academic does not carry over.
+  const p = plugin('ja', { proofGenre: 'academic', proofAutoDefault: true, proofGenreRecent: ['academic'] });
+  assert.equal(ai.aiCheckGenre(p), 'auto');
+  ai.aiCheckGenreUse(p, 'business');
+  assert.equal(ai.aiCheckGenre(p), 'business');
+  assert.equal(p.s.ai.proofGenre, 'academic');
+  assert.deepEqual(p.s.ai.proofGenreRecent, ['business', 'academic']);
+  ai.aiCheckGenreUse(p, 'auto');
+  assert.equal(ai.aiCheckGenre(p), 'auto');
+  ai.aiCheckGenreUse(p, 'nothing');
+  assert.equal(ai.aiCheckGenre(p), 'auto');
+  assert.equal(ai.aiCheckGenre(plugin('ja', { checkGenre: 'gone' })), 'auto');
+  assert.equal(ai.aiDefaults.checkGenre, 'auto');
+});

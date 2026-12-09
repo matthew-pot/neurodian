@@ -6883,6 +6883,15 @@ const aiPfGenre=p=>{
   return aiSiteOf(p,'genre');
 };
 const aiPfName=(p,g)=>aiT(p,'pfg_'+g.id);
+// 2.22.1: the type of document of Check the content: Automatic until a run, then the one last run (kept apart from
+// Proofread's); the one run also goes first among the recent types.
+const aiCheckGenre=p=>{const g=p.s.ai.checkGenre;return AI_PF_BY.has(g)?g:'auto';};
+function aiCheckGenreUse(p,id){
+  if(!AI_PF_BY.has(id))return;
+  const s=p.s.ai;s.checkGenre=id;
+  if(id!=='auto')s.proofGenreRecent=[id,...(s.proofGenreRecent||[]).filter(x=>x!==id)].slice(0,20);
+  p.save?.();
+}
 const aiPfOf=(p,option)=>AI_PF_BY.get(option?.genre)||aiPfGenre(p);
 const aiPfNotationOn=(p,g)=>{const v=p.s.ai.proofNotation?.[g.id];return typeof v==='boolean'?v:!g.noNotation;};
 for(const [lang,t] of Object.entries(ND_TEXT.aiTextPfAuto))Object.assign(aiText[lang],t);
@@ -7090,7 +7099,7 @@ class AIPfDetectedModal extends Modal{
 }
 // The type of document in a window: the field and drop-down list of Embed content… (pins: the button or Mod+P).
 function aiPfGenreField(host,c,onSet){
-  const p=host.p;host.kind='genre';host.site=aiPfGenre(p).id;
+  const p=host.p;host.kind='genre';host.site=host.genreOf?host.genreOf():aiPfGenre(p).id;
   const label=()=>aiPfName(p,AI_PF_BY.get(host.site));
   const row=new Setting(c).setName(aiT(p,'pfGenreField'));
   const box=row.controlEl.createDiv({cls:'cnc-tr-side nd-pf-genre'});
@@ -7101,7 +7110,7 @@ function aiPfGenreField(host,c,onSet){
   f.addEventListener('focus',()=>{f.placeholder=aiT(p,'pfGenreSearch');f.value='';f.dispatchEvent(new Event('input'));});
   f.addEventListener('blur',()=>setTimeout(()=>{if(f.ownerDocument.activeElement!==f)paint();},150));
   caret.addEventListener('mousedown',e=>{e.preventDefault();f.focus();});
-  host.set=id=>{if(!AI_PF_BY.has(id))return;host.site=id;aiSiteUse(p,'genre',id);f.blur();paint();onSet?.(id);};
+  host.set=id=>{if(!AI_PF_BY.has(id))return;host.site=id;if(!host.genreOf)aiSiteUse(p,'genre',id);f.blur();paint();onSet?.(id);};
   paint();
 }
 // Check the content… and Suggest a rewrite…: the type of document, the choices, and a warning where one is due.
@@ -7111,6 +7120,8 @@ class AIPfRunModal extends Modal{
     const p=this.p,s=p.s.ai,c=this.contentEl,rw=this.mode==='rewrite',T=k=>aiT(p,k);
     this.modalEl.addClass('nd-pf-modal');
     this.titleEl.setText(T(rw?'pfRewriteTitle':'pfReviewTitle'));
+    // 2.22.1: Check the content has a type of its own (Automatic at first, then the one last run), not Proofread's.
+    if(!rw)this.genreOf=()=>aiCheckGenre(p);
     aiPfGenreField(this,c,()=>this.paint());
     this.warn=c.createDiv({cls:'nd-pf-warn'});
     if(rw){
@@ -7147,7 +7158,7 @@ class AIPfRunModal extends Modal{
     if(this.runBtn.disabled)return;
     const s=this.p.s.ai,o={genre:this.site};
     if(this.mode==='rewrite'){o.level=s.proofLevel;o.request=String(this.req?.value||'').replace(/\s+/g,' ').trim().slice(0,200);}
-    else o.checks=[...s.proofChecks];
+    else{o.checks=[...s.proofChecks];aiCheckGenreUse(this.p,this.site);}
     this.close();this.onRun(o);
   }
   onClose(){this.contentEl.empty();}
@@ -9956,7 +9967,7 @@ function aiStart(p,a,editor,info,target){
     return;
   }
   // Proofread: notation can be off for the type of document; each run puts the type first among the recent ones.
-  if(a.proofMenu||a.inProof||a.proofDialog){
+  if(a.proofMenu||a.inProof){
     const g=aiPfGenre(p);
     if(a.id==='ai-notation' && !aiPfNotationOn(p,g)){aiNotice(p,aiT(p,'pfNotationOffNotice',{name:aiPfName(p,g)}));return;}
     aiSiteUse(p,'genre',g.id);
@@ -24553,7 +24564,7 @@ const AI_ACTIONS_THINK=Object.entries(AI_THINK_KINDS).map(([kind,k])=>{
     ...(check?{searchSetting:'thinkSearch'}:{}),outputSchema:k.schema,
     buildPrompt:(input,ctx,option)=>aiThinkPrompt(kind,input,ctx,option),finalize:(out,ctx)=>aiThinkFinalize(kind,out,ctx)};
 });
-Object.assign(aiDefaults,{thinkSearch:false,ideaCount:5});
+Object.assign(aiDefaults,{thinkSearch:false,ideaCount:5,checkGenre:'auto'});
 // After Suggest a rewrite… (the checks) and after Make a document… (the ideas), in the list of every action.
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-rewrite')+1,0,...AI_ACTIONS_THINK.filter(a=>AI_THINK_KINDS[a.think].group==='check'));
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-document')+1,0,...AI_ACTIONS_THINK.filter(a=>AI_THINK_KINDS[a.think].group==='idea'));
@@ -26466,7 +26477,7 @@ for(const [lang,t] of Object.entries(ND_TEXT.aiTextMemory))Object.assign(aiText[
 ClaudeNoteCli.revjInternals={aiRubyMode,AI_RUBY_MODES,ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
 ClaudeNoteCli.scoreInternals={scRenderBlock,scRegisterRender,scDraw,scLabel,scHintOnce,scLayout,scSvg,scBaseOf,scBeamGroups,scTextW,scTempoText,SC_GLYPHS,ScErr,scQ,scParse,scWrite,scCheck,scPack,scGenerate,scLocalCreate,scEditRead,scApplyOps,scApplyOp,scChangedMeasures,scMeasureTexts,scChordParse,scChordText,scChordTones,scVoice,scNumeralParse,scNumeralChord,scScalePitches,scNotesRead,scChordListRead,scSyllables,scSetLyrics,scWordsRead,scKeyParse,scKeyAbc,scKeyName,scInterpText,scInterval,scFromAi,scAiMelody,scAiProgression,scAiSystem,scAiStdin,scErrMsg,scLooksAbc,scNamedFind,scMidi,scPitchParse,scPitchName,scTidyKey,scKeyBySemis,scKeyInterval,aiScoreExecute,aiScoreCreateAi,aiScoreEditAi,aiFootnoteFill,AI_SCORE,AI_SCORE_SCHEMA,AI_SCORE_EDIT_SCHEMA,SC_NAMED,SC_SCALES,SC_SCALE_IDS,SC_QUALITIES,SC_AI_LINE,SC_KEY_CHOICES};
 ClaudeNoteCli.aiInternals={AI_PAGE,aiPageDataPath,aiPageLoadData,aiPageSaveData,AI_PAGE_STORE,aiPfGenre,aiPfPrompt,AI_PF_AUTO,AIPageModal,aiPageClean,aiPageDoc,aiPageMeta,aiPageBlock,aiPageBlockText,aiPageSrcdoc,aiPageSystem,aiPageExecute,aiPageMake,aiPageRefresh,aiPageTick,aiRenderPage,aiPageMaterial,AIPfGenreModal,aiPfMenu,AILatestModal,aiLatestExecute,aiSubscribe,ndDeletion,ndDeleteScope,ndDeleteGuard,ndTrashCopy,aiEditEmpties,aiApplyEdits,aiMenuLayout,AI_MENU_MOVES,aiEditPlan,aiEditsResult,aiRouteSystem,aiExecute,vcJoin,vcStart,vcStop,vcInstructRun,vcNotReady,VCInstructModal,viRun,VI_SHORTCUT,voiceSort,voiceDefault,XV,xvParts,xvTranscribe,swOpen,ndFileEngine,ND_ENGINES,ND_VOICE_PART,tkPriority,tkFields,tkTaskLine,tkChecklistMd,tkBaseFile,tkBasesWrite,tkBasesDir,cvParse,cvCanvas,cvLayout,cvSize,cvWrite,cvFromEditor,CV_FORMATS,fdNotes,fdSafeName,rtTitles,rtPath,rtRename,rtPrompt,fdOrganizePrompt,fdPropose,fdWrite,fdRun,fdMenu,FD_ACTIONS,FD_EMOJI,aiTagsLinksPick,AI_FORMS,AI_FORM_BY,AI_FORM_SITES,AI_FORM_SITE_BY,AI_MARKET_SITES,AI_FORM_CATS,aiFormMode,aiFormProfile,aiFormRule,aiFormCite,aiFormGuessLang,aiFormSplit,aiFormLabel,aiFormDefault,aiFormBasisText,aiFormBasis,aiSiteItems,aiSiteName,aiSiteTogglePin,AI_PICKERS,cloudVoice,cloudTranscribe,ND_ENGINES,jaWikiUrl,jaWikiStrip,jaWikiClean,JA_WIKI_RULE,claudeGuard,ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
-Object.assign(ClaudeNoteCli.aiInternals,{AI_THINK_KINDS,AI_THINK_IDS,AI_ACTIONS_THINK,aiThinkPrompt,aiThinkFinalize,aiThinkLines,aiThinkMarkdown,aiThinkCount,AIThinkModal,AIDictModal,ndDur,aiDictRelated,aiDictGroups,AI_DICT_RELATIONS,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
+Object.assign(ClaudeNoteCli.aiInternals,{aiCheckGenre,aiCheckGenreUse,AIPfRunModal,AI_THINK_KINDS,AI_THINK_IDS,AI_ACTIONS_THINK,aiThinkPrompt,aiThinkFinalize,aiThinkLines,aiThinkMarkdown,aiThinkCount,AIThinkModal,AIDictModal,ndDur,aiDictRelated,aiDictGroups,AI_DICT_RELATIONS,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
 ClaudeNoteCli.mathInternals={gRestrictOf,gConds,gFieldRestrict,gInterval,G_COLORS_DARK,gSplitFns,mFieldWords,mWordsBefore,mOneWord,mWordsReaction,mTextEscape,mFormulaName,mRefs,mCollection,mRefsUnpacked:()=>mRefsCache!==null,mFormulaDesc,mNameKey,mRefKey,mRefKeys,mSuggestFormulas,gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 Object.defineProperties(ClaudeNoteCli.mathInternals,{M_REFS:{get:mRefs},M_COLLECTION:{get:mCollection}});
 ClaudeNoteCli.tasksInternals={TK_METHODS,TK_IDS,TK_DEFAULTS,TK_RANGE,TK_JUDGED,tkS,tkN,tkBuild,tkEmptyState,tkNormalize,tkPrompt,tkSchema,tkGenerate,tkLimit,tkGanttPlan,tkGanttCols,tkWbsRows,tkBlocks,tkCells,tkCol,tkLangOfHead,tkCarryRows,tkNewestClosed,tkUpdateOps,tkCountOf,tkKbRead,tkKbTable,tkRouteRun,tkWeekOf,tkAdd,tkMinutes,tkNumber,tkStates,tkClasses,tkTitle,tkAbout,tkName,tkLong,tkApply,tkCarry,tkReview,tkDayNext,tkClosedNext,tkZtdNext,tkKbForm,tkKbWip,tkRedraw,tkCount,tkWriteEmpty,TK_ROUTE_HINT};

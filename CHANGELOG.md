@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.22.1
+
+- Check the content › Check facts, numbers and logic has a type of document of its own: Automatic at first, then the one last run. It no longer shows (or changes) the type chosen in Proofread.
+
 ## 2.22.0
 
 - **🔎 Check the content** is a menu of its own, right after Proofread: what it does is not proofreading, and the text checked may be someone else’s (a web page, a PDF, an embedded note, text selected in a PDF or in reading view, where it is now offered too). Check the content… of Proofread became its first item, **Check facts, numbers and logic** (its command ID and settings unchanged); logic now covers the unstated premises an argument rests on, and its corrections read well when the text cannot be edited. Three new actions follow, each with a window for wishes and, if you like, web research (off by default): **Think of counterarguments** (the strongest objections, with how they could be answered), **Look for ways it could fail** (a pre-mortem: causes, early signs, prevention) and **Consider how each side would take it** (a table of who cares about what and how they are likely to react).
