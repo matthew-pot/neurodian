@@ -106,3 +106,9 @@ test('the app: ndStore in its frame, its own data file only', async () => {
   assert.match(calls[0].system, /window\.ndStore/); assert.match(calls[0].system, /keep reading data saved in the format of <current-data>/);
   assert.match(calls[0].stdin, /<current-data>\n\{"version":1\}/);
 });
+
+test('an empty note: Make a web app can be chosen; other actions on the note cannot', () => {
+  const ed = { listSelections: () => [{ anchor: 0, head: 0 }], getValue: () => '', posToOffset: () => 0 };
+  assert.deepEqual(ai.aiNoteTarget(ed, true), { ok: true, from: 0, to: 0, text: '', input: '' });
+  assert.equal(ai.aiNoteTarget(ed).ok, false);
+});

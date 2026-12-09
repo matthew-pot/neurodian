@@ -9255,12 +9255,12 @@ function aiLatestStart(p,editor,info,tg,subscribe){
 }
 // The text an action on the note works from (the selection, or the note without its properties), and where its result
 // goes (the selection, or the line with the cursor, or the cursor on an empty line).
-function aiNoteTarget(editor){
+function aiNoteTarget(editor,emptyOk=false){
   const s=editor.listSelections()[0];if(!s)return {ok:false,reason:'noTarget'};
   const doc=editor.getValue(),a=editor.posToOffset(s.anchor),b=editor.posToOffset(s.head);
   if(a!==b){const tg=aiResolveTarget(doc,a,b);return tg.ok?{...tg,input:tg.text}:tg;}
   const fm=aiFrontmatterEnd(doc),body=doc.slice(fm);
-  if(!body.trim())return {ok:false,reason:'noTarget'};
+  if(!body.trim()){if(!emptyOk)return {ok:false,reason:'noTarget'};const at=Math.max(a,fm);return {ok:true,from:at,to:at,text:'',input:''};}
   const line=aiResolveTarget(doc,a,b);
   if(line.ok && line.from>=fm)return {...line,input:body};
   const at=Math.max(a,fm);return {ok:true,from:at,to:at,text:'',input:body};
@@ -9962,7 +9962,7 @@ function aiStart(p,a,editor,info,target){
     if(a.id==='ai-notation' && !aiPfNotationOn(p,g)){aiNotice(p,aiT(p,'pfNotationOffNotice',{name:aiPfName(p,g)}));return;}
     aiSiteUse(p,'genre',g.id);
   }
-  let tg=target?.embed?target:a.noteInput?aiNoteTarget(editor):target||aiTarget(editor);
+  let tg=target?.embed?target:a.noteInput?aiNoteTarget(editor,a.emptyOk):target||aiTarget(editor);
   if(!tg.embed){
     if(a.wholeNote)tg=aiWholeNote(editor,tg);
     if(a.codeBlock)tg=aiCodeTarget(editor,tg);
@@ -10031,7 +10031,7 @@ async function aiRun(p,a,editor,info,tg,option){
     // The line with the embed moved or changed while a choice was open: nothing is run.
     if(!emb.replace && doc.slice(tg.from,tg.to)!==tg.text){aiNotice(p,aiT(p,'stale'));return;}
   }
-  else if(doc.slice(tg.from,tg.to)!==tg.text){tg=a.noteInput?aiNoteTarget(editor):a.emptyOk?aiEmptyTarget(editor,aiTarget(editor)):a.codeBlock?aiCodeTarget(editor,aiTarget(editor)):aiTarget(editor);if(!tg.ok){aiNotice(p,aiT(p,tg.reason));return;}if(a.noteInput && option && typeof option==='object')option={...option,input:tg.input};}
+  else if(doc.slice(tg.from,tg.to)!==tg.text){tg=a.noteInput?aiNoteTarget(editor,a.emptyOk):a.emptyOk?aiEmptyTarget(editor,aiTarget(editor)):a.codeBlock?aiCodeTarget(editor,aiTarget(editor)):aiTarget(editor);if(!tg.ok){aiNotice(p,aiT(p,tg.reason));return;}if(a.noteInput && option && typeof option==='object')option={...option,input:tg.input};}
   const view=emb?.replace?null:aiFindView(p,info,editor);
   const overlaps=(x,y)=>x.from<y.to && y.from<x.to || (x.from===x.to && x.from===y.from);
   if(view){if(view.state.field(A.field).some(r=>overlaps(r,tg)))return aiNotice(p,aiT(p,'busy'));}
@@ -10930,7 +10930,7 @@ function aiMenuItem(p,target,a,editor,info,tg,blocked,inGroup){
   if(a.pdfPicker||a.mediaPicker){target.addItem(i=>i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).onClick(()=>aiStart(p,a,editor,info,tg)));return;}
   // 2.12.16: the 14 methods in a submenu, with the updates of the table at the cursor first (rev. P 5.17.1, 5.17.7).
   if(a.tasksMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon);tkMenu(p,i,editor,info);});return;}
-  target.addItem(i=>i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(a.panel||a.chartPanel||a.dictPanel||a.scorePicker?false:!(a.noteInput?aiNoteTarget(editor):a.wholeNote?aiWholeNote(editor,tg):a.codeBlock?aiCodeTarget(editor,tg):a.emptyOk?aiEmptyTarget(editor,tg):tg).ok||!!blocked).onClick(evt=>{
+  target.addItem(i=>i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(a.panel||a.chartPanel||a.dictPanel||a.scorePicker?false:!(a.noteInput?aiNoteTarget(editor,a.emptyOk):a.wholeNote?aiWholeNote(editor,tg):a.codeBlock?aiCodeTarget(editor,tg):a.emptyOk?aiEmptyTarget(editor,tg):tg).ok||!!blocked).onClick(evt=>{
     const mod=p.s.ai.modifier,held=mod==='shift'?evt?.shiftKey:mod==='mod'?(evt?.metaKey||evt?.ctrlKey):evt?.altKey;
     // Chosen here, Run with instruction… always asks (a saved instruction chosen before and not run is dropped).
     p.ndPromptPick=null;
@@ -22700,7 +22700,7 @@ function aiMenuFits(p,editor,info,tg){
 function aiCmdOk(editor,a){
   if(a.panel||a.chartPanel||a.dictPanel||a.scorePicker||a.pdfPicker||a.mediaPicker||a.tasksMenu||a.retitleMenu)return true;
   const tg=aiTarget(editor);
-  if(a.noteInput)return aiNoteTarget(editor).ok;
+  if(a.noteInput)return aiNoteTarget(editor,a.emptyOk).ok;
   if(a.wholeNote)return aiWholeNote(editor,tg).ok;
   if(a.codeBlock)return aiCodeTarget(editor,tg).ok;
   if(a.emptyOk)return aiEmptyTarget(editor,tg).ok;
