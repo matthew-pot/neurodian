@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.5
+
+- Collect the latest… and Subscribe to this topic… have a Folder field: pick the folder the notes are made in, or type a path; a folder or subfolder that is not there yet is made. Left empty, the notes go where they did (the topic’s folder in the feed folder). A subscription made from the window keeps the folder. A folder that AI has no access to cannot be chosen.
+
 ## 2.20.4
 
 - In the menu of the mic (🎙️) in the status bar, 📢 Instruct by voice now comes before 🎙️ Write by voice, as in the AI menu.

@@ -184,3 +184,12 @@ test('2.20.2: an AI action that empties the note asks first', () => {
   assert.equal(ai.aiEditEmpties('# T\n\nOne paragraph.\n\nAnother paragraph.\n', '# T\n\nOne paragraph.\n'), false);
   assert.equal(ai.aiEditEmpties('', ''), false);
 });
+
+test('2.20.5: Collect the latest: the folder chosen in the window goes to the notes and to the subscription', async () => {
+  const p = { lang: 'en', s: { ai: {} }, save() {} };
+  const sub = ai.aiSubscribe(p, { topic: 'AI news', folder: '/Research/AI/', freq: 24, count: 3, kinds: 'both' });
+  assert.equal(sub.folder, 'Research/AI');
+  assert.equal(ai.aiSubscribe(p, { topic: 'Other', freq: 24, count: 3 }).folder, '');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  assert.match(src, /aiLatestWrite\(P,o,r\.items,\{folder:blockedFolders\(\[opt\.folder\|\|''\]\)\[0\]\|\|''/);
+});
