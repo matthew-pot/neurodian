@@ -932,3 +932,6 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .side-dock-ribbon-action.nd-vc-live,.nd-vc-bar.nd-vc-live{color:var(--color-red)}
 .nd-vc-bar{cursor:pointer}
 .nd-vc-notice .nd-vc-buttons{display:flex;gap:8px;margin-top:8px}
+
+/* 2.20.6: readings (Add readings) were the browser's half size, too small to read; a little larger. */
+.markdown-rendered rt, .markdown-source-view rt, .nd-tg-host rt { font-size: 0.65em; }

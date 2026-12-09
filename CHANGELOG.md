@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.20.6
+
+- Add readings now puts readings over numbers in Arabic numerals too, as they are read in the sentence, together with the counter or unit after them (in kana: 2024年 にせんにじゅうよねん, 3人 さんにん, 1人 ひとり, 5万円 ごまんえん). In Latin letters, numbers get one in text of languages not written in the Latin alphabet.
+- Readings were too small; they are a little larger (65% of the text instead of 50%, in reading view, Live Preview and the vertical preview).
+
 ## 2.20.5
 
 - Collect the latest… and Subscribe to this topic… have a Folder field: pick the folder the notes are made in, or type a path; a folder or subfolder that is not there yet is made. Left empty, the notes go where they did (the topic’s folder in the feed folder). A subscription made from the window keeps the folder. A folder that AI has no access to cannot be chosen.
