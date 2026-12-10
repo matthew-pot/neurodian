@@ -980,3 +980,5 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 /* 2.25.0: the model and effort of Let AI improve the note, and Suggest again on the left of the buttons. */
 .nd-im-tune { margin: 0 0 8px; }
 .nd-confirm .cnc-actions .nd-im-again { margin-right: auto; }
+/* 2.26.0: Embed a link from words to a note of the vault: no web site to choose. */
+.cnc-tr-row.nd-hidden { display: none; }

@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.0
+
+- **Embed a link from words** can link to a note of the vault: choose **Obsidian (a note of the vault)** instead of Web as what to link to (kept for next time). The notes that share words with yours come first, then the others, and the AI chooses the one your words mean, also in another language or in other words (Kyoto Trip for 京都旅行), and the section when they point to one. No web search is used. A plain link is written as Obsidian writes links (Settings → Files and links), and selected words in a sentence stay as its text (`[[Kyoto Trip|京都旅行]]`); a link card shows the note’s title, the beginning of its text and its folder.
+- In the AI menu, Embed a link from words is now right above Embed content from words.
+
 ## 2.25.0
 
 - Let AI improve the note: Opus is the default model (with Codex, its strong class). The window of the suggestions lets you choose the model and the thinking effort (kept for next time); changed, **Suggest again with these** makes the suggestions again with them.

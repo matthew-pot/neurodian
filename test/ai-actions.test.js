@@ -235,8 +235,8 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   const p = { s: { ai: {} } };
   const shown = ai.aiMenuShown(p);
   assert.ok(!shown.includes('ai-video') && !shown.includes('ai-map') && !shown.includes('ai-podcast'));
-  // 2.25.0: Embed a link from words is an item of its own, right after Embed content from words, with 🔗.
-  assert.equal(shown[shown.indexOf('ai-embed') + 1], 'ai-link-card');
+  // 2.25.0: Embed a link from words is an item of its own, with 🔗; 2.26.0: right before Embed content from words.
+  assert.equal(shown[shown.indexOf('ai-embed') - 1], 'ai-link-card');
   assert.equal(ai.AI_MENU_EMOJI['ai-link-card'], '🔗');
   assert.equal(ai.aiT({ lang: 'ja' }, ai.aiAction('ai-link-card').labelKey), 'リンクを言葉から埋め込む');
   assert.doesNotMatch(ai.aiT({ lang: 'en' }, ai.aiAction('ai-link-card').labelKey), /…$/);
@@ -2766,4 +2766,52 @@ test('2.25.0: podcast players only in the forms the services give', () => {
     assert.equal(by(id).embed(new URL('https://' + by(id).hosts[0] + '/x')), null, id);
   assert.equal(e('https://example.com/episode/1', 'deezer'), null);
   assert.equal(by('audioclip'), undefined);
+});
+
+test('2.26.0: Embed a link from words to a note of the vault', async () => {
+  const notes = {
+    'Projects/Launch plan.md': '---\naliases: [Rollout]\n---\n# Launch plan\n\nThe launch moves to April.\n\n## Budget\n\nTwo engineers.',
+    'Daily/2026-12-01.md': 'Talked about the launch plan briefly.',
+    'Recipes/Curry.md': '# Curry\n\nOnions and spices.'
+  };
+  const files = Object.keys(notes).map(path => ({ path, basename: path.split('/').pop().replace(/\.md$/, ''), stat: { size: 100, mtime: 1 }, parent: { path: path.split('/')[0] } }));
+  const cur = { path: 'Now.md' };
+  const caches = { 'Projects/Launch plan.md': { frontmatter: { aliases: ['Rollout'] }, headings: [{ heading: 'Launch plan' }, { heading: 'Budget' }] } };
+  const links = [];
+  const app = {
+    vault: { getMarkdownFiles: () => [cur, ...files], cachedRead: async f => notes[f.path], getName: () => 'Vault' },
+    metadataCache: { getFileCache: f => caches[f.path] || { headings: [] } },
+    fileManager: { generateMarkdownLink: (f, src, sub, alias) => { links.push([f.path, src, sub, alias]); return '[[' + f.basename + (sub || '') + (alias ? '|' + alias : '') + ']]'; } }
+  };
+  const p = { app, s: { ai: { linkFormat: 'markdown' }, blocked: [] }, lang: 'en' };
+  const c = await ai.ndVaultCandidates(p, cur, 'launch plan');
+  assert.equal(c[0].file.path, 'Projects/Launch plan.md');
+  // The others follow, for words in another language: not the note itself.
+  assert.ok(!c.some(x => x.file === cur));
+  assert.deepEqual(c.map(x => x.near), [true, true, false]);
+  assert.equal(c[2].file.path, 'Recipes/Curry.md');
+  let asked;
+  const ctx = (over, answer) => ({ plugin: p, file: cur, inline: false, settings: p.s.ai, callCli: async req => { asked = req; return answer; }, ...over });
+  let r = await ai.ndVaultLink('launch plan', ctx({}, { n: 1, heading: 'Budget' }));
+  assert.equal(r.text ?? r.md ?? r.content ?? JSON.stringify(r).match(/\[\[[^\]]*\]\]/)[0], '[[Launch plan#Budget]]');
+  assert.equal(asked.tools, undefined);
+  assert.match(asked.stdin, /path="Projects\/Launch plan\.md"/);
+  // Selected words in a sentence stay as the text of the link.
+  r = await ai.ndVaultLink('the rollout', ctx({ inline: true }, { n: 1, heading: '' }));
+  assert.match(JSON.stringify(r), /\[\[Launch plan\|the rollout\]\]/);
+  // A card of the note.
+  p.s.ai.linkFormat = 'card';
+  r = await ai.ndVaultLink('launch plan', ctx({}, { n: 1, heading: '' }));
+  assert.match(JSON.stringify(r), /> \[!link-card\] \[\[Launch plan\]\]\\n> The launch moves to April\. Two engineers\.\\n>\\n> Projects/);
+  // None fits.
+  r = await ai.ndVaultLink('launch plan', ctx({}, { n: 0, heading: '' }));
+  assert.equal(r.kind, 'fail');
+  // Words of another language: the AI chooses among the others.
+  r = await ai.ndVaultLink('カレー', ctx({}, { n: 3, heading: '' }));
+  assert.match(JSON.stringify(r), /Curry/);
+});
+
+test('2.26.0: the beginning of a note for its card, without Markdown, tables, comments or properties', () => {
+  const t = ai.ndNoteExcerpt('---\na: 1\n---\n# Title\n\nFirst **line** with [[Note|a link]].\n<!-- neurodian:x -->\n%%hidden%%\n| a | b |\n|---|---|\n-----\n<span>Last</span> words.', 200);
+  assert.equal(t, 'First line with a link. Last words.');
 });
