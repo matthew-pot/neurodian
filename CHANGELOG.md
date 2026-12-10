@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.29.0
+
+- AI actions run side by side, also on the same text: an action is no longer refused because another is working on that text. Each writes its result where its text is; when another has replaced that text meanwhile, the result goes below it.
+- Translate…: a new target language, **Emoji** (in a new group, Other): the meaning written with emoji only, one line for each sentence.
+- Voice input has a **Send** button: in the chat, Send while recording transcribes the recording into the input and sends it; the notice of Instruct by voice has Send, which runs the instruction as soon as it is transcribed, without the window to correct it.
+- Fixed: Translate's **replace** (2.28.0) and the other actions that replace text added their result after the text instead, when the text had been selected by Obsidian or a plugin rather than by hand (the word Obsidian selects on a right-click, for example). The protection of 2.26.5 against typing over such a selection took the result for typing.
+
 ## 2.28.0
 
 - Make a document…
