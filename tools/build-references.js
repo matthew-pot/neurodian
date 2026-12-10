@@ -5,13 +5,14 @@
 //   {id, f: field, ja: [names], en: [names], tex, dja: description in Japanese, den: in English, same?: Wikidata ID}
 // The first name is the one shown. same: the entry is a formula of the collection checked with numbers
 // (tools/build-formulas.js); it then gives that formula its names and description instead of being listed twice.
+// The part fx (2.26.8) describes the formulas checked with numbers that no other part describes: every entry has same.
 // An entry whose first English name is already in an earlier part is merged into it (its names are added).
 // The parts c1–c8 come from the user's CSV (natural-science-formulas.csv, 1,247 rows): a row that names an entry already
 // there is {row, aliasOf: id, ja: [names]}, and only adds its names; every other row is an entry as above.
 'use strict';
 const fs=require('fs'),path=require('path'),Module=require('module'),{pack}=require('./embed-braille.js');
 const MAIN=path.join(__dirname,'..','main.js');
-const PARTS=['g1','g2','st','el','ar','sc','ad','c1','c2','c3','c4','c5','c6','c7','c8'];
+const PARTS=['g1','g2','st','el','ar','sc','ad','c1','c2','c3','c4','c5','c6','c7','c8','fx'];
 const FIELDS=new Set(['math','logic','stats','cs','physics','chem','bio','earth','econ','eng']);
 function engine(){
   const load=Module._load;

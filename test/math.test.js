@@ -110,7 +110,7 @@ test('the reference collection: theorems, laws, formulas and constants, each wit
   // A reference that is a formula checked with numbers is listed once, with the reference's name and description.
   const pyth = M.mSearchFormulas(plugin('ja'), '三平方の定理');
   assert.equal(pyth[0].id, 'Q11518');
-  assert.equal(pyth.filter(f => /^el-/.test(f.id) && f.names.en[0] === 'Pythagorean Theorem').length, 0);
+  assert.equal(pyth.filter(f => /^el-/.test(f.id) && /^pythagorean theorem$/i.test(f.names.en[0])).length, 0);
   assert.match(M.mFormulaDesc(plugin('ja'), pyth[0]), /直角三角形/);
   assert.match(M.mFormulaDesc(plugin('de'), pyth[0]), /right triangle/i);
 });
@@ -128,16 +128,16 @@ test('the collection is searched by part of a name or by several words', () => {
 
 test('formulas that match what is typed: the beginning of a formula, of a part or a side, or the digits of a constant', () => {
   const names = tex => M.mSuggestFormulas(tex).map(f => f.names.en[0]);
-  assert.match(names('E=mc^{2}')[0], /Mass–Energy|mass–energy/);
+  assert.match(names('E=mc^{2}')[0], /mass–energy/i);
   assert.match(names('x=\\frac{-b')[0], /quadratic/i);
   assert.ok(names('a^{2}+b^{2}').some(n => /Pythagorean/.test(n)), 'a side of c² = a² + b²');
-  assert.match(names('e^{i\\theta}')[0], /Euler's Formula/);
-  assert.match(names('\\sin^{2}\\theta+')[0], /Trigonometric Identities/);
+  assert.match(names('e^{i\\theta}')[0], /Euler's formula/i);
+  assert.match(names('\\sin^{2}\\theta+')[0], /trigonometric identit/i);
   assert.match(names('3.14')[0], /^Pi$/);
   assert.match(names('3{,}14')[0], /^Pi$/, 'with the decimal comma');
   assert.match(names('6.022')[0], /Avogadro/);
   assert.match(names('1.6180')[0], /golden/i, 'the value of a reference joined to a formula checked with numbers');
-  assert.match(names('\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)').join(), /Euler's Number/, 'a side, without \\left \\right');
+  assert.match(names('\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)').join(), /Euler's number/i, 'a side, without \\left \\right');
   assert.ok(names('\\frac{1}{2}mv^{\\placeholder{}}').some(n => /kinetic energy/i.test(n)), 'an empty box ends what is typed');
   assert.deepEqual(names('x='), [], 'too short');
   assert.deepEqual(names('12'), [], 'too few digits');
