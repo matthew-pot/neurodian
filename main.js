@@ -25414,12 +25414,13 @@ function imRichCandidates(p){
 const imName=a=>{const n=AI_EMBED_KINDS.includes(a.id)?aiT({lang:'en'},'embed').replace(/…$/,'')+': '+aiT({lang:'en'},AI_EMBED_LABELS[a.id]):aiT({lang:'en'},a.labelKey),c=imChoiceText(a);return n+(c?' (choice: '+c+')':'');};
 // What the AI chooses for an action instead of asking (2.24.1): the ids it can choose from, or null.
 function imChoices(a){
+  if(a.sitePicker==='link')return ['vault',...AI_PICKERS.link.by().keys()];
   if(a.sitePicker && AI_PICKERS[a.sitePicker])return [...AI_PICKERS[a.sitePicker].by().keys()];
   if(a.docPicker)return AI_DOC_KINDS;
   if(a.tasksMenu)return TK_IDS;
   return null;
 }
-const imChoiceText=a=>a.langPicker?'the code of the language to translate into, such as en, ja or zh-CN':(imChoices(a)||[]).join(', ');
+const imChoiceText=a=>a.langPicker?'the code of the language to translate into, such as en, ja or zh-CN':a.sitePicker==='link'?'"vault" for a note of the user\'s own vault (when the note is about something they have notes on), or the website to link to: '+(imChoices(a)||[]).slice(1).join(', '):(imChoices(a)||[]).join(', ');
 // The choice, if it is one the action has ('' otherwise).
 const imChoiceOk=(a,c)=>{c=String(c||'').trim();return !a||!c?'':a.langPicker?(AI_LANG_BY_ID.has(c)?c:''):(imChoices(a)||[]).includes(c)?c:'';};
 function imCheckPrompt(acts,ui,rich=[]){
@@ -25457,7 +25458,14 @@ const IM_AUTO=new Map([
   [AIOptionModal,(m,c)=>{const it=m.items.find(i=>i.id===c)||m.items[0];m.close();if(it)m.onChooseItem(it);}],
   // A file to read was not in the note (a PDF, a recording): nothing is chosen for it.
   [NdFilePick,m=>m.close()],
-  [AISiteModal,(m,c)=>{if(c)m.set(c);m.run();}],
+  // 2.26.2: Embed a link from words: the AI chooses a note of the vault ('vault') or a site, whatever the window's
+  // default; the default itself is kept.
+  [AISiteModal,(m,c)=>{
+    // The window's choice is set without its change event, which would save it as the default.
+    if(m.kind==='link' && c){const x=m.contentEl.querySelector('.nd-link-where-sel');if(x)x.value=c==='vault'?'vault':'web';m.showWhere?.();}
+    if(c && c!=='vault')m.set(c);
+    m.run();
+  }],
   // The format that fits best, which the diagram action finds itself.
   [AIDiagramModal,m=>{m.sel='auto';m.run();}],
   [AIDocModal,(m,c)=>{if(AI_DOC_BY.has(c)){m.st.kind=c;m.picked?.();}m.go();}],

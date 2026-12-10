@@ -321,3 +321,12 @@ test('2.25.0: Opus by default, and the strong tier of Codex', () => {
   const a = ai.aiAction('ai-improve');
   assert.deepEqual([a.model, a.codex], ['opus', 'strong:high']);
 });
+
+test('2.26.2: Embed a link from words: the AI can choose a note of the vault or a site', () => {
+  const a = ai.aiAction('ai-link-card');
+  const c = ai.imChoices(a);
+  assert.equal(c[0], 'vault');
+  assert.ok(c.includes('official') && c.includes('wikipedia'));
+  assert.equal(ai.imChoiceOk(a, 'vault'), 'vault');
+  assert.equal(ai.imChoiceOk(a, 'official'), 'official');
+});
