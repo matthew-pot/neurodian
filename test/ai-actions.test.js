@@ -512,11 +512,22 @@ test('Sources: DOI, ISBN, footnote numbers, reference text, footer', () => {
 
 test('Whole note: with nothing selected the note without its properties; a selection is kept', () => {
   const doc = '---\ntags: [a]\n---\nbody\n';
-  const ed = sel => ({ listSelections: () => [sel], getValue: () => doc });
+  const off = o => doc.split('\n').slice(0, o.line).reduce((n, l) => n + l.length + 1, 0) + o.ch;
+  const ed = sel => ({ listSelections: () => [sel], getValue: () => doc, posToOffset: off });
   const at = { line: 3, ch: 0 };
   assert.deepEqual(ai.aiWholeNote(ed({ anchor: at, head: at }), { ok: false }), { ok: true, from: 18, to: doc.length, text: 'body\n' });
   const tg = { ok: true, from: 18, to: 20, text: 'bo' };
   assert.equal(ai.aiWholeNote(ed({ anchor: at, head: { line: 3, ch: 2 } }), tg), tg);
+  // 2.23.2: only a line break (or spaces) selected, as a right-click can leave: the whole note, not "nothing to work on".
+  assert.deepEqual(ai.aiWholeNote(ed({ anchor: { line: 3, ch: 4 }, head: { line: 4, ch: 0 } }), { ok: false, reason: 'noTarget' }), { ok: true, from: 18, to: doc.length, text: 'body\n' });
+});
+
+test('A selection of only spaces or line breaks is no selection: the line with the cursor', () => {
+  const doc = 'one two\n\nthree\n';
+  assert.deepEqual(ai.aiResolveTarget(doc, 3, 4), { ok: true, from: 0, to: 7, text: 'one two' });
+  assert.deepEqual(ai.aiResolveTarget(doc, 8, 9), { ok: true, from: 9, to: 14, text: 'three' });
+  assert.deepEqual(ai.aiResolveTarget(doc, 9, 8), { ok: false, reason: 'noTarget' }, 'the cursor is left on an empty line');
+  assert.deepEqual(ai.aiResolveTarget(doc, 0, 3), { ok: true, from: 0, to: 3, text: 'one' });
 });
 
 test('Structure: unchanged text is not offered; a large loss is warned about', async () => {

@@ -3921,6 +3921,9 @@ function aiFrontmatterEnd(doc){
 // The selection, or the whole line at the cursor when nothing is selected.
 function aiResolveTarget(doc,anchor,head){
   let from=Math.min(anchor,head),to=Math.max(anchor,head);
+  // 2.23.2: a selection of nothing but spaces or line breaks (a right-click can leave one) is no selection: the line
+  // with the cursor, as when nothing is selected.
+  if(from!==to && !doc.slice(from,to).trim())from=to=clamp(head,0,doc.length);
   if(from===to){
     from=from===0?0:doc.lastIndexOf('\n',from-1)+1;
     const e=doc.indexOf('\n',to);to=e<0?doc.length:e;
@@ -9933,7 +9936,8 @@ function aiBlockedFolder(p,file){
 // Actions on the whole note: with nothing selected they take the note's text (without its properties), not the line.
 function aiWholeNote(editor,tg){
   const s=editor.listSelections()[0];
-  if(s && (s.anchor.line!==s.head.line||s.anchor.ch!==s.head.ch))return tg;
+  // 2.23.2: text is selected: the selection. Spaces or line breaks alone are no selection: the whole note.
+  if(s && (s.anchor.line!==s.head.line||s.anchor.ch!==s.head.ch) && editor.getValue().slice(...[editor.posToOffset(s.anchor),editor.posToOffset(s.head)].sort((a,b)=>a-b)).trim())return tg;
   return aiWholeBody(editor);
 }
 // The text of the note after its properties, whatever is selected.
@@ -25367,6 +25371,9 @@ async function imRunAll(p,file,acts,range){
       const ed=v.editor,doc=ed.getValue();
       let from=tr?tr.from:range?range.from:aiFrontmatterEnd(doc),to=tr?tr.to:range?range.to:doc.length;
       from=clamp(from,0,doc.length);to=clamp(to,from,doc.length);
+      // Without the blank lines around it: an action that replaces the text keeps the line break at the end of the note.
+      while(to>from && /\s/.test(doc[to-1]))to--;
+      while(from<to && /\s/.test(doc[from]))from++;
       if(from<to)ed.setSelection(ed.offsetToPos(from),ed.offsetToPos(to));
       const before=new Set(p.ai.jobs.keys());
       aiStart(p,a,ed,v);

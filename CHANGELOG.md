@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.23.2
+
+- With only spaces or line breaks selected (a right-click can leave such a selection), the AI actions could not be chosen. Such a selection now counts as no selection: Let AI improve the note and the other actions on the whole note (Highlight, Structure, Tags and links …) work on the whole note, and the others on the line with the cursor.
+- Let AI improve the note: an action that rewrites the whole note, such as Check spelling and grammar, no longer removes the line break at the end of the note.
+
 ## 2.23.1
 
 - Let AI improve the note: Run no longer refuses when the note is not open in front. The actions chosen run on the note wherever it is: in its tab (loaded if Obsidian had not loaded it yet), or in a new tab when it was closed or another note was opened in its tab while the AI was reading it, and in editing view if it was in reading view.
