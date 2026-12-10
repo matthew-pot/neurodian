@@ -25348,7 +25348,7 @@ const fdShort=(s,n=120)=>{const a=Array.from(String(s||'').replace(/\s+/g,' ').t
 // ---- Retitle ----
 const RT_SCHEMA=aiSchema({titles:{type:'array',items:{type:'string'}},keep:{type:'boolean'}});
 function rtPrompt(name,body,n=3){
-  return {system:'Propose '+n+' names for this note, best first, from what it says: each short (at most about 40 characters), specific and in the language of the note, usable as a file name (no \\ / : * ? " < > | # ^ [ ]), without a date unless the note is about that date and without quotes. The current name is in <name>. Put "keep": true and "titles": [] if the current name already says well what the note is about. '+AI_RULES,
+  return {system:'Propose '+n+' names for this note, best first, from what it says: each short (at most about 40 characters), specific and in the language of the note, usable as a file name (no \\ / : * ? " < > | # ^ [ ]), without a date unless the note is about that date and without quotes. Write each as a title: in a language that capitalizes, start it with a capital letter even if the note and its current name are all in lowercase (but keep a word written that way on purpose, such as iPhone, a command or code, as it is). The current name is in <name>. Put "keep": true and "titles": [] if the current name already says well what the note is about. '+AI_RULES,
     stdin:'<name>\n'+name+'\n</name>\n'+aiMaterial(fdShort(body,6000))};
 }
 function rtTitles(out,name){

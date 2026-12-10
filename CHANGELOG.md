@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.31.3
+
+- **Retitle the note** (on a note and on a folder) now proposes names that start with a capital letter in languages that capitalize them, even when the note and its current name are all in lowercase (daily water drinking habits → Daily water drinking habits). Words written that way on purpose, such as iPhone or a command, stay as they are. Before, about one name in three for such a note started in lowercase.
+
 ## 2.31.2
 
 - **Decorate the text** (in Let AI improve the note, with Make it rich) no longer leaves asterisks in colored text. Live Preview does not show Markdown inside HTML, so a word that was both colored and bold showed as `**green**`. Bold, italic and highlight inside the colored or resized text, or around it, are now written as HTML (`<b>`, `<i>`, `<mark>`), and the AI is asked to write them that way.
