@@ -66,7 +66,7 @@ test('the order they run in: proofreading, structure, marks, what is written bel
 function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'note-cli-im-test-')), log = dir + '.log';
   process.env.FAKE_CLAUDE_MODE = 'ok'; process.env.FAKE_CLAUDE_LOG = log;
-  // No note is open: the actions chosen are not run, and a notice says so.
+  // No note to open (no file): the actions chosen are not run, and a notice says so.
   const p = { s: { claude: FAKE, claudeAuth: 'auto', ai: { applyModes: {} } }, app: { workspace: { getLeavesOfType: () => [] } }, lang: 'en', save() {}, ai: { dir: path.join(dir, 'work'), procs: new Set(), jobs: new Map(), views: new Set() } };
   const done = () => { fs.rmSync(log, { force: true }); fs.rmSync(dir, { recursive: true, force: true }); onModal = () => {}; };
   return { p, log, done };
@@ -95,7 +95,7 @@ test('suggestions from the menu with what they would do, five shown by default, 
     assert.deepEqual([items[0].label, items[0].detail, items[0].checked], ['✏️ Check spelling and grammar', '1 typo: “teh”', true]);
     assert.ok(items.slice(1).every(i => !i.checked));
     await new Promise(res => setTimeout(res, 20));
-    assert.deepEqual(notices, ['The note is no longer open, so the remaining actions were not run.']);
+    assert.deepEqual(notices, ['The note could not be opened (it may have been moved or deleted), so the remaining actions were not run.']);
   } finally { done(); }
 });
 
@@ -140,4 +140,55 @@ test('the limit: a number or none, from the settings or the window, shows more o
     assert.deepEqual(shown, [ids.slice(0, 5), ids.slice(0, 2), ids]);
     await new Promise(res => setTimeout(res, 20));
   } finally { done(); }
+});
+
+test('the note for the actions: its tab (loaded if it was not yet), or a new tab; in editing view and in front', async () => {
+  const file = { path: 'a.md' }, other = { path: 'b.md' };
+  const mdView = (f, mode = 'source') => ({ file: f, editor: {}, getViewType: () => 'markdown', getMode: () => mode });
+  const leafOf = (view, state) => ({ view, opened: [], setStates: [],
+    getViewState() { return state || { type: 'markdown', state: { file: this.view?.file?.path, mode: this.view?.getMode?.() } }; },
+    async loadIfDeferred() { if (state) { this.view = mdView(file); state = null; } },
+    async openFile(f, o) { this.opened.push([f.path, o.state.mode]); this.view = mdView(f); },
+    async setViewState(v) { this.setStates.push(v.state.mode); this.view = mdView(this.view.file, v.state.mode); } });
+  const app = (leaves, exists = true) => {
+    const ws = { leaves, made: [], active: null,
+      iterateAllLeaves(cb) { for (const l of this.leaves) cb(l); },
+      getLeaf(kind) { const l = leafOf(null); l.kind = kind; this.made.push(l); return l; },
+      setActiveLeaf(l) { this.active = l; } };
+    return { workspace: ws, vault: { getAbstractFileByPath: path => (exists ? { path } : null) } };
+  };
+  // Open in a tab not loaded yet (deferred): that tab, loaded.
+  const deferred = leafOf({ getViewType: () => 'empty' }, { type: 'markdown', state: { file: 'a.md' } });
+  let a = app([leafOf(mdView(other)), deferred]);
+  let v = await ai.imView({ app: a }, file);
+  assert.equal(v.file, file); assert.equal(a.workspace.active, deferred); assert.equal(a.workspace.made.length, 0);
+  // In reading view: switched to editing view.
+  const reading = leafOf(mdView(file, 'preview'));
+  a = app([reading]);
+  v = await ai.imView({ app: a }, file);
+  assert.deepEqual(reading.setStates, ['source']); assert.equal(v.getMode(), 'source');
+  // Closed, or another note opened in its tab meanwhile: a new tab, in editing view.
+  a = app([leafOf(mdView(other))]);
+  v = await ai.imView({ app: a }, file);
+  assert.equal(v.file, file); assert.equal(a.workspace.made[0].kind, 'tab'); assert.deepEqual(a.workspace.made[0].opened, [['a.md', 'source']]);
+  // Moved or deleted: nothing.
+  assert.equal(await ai.imView({ app: app([], false) }, file), null);
+});
+
+test('reading view with nothing selected: the actions on the whole note can be chosen, even with a selection left in the hidden editor', () => {
+  const doc = '# Title\n\nSome text here.\n';
+  const pos = n => { const b = doc.slice(0, n).split('\n'); return { line: b.length - 1, ch: b[b.length - 1].length }; };
+  const off = o => doc.split('\n').slice(0, o.line).reduce((n, l) => n + l.length + 1, 0) + o.ch;
+  for (const [a, b] of [[9, 9], [9, 13]]) {
+    const ed = { getValue: () => doc, listSelections: () => [{ anchor: pos(a), head: pos(b) }], posToOffset: off, offsetToPos: pos, getLine: i => doc.split('\n')[i], getCursor: () => pos(a) };
+    const items = [];
+    const menu = { addItem(f) { const it = { t: '', d: false, setTitle(t) { this.t = t; return this; }, setIcon() { return this; }, setDisabled(d) { this.d = d; return this; }, onClick() { return this; }, setSubmenu() { return menu; }, setChecked() { return this; }, setSection() { return this; } }; f(it); items.push(it); }, addSeparator() {} };
+    const p = { s: { ai: { applyModes: {}, menuHidden: [] } }, lang: 'en', app: {}, save() {}, ai: { probe: null } };
+    const log = console.error; console.error = () => {};
+    try { ai.aiMenuActions(p, menu, ed, { file: { path: 'a.md' } }, ai.ndReadNone(), null); } catch {} finally { console.error = log; }
+    for (const name of ['Let AI improve the note', 'Highlight the key points', 'Structure the note']) {
+      const it = items.find(i => i.t.endsWith(name));
+      assert.ok(it, name); assert.equal(it.d, false, name + (a === b ? '' : ', with a selection left'));
+    }
+  }
 });
