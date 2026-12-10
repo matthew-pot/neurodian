@@ -25422,7 +25422,7 @@ function imChoices(a){
 }
 const imChoiceText=a=>a.langPicker?'the code of the language to translate into, such as en, ja or zh-CN':a.sitePicker==='link'?'"vault" for a note of the user\'s own vault (when the note is about something they have notes on), or the website to link to: '+(imChoices(a)||[]).slice(1).join(', '):(imChoices(a)||[]).join(', ');
 // The choice, if it is one the action has ('' otherwise).
-const imChoiceOk=(a,c)=>{c=String(c||'').trim();return !a||!c?'':a.langPicker?(AI_LANG_BY_ID.has(c)?c:''):(imChoices(a)||[]).includes(c)?c:'';};
+const imChoiceOk=(a,c)=>{c=String(c||'').trim();if(a?.sitePicker==='link' && /^(web|website|internet)$/i.test(c))return '';return !a||!c?'':a.langPicker?(AI_LANG_BY_ID.has(c)?c:''):(imChoices(a)||[]).includes(c)?c:'';};
 function imCheckPrompt(acts,ui,rich=[]){
   return 'You help someone who does not know which AI action to use on a note. The material is the note, or the part of it selected. These are the actions they can run on it ("action": its id, then its name):\n'
     +acts.map(a=>'- "'+a.id+'": '+imName(a)).join('\n')
@@ -25462,7 +25462,9 @@ const IM_AUTO=new Map([
   // default; the default itself is kept.
   [AISiteModal,(m,c)=>{
     // The window's choice is set without its change event, which would save it as the default.
-    if(m.kind==='link' && c){const x=m.contentEl.querySelector('.nd-link-where-sel');if(x)x.value=c==='vault'?'vault':'web';m.showWhere?.();}
+    // 2.26.3: a note of the vault only when the AI chose 'vault'; a website otherwise, even with no choice, and not the
+    // window's default, which is the user's for their own use.
+    if(m.kind==='link'){const x=m.contentEl.querySelector('.nd-link-where-sel');if(x)x.value=c==='vault'?'vault':'web';m.showWhere?.();}
     if(c && c!=='vault')m.set(c);
     m.run();
   }],

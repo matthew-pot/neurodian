@@ -330,3 +330,10 @@ test('2.26.2: Embed a link from words: the AI can choose a note of the vault or 
   assert.equal(ai.imChoiceOk(a, 'vault'), 'vault');
   assert.equal(ai.imChoiceOk(a, 'official'), 'official');
 });
+
+test('2.26.3: Embed a link from words in the improve flow: a website unless the AI chose the vault', () => {
+  const a = ai.aiAction('ai-link-card');
+  assert.equal(ai.imChoiceOk(a, 'web'), '');
+  assert.equal(ai.imChoiceOk(a, 'nonsense'), '');
+  assert.equal(ai.imChoiceOk(a, 'vault'), 'vault');
+});

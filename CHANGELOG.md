@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.3
+
+- Let AI improve the note: a link embedded from words goes to a note of the vault only when the AI chose the vault. When the AI named no target, or one that is not on the list, it goes to a website; before, it went to the default of Embed a link from words, which could be Obsidian (a note of the vault).
+
 ## 2.26.2
 
 - Let AI improve the note: for a link embedded from words, the AI chooses between a note of the vault and a website (the official site, Wikipedia…) for each link. Before, with Obsidian (a note of the vault) chosen as the default in Embed a link from words, every such link was looked for in the vault, whatever the AI chose. The default you chose is kept as it is.
