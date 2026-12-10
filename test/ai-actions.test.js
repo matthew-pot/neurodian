@@ -274,7 +274,7 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
 });
 
 test('Command IDs are fixed', () => {
-  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-ideas', 'ai-angles', 'ai-questions', 'ai-video', 'ai-podcast', 'ai-map', 'ai-link-card']);
+  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-summarize', 'ai-summarize-media', 'ai-diagram', 'ai-code', 'ai-ideas', 'ai-angles', 'ai-questions', 'ai-video', 'ai-podcast', 'ai-map', 'ai-link-card']);
   // The IDs of the new actions are not decided yet: they get no command.
   assert.deepEqual(ai.AI_ACTIONS_V2.map(a => !!a.noCommand), ai.AI_ACTIONS_V2.map(() => true));
 });
@@ -1851,10 +1851,11 @@ test('Highlight the key points: written at once (2.22.3), nothing found, and the
   assert.equal(a.model, 'sonnet'); assert.equal(a.codex, 'standard:low'); assert.ok(a.wholeNote && a.fixedMode && a.noCommand);
   assert.equal(ai.aiT({ lang: 'ja' }, 'highlight'), '重要な部分をハイライトする');
   const shown = ai.aiMenuShown({ s: { ai: {} } });
-  assert.equal(shown[shown.indexOf('ai-summarize') + 1], 'ai-highlight');
-  // A saved order from before 2.6.12 gets it after Summarize.
+  // 2.31.0: Summarize video or audio between them.
+  assert.deepEqual(shown.slice(shown.indexOf('ai-summarize'), shown.indexOf('ai-summarize') + 3), ['ai-summarize', 'ai-summarize-media', 'ai-highlight']);
+  // A saved order from before 2.6.12 gets it after Summarize (and Summarize video or audio).
   const l = ai.aiMenuLayout({ s: { ai: { menu: ['ai-translate', 'ai-summarize', 'ai-define'] } } });
-  assert.equal(l[l.indexOf('ai-summarize') + 1], 'ai-highlight');
+  assert.deepEqual(l.slice(l.indexOf('ai-summarize'), l.indexOf('ai-summarize') + 3), ['ai-summarize', 'ai-summarize-media', 'ai-highlight']);
 });
 
 test('Run with instruction… on an empty line or in an empty note', () => {
@@ -2384,7 +2385,7 @@ test('Menu (2.12.9, 2.12.13): every action stays at the top level; More AI actio
     assert.deepEqual(m.titles(), full.titles(), a + '-' + b);
   }
   const t = full.titles();
-  for (const x of ['指示を入力して実行…', '翻訳する…', '校正する', '文章やコンテンツを要約する', 'AI辞書を引く', '説明する', 'ノートを構造化する', '最新情報を集める…', 'クイズ・フラッシュカードを作る'])
+  for (const x of ['指示を入力して実行…', '翻訳する…', '校正する', '文章・PDFを要約する', '動画・音声を要約する', 'AI辞書を引く', '説明する', 'ノートを構造化する', '最新情報を集める…', 'クイズ・フラッシュカードを作る'])
     assert.ok(t.includes(x), x);
   assert.ok(!t.includes('その他のAIアクション'));
   assert.ok(ai.aiMenuFits(p, sitEditor(code, 2), null) === null && ai.aiMenuFits(ep, sitEditor('![[a.pdf]]', 3), { file: { path: 'n.md' } }) instanceof Set);

@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.31.0
+
+- **✂️ Summarize video or audio**, a new AI action, apart from Summarize. Right-click an audio or video embedded in a note (or a video of a site), or put the cursor on its line, and choose it: it summarizes what is said, in bullet points or about the length chosen, below the embed. It uses the transcript made before; without one, it transcribes first with the usual choices of Read text or transcribe, and keeps the transcript too. Away from such an embed it is off in the menu and the command palette; chosen from the list of AI actions, it says where it works.
+- **📝 Summarize text or content** is now **Summarize text or PDF**: the selection, the note, an embedded note, a PDF or an image. On an audio or a video it does what Summarize video or audio does. Its command ID, hotkey and place in the menu stay. In the menu of an embedded audio or video, only Summarize video or audio is shown.
+- The new action follows Summarize in the menu, also in a saved order. Let AI improve the note does not suggest it, as it needs the line of an embed.
+
 ## 2.30.1
 
 - Make a document: the list of kinds reviewed, **160 kinds** instead of 149. New: **Email**, **Résumé or CV** (in Japanese, a 履歴書 and a 職務経歴書), **Cover letter (job application)**, **Privacy policy**, **Internal rules and work regulations**, **Daily or weekly report**, **Meeting agenda**, **Lesson plan or syllabus**, **Student essay or term paper**, **Thesis or dissertation**, **Screenplay or stage play** and **Character and world bible**, each with its own shape and register.

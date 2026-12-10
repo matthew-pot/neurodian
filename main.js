@@ -3469,7 +3469,7 @@ en:{
 mapSite:'Map service',mapSiteDesc:'Where Embed map shows a place. The service last chosen in Embed map becomes the default.',mapSearch:'Search map services',mapRun:'Embed',
 videoSite:'Video site',videoSiteDesc:'Where Embed video looks for videos, and link cards for a song or a video. The site last chosen in Embed video becomes the default.',videoSearch:'Search video sites',videoRun:'Embed',vcat_china:'Mainland China',vcat_russia:'Russia',vcat_japan:'Japan',vcat_korea:'South Korea',
 menu:'AI actions',list:'AI actions…',run:'Run selected instruction',runReplace:'Run selected instruction and replace',prompt:'Run with instruction…',
-translate:'Translate…',proofread:'Proofread',summarize:'Summarize text or content',define:'Explain (meaning only)',diagram:'Diagram or table…',code:'Turn into code…',
+translate:'Translate…',proofread:'Proofread',summarize:'Summarize text or PDF',sumMedia:'Summarize video or audio',sumMediaNone:'Use it on the line of a video or audio embedded in the note.',define:'Explain (meaning only)',diagram:'Diagram or table…',code:'Turn into code…',
 map:'Embed map',video:'Embed video',linkCard:'Make link card',cancel:'Cancel AI actions',cancelOne:'Cancel this AI action',
 noTarget:'Select text, or place the cursor on a line with text.',inFrontmatter:'AI actions do not run inside properties (front matter).',
 notFound:'Claude Code (claude) was not found. Install Claude Code, or enter the full path of claude in Settings → Neurodian → Claude Code: CLI executable.',notFoundCodex:'Codex (codex) was not found. Install Codex, or enter the full path of codex in Settings → Neurodian → Codex: CLI executable.',
@@ -3501,7 +3501,7 @@ ja:{
 mapSite:'地図サービス',mapSiteDesc:'「地図を埋め込む」で場所を表示するサービス。「地図を埋め込む」で最後に選んだサービスが既定になります。',mapSearch:'地図サービスを検索',mapRun:'埋め込む',
 videoSite:'動画サイト',videoSiteDesc:'「動画を埋め込む」と、曲や動画を指すリンクカードで動画を探すサイト。「動画を埋め込む」で最後に選んだサイトが既定になります。',videoSearch:'動画サイトを検索',videoRun:'埋め込む',vcat_china:'中国大陸',vcat_russia:'ロシア',vcat_japan:'日本',vcat_korea:'韓国',
 menu:'AIアクション',list:'AIアクション…',run:'選択した指示を実行',runReplace:'選択した指示を実行して置き換え',prompt:'指示を入力して実行…',
-translate:'翻訳する…',proofread:'校正する',summarize:'文章やコンテンツを要約する',define:'説明する（意味のみ）',diagram:'図解・表にする…',code:'コードにする…',
+translate:'翻訳する…',proofread:'校正する',summarize:'文章・PDFを要約する',sumMedia:'動画・音声を要約する',sumMediaNone:'ノートに埋め込んだ動画・音声の行で使ってください。',define:'説明する（意味のみ）',diagram:'図解・表にする…',code:'コードにする…',
 map:'地図を埋め込む',video:'動画を埋め込む',linkCard:'リンクカードにする',cancel:'AIアクションを中断する',cancelOne:'このAIアクションを中断',
 noTarget:'文を選ぶか、文のある行にカーソルを置いてください。',inFrontmatter:'プロパティ（フロントマター）の中ではAIアクションを実行できません。',
 notFound:'Claude Code（claude）が見つかりません。Claude Code を入れるか、設定 → Neurodian →「Claude Code: CLI実行ファイル」に claude の絶対パスを指定してください。',notFoundCodex:'Codex（codex）が見つかりません。Codex を入れるか、設定 → Neurodian →「Codex: CLI実行ファイル」に codex の絶対パスを指定してください。',
@@ -3533,7 +3533,7 @@ de:{
 mapSite:'Kartendienst',mapSiteDesc:'Wo „Karte einbetten“ einen Ort zeigt. Der zuletzt in „Karte einbetten“ gewählte Dienst wird zur Voreinstellung.',mapSearch:'Kartendienste suchen',mapRun:'Einbetten',
 videoSite:'Videoplattform',videoSiteDesc:'Wo „Video einbetten“ und Linkkarten zu einem Lied oder Video nach Videos suchen. Die zuletzt in „Video einbetten“ gewählte Plattform wird zur Voreinstellung.',videoSearch:'Videoplattformen suchen',videoRun:'Einbetten',vcat_china:'Festlandchina',vcat_russia:'Russland',vcat_japan:'Japan',vcat_korea:'Südkorea',
 menu:'KI-Aktionen',list:'KI-Aktionen…',run:'Ausgewählte Anweisung ausführen',runReplace:'Ausgewählte Anweisung ausführen und ersetzen',prompt:'Mit Anweisung ausführen…',
-translate:'Übersetzen…',proofread:'Korrekturlesen',summarize:'Text oder Inhalte zusammenfassen',define:'Erklären (nur Bedeutung)',diagram:'Als Diagramm oder Tabelle…',code:'In Code umwandeln…',
+translate:'Übersetzen…',proofread:'Korrekturlesen',summarize:'Text oder PDF zusammenfassen',sumMedia:'Video oder Audio zusammenfassen',sumMediaNone:'Verwenden Sie dies in der Zeile eines in die Notiz eingebetteten Videos oder Audios.',define:'Erklären (nur Bedeutung)',diagram:'Als Diagramm oder Tabelle…',code:'In Code umwandeln…',
 map:'Karte einbetten',video:'Video einbetten',linkCard:'Linkkarte erstellen',cancel:'KI-Aktionen abbrechen',cancelOne:'Diese KI-Aktion abbrechen',
 noTarget:'Wählen Sie Text aus oder setzen Sie den Cursor in eine Zeile mit Text.',inFrontmatter:'KI-Aktionen laufen nicht in den Eigenschaften (Front Matter).',
 notFound:'Claude Code (claude) wurde nicht gefunden. Installieren Sie Claude Code oder geben Sie den vollständigen Pfad von claude an unter Einstellungen → Neurodian → Claude Code: CLI-Programm.',notFoundCodex:'Codex (codex) wurde nicht gefunden. Installieren Sie Codex oder geben Sie den vollständigen Pfad von codex an unter Einstellungen → Neurodian → Codex: CLI-Programm.',
@@ -3565,7 +3565,7 @@ es:{
 mapSite:'Servicio de mapas',mapSiteDesc:'Dónde muestra un lugar «Insertar mapa». El último servicio elegido en «Insertar mapa» pasa a ser el predeterminado.',mapSearch:'Buscar servicios de mapas',mapRun:'Insertar',
 videoSite:'Sitio de vídeo',videoSiteDesc:'Dónde buscan vídeos «Insertar vídeo» y las tarjetas de enlace de una canción o un vídeo. El último sitio elegido en «Insertar vídeo» pasa a ser el predeterminado.',videoSearch:'Buscar sitios de vídeo',videoRun:'Insertar',vcat_china:'China continental',vcat_russia:'Rusia',vcat_japan:'Japón',vcat_korea:'Corea del Sur',
 menu:'Acciones de IA',list:'Acciones de IA…',run:'Ejecutar la instrucción seleccionada',runReplace:'Ejecutar la instrucción seleccionada y reemplazar',prompt:'Ejecutar con una instrucción…',
-translate:'Traducir…',proofread:'Corregir',summarize:'Resumir texto o contenido',define:'Explicar (solo el significado)',diagram:'Diagrama o tabla…',code:'Convertir en código…',
+translate:'Traducir…',proofread:'Corregir',summarize:'Resumir texto o PDF',sumMedia:'Resumir un video o audio',sumMediaNone:'Úsalo en la línea de un video o audio insertado en la nota.',define:'Explicar (solo el significado)',diagram:'Diagrama o tabla…',code:'Convertir en código…',
 map:'Insertar mapa',video:'Insertar vídeo',linkCard:'Crear tarjeta de enlace',cancel:'Cancelar acciones de IA',cancelOne:'Cancelar esta acción de IA',
 noTarget:'Selecciona texto o coloca el cursor en una línea con texto.',inFrontmatter:'Las acciones de IA no se ejecutan dentro de las propiedades (front matter).',
 notFound:'No se encontró Claude Code (claude). Instala Claude Code o indica la ruta completa de claude en Ajustes → Neurodian → Claude Code: Ejecutable CLI.',notFoundCodex:'No se encontró Codex (codex). Instala Codex o indica la ruta completa de codex en Ajustes → Neurodian → Codex: Ejecutable CLI.',
@@ -3597,7 +3597,7 @@ fr:{
 mapSite:'Service de cartes',mapSiteDesc:'Où « Intégrer une carte » affiche un lieu. Le dernier service choisi dans « Intégrer une carte » devient celui par défaut.',mapSearch:'Rechercher un service de cartes',mapRun:'Intégrer',
 videoSite:'Site vidéo',videoSiteDesc:'Où « Intégrer une vidéo » et les cartes de lien d’une chanson ou d’une vidéo cherchent les vidéos. Le dernier site choisi dans « Intégrer une vidéo » devient celui par défaut.',videoSearch:'Rechercher un site vidéo',videoRun:'Intégrer',vcat_china:'Chine continentale',vcat_russia:'Russie',vcat_japan:'Japon',vcat_korea:'Corée du Sud',
 menu:'Actions IA',list:'Actions IA…',run:'Exécuter l’instruction sélectionnée',runReplace:'Exécuter l’instruction sélectionnée et remplacer',prompt:'Exécuter avec une instruction…',
-translate:'Traduire…',proofread:'Corriger',summarize:'Résumer un texte ou un contenu',define:'Expliquer (le sens seulement)',diagram:'Diagramme ou tableau…',code:'Transformer en code…',
+translate:'Traduire…',proofread:'Corriger',summarize:'Résumer un texte ou un PDF',sumMedia:'Résumer une vidéo ou un audio',sumMediaNone:'Utilisez-le sur la ligne d’une vidéo ou d’un audio intégré dans la note.',define:'Expliquer (le sens seulement)',diagram:'Diagramme ou tableau…',code:'Transformer en code…',
 map:'Intégrer une carte',video:'Intégrer une vidéo',linkCard:'Créer une carte de lien',cancel:'Annuler les actions IA',cancelOne:'Annuler cette action IA',
 noTarget:'Sélectionnez du texte ou placez le curseur sur une ligne contenant du texte.',inFrontmatter:'Les actions IA ne s’exécutent pas dans les propriétés (front matter).',
 notFound:'Claude Code (claude) est introuvable. Installez Claude Code ou indiquez le chemin complet de claude dans Paramètres → Neurodian → Claude Code : Exécutable CLI.',notFoundCodex:'Codex (codex) est introuvable. Installez Codex ou indiquez le chemin complet de codex dans Paramètres → Neurodian → Codex : Exécutable CLI.',
@@ -3629,7 +3629,7 @@ id:{
 mapSite:'Layanan peta',mapSiteDesc:'Tempat “Sematkan peta” menampilkan lokasi. Layanan terakhir yang dipilih di “Sematkan peta” menjadi bawaan.',mapSearch:'Cari layanan peta',mapRun:'Sematkan',
 videoSite:'Situs video',videoSiteDesc:'Tempat “Sematkan video” dan kartu tautan untuk lagu atau video mencari video. Situs terakhir yang dipilih di “Sematkan video” menjadi bawaan.',videoSearch:'Cari situs video',videoRun:'Sematkan',vcat_china:'Tiongkok daratan',vcat_russia:'Rusia',vcat_japan:'Jepang',vcat_korea:'Korea Selatan',
 menu:'Aksi AI',list:'Aksi AI…',run:'Jalankan instruksi terpilih',runReplace:'Jalankan instruksi terpilih dan ganti',prompt:'Jalankan dengan instruksi…',
-translate:'Terjemahkan…',proofread:'Koreksi',summarize:'Ringkas teks atau konten',define:'Jelaskan (artinya saja)',diagram:'Diagram atau tabel…',code:'Jadikan kode…',
+translate:'Terjemahkan…',proofread:'Koreksi',summarize:'Ringkas teks atau PDF',sumMedia:'Ringkas video atau audio',sumMediaNone:'Gunakan pada baris video atau audio yang disematkan di catatan.',define:'Jelaskan (artinya saja)',diagram:'Diagram atau tabel…',code:'Jadikan kode…',
 map:'Sematkan peta',video:'Sematkan video',linkCard:'Buat kartu tautan',cancel:'Batalkan aksi AI',cancelOne:'Batalkan aksi AI ini',
 noTarget:'Pilih teks, atau letakkan kursor pada baris yang berisi teks.',inFrontmatter:'Aksi AI tidak berjalan di dalam properti (front matter).',
 notFound:'Claude Code (claude) tidak ditemukan. Pasang Claude Code, atau isi jalur lengkap claude di Pengaturan → Neurodian → Claude Code: Program CLI.',notFoundCodex:'Codex (codex) tidak ditemukan. Pasang Codex, atau isi jalur lengkap codex di Pengaturan → Neurodian → Codex: Program CLI.',
@@ -3661,7 +3661,7 @@ it:{
 mapSite:'Servizio di mappe',mapSiteDesc:'Dove «Incorpora mappa» mostra un luogo. L’ultimo servizio scelto in «Incorpora mappa» diventa quello predefinito.',mapSearch:'Cerca servizi di mappe',mapRun:'Incorpora',
 videoSite:'Sito video',videoSiteDesc:'Dove «Incorpora video» e le schede link di una canzone o un video cercano i video. L’ultimo sito scelto in «Incorpora video» diventa quello predefinito.',videoSearch:'Cerca siti video',videoRun:'Incorpora',vcat_china:'Cina continentale',vcat_russia:'Russia',vcat_japan:'Giappone',vcat_korea:'Corea del Sud',
 menu:'Azioni IA',list:'Azioni IA…',run:'Esegui l’istruzione selezionata',runReplace:'Esegui l’istruzione selezionata e sostituisci',prompt:'Esegui con un’istruzione…',
-translate:'Traduci…',proofread:'Correggi',summarize:'Riassumi testo o contenuti',define:'Spiega (solo il significato)',diagram:'Diagramma o tabella…',code:'Trasforma in codice…',
+translate:'Traduci…',proofread:'Correggi',summarize:'Riassumi testo o PDF',sumMedia:'Riassumi un video o un audio',sumMediaNone:'Usalo sulla riga di un video o di un audio incorporato nella nota.',define:'Spiega (solo il significato)',diagram:'Diagramma o tabella…',code:'Trasforma in codice…',
 map:'Incorpora mappa',video:'Incorpora video',linkCard:'Crea scheda link',cancel:'Annulla azioni IA',cancelOne:'Annulla questa azione IA',
 noTarget:'Seleziona del testo o posiziona il cursore su una riga con testo.',inFrontmatter:'Le azioni IA non si eseguono nelle proprietà (front matter).',
 notFound:'Claude Code (claude) non trovato. Installa Claude Code oppure inserisci il percorso completo di claude in Impostazioni → Neurodian → Claude Code: Eseguibile CLI.',notFoundCodex:'Codex (codex) non trovato. Installa Codex oppure inserisci il percorso completo di codex in Impostazioni → Neurodian → Codex: Eseguibile CLI.',
@@ -3693,7 +3693,7 @@ ko:{
 mapSite:'지도 서비스',mapSiteDesc:'‘지도 삽입’이 장소를 보여 주는 서비스. ‘지도 삽입’에서 마지막으로 고른 서비스가 기본값이 됩니다.',mapSearch:'지도 서비스 검색',mapRun:'삽입',
 videoSite:'동영상 사이트',videoSiteDesc:'‘동영상 삽입’과 노래·동영상을 가리키는 링크 카드가 동영상을 찾는 사이트. ‘동영상 삽입’에서 마지막으로 고른 사이트가 기본값이 됩니다.',videoSearch:'동영상 사이트 검색',videoRun:'삽입',vcat_china:'중국 본토',vcat_russia:'러시아',vcat_japan:'일본',vcat_korea:'한국',
 menu:'AI 작업',list:'AI 작업…',run:'선택한 지시 실행',runReplace:'선택한 지시 실행 후 바꾸기',prompt:'지시를 입력해 실행…',
-translate:'번역…',proofread:'교정',summarize:'글이나 콘텐츠 요약하기',define:'설명하기(뜻만)',diagram:'도해·표로…',code:'코드로…',
+translate:'번역…',proofread:'교정',summarize:'글·PDF 요약하기',sumMedia:'동영상·오디오 요약하기',sumMediaNone:'노트에 삽입한 동영상이나 오디오가 있는 줄에서 사용하세요.',define:'설명하기(뜻만)',diagram:'도해·표로…',code:'코드로…',
 map:'지도 삽입',video:'동영상 삽입',linkCard:'링크 카드 만들기',cancel:'AI 작업 중단',cancelOne:'이 AI 작업 중단',
 noTarget:'텍스트를 선택하거나 텍스트가 있는 줄에 커서를 두세요.',inFrontmatter:'속성(프런트매터) 안에서는 AI 작업을 실행할 수 없습니다.',
 notFound:'Claude Code(claude)를 찾을 수 없습니다. Claude Code를 설치하거나 설정 → Neurodian → Claude Code: CLI 실행 파일에 claude의 전체 경로를 입력하세요.',notFoundCodex:'Codex(codex)를 찾을 수 없습니다. Codex를 설치하거나 설정 → Neurodian → Codex: CLI 실행 파일에 codex의 전체 경로를 입력하세요.',
@@ -3725,7 +3725,7 @@ mapHeight:'지도 높이(px)',debug:'AI 작업을 개발자 콘솔에 기록',de
 mapSite:'Serviço de mapas',mapSiteDesc:'Onde “Incorporar mapa” mostra um lugar. O último serviço escolhido em “Incorporar mapa” passa a ser o padrão.',mapSearch:'Pesquisar serviços de mapas',mapRun:'Incorporar',
 videoSite:'Site de vídeo',videoSiteDesc:'Onde “Incorporar vídeo” e os cartões de link de uma música ou vídeo procuram vídeos. O último site escolhido em “Incorporar vídeo” passa a ser o padrão.',videoSearch:'Pesquisar sites de vídeo',videoRun:'Incorporar',vcat_china:'China continental',vcat_russia:'Rússia',vcat_japan:'Japão',vcat_korea:'Coreia do Sul',
 menu:'Ações de IA',list:'Ações de IA…',run:'Executar a instrução selecionada',runReplace:'Executar a instrução selecionada e substituir',prompt:'Executar com uma instrução…',
-translate:'Traduzir…',proofread:'Revisar',summarize:'Resumir texto ou conteúdo',define:'Explicar (só o significado)',diagram:'Diagrama ou tabela…',code:'Transformar em código…',
+translate:'Traduzir…',proofread:'Revisar',summarize:'Resumir texto ou PDF',sumMedia:'Resumir vídeo ou áudio',sumMediaNone:'Use na linha de um vídeo ou áudio incorporado na nota.',define:'Explicar (só o significado)',diagram:'Diagrama ou tabela…',code:'Transformar em código…',
 map:'Incorporar mapa',video:'Incorporar vídeo',linkCard:'Criar cartão de link',cancel:'Cancelar ações de IA',cancelOne:'Cancelar esta ação de IA',
 noTarget:'Selecione um texto ou coloque o cursor em uma linha com texto.',inFrontmatter:'As ações de IA não são executadas dentro das propriedades (front matter).',
 notFound:'O Claude Code (claude) não foi encontrado. Instale o Claude Code ou informe o caminho completo do claude em Configurações → Neurodian → Claude Code: Executável da CLI.',notFoundCodex:'O Codex (codex) não foi encontrado. Instale o Codex ou informe o caminho completo do codex em Configurações → Neurodian → Codex: Executável da CLI.',
@@ -3757,7 +3757,7 @@ tr:{
 mapSite:'Harita hizmeti',mapSiteDesc:'“Harita ekle”nin bir yeri gösterdiği hizmet. “Harita ekle”de en son seçilen hizmet varsayılan olur.',mapSearch:'Harita hizmeti ara',mapRun:'Ekle',
 videoSite:'Video sitesi',videoSiteDesc:'“Video ekle” ve bir şarkı ya da videoya ait bağlantı kartlarının video aradığı site. “Video ekle”de en son seçilen site varsayılan olur.',videoSearch:'Video sitesi ara',videoRun:'Ekle',vcat_china:'Çin anakarası',vcat_russia:'Rusya',vcat_japan:'Japonya',vcat_korea:'Güney Kore',
 menu:'Yapay zekâ eylemleri',list:'Yapay zekâ eylemleri…',run:'Seçili talimatı çalıştır',runReplace:'Seçili talimatı çalıştır ve değiştir',prompt:'Talimatla çalıştır…',
-translate:'Çevir…',proofread:'Düzelt',summarize:'Metni veya içeriği özetle',define:'Açıkla (yalnızca anlamı)',diagram:'Diyagram veya tablo…',code:'Koda dönüştür…',
+translate:'Çevir…',proofread:'Düzelt',summarize:'Metni veya PDF’yi özetle',sumMedia:'Videoyu veya sesi özetle',sumMediaNone:'Nota yerleştirilmiş bir videonun veya sesin satırında kullanın.',define:'Açıkla (yalnızca anlamı)',diagram:'Diyagram veya tablo…',code:'Koda dönüştür…',
 map:'Harita ekle',video:'Video ekle',linkCard:'Bağlantı kartı oluştur',cancel:'Yapay zekâ eylemlerini iptal et',cancelOne:'Bu yapay zekâ eylemini iptal et',
 noTarget:'Metin seçin veya imleci metin içeren bir satıra koyun.',inFrontmatter:'Yapay zekâ eylemleri özellikler (front matter) içinde çalışmaz.',
 notFound:'Claude Code (claude) bulunamadı. Claude Code’u kurun veya claude’un tam yolunu Ayarlar → Neurodian → Claude Code: CLI yürütülebilir dosyası alanına girin.',notFoundCodex:'Codex (codex) bulunamadı. Codex’i kurun veya codex’in tam yolunu Ayarlar → Neurodian → Codex: CLI yürütülebilir dosyası alanına girin.',
@@ -3789,7 +3789,7 @@ uk:{
 mapSite:'Картографічний сервіс',mapSiteDesc:'Де «Вбудувати мапу» показує місце. Сервіс, останнім вибраний у «Вбудувати мапу», стає типовим.',mapSearch:'Шукати картографічні сервіси',mapRun:'Вбудувати',
 videoSite:'Відеосайт',videoSiteDesc:'Де «Вбудувати відео» і картки посилань на пісню чи відео шукають відео. Сайт, останнім вибраний у «Вбудувати відео», стає типовим.',videoSearch:'Шукати відеосайти',videoRun:'Вбудувати',vcat_china:'Материковий Китай',vcat_russia:'Росія',vcat_japan:'Японія',vcat_korea:'Південна Корея',
 menu:'Дії ШІ',list:'Дії ШІ…',run:'Виконати вибрану інструкцію',runReplace:'Виконати вибрану інструкцію й замінити',prompt:'Виконати з інструкцією…',
-translate:'Перекласти…',proofread:'Вичитати',summarize:'Підсумувати текст або вміст',define:'Пояснити (лише значення)',diagram:'Діаграма або таблиця…',code:'Перетворити на код…',
+translate:'Перекласти…',proofread:'Вичитати',summarize:'Підсумувати текст або PDF',sumMedia:'Підсумувати відео або аудіо',sumMediaNone:'Використовуйте в рядку відео або аудіо, вбудованого в нотатку.',define:'Пояснити (лише значення)',diagram:'Діаграма або таблиця…',code:'Перетворити на код…',
 map:'Вбудувати мапу',video:'Вбудувати відео',linkCard:'Створити картку посилання',cancel:'Скасувати дії ШІ',cancelOne:'Скасувати цю дію ШІ',
 noTarget:'Виділіть текст або поставте курсор у рядок із текстом.',inFrontmatter:'Дії ШІ не виконуються всередині властивостей (front matter).',
 notFound:'Claude Code (claude) не знайдено. Установіть Claude Code або вкажіть повний шлях до claude в Налаштування → Neurodian → Claude Code: Виконуваний файл CLI.',notFoundCodex:'Codex (codex) не знайдено. Установіть Codex або вкажіть повний шлях до codex в Налаштування → Neurodian → Codex: Виконуваний файл CLI.',
@@ -3816,12 +3816,12 @@ defineSearch:'Використовувати вебпошук у «Поясни�
 contextLimit:'Текст нотатки, що надсилається з інструкцією (символів)',contextLimitDesc:'Для довшої нотатки надсилається лише розділ з інструкцією.',
 concurrency:'Дій ШІ одночасно',concurrencyDesc:'Решта чекає своєї черги (до 10).',timeoutSet:'Обмеження часу (секунд)',timeoutDesc:'Для всієї дії, включно з перевірками в мережі. Час очікування в черзі не враховується.',
 mapHeight:'Висота мапи (px)',debug:'Записувати дії ШІ в консоль розробника',debugDesc:'Записує лише дію, тривалість і результат; ніколи — текст нотатки чи інструкції.',routing:'Модель розподілу для «Виконати вибрану інструкцію»'
-},ru:{"mapSite":"Картографический сервис","mapSiteDesc":"Где «Встроить карту» показывает место. Сервис, выбранный последним в «Встроить карту», становится сервисом по умолчанию.","mapSearch":"Искать картографические сервисы","mapRun":"Встроить","videoSite":"Видеосайт","videoSiteDesc":"Где «Встроить видео» и карточки ссылок на песню или видео ищут видео. Сайт, выбранный последним в «Встроить видео», становится сайтом по умолчанию.","videoSearch":"Искать видеосайты","videoRun":"Встроить","vcat_china":"Материковый Китай","vcat_russia":"Россия","vcat_japan":"Япония","vcat_korea":"Южная Корея","menu":"Действия ИИ","list":"Действия ИИ…","run":"Выполнить выбранную инструкцию","runReplace":"Выполнить выбранную инструкцию и заменить","prompt":"Выполнить с инструкцией…","translate":"Перевести…","proofread":"Вычитать","summarize":"Обобщить текст или содержимое","define":"Объяснить (только значение)","diagram":"Диаграмма или таблица…","code":"Преобразовать в код…","map":"Встроить карту","video":"Встроить видео","linkCard":"Создать карточку ссылки","cancel":"Отменить действия ИИ","cancelOne":"Отменить это действие ИИ","noTarget":"Выделите текст или поставьте курсор в строку с текстом.","inFrontmatter":"Действия ИИ не выполняются внутри свойств (front matter).","notFound":"Claude Code (claude) не найден. Установите Claude Code или укажите полный путь к claude в Настройки → Neurodian → Claude Code: Исполняемый файл CLI.","notFoundCodex":"Codex (codex) не найден. Установите Codex или укажите полный путь к codex в Настройки → Neurodian → Codex: Исполняемый файл CLI.","tooOld":"Claude Code {version} устарел для действий ИИ. Обновите до {min} или более новой версии (claude update в терминале).","noCli":"Для действий ИИ нужен {name}","authHint":"Войдите, запустив claude в терминале.","authHintCodex":"Войдите, запустив codex в терминале.","authHintRouter":"Проверьте ключ API OpenRouter в Настройки → Neurodian.","noKey":"Введите ключ API OpenRouter в Настройки → Neurodian.","failed":"{action}: {reason}","badJson":"Не удалось прочитать ответ {name}.","noStructured":"Ответ имел неожиданную форму, поэтому ничего не записано.","timeout":"Остановлено через {s} с (ограничение времени).","cancelled":"Отменено.","cancelledAll":"Отменено действий ИИ: {n}","nothingRunning":"Ни одно действие ИИ не выполняется.","queueFull":"Слишком много действий ИИ в очереди. Повторите, когда некоторые завершатся.","busy":"Для этого текста уже выполняется действие ИИ.","edited":"Пока вы ждали, текст изменился, поэтому результат добавлен под ним вместо замены.","stale":"Пока вы ждали, текст изменился. Результат под ним создан из текста до изменения.","cat_un":"Официальные языки ООН","cat_eastAsia":"Восточная Азия","cat_southeastAsia":"Юго-Восточная Азия","cat_southAsia":"Южная Азия","cat_westCentralAsia":"Западная и Центральная Азия","cat_africa":"Африка","cat_western":"Европа и Америка","langSearch":"Поиск по названию, английскому названию или коду языка","langPinned":"Закреплённые","langRecent":"Недавние","langOther":"Другой (ввести язык)…","langCustomTitle":"Язык перевода","langCustomPlaceholder":"Например: японский (Кансай)","langPin":"Закрепить","langUnpin":"Открепить","instrMove":"переместиться","instrChoose":"выбрать","instrPin":"закрепить или открепить","resetDefault":"Сбросить до значения по умолчанию","working":"ИИ работает… {s} с","waitingTurn":"Ожидает своей очереди…","statusRunning":"Действия ИИ: выполняется {n}","fmtLinkCard":"Карточка ссылки","linkFormatDesc":"Карточка ссылки показывает название, описание и изображение страницы. Отдельная строка становится карточкой, а слова внутри предложения — обычной ссылкой.","untranslated":"Текст вернулся непереведённым, поэтому ничего не записано.","cat_classical":"Классические языки","enc_none":"Нет","enc_braille":"Шрифт Брайля","enc_morse":"Азбука Морзе","enc_spelling":"Фонетический алфавит","encLabel":"Кодировать как","encUnsupported":"Недоступно","encTitleBraille":"Шрифт Брайля ({x})","encTitleMorse":"Азбука Морзе ({x})","encTitleSpelling":"Фонетический алфавит ({x})","encSep":", ","ueb2":"UEB 2-й степени","morseWabun":"Вабун","morseIntl":"Международная","spellJa":"Японский","encSubst":"Передано другими буквами: {x}","encDropped":"Пропущено (нет знака): {x}","brailleNote":"Преобразовано автоматически. Прежде чем передать текст человеку, читающему шрифтом Брайля, попросите специалиста по брайлевской транскрипции его проверить.","langRemoveRecent":"Убрать из недавних","detect":"Определить язык","trSource":"Язык оригинала","trTarget":"Язык перевода","dirFrom":"С языка","dirTo":"На язык","trRun":"Перевести","trSwap":"Поменять языки местами","trSourceDesc":"Язык оригинала, с которого открывается «Перевести». «Определить язык» распознаёт язык текста.","trTargetDesc":"Язык перевода для языка оригинала, с которого ещё не переводили. Для остальных «Перевести» начинает с языка, использованного для него последним (английский → японский, китайский → французский, …).","gone":"Пока вы ждали, текст удалён, поэтому результат не записан.","fileGone":"Пока вы ждали, заметка удалена, поэтому результат не записан.","ambiguous":"Заметка закрыта, а исходный текст не найден ровно в одном месте, поэтому результат не записан.","copy":"Копировать результат","copied":"Скопировано","empty":"Ответ пуст.","unknownAction":"Инструкция сопоставлена с недоступным действием.","badUrl":"Этот URL-адрес нельзя использовать: {url}","blockedUrl":"Адреса этого компьютера или локальной сети не открываются: {url}","unreachable":"Страница не ответила: {url}","ogpMissing":"Не удалось прочитать данные страницы, поэтому записана обычная ссылка.","noVideo":"Ни одно видео не удалось подтвердить, поэтому ничего не записано.","mermaidFallback":"Не удалось нарисовать диаграмму, поэтому вместо неё записан список.","emptyPlace":"Название места не найдено.","aiGenerated":"Создано ИИ","openMap":"Открыть «{place}» в {service}","promptTitle":"Выполнить с инструкцией","promptPlaceholder":"Что сделать с выделенным текстом? (Enter — выполнить, Shift+Enter — новая строка)","runButton":"Выполнить","mermaid":"Диаграмма Mermaid","table":"Таблица","bullets":"Маркированный список","chooseLanguage":"Перевести на…","chooseFormat":"Преобразовать в…","chooseCodeLang":"Язык программирования","chooseAction":"Выберите действие ИИ","settings":"Действия ИИ","settingsDesc":"Применяет ИИ к выделенному тексту или строке с курсором из меню редактора (правый клик) или палитры команд. Выделенный текст и заметка (без свойств) отправляются выбранному ниже провайдеру (для Claude Code и Codex — сервису, которым они пользуются); веб-поиск используют только карточки ссылок, видео и «Объяснить (только значение, кратко)» (можно отключить). Проверено только в macOS.","providerDesc":"Claude Code и Codex работают на этом компьютере со своим входом, настроенным вверху этих настроек. OpenRouter использует ключ API OpenRouter. Выбирается отдельно от провайдера панели чата.","displayLang":"Язык Obsidian","linkFormat":"Формат карточки ссылки","fmtMarkdown":"Ссылка Markdown","fmtEmbed":"Совместимый с Link Embed","fmtCard":"Совместимый с Auto Card Link","perAction":"Действия","perActionDesc":"Как каждое действие записывает результат и какую модель передать в claude --model (например, haiku). Оставьте модель пустой, чтобы использовать модель, показанную в поле.","perActionDescCodex":"Как каждое действие записывает результат и какую модель передать в codex --model. Если модель пуста, используется модель, назначенная выше классу действия (модель Codex по умолчанию, если классу ничего не назначено), с глубиной рассуждения, показанной в поле.","perActionDescRouter":"Как каждое действие записывает результат и какую модель OpenRouter использовать (провайдер/модель, как на openrouter.ai). Оставьте пустым, чтобы использовать модель OpenRouter с панели или openrouter/auto.","modeReplace":"Заменить","modeAppend":"Добавить ниже","modifier":"Клавиша-модификатор для замены инструкции","modifierDesc":"Удерживайте её, выбирая «Выполнить выбранную инструкцию» в меню редактора, чтобы заменить инструкцию результатом.","defineSearch":"Использовать веб-поиск в «Объяснить (только значение, кратко)»","defineSearchDesc":"Точнее, но медленнее.","contextLimit":"Текст заметки, отправляемый с инструкцией (символов)","contextLimitDesc":"Для более длинной заметки отправляется только раздел с инструкцией.","concurrency":"Действий ИИ одновременно","concurrencyDesc":"Остальные ждут своей очереди (до 10).","timeoutSet":"Ограничение времени (секунд)","timeoutDesc":"Для всего действия, включая проверки в сети. Время ожидания в очереди не учитывается.","mapHeight":"Высота карты (px)","debug":"Записывать действия ИИ в консоль разработчика","debugDesc":"Записывает только действие, длительность и результат; никогда — текст заметки или инструкции.","routing":"Модель распределения для «Выполнить выбранную инструкцию»"},
+},ru:{"mapSite":"Картографический сервис","mapSiteDesc":"Где «Встроить карту» показывает место. Сервис, выбранный последним в «Встроить карту», становится сервисом по умолчанию.","mapSearch":"Искать картографические сервисы","mapRun":"Встроить","videoSite":"Видеосайт","videoSiteDesc":"Где «Встроить видео» и карточки ссылок на песню или видео ищут видео. Сайт, выбранный последним в «Встроить видео», становится сайтом по умолчанию.","videoSearch":"Искать видеосайты","videoRun":"Встроить","vcat_china":"Материковый Китай","vcat_russia":"Россия","vcat_japan":"Япония","vcat_korea":"Южная Корея","menu":"Действия ИИ","list":"Действия ИИ…","run":"Выполнить выбранную инструкцию","runReplace":"Выполнить выбранную инструкцию и заменить","prompt":"Выполнить с инструкцией…","translate":"Перевести…","proofread":"Вычитать","summarize":"Обобщить текст или PDF","sumMedia":"Обобщить видео или аудио","sumMediaNone":"Используйте в строке видео или аудио, встроенного в заметку.","define":"Объяснить (только значение)","diagram":"Диаграмма или таблица…","code":"Преобразовать в код…","map":"Встроить карту","video":"Встроить видео","linkCard":"Создать карточку ссылки","cancel":"Отменить действия ИИ","cancelOne":"Отменить это действие ИИ","noTarget":"Выделите текст или поставьте курсор в строку с текстом.","inFrontmatter":"Действия ИИ не выполняются внутри свойств (front matter).","notFound":"Claude Code (claude) не найден. Установите Claude Code или укажите полный путь к claude в Настройки → Neurodian → Claude Code: Исполняемый файл CLI.","notFoundCodex":"Codex (codex) не найден. Установите Codex или укажите полный путь к codex в Настройки → Neurodian → Codex: Исполняемый файл CLI.","tooOld":"Claude Code {version} устарел для действий ИИ. Обновите до {min} или более новой версии (claude update в терминале).","noCli":"Для действий ИИ нужен {name}","authHint":"Войдите, запустив claude в терминале.","authHintCodex":"Войдите, запустив codex в терминале.","authHintRouter":"Проверьте ключ API OpenRouter в Настройки → Neurodian.","noKey":"Введите ключ API OpenRouter в Настройки → Neurodian.","failed":"{action}: {reason}","badJson":"Не удалось прочитать ответ {name}.","noStructured":"Ответ имел неожиданную форму, поэтому ничего не записано.","timeout":"Остановлено через {s} с (ограничение времени).","cancelled":"Отменено.","cancelledAll":"Отменено действий ИИ: {n}","nothingRunning":"Ни одно действие ИИ не выполняется.","queueFull":"Слишком много действий ИИ в очереди. Повторите, когда некоторые завершатся.","busy":"Для этого текста уже выполняется действие ИИ.","edited":"Пока вы ждали, текст изменился, поэтому результат добавлен под ним вместо замены.","stale":"Пока вы ждали, текст изменился. Результат под ним создан из текста до изменения.","cat_un":"Официальные языки ООН","cat_eastAsia":"Восточная Азия","cat_southeastAsia":"Юго-Восточная Азия","cat_southAsia":"Южная Азия","cat_westCentralAsia":"Западная и Центральная Азия","cat_africa":"Африка","cat_western":"Европа и Америка","langSearch":"Поиск по названию, английскому названию или коду языка","langPinned":"Закреплённые","langRecent":"Недавние","langOther":"Другой (ввести язык)…","langCustomTitle":"Язык перевода","langCustomPlaceholder":"Например: японский (Кансай)","langPin":"Закрепить","langUnpin":"Открепить","instrMove":"переместиться","instrChoose":"выбрать","instrPin":"закрепить или открепить","resetDefault":"Сбросить до значения по умолчанию","working":"ИИ работает… {s} с","waitingTurn":"Ожидает своей очереди…","statusRunning":"Действия ИИ: выполняется {n}","fmtLinkCard":"Карточка ссылки","linkFormatDesc":"Карточка ссылки показывает название, описание и изображение страницы. Отдельная строка становится карточкой, а слова внутри предложения — обычной ссылкой.","untranslated":"Текст вернулся непереведённым, поэтому ничего не записано.","cat_classical":"Классические языки","enc_none":"Нет","enc_braille":"Шрифт Брайля","enc_morse":"Азбука Морзе","enc_spelling":"Фонетический алфавит","encLabel":"Кодировать как","encUnsupported":"Недоступно","encTitleBraille":"Шрифт Брайля ({x})","encTitleMorse":"Азбука Морзе ({x})","encTitleSpelling":"Фонетический алфавит ({x})","encSep":", ","ueb2":"UEB 2-й степени","morseWabun":"Вабун","morseIntl":"Международная","spellJa":"Японский","encSubst":"Передано другими буквами: {x}","encDropped":"Пропущено (нет знака): {x}","brailleNote":"Преобразовано автоматически. Прежде чем передать текст человеку, читающему шрифтом Брайля, попросите специалиста по брайлевской транскрипции его проверить.","langRemoveRecent":"Убрать из недавних","detect":"Определить язык","trSource":"Язык оригинала","trTarget":"Язык перевода","dirFrom":"С языка","dirTo":"На язык","trRun":"Перевести","trSwap":"Поменять языки местами","trSourceDesc":"Язык оригинала, с которого открывается «Перевести». «Определить язык» распознаёт язык текста.","trTargetDesc":"Язык перевода для языка оригинала, с которого ещё не переводили. Для остальных «Перевести» начинает с языка, использованного для него последним (английский → японский, китайский → французский, …).","gone":"Пока вы ждали, текст удалён, поэтому результат не записан.","fileGone":"Пока вы ждали, заметка удалена, поэтому результат не записан.","ambiguous":"Заметка закрыта, а исходный текст не найден ровно в одном месте, поэтому результат не записан.","copy":"Копировать результат","copied":"Скопировано","empty":"Ответ пуст.","unknownAction":"Инструкция сопоставлена с недоступным действием.","badUrl":"Этот URL-адрес нельзя использовать: {url}","blockedUrl":"Адреса этого компьютера или локальной сети не открываются: {url}","unreachable":"Страница не ответила: {url}","ogpMissing":"Не удалось прочитать данные страницы, поэтому записана обычная ссылка.","noVideo":"Ни одно видео не удалось подтвердить, поэтому ничего не записано.","mermaidFallback":"Не удалось нарисовать диаграмму, поэтому вместо неё записан список.","emptyPlace":"Название места не найдено.","aiGenerated":"Создано ИИ","openMap":"Открыть «{place}» в {service}","promptTitle":"Выполнить с инструкцией","promptPlaceholder":"Что сделать с выделенным текстом? (Enter — выполнить, Shift+Enter — новая строка)","runButton":"Выполнить","mermaid":"Диаграмма Mermaid","table":"Таблица","bullets":"Маркированный список","chooseLanguage":"Перевести на…","chooseFormat":"Преобразовать в…","chooseCodeLang":"Язык программирования","chooseAction":"Выберите действие ИИ","settings":"Действия ИИ","settingsDesc":"Применяет ИИ к выделенному тексту или строке с курсором из меню редактора (правый клик) или палитры команд. Выделенный текст и заметка (без свойств) отправляются выбранному ниже провайдеру (для Claude Code и Codex — сервису, которым они пользуются); веб-поиск используют только карточки ссылок, видео и «Объяснить (только значение, кратко)» (можно отключить). Проверено только в macOS.","providerDesc":"Claude Code и Codex работают на этом компьютере со своим входом, настроенным вверху этих настроек. OpenRouter использует ключ API OpenRouter. Выбирается отдельно от провайдера панели чата.","displayLang":"Язык Obsidian","linkFormat":"Формат карточки ссылки","fmtMarkdown":"Ссылка Markdown","fmtEmbed":"Совместимый с Link Embed","fmtCard":"Совместимый с Auto Card Link","perAction":"Действия","perActionDesc":"Как каждое действие записывает результат и какую модель передать в claude --model (например, haiku). Оставьте модель пустой, чтобы использовать модель, показанную в поле.","perActionDescCodex":"Как каждое действие записывает результат и какую модель передать в codex --model. Если модель пуста, используется модель, назначенная выше классу действия (модель Codex по умолчанию, если классу ничего не назначено), с глубиной рассуждения, показанной в поле.","perActionDescRouter":"Как каждое действие записывает результат и какую модель OpenRouter использовать (провайдер/модель, как на openrouter.ai). Оставьте пустым, чтобы использовать модель OpenRouter с панели или openrouter/auto.","modeReplace":"Заменить","modeAppend":"Добавить ниже","modifier":"Клавиша-модификатор для замены инструкции","modifierDesc":"Удерживайте её, выбирая «Выполнить выбранную инструкцию» в меню редактора, чтобы заменить инструкцию результатом.","defineSearch":"Использовать веб-поиск в «Объяснить (только значение, кратко)»","defineSearchDesc":"Точнее, но медленнее.","contextLimit":"Текст заметки, отправляемый с инструкцией (символов)","contextLimitDesc":"Для более длинной заметки отправляется только раздел с инструкцией.","concurrency":"Действий ИИ одновременно","concurrencyDesc":"Остальные ждут своей очереди (до 10).","timeoutSet":"Ограничение времени (секунд)","timeoutDesc":"Для всего действия, включая проверки в сети. Время ожидания в очереди не учитывается.","mapHeight":"Высота карты (px)","debug":"Записывать действия ИИ в консоль разработчика","debugDesc":"Записывает только действие, длительность и результат; никогда — текст заметки или инструкции.","routing":"Модель распределения для «Выполнить выбранную инструкцию»"},
 vi:{
 mapSite:'Dịch vụ bản đồ',mapSiteDesc:'Nơi “Nhúng bản đồ” hiển thị địa điểm. Dịch vụ được chọn gần nhất trong “Nhúng bản đồ” sẽ thành mặc định.',mapSearch:'Tìm dịch vụ bản đồ',mapRun:'Nhúng',
 videoSite:'Trang video',videoSiteDesc:'Nơi “Nhúng video” và thẻ liên kết cho bài hát hoặc video tìm video. Trang được chọn gần nhất trong “Nhúng video” sẽ thành mặc định.',videoSearch:'Tìm trang video',videoRun:'Nhúng',vcat_china:'Trung Quốc đại lục',vcat_russia:'Nga',vcat_japan:'Nhật Bản',vcat_korea:'Hàn Quốc',
 menu:'Thao tác AI',list:'Thao tác AI…',run:'Chạy chỉ dẫn đã chọn',runReplace:'Chạy chỉ dẫn đã chọn và thay thế',prompt:'Chạy với chỉ dẫn…',
-translate:'Dịch…',proofread:'Hiệu đính',summarize:'Tóm tắt văn bản hoặc nội dung',define:'Giải thích (chỉ nghĩa)',diagram:'Sơ đồ hoặc bảng…',code:'Chuyển thành mã…',
+translate:'Dịch…',proofread:'Hiệu đính',summarize:'Tóm tắt văn bản hoặc PDF',sumMedia:'Tóm tắt video hoặc âm thanh',sumMediaNone:'Hãy dùng trên dòng có video hoặc âm thanh được nhúng trong ghi chú.',define:'Giải thích (chỉ nghĩa)',diagram:'Sơ đồ hoặc bảng…',code:'Chuyển thành mã…',
 map:'Nhúng bản đồ',video:'Nhúng video',linkCard:'Tạo thẻ liên kết',cancel:'Hủy thao tác AI',cancelOne:'Hủy thao tác AI này',
 noTarget:'Hãy chọn văn bản, hoặc đặt con trỏ vào dòng có văn bản.',inFrontmatter:'Không chạy thao tác AI bên trong thuộc tính (front matter).',
 notFound:'Không tìm thấy Claude Code (claude). Hãy cài Claude Code, hoặc nhập đường dẫn đầy đủ của claude tại Cài đặt → Neurodian → Claude Code: Tệp thực thi CLI.',notFoundCodex:'Không tìm thấy Codex (codex). Hãy cài Codex, hoặc nhập đường dẫn đầy đủ của codex tại Cài đặt → Neurodian → Codex: Tệp thực thi CLI.',
@@ -3853,7 +3853,7 @@ mapHeight:'Chiều cao bản đồ (px)',debug:'Ghi nhật ký thao tác AI vào
 mapSite:'地图服务',mapSiteDesc:'“嵌入地图”显示地点所用的服务。在“嵌入地图”中最后选择的服务将成为默认值。',mapSearch:'搜索地图服务',mapRun:'嵌入',
 videoSite:'视频网站',videoSiteDesc:'“嵌入视频”以及指向歌曲或视频的链接卡片在此网站上查找视频。在“嵌入视频”中最后选择的网站将成为默认值。',videoSearch:'搜索视频网站',videoRun:'嵌入',vcat_china:'中国大陆',vcat_russia:'俄罗斯',vcat_japan:'日本',vcat_korea:'韩国',
 menu:'AI 操作',list:'AI 操作…',run:'执行所选指令',runReplace:'执行所选指令并替换',prompt:'输入指令后执行…',
-translate:'翻译…',proofread:'校对',summarize:'总结文字或内容',define:'说明（仅含义）',diagram:'图解或表格…',code:'转为代码…',
+translate:'翻译…',proofread:'校对',summarize:'总结文字或 PDF',sumMedia:'总结视频或音频',sumMediaNone:'请在笔记中嵌入视频或音频的那一行使用。',define:'说明（仅含义）',diagram:'图解或表格…',code:'转为代码…',
 map:'嵌入地图',video:'嵌入视频',linkCard:'生成链接卡片',cancel:'中止 AI 操作',cancelOne:'中止此 AI 操作',
 noTarget:'请选择文本，或将光标放在有文本的行上。',inFrontmatter:'不能在属性（Front Matter）中执行 AI 操作。',
 notFound:'找不到 Claude Code（claude）。请安装 Claude Code，或在 设置 → Neurodian → Claude Code: CLI 可执行文件 中填写 claude 的完整路径。',notFoundCodex:'找不到 Codex（codex）。请安装 Codex，或在 设置 → Neurodian → Codex: CLI 可执行文件 中填写 codex 的完整路径。',
@@ -3885,7 +3885,7 @@ mapHeight:'地图高度（px）',debug:'将 AI 操作记录到开发者控制台
 mapSite:'地圖服務',mapSiteDesc:'「嵌入地圖」顯示地點所用的服務。在「嵌入地圖」中最後選擇的服務將成為預設值。',mapSearch:'搜尋地圖服務',mapRun:'嵌入',
 videoSite:'影片網站',videoSiteDesc:'「嵌入影片」以及指向歌曲或影片的連結卡片在此網站上尋找影片。在「嵌入影片」中最後選擇的網站將成為預設值。',videoSearch:'搜尋影片網站',videoRun:'嵌入',vcat_china:'中國大陸',vcat_russia:'俄羅斯',vcat_japan:'日本',vcat_korea:'南韓',
 menu:'AI 動作',list:'AI 動作…',run:'執行所選指令',runReplace:'執行所選指令並取代',prompt:'輸入指令後執行…',
-translate:'翻譯…',proofread:'校對',summarize:'摘要文字或內容',define:'說明（僅含義）',diagram:'圖解或表格…',code:'轉為程式碼…',
+translate:'翻譯…',proofread:'校對',summarize:'摘要文字或 PDF',sumMedia:'摘要影片或音訊',sumMediaNone:'請在筆記中嵌入影片或音訊的那一行使用。',define:'說明（僅含義）',diagram:'圖解或表格…',code:'轉為程式碼…',
 map:'嵌入地圖',video:'嵌入影片',linkCard:'產生連結卡片',cancel:'中止 AI 動作',cancelOne:'中止此 AI 動作',
 noTarget:'請選取文字，或將游標放在有文字的行上。',inFrontmatter:'無法在屬性（Front Matter）中執行 AI 動作。',
 notFound:'找不到 Claude Code（claude）。請安裝 Claude Code，或在 設定 → Neurodian → Claude Code: CLI 執行檔 中填寫 claude 的完整路徑。',notFoundCodex:'找不到 Codex（codex）。請安裝 Codex，或在 設定 → Neurodian → Codex: CLI 執行檔 中填寫 codex 的完整路徑。',
@@ -5759,6 +5759,13 @@ const AI_ACTIONS=[
     execute:(input,ctx,option)=>aiSumRun(input,ctx,option||aiSumOption(ctx.plugin,input)),
     fromRoute:r=>({text:r.text}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('summary','',out.text)):aiFail(aiT(ctx.plugin,'empty'))},
+  // 2.31.0: Summarize video or audio, apart from Summarize text or PDF (the action above) so that each is found by what it
+  // summarizes: an audio or video embedded in the note, or a video of a site, read through its transcript (the one made
+  // before, else one made now), the same summary written below the embed. It works only on such an embed (ndEmbedStart).
+  {id:'ai-summarize-media',key:'summarize-media',labelKey:'sumMedia',sumMenu:true,mediaOnly:true,icon:'scissors',category:'text',stage:1,applyMode:'append',tools:'none',model:'sonnet',codex:'light:medium',routable:false,outputSchema:AI_TEXT,
+    buildPrompt:(input,ctx,option)=>aiSumPrompt(input,option||{n:0}),
+    execute:(input,ctx,option)=>aiSumRun(input,ctx,option||aiSumOption(ctx.plugin,input)),
+    finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('summary','',out.text)):aiFail(aiT(ctx.plugin,'empty'))},
   // 2.12.8: Explain — meaning only (this action), briefly (ai-explain-brief) and in detail (ai-explain), one item of the menu.
   // 2.12.11: AI dictionary (aiDictOpen), in place of Explain › Meaning only; the id is kept for hotkeys and settings.
   {id:'ai-define',key:'define',labelKey:'dictionary',icon:'book-a',category:'text',stage:2,noCommand:true,dictPanel:true,emptyOk:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_TEXT,
@@ -6012,13 +6019,14 @@ function aiSumSet(p,unit,n){
 }
 // The submenu: bullet points, the lengths for the unit of the selected text (and the one set last, when it is not
 // among them), then Set the length…. The length chosen stays for the next summary and for the command.
-function aiSumMenu(p,item,editor,info,tg){
-  const run=(n)=>{aiSumSet(p,unit,n);aiStart(p,aiAction('ai-summarize'),editor,info,tg);};
-  const unit=aiSumUnit(tg.text),cur=aiSumOption(p,tg.text),list=[...AI_SUM_PRESETS[unit]];
+// 2.31.0: also for Summarize video or audio (a): its lengths are counted in the unit of the note, as the line is an embed.
+function aiSumMenu(p,item,editor,info,tg,a=aiAction('ai-summarize')){
+  const run=(n)=>{aiSumSet(p,unit,n);aiStart(p,a,editor,info,tg);};
+  const unit=aiSumUnit(a.mediaOnly?editor?.getValue?.()||'':tg.text),cur=aiSumOption(p,tg.text),list=[...AI_SUM_PRESETS[unit]];
   if(cur.n && !list.includes(cur.n)){list.push(cur.n);list.sort((a,b)=>a-b);}
   const sub=typeof item.setSubmenu==='function'?item.setSubmenu():null;
   if(!sub){
-    item.onClick(()=>new AIOptionModal(p,[{id:'0',label:aiT(p,'sumBullets')},...list.map(n=>({id:String(n),label:aiSumLabel(p,unit,n)})),{id:'custom',label:aiT(p,'sumCustom')}],aiT(p,'summarize'),o=>{
+    item.onClick(()=>new AIOptionModal(p,[{id:'0',label:aiT(p,'sumBullets')},...list.map(n=>({id:String(n),label:aiSumLabel(p,unit,n)})),{id:'custom',label:aiT(p,'sumCustom')}],aiT(p,a.labelKey),o=>{
       if(o.id==='custom')new AISumModal(p,unit,cur.n,n=>run(n)).open();else run(Number(o.id));
     }).open());
     return;
@@ -6589,7 +6597,7 @@ const AI_MENU_GROUPS={
 // 2.12.13: an emoji before the name of each item of the menu, to find it at a glance (native menus, the default on
 // macOS, show no icons).
 const AI_MENU_EMOJI={'ai-prompt':'💬','ai-run-instruction':'🔖','ai-translate':'🌐','ai-ruby':'🔤','ai-proofread':'✏️',
-  'ai-summarize':'📝','ai-highlight':'🖍️','ai-define':'📖','ai-explain-brief':'💡','ai-explain':'💡','ai-structure':'🗄️',
+  'ai-summarize':'📝','ai-summarize-media':'✂️','ai-highlight':'🖍️','ai-define':'📖','ai-explain-brief':'💡','ai-explain':'💡','ai-structure':'🗄️',
   'ai-tags-links':'🏷️','ai-cite':'📚','ai-sources':'📚','ai-document':'📄','ai-pdf-markdown':'✍️','ai-transcribe':'✍️',
   'ai-embed':'▶️','ai-diagram':'📐','ai-make-image':'🎨','ai-code':'💻','ai-debug':'🛠️','ai-math-input':'🧮','ai-score':'🎼',
   'ai-data-chart':'📈','ai-latest':'📡','ai-quiz':'❔',more:'🧰'};
@@ -6599,7 +6607,7 @@ const AI_MENU_MEMBERS=new Set(Object.entries(AI_MENU_GROUPS).flatMap(([h,g])=>g.
 const aiMenuLabel=(p,a)=>aiT(p,AI_MENU_GROUPS[a.id]?.labelKey||a.menuLabelKey||a.labelKey);
 // The actions of a group that can be shown (in `only`, when given).
 const aiGroupActions=(id,only)=>(AI_MENU_GROUPS[id]?.members||[id]).map(aiAction).filter(a=>a && a.stage<=AI_STAGE && !a.disabled && (!only||only.has(a.id)));
-const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-highlight','ai-define','ai-explain-brief','|','ai-document','ai-structure','ai-tags-links','ai-cite','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-debug','ai-math-input','ai-score','|','ai-latest','|','ai-quiz'];
+const AI_MENU_DEFAULT=['ai-prompt','ai-run-instruction','|','ai-translate','ai-proofread','ai-summarize','ai-summarize-media','ai-highlight','ai-define','ai-explain-brief','|','ai-document','ai-structure','ai-tags-links','ai-cite','|','ai-embed','ai-diagram','ai-make-image','ai-code','ai-debug','ai-math-input','ai-score','|','ai-latest','|','ai-quiz'];
 const aiInMenu=a=>!a.modelOf && !a.inProof && !a.imOnly && !AI_EMBED_KINDS.includes(a.id) && !AI_MENU_MEMBERS.has(a.id);
 // Changes to the default order (2.12.14), as [old, new]: Make a document and Use OCR or speech recognition right above
 // Structure the note; Make a chart right below Enter a formula.
@@ -10175,6 +10183,8 @@ function aiStart(p,a,editor,info,target){
   if(a.retitleMenu)return rtStart(p,editor,info);
   // rev. J 5.14–5.16: a line (or selection) that is one embed and nothing else works on what it shows.
   if(!target?.embed && ndEmbedStart(p,a,editor,info,target))return;
+  // 2.31.0: Summarize video or audio works only on an embedded audio or video (or a video of a site).
+  if(a.mediaOnly && target?.embed?.kind!=='audio' && target?.embed?.kind!=='video' && target?.embed?.kind!=='web'){aiNotice(p,aiT(p,'sumMediaNone'));return;}
   // 2.25.0: nothing selected: the words to embed are typed in a window (AIWordsModal).
   if(ND_TYPED_EMBED.has(a.id) && !target?.embed){
     const s=editor.listSelections()[0];
@@ -11046,6 +11056,7 @@ function aiSetup(p){
   for(const a of aiVisible().filter(a=>!a.noCommand))
     p.addCommand(ndAnyModeCmd(p,{id:a.id,name:T(a.labelKey),icon:a.icon,editorCheckCallback:(checking,editor,info)=>{
       if(!a.emptyOk && !aiHasTarget(editor))return false;
+      if(a.mediaOnly && !ndMediaTarget(p,editor,info,null))return false;
       if(!checking){p.ndPromptPick=null;aiStart(p,a,editor,info);}
       return true;
     }},a));
@@ -11216,7 +11227,7 @@ function aiMenuItem(p,target,a,editor,info,tg,blocked,inGroup){
   if(inGroup && a.groupLabelKey && !a.citeMenu){target.addItem(i=>i.setTitle(e+aiT(p,a.groupLabelKey)).setIcon(a.icon).setDisabled(!(a.wholeNote?aiWholeNote(editor,tg):tg).ok||!!blocked).onClick(()=>aiStart(p,a,editor,info,tg)));return;}
   if(a.proofMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.menuLabelKey)).setIcon(a.icon).setDisabled(!!blocked);if(!blocked)aiPfMenu(p,i,editor,info,tg);});return;}
   if(a.id==='ai-run-instruction'){target.addItem(i=>{i.setTitle(e+aiT(p,a.menuLabelKey||a.labelKey)).setIcon(a.icon);aiRunMenu(p,i,editor,info,tg,!!blocked);});return;}
-  if(a.sumMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiSumMenu(p,i,editor,info,tg);});return;}
+  if(a.sumMenu){const off=!!blocked||!tg.ok||(a.mediaOnly && !ndMediaTarget(p,editor,info,tg));target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(off);if(!off)aiSumMenu(p,i,editor,info,tg,a);});return;}
   if(a.rubyMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiRubyMenu(p,a,i,editor,info,tg);});return;}
   if(a.citeMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiCiteMenu(p,a,i,editor,info,tg);});return;}
   if(a.quizMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.labelKey)).setIcon(a.icon).setDisabled(!!blocked||!tg.ok);if(!blocked && tg.ok)aiQuizMenu(p,a,i,editor,info,tg);});return;}
@@ -20206,23 +20217,36 @@ const ND_EMBED_NOTE_OK=new Set(['ai-prompt','ai-run-instruction','ai-run-instruc
 // Actions that read a PDF and write below it (5.15.2), and those that would change it (never for a PDF).
 const ND_PDF_OK=new Set(['ai-prompt','ai-run-instruction','ai-translate','ai-summarize','ai-explain-brief','ai-explain','ai-diagram','ai-document','ai-review']);
 const ND_PDF_NO=new Set(['ai-run-instruction-replace','ai-proofread','ai-notation','ai-rewrite','ai-highlight','ai-structure','ai-tags-links','ai-cite','ai-code']);
+// 2.31.0: the embeds Summarize video or audio works on, and whether the line (or the embed right-clicked) is one.
+const ND_MEDIA_KINDS=['audio','video','web'];
+function ndMediaTarget(p,editor,info,tg){
+  if(ND_MEDIA_KINDS.includes(tg?.embed?.kind))return true;
+  let at=null;
+  try{at=info?.file && p.app?.metadataCache?ndEmbedAt(p,editor,info,tg?.atEmbed?tg:null):null;}catch{at=null;}
+  return !!at && ND_MEDIA_KINDS.includes(at.kind);
+}
 // Called by aiStart before anything else: true when the embed at the cursor takes over the action.
 function ndEmbedStart(p,a,editor,info,target){
   if(!editor||a.panel||a.chartPanel||a.dictPanel||a.game||a.scorePicker||a.pdfPicker||a.mediaPicker)return false;
   const at=ndEmbedAt(p,editor,info,target);
   if(!at)return false;
+  // 2.31.0: on an audio, a video or a video of a site, Summarize text or PDF (from a command or the list) does what
+  // Summarize video or audio does; that one works only there (aiStart says so elsewhere).
+  const media=ND_MEDIA_KINDS.includes(at.kind);
+  if(media && a.id==='ai-summarize')a=aiAction('ai-summarize-media');
+  if(a.mediaOnly && !media)return false;
   if(at.kind==='note'){
     if(!ND_EMBED_NOTE_OK.has(a.id))return false;
     ndEmbedNoteStart(p,a,editor,info,at);return true;
   }
   if(['image','audio','video'].includes(at.kind)){
     if(ND_PDF_NO.has(a.id)||(ND_PDF_OK.has(a.id) && aiMode(p,a)==='replace' && a.id!=='ai-translate')){aiNotice(p,aiT(p,'jMediaNoReplace'));return true;}
-    if(!ND_PDF_OK.has(a.id))return false;
+    if(!ND_PDF_OK.has(a.id) && !a.mediaOnly)return false;
     ndMediaActionStart(p,a,editor,info,at);return true;
   }
   if(at.kind==='web'){
     if(ND_PDF_NO.has(a.id)||(ND_PDF_OK.has(a.id) && aiMode(p,a)==='replace' && a.id!=='ai-translate')){aiNotice(p,aiT(p,'jMediaNoReplace'));return true;}
-    if(!ND_PDF_OK.has(a.id))return false;
+    if(!ND_PDF_OK.has(a.id) && !a.mediaOnly)return false;
     ndWebActionStart(p,a,editor,info,at);return true;
   }
   if(at.kind==='pdf'){
@@ -22629,10 +22653,12 @@ function ndEmbedFile(p,v,em){
 // ---- A right-click on an embed (2.12.2): a note, PDF, image, audio or video embedded in a note ----
 // The actions work on it as on its line in the editor (below the embed), in editing view or reading view, wherever the
 // cursor is. Only embeds written in the note itself, each alone on its line, as for the editor.
+// 2.31.0: on an audio or a video, Summarize video or audio in place of Summarize text or PDF.
+function ndMediaMenu(){return [...ND_PDF_OK].map(id=>id==='ai-summarize'?'ai-summarize-media':id).concat('ai-transcribe');}
 const ND_EMBED_MENU={
   note:[...ND_EMBED_NOTE_OK].filter(id=>!['ai-cite','ai-sources'].includes(id)).concat('ai-transcribe'),
-  pdf:[...ND_PDF_OK,'ai-pdf-markdown','ai-transcribe'],image:[...ND_PDF_OK,'ai-transcribe'],audio:[...ND_PDF_OK,'ai-transcribe'],video:[...ND_PDF_OK,'ai-transcribe'],
-  web:[...ND_PDF_OK,'ai-transcribe']
+  pdf:[...ND_PDF_OK,'ai-pdf-markdown','ai-transcribe'],image:[...ND_PDF_OK,'ai-transcribe'],audio:ndMediaMenu(),video:ndMediaMenu(),
+  web:ndMediaMenu()
 };
 // The embed a node is in: {view, el, file, kind}, or null.
 function ndEmbedNode(p,node){
@@ -25811,7 +25837,7 @@ const imMax=p=>p.s.ai.improveAll?Infinity:clamp(Math.round(Number(p.s.ai.improve
 // Not suggested: the actions that need the user's own words, this one, and those that would replace the whole note with
 // their result (Embed… and Write code; the embeds are suggested one by one, on a line of their own, to make it rich),
 // and since 2.24.1 those that show their result in a window, or need what you write there (the AI dictionary, a formula).
-const IM_SKIP=new Set(['ai-improve','ai-prompt','ai-run-instruction','ai-run-instruction-replace','ai-voice','ai-voice-write','ai-embed','ai-code','ai-define','ai-math-input']);
+const IM_SKIP=new Set(['ai-summarize-media','ai-improve','ai-prompt','ai-run-instruction','ai-run-instruction-replace','ai-voice','ai-voice-write','ai-embed','ai-code','ai-define','ai-math-input']);
 // The embeds, run on a line with what to search for.
 const IM_EMBEDS=['ai-image','ai-video','ai-map','ai-link-card','ai-website'];
 // What makes a note richer: decoration, embeds, and what adds a picture of it.
@@ -27775,4 +27801,6 @@ ClaudeNoteCli.persistInternals={psSessionLine,psSessions,psTurns,psRecent,psPrea
 // 2.28.0
 Object.assign(ClaudeNoteCli.aiInternals,{aiScriptLang,aiDocTopic,aiOptMode,aiWriteNear,aiMiRouterRun,aiRouterImage,AIDocModal,AITranslateModal,AIMakeImageModal,aiLangItems});
 Object.assign(ClaudeNoteCli.aiInternals,{aiRun});
+// 2.31.0
+Object.assign(ClaudeNoteCli.aiInternals,{ND_MEDIA_KINDS,ndMediaTarget,ndMediaMenu,ndEmbedStart,aiStart,aiSumMenu,AI_MENU_DEFAULT});
 module.exports=ClaudeNoteCli;

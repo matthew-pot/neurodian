@@ -615,7 +615,7 @@ test('A web video as the file of a transcript: a safe name, links to its address
   assert.equal(f.basename, 'A B C 1 x');
   assert.equal(f.url, 'https://vimeo.com/1');
   assert.equal(f.parent.path, 'Notes');
-  assert.ok(J.ND_EMBED_MENU.web.includes('ai-transcribe') && J.ND_EMBED_MENU.web.includes('ai-summarize'));
+  assert.ok(J.ND_EMBED_MENU.web.includes('ai-transcribe') && J.ND_EMBED_MENU.web.includes('ai-summarize-media') && !J.ND_EMBED_MENU.web.includes('ai-summarize'));
 });
 test('yt-dlp errors: its last ERROR line', () => {
   assert.equal(J.ndYtdlpError('WARNING: x\nERROR: [youtube] abc: Video unavailable\n'), '[youtube] abc: Video unavailable');
