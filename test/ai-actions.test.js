@@ -874,7 +874,7 @@ test('Target languages: names given to the model say region, script and variety'
   assert.notEqual(ai.aiPairKey('enm'), ai.aiPairKey('en'));
   assert.equal(name('custom:津軽弁'), 'the language the user named "津軽弁"');
   const sys = ai.aiAction('ai-translate').buildPrompt('x', { plugin: jaP() }, 'en-GB').system;
-  assert.match(sys, /^Translate the material into British English\. Follow the region, script/);
+  assert.match(sys, /^Translate the material into British English\. The material may mix languages: .* Follow the region, script/);
 });
 
 test('Target languages: search by Japanese name, English name or code', () => {

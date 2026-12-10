@@ -2,6 +2,19 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.28.0
+
+- Make a document…
+  - Works in an empty note: the note's title (and the instructions) is the topic, and the document is written into the note itself instead of a new one. Without a selection, as before, the whole note is the material.
+  - A new kind, **Research report**, first among the general formats: what was investigated, how, the findings, the analysis and the conclusion. Report (records and reports) stays, now described as the results of work or an activity.
+  - **Language**: the document is written in the language of the note, or in one chosen from the list of Translate… (with search, pins and recent languages).
+- Translate…
+  - Text that mixes languages is translated. Before, one kana or hangul letter in an English text made it "Japanese" or "Korean", so it was "translated" into English unchanged and nothing was written; now the language most of the text is in decides, and every part not in the target language is translated.
+  - **Original text**: replace it with the translation (the default) or keep it and write the translation below it, chosen in the window and remembered.
+- Make an image…
+  - Images other than infographics can also be made with **OpenRouter**: a model reads the text and writes what to draw, and OpenRouter's Image API makes the picture with the image model set in the window (google/gemini-2.5-flash-image by default).
+  - The image is always embedded in the note. Before, when the text it was made from was deleted or changed while waiting, or the note was no longer open, the image was saved but not embedded; it now goes where the text last was.
+
 ## 2.27.1
 
 - Let AI improve the note, with Make it rich: Make a chart from data is waited for while AI reads the data from text. Before, the next suggestion started after two seconds, so the chart window opened later and was not applied (or was inserted where the text had been before the next action changed it).
