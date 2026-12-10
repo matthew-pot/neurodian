@@ -337,3 +337,10 @@ test('2.26.3: Embed a link from words in the improve flow: a website unless the 
   assert.equal(ai.imChoiceOk(a, 'nonsense'), '');
   assert.equal(ai.imChoiceOk(a, 'vault'), 'vault');
 });
+
+test('2.26.6: the cursor left by Let AI improve the note is moved out of a callout or a table', () => {
+  const doc = '# T\n\nBody.\n\n> [!warning] Check\n> - one\n\n| a | b |\n| - | - |\n';
+  assert.equal(ai.ndCursorOutside(doc, doc.indexOf('[!warning]')).offset, doc.indexOf('Body.') + 5 + 1);
+  assert.equal(ai.ndCursorOutside(doc, doc.indexOf('| a')).offset, doc.indexOf('- one') + 5 + 1);
+  assert.equal(ai.ndCursorOutside(doc, 3).offset, 3);
+});
