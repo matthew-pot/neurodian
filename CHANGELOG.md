@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.24.0
+
+- Let AI improve the note: the window has a new switch, **Make it rich** (off each time the window opens). Switched on, it also shows the ways the AI suggests to make the note richer: decorating the text (size, color, bold, underline, highlight, the words kept as they are, shown line by line before it is applied) and embedding images, videos, maps, link cards and web pages where the note names something they would help with, as well as diagrams, charts and made images. Each embed goes on a line of its own after the paragraph it belongs to, through its usual window; cancelled, nothing is left behind. The limit of suggestions applies to each part.
+- Let AI improve the note no longer suggests Embed… or Write code, which would have replaced the whole note with their result.
+
 ## 2.23.2
 
 - With only spaces or line breaks selected (a right-click can leave such a selection), the AI actions could not be chosen. Such a selection now counts as no selection: Let AI improve the note and the other actions on the whole note (Highlight, Structure, Tags and links …) work on the whole note, and the others on the line with the cursor.

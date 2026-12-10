@@ -192,3 +192,73 @@ test('reading view with nothing selected: the actions on the whole note can be c
     }
   }
 });
+
+test('Make it rich: decoration, embeds and pictures, not in the menu; Embed… and Write code are not suggested', () => {
+  const p = { s: { ai: {} }, save() {} };
+  const ids = ai.imCandidates(p).map(a => a.id), rich = ai.imRichCandidates(p).map(a => a.id);
+  for (const id of ['ai-embed', 'ai-code']) assert.ok(!ids.includes(id), id + ' would replace the whole note');
+  for (const id of ['ai-decorate', 'ai-image', 'ai-video', 'ai-map', 'ai-link-card', 'ai-website', 'ai-diagram', 'ai-highlight']) assert.ok(rich.includes(id), id);
+  assert.ok(!ai.aiMenuLayout(p).includes('ai-decorate'), 'Decorate is offered only in Make it rich');
+  // Embed… hidden in the menu: no embeds.
+  const h = ai.imRichCandidates({ s: { ai: { menuHidden: ['ai-embed'] } }, save() {} }).map(a => a.id);
+  assert.ok(!h.includes('ai-video') && h.includes('ai-decorate'));
+  const prompt = ai.imCheckPrompt(ai.imCandidates(p), 'English', ai.imRichCandidates(p));
+  assert.match(prompt, /"ai-video": Embed[^:\n]*: Video/); assert.match(prompt, /"query"/); assert.match(prompt, /"place"/);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'imRich'), 'リッチにする');
+});
+
+test('Make it rich is off when the window opens; switched on, its part shows, each part with its own limit', async () => {
+  const { p, done } = setup();
+  process.env.FAKE_CLAUDE_OUTPUT = JSON.stringify({ suggestions: [
+    { action: 'ai-proofread', rich: false, reason: 'typos', recommended: true, query: '', place: '' },
+    { action: 'ai-decorate', rich: true, reason: 'dates in color', recommended: true, query: '', place: '' },
+    { action: 'ai-video', rich: true, reason: 'a video of the shrine', recommended: true, query: 'Fushimi Inari Taisha', place: 'Fushimi Inari' },
+    { action: 'ai-map', rich: true, reason: 'a map', recommended: false, query: 'Gion, Kyoto', place: 'near Gion' },
+    { action: 'ai-map', rich: true, reason: 'the same map again', recommended: false, query: 'Gion, Kyoto', place: 'Gion' },
+    { action: 'ai-video', rich: true, reason: 'no query: dropped', recommended: true, query: '', place: '' },
+    { action: 'ai-decorate', rich: false, reason: 'only in the rich part', recommended: true, query: '', place: '' }] });
+  let seen = null;
+  onModal = m => {
+    seen = { off: m.visible().map(i => i.id) };
+    m.rich = true; seen.on = m.visible().map(i => i.label);
+    p.s.ai.improveMax = 1; seen.one = m.visible().map(i => i.id);
+    m.answer = null;
+  };
+  try {
+    const input = 'We see Fushimi Inari and stay near Gion.\n';
+    await (await ai.aiExecute(p, { action: ai.aiAction('ai-improve'), text: input, from: 0, to: input.length, ctrl: new AbortController() })).confirm(input);
+    assert.deepEqual(seen.off, ['ai-proofread']);
+    assert.equal(seen.on.length, 4);
+    assert.match(seen.on[1], /Decorate the text/); assert.match(seen.on[2], /Video: Fushimi Inari Taisha$/); assert.match(seen.on[3], /Map: Gion, Kyoto$/);
+    assert.deepEqual(seen.one, ['ai-proofread', 'ai-decorate']);
+  } finally { done(); }
+});
+
+test('the order: proofreading, structure, embeds, decoration, marks, below the text, renaming', () => {
+  const p = { s: { ai: { applyModes: {} } } };
+  const r = ['ai-retitle', 'ai-summarize', 'ai-highlight', 'ai-decorate', 'ai-video', 'ai-structure', 'ai-proofread'].map(id => ({ a: ai.aiAction(id), query: id === 'ai-video' ? 'x' : null }));
+  assert.deepEqual(ai.imOrder(p, r).map(x => x.a.id), ['ai-proofread', 'ai-structure', 'ai-video', 'ai-decorate', 'ai-highlight', 'ai-summarize', 'ai-retitle']);
+});
+
+test('an embed goes on a line after the paragraph it belongs to', () => {
+  const doc = 'Intro.\n\nWe see Fushimi Inari at dawn.\nThen lunch.\n\nLast part.\n';
+  assert.equal(ai.imEmbedAt(doc, 'Fushimi Inari', 0, doc.length), doc.indexOf('\n\nLast'));
+  assert.equal(ai.imEmbedAt(doc, 'Last part', 0, doc.length - 1), doc.length - 1);
+  assert.equal(ai.imEmbedAt(doc, 'not there', 0, doc.length - 1), doc.length - 1, 'not found: at the end of the text');
+});
+
+test('Decorate: only decoration is kept, and a change of words is warned about', async () => {
+  const input = 'Meet on <b>14 March</b> at Gion.\n\n```js\nx<y>z\n```\n';
+  const md = 'Meet on <b>14 March</b> at <span style="color: var(--color-red); position: fixed" onclick="x()">Gion</span>.<script>alert(1)</script>\n\n```js\nx<y>z\n```';
+  assert.equal(ai.imDecoClean(md, input), 'Meet on <b>14 March</b> at <span style="color: var(--color-red)">Gion</span>.alert(1)\n\n```js\nx<y>z\n```');
+  assert.equal(ai.imDecoWords('**Meet** on <u>14</u> ==March=='), ai.imDecoWords('Meet on 14 March'));
+  const diffs = [];
+  onModal = m => { diffs.push(m); m.answer = true; };
+  try {
+    const ctx = { plugin: { lang: 'en', s: { ai: {} } }, input: 'Meet at Gion.\n' };
+    const ok = await (await ai.imDecoFinalize({ text: 'Meet at **Gion**.' }, ctx)).confirm();
+    assert.deepEqual(ok, { text: 'Meet at **Gion**.\n' }); assert.equal(diffs[0].warning, '');
+    await (await ai.imDecoFinalize({ text: 'Meet at **Kyoto**.' }, ctx)).confirm();
+    assert.match(diffs[1].warning, /words seem to have changed/);
+  } finally { onModal = () => {}; }
+});

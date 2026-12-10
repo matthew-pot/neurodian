@@ -2461,7 +2461,9 @@ test('Commands (2.12.9): every item of the menu can be run from the command pale
   const cmds = [], p = { ...menuPlugin('ja', { savedPrompts: ['箇条書きにして', '敬語に'] }), addCommand(c) { cmds.push(c); return { ...c, name: 'Neurodian: ' + c.name }; } };
   ai.aiMoreCommands(p);
   const ids = new Set(cmds.map(c => c.id));
-  for (const a of ai.aiVisible()) assert.ok(!a.noCommand || ids.has(a.id) || elsewhere.has(a.id), a.id);
+  // Decorate the text (imOnly) is offered only by Let AI improve the note › Make it rich: no command, not in the menu.
+  for (const a of ai.aiVisible()) assert.ok(!a.noCommand || a.imOnly || ids.has(a.id) || elsewhere.has(a.id), a.id);
+  assert.ok(!ids.has('ai-decorate'));
   for (const id of ['ai-quiz', 'ai-flashcards', 'ai-explain-brief', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-embed', 'ai-debug', 'ai-saved-run', 'ai-saved-manage', 'ai-saved-1', 'ai-saved-10']) assert.ok(ids.has(id), id);
   assert.equal(new Set(cmds.map(c => c.id)).size, cmds.length);
   // No id twice across the plugin.
