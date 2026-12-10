@@ -2815,3 +2815,17 @@ test('2.26.0: the beginning of a note for its card, without Markdown, tables, co
   const t = ai.ndNoteExcerpt('---\na: 1\n---\n# Title\n\nFirst **line** with [[Note|a link]].\n<!-- neurodian:x -->\n%%hidden%%\n| a | b |\n|---|---|\n-----\n<span>Last</span> words.', 200);
   assert.equal(t, 'First line with a link. Last words.');
 });
+
+test('2.26.1: commands and the note’s editor outside a Markdown view (Page Strider’s continuous view)', () => {
+  const cm = { dom: { isConnected: true } };
+  const file = { path: 'a.md', extension: 'md' };
+  const owner = { file, editor: { cm } };
+  const p = { app: { workspace: { activeEditor: owner, getActiveViewOfType: () => null } }, ai: { views: new Set() } };
+  assert.equal(ai.ndActiveEditor(p), owner);
+  assert.equal(ai.ndOpenEditorOf(p, file), owner);
+  assert.equal(ai.ndOpenEditorOf(p, { path: 'b.md' }), null);
+  cm.dom.isConnected = false;
+  assert.equal(ai.ndActiveEditor(p), null);
+  p.app.workspace.activeEditor = { file: { path: 'c.canvas', extension: 'canvas' }, editor: { cm: { dom: { isConnected: true } } } };
+  assert.equal(ai.ndActiveEditor(p), null);
+});

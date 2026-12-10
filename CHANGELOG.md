@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.1
+
+- Works with notes edited outside a Markdown view, such as in Page Strider’s continuous view: the AI actions’ commands run in that editor (before, they were unavailable there), and Let AI improve the note runs the chosen actions in the editor where the note is open instead of failing to find the note. With Page Strider 1.2.0, the AI menu is also in the menu of a right-click in the note being edited.
+
 ## 2.26.0
 
 - **Embed a link from words** can link to a note of the vault: choose **Obsidian (a note of the vault)** instead of Web as what to link to (kept for next time). The notes that share words with yours come first, then the others, and the AI chooses the one your words mean, also in another language or in other words (Kyoto Trip for 京都旅行), and the section when they point to one. No web search is used. A plain link is written as Obsidian writes links (Settings → Files and links), and selected words in a sentence stay as its text (`[[Kyoto Trip|京都旅行]]`); a link card shows the note’s title, the beginning of its text and its folder.
