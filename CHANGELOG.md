@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.30.0
+
+- Proofread › Type of document: **13 types** instead of 9. New: **Notes and journal** (memos, journals, to-do lists and bullet points, kept as notes rather than turned into sentences), **Advertising and marketing** (ad copy, landing pages, product descriptions; notation off by default, as for fiction), **Medical and pharmaceutical** and **Finance and disclosure** (numbers, units, doses, drug names, amounts and account titles kept exactly; the changes of a rewrite always shown, with a caution).
+- **Automatic** now applies the safeguards of the type it judges: the type comes back with the result of Make notation consistent and Suggest a rewrite…, so a text judged legal gets the strong warning and the changes always shown (also with “confirm rewrites” off), medical and financial writing the changes always shown, news, academic, medical, financial and official writing their caution where the changes are shown, and fiction and marketing their notation left as it is. The style guide set for each type is used for the type judged (the one set for Automatic for the others). Before, Automatic used none of these.
+- Each type shows a line on what it is for, in the window of types and in the list, and the search also finds a type by the documents it covers, in any language (契約書, minutes, paper, email…).
+- The descriptions the AI is given say where a type ends: an academic essay is academic writing and a literary or personal essay fiction and literature; statutes, ordinances and administrative dispositions are legal (with 「法令における漢字使用等について」 as the Japanese guide for legislation), not official; General audience takes writing that fits no other type.
+
 ## 2.29.0
 
 - AI actions run side by side, also on the same text: an action is no longer refused because another is working on that text. Each writes its result where its text is; when another has replaced that text meanwhile, the result goes below it.

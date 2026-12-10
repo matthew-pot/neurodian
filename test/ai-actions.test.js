@@ -1619,7 +1619,8 @@ test('Proofread: one menu item, its actions inside it, types of document in grou
   for (const id of ['ai-notation', 'ai-rewrite']) assert.ok(!shown.includes(id), id);
   // 2.22.0: Check the content is a menu of its own, right after Proofread.
   assert.equal(shown[shown.indexOf('ai-proofread') + 1], 'ai-review');
-  assert.deepEqual(ai.AI_PF_GENRES.map(g => g.id), ['casual', 'general', 'business', 'press', 'technical', 'academic', 'official', 'legal', 'creative']);
+  // 2.30.0: 13 types (notes, marketing, medical and finance added).
+  assert.deepEqual(ai.AI_PF_GENRES.map(g => g.id), ['notes', 'casual', 'general', 'business', 'press', 'marketing', 'technical', 'academic', 'medical', 'finance', 'official', 'legal', 'creative']);
   assert.deepEqual([...new Set(ai.AI_PF_GENRES.map(g => g.cat))], ['daily', 'work', 'formal', 'creative']);
   assert.ok(ai.AI_PF_BY.get('legal').strict && ai.AI_PF_BY.get('creative').noNotation);
   assert.equal(ai.aiT({ lang: 'ja' }, 'pfGenreItem', { name: 'ビジネス' }), '文書の種類：ビジネス');

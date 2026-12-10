@@ -977,6 +977,9 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-page-modal .nd-page-label { font-weight: var(--font-semibold, 600); margin-bottom: 6px; }
 .nd-page-modal .nd-page-request { width: 100%; resize: vertical; }
 .nd-pfg-auto { grid-template-columns: 1fr; }
+/* 2.30.0: a type of document with one line on what it is for, under its name. */
+.nd-pfg-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.nd-pfg-about { font-size: var(--font-ui-smaller); font-weight: var(--font-normal, 400); color: var(--text-muted); line-height: 1.3; }
 /* 2.25.0: the image of a link card made before opens its page. */
 .callout[data-callout="link-card"] img.nd-card-link { cursor: pointer; }
 /* 2.25.0: the words to embed, typed when nothing is selected. */
