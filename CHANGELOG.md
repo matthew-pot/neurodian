@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.23.0
+
+- New AI action **🪄 Let AI improve the note**, right below Write by voice in the AI menu, for when you do not know which of the many actions to choose. The AI reads the note (or the selection) and suggests, from every action of your AI menu (those in its submenus and in Proofread included; not the ones that need your own words, such as Run with instruction… and voice), those that would help this note, most useful first, each with what it would do there; the ones worth doing now are already checked. **Run** runs those checked one after another, each as when chosen in the menu, with its own window and confirmation: proofreading first, then structure, marks and links, what is written below, and retitling last. Also a command, and in reading view on the whole note. The window shows five suggestions at most by default; the limit can be changed, or removed, right there or in Settings → AI actions (under Editor menu items), and the change shows more or fewer at once.
+
 ## 2.22.3
 
 - Highlight the key points marks the passages it finds at once, without a window to choose them first. Undo takes them back.
