@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.27.1
+
+- Let AI improve the note, with Make it rich: Make a chart from data is waited for while AI reads the data from text. Before, the next suggestion started after two seconds, so the chart window opened later and was not applied (or was inserted where the text had been before the next action changed it).
+- Let AI improve the note: charts are suggested only for a note with numbers to plot, and diagrams and images only for a note with something to show as a picture, so that fewer suggestions end with nothing found.
+
 ## 2.27.0
 
 - Enter a formula: substances and elements are found by name and by formula, from a built-in list (nothing is sent).

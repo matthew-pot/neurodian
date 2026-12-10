@@ -23562,12 +23562,14 @@ function dOpen(p,editor,info){
     if(blocked){aiNotice(p,aiT(p,'dcNoData'));return;}
     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),180000);
     const n=new Notice(aiT(p,'dcReading'),0);
+    // 2.27.1: counted as running until its window opens, so that Let AI improve the note waits for it (imWaitIdle).
+    const A=p.ai;if(A)A.panelBusy=(A.panelBusy||0)+1;
     try{
       const r=await dAiRead(p,src.text.slice(0,30000),ctrl.signal);
       if(!r){aiNotice(p,aiT(p,'dcNoData'));return;}
       new DataChartModal(p,editor,info,{model:r.model,spec:dDefaultSpec(r.model,r.hint),to:src.to,ai:true}).open();
     }catch(e){aiNotice(p,aiT(p,'failed',{action:aiT(p,'dataChart'),reason:aiErrorText(p,e)}));}
-    finally{clearTimeout(timer);n.hide?.();}
+    finally{clearTimeout(timer);n.hide?.();if(A)A.panelBusy=Math.max(0,(A.panelBusy||0)-1);}
   }).catch(e=>aiNotice(p,String(e?.message||e)));
 }
 class DataChartModal extends Modal{
@@ -25629,7 +25631,8 @@ function imCheckPrompt(acts,ui,rich=[]){
     +acts.map(a=>'- "'+a.id+'": '+imName(a)).join('\n')
     +'\nSuggest every action that would clearly make this note better or more useful, the most useful first, and only those: none for a problem the note does not have (no proofreading without mistakes, no structuring for a short note that already reads well), and none that needs something the note does not contain (a PDF, a video, a table, code). Set "rich" to false for them. '
     +(rich.length?'\nThen, separately, suggest how to make the note richer to read and look at, with these actions:\n'+rich.map(a=>'- "'+a.id+'": '+imName(a)).join('\n')
-      +'\n"ai-decorate" adds text decoration (size, color, bold, underline, highlight) without changing the words. Suggest an embed only for something the note names that a picture, a video, a map or a page would really help with, each embed for one thing, and the same action again for another thing. Set "rich" to true for these, the most useful first. For an embed, put in "query" the few words to search for (the name of the place, the thing or the topic, as it should be searched), and in "place" a few words copied exactly, character for character, from the paragraph it belongs after. ':'')
+      +'\n"ai-decorate" adds text decoration (size, color, bold, underline, highlight) without changing the words. Suggest an embed only for something the note names that a picture, a video, a map or a page would really help with, each embed for one thing, and the same action again for another thing. '
+      +'Suggest "ai-data-chart" only when the note has numbers to plot (a table, or several values of the same kind written in the text), and "ai-diagram" or "ai-make-image" only when the note has content to show as a picture (steps, a structure, relations, a comparison, a timeline or figures), not for a note of a few lines. Set "rich" to true for these, the most useful first. For an embed, put in "query" the few words to search for (the name of the place, the thing or the topic, as it should be searched), and in "place" a few words copied exactly, character for character, from the paragraph it belongs after. ':'')
     +'Leave "query" and "place" empty otherwise. For an action with "choice:", put in "choice" the one that fits this note best (the site, language, kind or way it lists); otherwise put "". For each, "reason": one short sentence in '+ui+' that says concretely what it would do in this note (for example how many typos, with one of them). "recommended": true when it is worth doing now, false when it is optional. If nothing would help, give an empty list. '+AI_RULES;
 }
 const imCheckSchema=acts=>aiSchema({suggestions:{type:'array',items:aiSchema({action:{enum:[...new Set(acts.map(a=>a.id))]},rich:{type:'boolean'},reason:{type:'string'},recommended:{type:'boolean'},query:{type:'string'},place:{type:'string'},choice:{type:'string'}})}});
@@ -25645,7 +25648,9 @@ async function imWaitIdle(p,file,before){
   while(!p.dead && Date.now()-start<3600000){
     await new Promise(r=>setTimeout(r,250));
     for(const j of A.jobs.values())if(j.file===file && !before.has(j.id))seen.add(j.id);
-    if([...seen].some(id=>A.jobs.has(id))||document.querySelector('.modal-container')){quiet=0;continue;}
+    // 2.27.1: an action that works before its window opens without a job of its own (Make a chart from data reading
+    // text with AI) counts as running too.
+    if([...seen].some(id=>A.jobs.has(id))||A.panelBusy>0||document.querySelector('.modal-container')){quiet=0;continue;}
     if(++quiet>=(seen.size?2:8))return;
   }
 }
