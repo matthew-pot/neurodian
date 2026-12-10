@@ -1820,13 +1820,15 @@ test('Highlight the key points: passages wrapped in place, never in code, links,
   assert.equal(ai.aiHighlightMarks('==結論== 結論は明日。', ['結論']).text, '==結論== ' + M('結論') + 'は明日。');
 });
 
-test('Highlight the key points: the checklist, nothing found, and the menu place after Summarize', async () => {
+test('Highlight the key points: written at once (2.22.3), nothing found, and the menu place after Summarize', async () => {
   const fin = ai.aiAction('ai-highlight').finalize;
   const ctx = { plugin: { lang: 'en' }, input: 'Alpha beta. Gamma delta.' };
   const none = await fin({ highlights: ['Not there', '**x**'] }, ctx);
   assert.equal(none.kind, 'fail'); assert.equal(none.reason, 'Nothing to highlight was found.');
   const r = await fin({ highlights: ['Gamma delta.', 'Gamma delta.', 'Alpha beta.'] }, ctx);
-  assert.equal(r.kind, 'write'); assert.equal(typeof r.confirm, 'function');
+  // 2.22.3: no window to choose the passages; each found once.
+  assert.equal(r.kind, 'write'); assert.equal(r.confirm, undefined);
+  assert.equal(r.markdown, '<mark class="nd-hl">Alpha beta.</mark> <mark class="nd-hl">Gamma delta.</mark>');
   const a = ai.aiAction('ai-highlight');
   assert.equal(a.model, 'sonnet'); assert.equal(a.codex, 'standard:low'); assert.ok(a.wholeNote && a.fixedMode && a.noCommand);
   assert.equal(ai.aiT({ lang: 'ja' }, 'highlight'), '重要な部分をハイライトする');

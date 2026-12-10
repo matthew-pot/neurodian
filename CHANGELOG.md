@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.22.3
+
+- Highlight the key points marks the passages it finds at once, without a window to choose them first. Undo takes them back.
+
 ## 2.22.2
 
 - AI actions work in reading view. Whether chosen from ✨ AI actions in the right-click menu, the command palette, a hotkey or the ✨ button of the AI panel, they switch the note to editing view and run as if chosen there. Text selected in reading view is found in the note and selected, with its Markdown (bold, links and the like). Reading view has no cursor: with nothing selected, only the actions on the whole note can be chosen (Highlight, Structure, Tags and links, Retitle, Quiz and flashcards, the AI dictionary), not those on a line or at the cursor. Before, only some actions could be used on text selected in reading view, and they worked on a quote of it in the memo note.

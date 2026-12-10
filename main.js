@@ -6799,12 +6799,8 @@ async function aiHighlightFinalize(out,ctx){
     if(s && !found.includes(s) && aiHighlightMarks(ctx.input,[s]).n)found.push(s);
   }
   if(!found.length)return aiFail(aiT(P,'hlNone'));
-  return {kind:'write',markdown:null,confirm:async()=>{
-    const short=s=>{const a=Array.from(s);return a.length>100?a.slice(0,100).join('')+'…':s;};
-    const chosen=await aiChoose(P,{title:aiT(P,'hlTitle'),groups:[{items:found.map(q=>({label:'“'+short(q)+'”',checked:true,q}))}]});
-    if(!chosen?.length)return null;
-    return {text:aiHighlightMarks(ctx.input,chosen.map(c=>c.q)).text};
-  }};
+  // 2.22.3: written at once, without a window to choose the passages (undo takes them back).
+  return aiOk(aiHighlightMarks(ctx.input,found).text);
 }
 const AI_HIGHLIGHT={id:'ai-highlight',key:'highlight',labelKey:'highlight',icon:'highlighter',category:'text',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,wholeNote:true,
   outputSchema:aiSchema({highlights:{type:'array',items:{type:'string'}}}),
