@@ -2444,7 +2444,7 @@ test('Note context (2.12.9): on by default, the note around the text is sent for
 
 test('Commands (2.12.9): every item of the menu can be run from the command palette and given a hotkey', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
-  const elsewhere = new Set([...src.matchAll(/(?:addCommand\(\{id:|noteCmd\(|cmd\()'([^']+)'/g)].map(m => m[1]));
+  const elsewhere = new Set([...src.matchAll(/(?:addCommand\((?:ndAnyModeCmd\(p,)?\{id:|noteCmd\(|cmd\()'([^']+)'/g)].map(m => m[1]));
   const cmds = [], p = { ...menuPlugin('ja', { savedPrompts: ['箇条書きにして', '敬語に'] }), addCommand(c) { cmds.push(c); return { ...c, name: 'Neurodian: ' + c.name }; } };
   ai.aiMoreCommands(p);
   const ids = new Set(cmds.map(c => c.id));
@@ -2456,13 +2456,13 @@ test('Commands (2.12.9): every item of the menu can be run from the command pale
   // Commands are offered only where they can run.
   const byId = Object.fromEntries(cmds.map(c => [c.id, c]));
   const sel = sitEditor('word here', 0, 4); sel.getLine = () => 'word here'; sel.lineCount = () => 1;
-  assert.equal(byId['ai-explain'].editorCheckCallback(true, sel, null), true);
+  assert.equal(byId['ai-explain'].ndEditorCheck(true, sel, null), true);
   const empty = sitEditor('', 0); empty.getLine = () => ''; empty.lineCount = () => 1;
-  assert.equal(byId['ai-explain'].editorCheckCallback(true, empty, null), false);
+  assert.equal(byId['ai-explain'].ndEditorCheck(true, empty, null), false);
   // The saved instructions: named after them; renamed when they change.
   assert.equal(byId['ai-saved-1'].name, '保存した指示 1: 箇条書きにして');
   assert.equal(byId['ai-saved-3'].name, '保存した指示 3');
-  assert.equal(byId['ai-saved-3'].editorCheckCallback(true, sel, null), false);
+  assert.equal(byId['ai-saved-3'].ndEditorCheck(true, sel, null), false);
   ai.aiSavedSet(p, ['表にして']);
   assert.equal(p.ndSavedCmds[0].cmd.name, 'Neurodian: 保存した指示 1: 表にして');
   assert.equal(p.ndSavedCmds[1].cmd.name, 'Neurodian: 保存した指示 2');

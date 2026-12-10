@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.22.2
+
+- AI actions work in reading view. Whether chosen from ✨ AI actions in the right-click menu, the command palette, a hotkey or the ✨ button of the AI panel, they switch the note to editing view and run as if chosen there. Text selected in reading view is found in the note and selected, with its Markdown (bold, links and the like); with nothing selected, the cursor goes to the end of the paragraph, list item or heading right-clicked. Before, only some actions could be used on text selected in reading view, and they worked on a quote of it in the memo note.
+
 ## 2.22.1
 
 - Check the content › Check facts, numbers and logic has a type of document of its own: Automatic at first, then the one last run. It no longer shows (or changes) the type chosen in Proofread.

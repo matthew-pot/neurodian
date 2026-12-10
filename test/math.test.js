@@ -240,7 +240,7 @@ test('editing again: the formula around the cursor is found, and the plugin\'s "
 
 test('7.1: the panel opens in folders AI cannot access; only Tidy and asking AI are refused there', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
-  const start = src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 1200);
+  const start = src.slice(src.indexOf('function aiStart('), src.indexOf('function aiStart(') + 1500);
   assert.ok(start.indexOf('if(a.panel)') < start.indexOf('aiBlockedFolder'), 'the panel opens before the folder check');
   const panel = src.slice(src.indexOf('class MathPanel{'), src.indexOf('function mErrText('));
   for (const fn of ['async tidy(){', 'async askAi(){'])
