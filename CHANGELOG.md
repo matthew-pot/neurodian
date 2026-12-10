@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.5
+
+- Fixed: pressing Enter (or typing) could replace most of a note. A selection that you did not make yourself (an AI action selects the text it works on, and Undo selects again what it brings back) is no longer replaced: what you type goes after it, and Delete or Backspace only clears it. A selection you make with the mouse or keyboard is replaced as usual.
+
 ## 2.26.4
 
 - Fixed: when Let AI improve the note finished, the text it had worked on was left selected, so pressing Enter (or typing) next replaced most of the note. The selection is now cleared, with the cursor at the end of that text. If this happened to you, Undo (Cmd/Ctrl+Z) in the note brings the text back while the note is still open.
