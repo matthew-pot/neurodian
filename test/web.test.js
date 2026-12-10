@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 147);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 147);
+  assert.equal(ai.AI_DOC_KINDS.length, 148);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 148);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -212,8 +212,8 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   let rows = ai.aiDocRows(p, '');
   assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究者', '15. 技術者', '16. 医師', '17. 創作']);
   assert.deepEqual(ids(rows).slice(0, 5), ['handout', 'slides', 'table', 'business-plan', 'roadmap']);
-  assert.equal(ids(rows).length, 152);
-  assert.equal(new Set(ids(rows)).size, 147);
+  assert.equal(ids(rows).length, 153);
+  assert.equal(new Set(ids(rows)).size, 148);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -369,9 +369,9 @@ test('Matching: a name in a script the page does not use is not counted', () => 
 });
 
 test('Embed…: the menu order and names; websites, their sizes and sites that refuse frames', () => {
-  assert.deepEqual(ai.AI_EMBED_KINDS, ['ai-link-card', 'ai-website', 'ai-video', 'ai-image', 'ai-shop', 'ai-map', 'ai-stock']);
+  assert.deepEqual(ai.AI_EMBED_KINDS, ['ai-website', 'ai-video', 'ai-podcast', 'ai-image', 'ai-shop', 'ai-map', 'ai-stock']);
   const P = { lang: 'ja', s: { ai: {} } };
-  assert.deepEqual(ai.AI_EMBED_KINDS.map(id => ai.aiT(P, ai.AI_EMBED_LABELS[id])), ['リンク', 'ウェブサイト', '動画', '画像', '買い物', '地図', '株価チャート']);
+  assert.deepEqual(ai.AI_EMBED_KINDS.map(id => ai.aiT(P, ai.AI_EMBED_LABELS[id])), ['ウェブサイト', '動画', 'ポッドキャスト', '画像', '買い物', '地図', '株価チャート']);
   assert.deepEqual(Object.keys(ai.AI_WEB_SIZES), ['fit', 'xl', 'l', 'm', 's']);
   // The note gets a code block that Neurodian draws as a web view.
   assert.equal(ai.aiWebsiteMarkdown('https://obsidian.md/', 'fit'), '```neurodian-web\nhttps://obsidian.md/\nsize: fit\n```');
@@ -558,7 +558,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
-    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 147, lang);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 148, lang);
   }
   // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
   const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);

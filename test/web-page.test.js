@@ -21,9 +21,9 @@ Module._load = function (request, parent, isMain) { return request === 'obsidian
 const ai = require('../main.js').aiInternals;
 const FAKE = path.join(__dirname, 'fake-claude.js');
 
-test('the AI menu: 🪟 Make a web page and embed it, right after Embed', () => {
+test('the AI menu: 🪟 Make a web page and embed it, right after Embed and Embed a link (2.25.0)', () => {
   const d = ai.AI_MENU_DEFAULT, i = d.indexOf('ai-embed');
-  assert.equal(d[i + 1], 'ai-page');
+  assert.deepEqual(d.slice(i + 1, i + 3), ['ai-link-card', 'ai-page']);
   assert.equal(ai.AI_MENU_EMOJI['ai-page'], '🪟');
   assert.equal(ai.aiT({ lang: 'ja' }, 'webPage'), 'Webアプリを作って埋め込む');
   assert.doesNotMatch(ai.aiT({ lang: 'en' }, 'webPage'), /…$/);

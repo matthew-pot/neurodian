@@ -973,3 +973,10 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-page-modal .nd-page-label { font-weight: var(--font-semibold, 600); margin-bottom: 6px; }
 .nd-page-modal .nd-page-request { width: 100%; resize: vertical; }
 .nd-pfg-auto { grid-template-columns: 1fr; }
+/* 2.25.0: the image of a link card made before opens its page. */
+.callout[data-callout="link-card"] img.nd-card-link { cursor: pointer; }
+/* 2.25.0: the words to embed, typed when nothing is selected. */
+.nd-words-input { width: 100%; margin: 4px 0 8px; }
+/* 2.25.0: the model and effort of Let AI improve the note, and Suggest again on the left of the buttons. */
+.nd-im-tune { margin: 0 0 8px; }
+.nd-confirm .cnc-actions .nd-im-again { margin-right: auto; }

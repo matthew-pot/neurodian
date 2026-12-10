@@ -234,7 +234,12 @@ test('Every notice and setting is translated into all 14 interface languages', (
 test('Editor menu: default order, Embed… instead of link card, video and map; hidden items and separators', () => {
   const p = { s: { ai: {} } };
   const shown = ai.aiMenuShown(p);
-  assert.ok(!shown.includes('ai-link-card') && !shown.includes('ai-video') && !shown.includes('ai-map'));
+  assert.ok(!shown.includes('ai-video') && !shown.includes('ai-map') && !shown.includes('ai-podcast'));
+  // 2.25.0: Embed a link from words is an item of its own, right after Embed content from words, with 🔗.
+  assert.equal(shown[shown.indexOf('ai-embed') + 1], 'ai-link-card');
+  assert.equal(ai.AI_MENU_EMOJI['ai-link-card'], '🔗');
+  assert.equal(ai.aiT({ lang: 'ja' }, ai.aiAction('ai-link-card').labelKey), 'リンクを言葉から埋め込む');
+  assert.doesNotMatch(ai.aiT({ lang: 'en' }, ai.aiAction('ai-link-card').labelKey), /…$/);
   // 2.12.11: Explain is one item (briefly, in detail), the AI dictionary another; so are Add or show sources and Import content.
   assert.ok(shown.includes('ai-define') && shown.includes('ai-explain-brief') && !shown.includes('ai-explain'));
   assert.deepEqual(ai.aiGroupActions('ai-explain-brief').map(a => a.id), ['ai-explain-brief', 'ai-explain']);
@@ -269,7 +274,7 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
 });
 
 test('Command IDs are fixed', () => {
-  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-ideas', 'ai-angles', 'ai-questions', 'ai-video', 'ai-map', 'ai-link-card']);
+  assert.deepEqual(ai.aiVisible().filter(a => !a.noCommand).map(a => a.id), ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-translate', 'ai-proofread', 'ai-notation', 'ai-review', 'ai-rewrite', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-summarize', 'ai-diagram', 'ai-code', 'ai-ideas', 'ai-angles', 'ai-questions', 'ai-video', 'ai-podcast', 'ai-map', 'ai-link-card']);
   // The IDs of the new actions are not decided yet: they get no command.
   assert.deepEqual(ai.AI_ACTIONS_V2.map(a => !!a.noCommand), ai.AI_ACTIONS_V2.map(() => true));
 });
@@ -922,7 +927,7 @@ test('First choice in Translate: source detected unless set, target Obsidian’s
 
 test('Link card: a callout laid out as a card, text escaped', () => {
   const md = ai.aiCardMarkdown('card', 'https://www.anthropic.com/', { ogTitle: 'Home \\ Anthropic', description: 'AI *safety*\nand [research]', image: 'https://x.test/a b.png' });
-  assert.equal(md, '> [!link-card] [Home \\\\ Anthropic](https://www.anthropic.com/)\n> AI \\*safety\\* and \\[research\\]\n>\n> ![](https://x.test/a%20b.png)\n>\n> www.anthropic.com');
+  assert.equal(md, '> [!link-card] [Home \\\\ Anthropic](https://www.anthropic.com/)\n> AI \\*safety\\* and \\[research\\]\n>\n> [![](https://x.test/a%20b.png)](https://www.anthropic.com/)\n>\n> www.anthropic.com');
   assert.equal(ai.aiCardMarkdown('card', 'https://a.test/x', { ogTitle: 'T' }), '> [!link-card] [T](https://a.test/x)\n>\n> a.test');
 });
 
@@ -1622,7 +1627,7 @@ test('Proofread: one menu item, its actions inside it, types of document in grou
 test('Proofread: saved settings are checked; notation is off for fiction unless turned on', () => {
   const p = pfPlugin({ proofGenre: 'gone', proofGenrePinned: ['legal', 'x', 'legal'], proofGenreRecent: 5, proofGuides: { press: 'A', x: 'B', legal: 3 }, proofNotation: { creative: true, business: 'no' }, proofChecks: ['logic', 'x'], proofLegal: true, proofLevel: 'huge' });
   const S = p.s.ai;
-  assert.equal(S.proofGenre, 'general');
+  assert.equal(S.proofGenre, 'auto', '2.25.0: Automatic, unless a valid type was saved');
   assert.deepEqual(S.proofGenrePinned, ['legal']);
   assert.deepEqual(S.proofGenreRecent, []);
   assert.deepEqual(S.proofGuides, { press: 'A' });
@@ -2697,4 +2702,68 @@ test('Diagram or table: Schedule puts the rows in time order, copies dates and t
   // Times only: in time order.
   const t = ai.aiDgBuild({ lang: 'en', s: {} }, plan, { labels: { date: 'Date', time: 'Time', what: 'Item' }, rows: [{ time: '13:00', what: 'Lunch' }, { time: '9:00', what: 'Talk' }] }, '9:00 Talk, 13:00 Lunch', today).md;
   assert.match(t, /\| Date \| Time \| Item \|\n[^\n]*\n\|  \| 9:00 \| Talk \|\n\|  \| 13:00 \| Lunch \|/);
+});
+
+test('2.25.0: Embed podcast: the players of Apple Podcasts and Spotify, only for their episode and show pages', () => {
+  const S = ai.AI_PODCAST_SITES, by = id => S.find(s => s.id === id);
+  // By country, global services first, each group in order of estimated users; a country beside each service but the global ones.
+  assert.deepEqual(S.map(s => s.id), ['youtube', 'spotify', 'apple', 'deezer', 'qqmusic', 'ximalaya', 'netease', 'lizhi', 'xiaoyuzhou', 'jiosaavn', 'gaana', 'kukufm', 'iheart', 'nprone', 'podbbang', 'bbcsounds', 'rtlplus']);
+  const cats = [...new Set(S.map(s => s.cat))];
+  assert.equal(cats[0], 'global');
+  for (const c of cats.slice(1)) assert.notEqual(ai.aiT({ lang: 'ja' }, 'pcat_' + c), 'pcat_' + c, c);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'pcat_china'), '中国');
+  assert.ok(ai.AI_PICKERS.podcast.groups);
+  const ap = ai.aiPodcastEmbed('https://podcasts.apple.com/jp/podcast/some-show/id1234567890?i=1000654321', by('apple'));
+  assert.match(ap, /src="https:\/\/embed\.podcasts\.apple\.com\/jp\/podcast\/id1234567890\?i=1000654321"/);
+  assert.match(ap, /height:175px/);
+  assert.match(ai.aiPodcastEmbed('https://podcasts.apple.com/us/podcast/some-show/id1234567890', by('apple')), /height:450px/);
+  const sp = ai.aiPodcastEmbed('https://open.spotify.com/intl-ja/episode/4rOoJ6Egrf8K2IrywzwOMk?si=x', by('spotify'));
+  assert.match(sp, /src="https:\/\/open\.spotify\.com\/embed\/episode\/4rOoJ6Egrf8K2IrywzwOMk"/);
+  assert.match(ai.aiPodcastEmbed('https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk', by('spotify')), /height:352px/);
+  assert.equal(ai.aiPodcastEmbed('https://open.spotify.com/track/4rOoJ6Egrf8K2IrywzwOMk', by('spotify')), null, 'a song is not a podcast');
+  assert.equal(ai.aiPodcastEmbed('https://evil.test/jp/podcast/x/id1', by('apple')), null, 'another site');
+  assert.equal(ai.aiPodcastEmbed('https://podcasts.apple.com/jp/podcast/x/id1', by('spotify')), null, 'not the service chosen');
+  assert.equal(ai.aiT({ lang: 'ja' }, 'podcast'), 'ポッドキャストを埋め込む');
+  assert.equal(ai.aiAction('ai-podcast').sitePicker, 'podcast');
+});
+
+test('2.25.0: after an embed, the cursor is at the end of what was written, unless it was moved elsewhere', () => {
+  const v = sel => ({ state: { selection: { main: sel } } });
+  const job = { action: { category: 'embed' } }, r = { from: 10, to: 20 };
+  const change = { from: 10, to: 20, insert: '<iframe src="x"></iframe>\n' };
+  assert.deepEqual(ai.aiEmbedCursor(v({ from: 10, to: 20 }), job, r, change), { selection: { anchor: 10 + '<iframe src="x"></iframe>'.length } });
+  assert.deepEqual(ai.aiEmbedCursor(v({ from: 40, to: 40 }), job, r, change), {}, 'the cursor was moved elsewhere');
+  assert.deepEqual(ai.aiEmbedCursor(v({ from: 10, to: 20 }), { action: { category: 'text' } }, r, change), {}, 'not an embed');
+  assert.deepEqual(ai.aiEmbedCursor(v({ from: 10, to: 20 }), job, r, { from: 30, insert: 'x' }), {}, 'written below');
+});
+
+test('2.25.0: Simulation is a kind of document', () => {
+  assert.ok(ai.AI_DOC_KINDS.includes('simulation'));
+  assert.equal(ai.aiT({ lang: 'ja' }, 'docKind_simulation'), 'シミュレーション');
+  assert.equal(ai.aiT({ lang: 'en' }, 'docAbout_simulation'), 'Work out what would happen under different assumptions and scenarios.');
+});
+
+test('2.25.0: with nothing selected, the two embeds from words ask for the words; they are enabled on an empty line', () => {
+  assert.deepEqual([...ai.ND_TYPED_EMBED], ['ai-embed', 'ai-link-card']);
+  for (const id of ai.ND_TYPED_EMBED) assert.ok(ai.aiAction(id).emptyOk, id);
+  assert.equal(ai.AI_PICKERS.link.title, 'linkEmbed', 'its window is titled as its menu item');
+  assert.equal(ai.aiT({ lang: 'ja' }, 'linkStyle'), 'リンクの形');
+  assert.equal(ai.aiT({ lang: 'ja' }, 'fmtPlainLink'), '通常のリンク');
+  for (const lang of ['en', 'ja', 'de', 'zh-TW']) for (const k of ['embWordsDesc', 'embWordsPh', 'embWordsRun', 'podcast', 'embPodcast', 'noPodcast', 'linkEmbed']) assert.notEqual(ai.aiT({ lang }, k), k, lang + ' ' + k);
+});
+
+test('2.25.0: podcast players only in the forms the services give', () => {
+  const by = id => ai.AI_PODCAST_SITES.find(s => s.id === id), e = (u, id) => ai.aiPodcastEmbed(u, by(id));
+  assert.match(e('https://www.deezer.com/en/episode/123', 'deezer'), /src="https:\/\/widget\.deezer\.com\/widget\/auto\/episode\/123"/);
+  assert.match(e('https://www.deezer.com/fr/show/45', 'deezer'), /widget\/auto\/show\/45".*height:300px/);
+  assert.match(e('https://music.163.com/#/program?id=2512345', 'netease'), /outchain\/player\?type=3&amp;id=2512345&amp;auto=0&amp;height=66".*max-width:510px;height:86px/);
+  assert.match(e('https://music.163.com/#/djradio?id=794', 'netease'), /type=4&amp;id=794&amp;auto=0&amp;height=430".*height:450px/);
+  assert.equal(e('https://music.163.com/#/song?id=1', 'netease'), null);
+  assert.match(e('https://www.iheart.com/podcast/the-daily-1234/episode/a-day-5678/', 'iheart'), /src="https:\/\/www\.iheart\.com\/podcast\/the-daily-1234\/episode\/a-day-5678\/\?embed=true".*height:200px.* allow="autoplay"/);
+  assert.match(e('https://www.iheart.com/podcast/the-daily-1234', 'iheart'), /podcast\/the-daily-1234\/\?embed=true".*height:300px/);
+  // No player that can be confirmed: a link card instead; and not on the service, nothing.
+  for (const id of ['ximalaya', 'qqmusic', 'lizhi', 'xiaoyuzhou', 'jiosaavn', 'gaana', 'kukufm', 'nprone', 'podbbang', 'bbcsounds', 'rtlplus'])
+    assert.equal(by(id).embed(new URL('https://' + by(id).hosts[0] + '/x')), null, id);
+  assert.equal(e('https://example.com/episode/1', 'deezer'), null);
+  assert.equal(by('audioclip'), undefined);
 });

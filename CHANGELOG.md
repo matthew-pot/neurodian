@@ -2,6 +2,17 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.25.0
+
+- Let AI improve the note: Opus is the default model (with Codex, its strong class). The window of the suggestions lets you choose the model and the thinking effort (kept for next time); changed, **Suggest again with these** makes the suggestions again with them.
+- **Embed a link from words** (formerly Make link card, a kind of Embed content from words) is an item of its own in the AI menu, with 🔗, right below Embed content from words. Its window lets you choose a link card or a plain link; the form chosen is the default next time.
+- With nothing selected, Embed content from words and Embed a link from words ask for the words in a window. They are written where the cursor is (on its line when it is empty, otherwise below it) and replaced by what is embedded; cancelled, they are taken out again.
+- Embed content from words: new kind **Podcast**. An episode (or the show, when the words name one) is found with web search on the service you choose, confirmed to exist, and embedded. The services are listed by country, the global ones first (YouTube, Spotify, Apple Podcasts, Deezer), then Mainland China (QQ Music, Ximalaya, NetEase Cloud Music, Lizhi, Xiaoyuzhou), India (JioSaavn, Gaana, Kuku FM), the United States (iHeartRadio, NPR One), South Korea (Podbbang), the United Kingdom (BBC Sounds) and Germany (RTL+), each in order of estimated users and with its country beside it. Apple Podcasts, Spotify, Deezer, NetEase Cloud Music, iHeartRadio and YouTube get their own player; the others, which offer no player that can be embedded, a link card of the page.
+- After an embed, the cursor is at the end of what was written, so that Enter starts a new line after it instead of breaking it.
+- Link cards: the image links to the page too; in cards made before, clicking the image opens the page.
+- Make a document…: new kind **Simulation** (the question, the model and its assumptions, the scenarios, the results, the sensitivity and the limitations).
+- Proofread: the type of document is Automatic until you choose one; then the one last used is the default (also for settings saved with a type that no longer exists).
+
 ## 2.24.1
 
 - Let AI improve the note: Run is the only question. The actions chosen no longer stop to ask anything: the AI chooses, when it reads the note, the site of an embed, the language of a translation, the kind of a document and the way to manage the tasks; the diagram action finds the format that fits best, Retitle takes the name it finds best, an image is the first found, and sizes and the rest are those of the settings. What each action would show for confirmation is applied (each change can be undone). The permission to run a command is still always asked.

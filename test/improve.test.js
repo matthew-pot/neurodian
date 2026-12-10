@@ -316,3 +316,8 @@ test('the windows of the actions go on by themselves while the suggestions run, 
     assert.equal(answered, 1);
   } finally { onModal = () => {}; }
 });
+
+test('2.25.0: Opus by default, and the strong tier of Codex', () => {
+  const a = ai.aiAction('ai-improve');
+  assert.deepEqual([a.model, a.codex], ['opus', 'strong:high']);
+});
