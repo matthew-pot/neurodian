@@ -32,7 +32,7 @@ The interface is translated into 14 languages (English is used for all others). 
 
 ## Releases
 
-Releases are made by the maintainer. Publishing a GitHub release attaches `main.js`, `manifest.json` and `styles.css` from the tagged commit. Everything the plugin needs is in these files: the braille tables (written by `tools/embed-braille.js`) and the formula collection (written by `tools/build-formulas.js`, which checks every formula with numbers and fetches names from Wikidata) are inside `main.js`, and the plugin downloads nothing at run time. The workflow also creates artifact attestations for them automatically.
+Releases are made by the maintainer. Publishing a GitHub release attaches `main.js`, `manifest.json` and `styles.css` from the tagged commit. Since 2.31.1 the `main.js` attached is packed: `tools/pack-release.js` compresses `main.js` of the tagged commit with Brotli (about half its size) and adds a few lines that unpack it when Obsidian loads the plugin. It unpacks to the same bytes, and its first lines give the SHA-256 of `main.js` and the command to get it back; `main.js` in the repository stays readable and is what the tests run. Everything the plugin needs is in these files: the braille tables (written by `tools/embed-braille.js`) and the formula collection (written by `tools/build-formulas.js`, which checks every formula with numbers and fetches names from Wikidata) are inside `main.js`, and the plugin downloads nothing at run time. The workflow also creates artifact attestations for them automatically.
 
 ## License
 

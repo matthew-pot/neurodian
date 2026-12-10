@@ -3,6 +3,9 @@ name: Release
 # Attaches main.js, manifest.json and styles.css from the tagged commit to the release for that tag
 # (only these three: Obsidian downloads no other release file; the braille tables, the formula collection and MathLive are inside main.js, its fonts inside styles.css),
 # and creates artifact attestations for them.
+# Since 2.31.1 the main.js attached is main.js of the tagged commit packed with Brotli by tools/pack-release.js (about
+# half its size; it unpacks to the same bytes when Obsidian loads it, which the tool checks). A tag from before that
+# tool gets main.js as it is.
 # The tag name must equal the version in manifest.json (for example 0.5.1). Works both when a release
 # is published from the GitHub web UI (uploads the files to that release) and when an annotated tag
 # is pushed (creates the release, with the tag message as its notes). Re-running only re-uploads the same files.
@@ -56,6 +59,19 @@ jobs:
           if [ "$version" != "${{ steps.tag.outputs.name }}" ]; then
             echo "manifest.json version ($version) does not match the tag (${{ steps.tag.outputs.name }})"
             exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Only in this checkout: main.js of the repository stays as it is written.
+      - name: Pack main.js
+        run: |
+          if [ -f tools/pack-release.js ]; then
+            node tools/pack-release.js dist/main.js
+            cp dist/main.js main.js
+            node --check main.js
           fi
 
       - name: Attest the release files

@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.31.1
+
+- **The plugin is about half its size**: `main.js` of a release is now 2.5 MB instead of 4.7 MB, so it downloads and syncs faster and stays far from the 5 MB that Obsidian Sync Standard syncs. The release file is `main.js` of the repository compressed with Brotli, with a few lines that unpack it when Obsidian loads the plugin (about 20 ms). It unpacks to the same bytes: its first lines give the SHA-256 of the readable `main.js` and the command to get it back. Nothing is downloaded, and nothing else changes.
+
 ## 2.31.0
 
 - **✂️ Summarize video or audio**, a new AI action, apart from Summarize. Right-click an audio or video embedded in a note (or a video of a site), or put the cursor on its line, and choose it: it summarizes what is said, in bullet points or about the length chosen, below the embed. It uses the transcript made before; without one, it transcribes first with the usual choices of Read text or transcribe, and keeps the transcript too. Away from such an embed it is off in the menu and the command palette; chosen from the list of AI actions, it says where it works.
