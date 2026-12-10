@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.30.1
+
+- Make a document: the list of kinds reviewed, **160 kinds** instead of 149. New: **Email**, **Résumé or CV** (in Japanese, a 履歴書 and a 職務経歴書), **Cover letter (job application)**, **Privacy policy**, **Internal rules and work regulations**, **Daily or weekly report**, **Meeting agenda**, **Lesson plan or syllabus**, **Student essay or term paper**, **Thesis or dissertation**, **Screenplay or stage play** and **Character and world bible**, each with its own shape and register.
+- Places: the questionnaire, FAQ, checklist and summary are general formats; the speech is correspondence; the video script is public relations; the letter of recommendation is an application (still listed under research too). A quotation is also listed under planning, a technical report and a patent specification under engineering, the specification and the academic kinds under engineering and research.
+- Names: the groups of researchers, engineers and physicians are now **Research**, **Engineering and manufacturing** and **Healthcare**; Script is **Video script**, Cover letter **Cover letter (journal submission)**, and in Japanese 意見書 is ポジションペーパー（見解書） and the research progress report 研究進捗報告書.
+- **English disclosure** is gone: choose English as the language of the document (2.28.0). Its other names find the disclosure it translates; a pinned English disclosure is dropped from the pins.
+- The filter finds more names: NDA, PRD, RFC, Design Doc, Changelog, 決裁書, 取締役会議事録, 文献レビュー, 大量保有報告書, Schedule 13D/13G, 業績予想の修正 and others; an invoice, a purchase order, a job description, a handover note, a bug report, a social media post, a glossary, a briefing and a policy brief are found under the nearest kind until they have one of their own. The Strategic Report is found under the annual report only.
+
 ## 2.30.0
 
 - Proofread › Type of document: **13 types** instead of 9. New: **Notes and journal** (memos, journals, to-do lists and bullet points, kept as notes rather than turned into sentences), **Advertising and marketing** (ad copy, landing pages, product descriptions; notation off by default, as for fiction), **Medical and pharmaceutical** and **Finance and disclosure** (numbers, units, doses, drug names, amounts and account titles kept exactly; the changes of a rewrite always shown, with a caution).

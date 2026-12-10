@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 149);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 149);
+  assert.equal(ai.AI_DOC_KINDS.length, 160);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 160);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -162,10 +162,11 @@ test('Make a document: essay, encyclopedia article, only the structure and the r
   const ids = rows => rows.filter(r => r.type === 'kind').map(r => r.id);
   const rows = ai.aiDocRows(p, '');
   // From 2.6.14 a kind can be listed in two groups (原著論文 among the researchers' documents): the first place counts here.
+  // 2.30.1: the speech is correspondence and the video script public relations, both before academic writing.
   assert.deepEqual([...new Set(ids(rows))].filter(id => ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel'].includes(id)),
-    ['paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'script', 'speech', 'essay', 'novel']);
+    ['speech', 'script', 'paper', 'book-review', 'opinion', 'encyclopedia', 'plot', 'essay', 'novel']);
   // 2.6.11: the plot in three kinds, in this order, with their Japanese names.
-  assert.deepEqual(ids(rows).filter(id => ['plot', 'synopsis', 'treatment', 'script'].includes(id)), ['plot', 'synopsis', 'treatment', 'script']);
+  assert.deepEqual(ids(rows).filter(id => ['plot', 'synopsis', 'treatment', 'script'].includes(id)), ['script', 'plot', 'synopsis', 'treatment']);
   assert.deepEqual(['plot', 'synopsis', 'treatment'].map(id => ai.aiT(p, 'docKind_' + id)), ['章立てプロット', '梗概（シノプシス）', '映像プロット（トリートメント）']);
   assert.deepEqual(ai.aiDocSearch(p, 'プロット'), ['plot', 'treatment']);
   assert.equal(ai.aiDocSearch(p, 'シノプシス')[0], 'synopsis');
@@ -210,10 +211,11 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   const heads = rows => rows.filter(r => r.type === 'head').map(r => r.text);
   // Seventeen groups in the order of the table (the three of IR after public relations, 2.6.13; researchers, engineers and physicians after academic writing, 2.6.14), the general formats first (2.11).
   let rows = ai.aiDocRows(p, '');
-  assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究者', '15. 技術者', '16. 医師', '17. 創作']);
-  assert.deepEqual(ids(rows).slice(0, 5), ['research-report', 'handout', 'slides', 'table', 'business-plan']);
-  assert.equal(ids(rows).length, 154);
-  assert.equal(new Set(ids(rows)).size, 149);
+  assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究', '15. 技術・製造', '16. 医療', '17. 創作']);
+  // 2.30.1: the questionnaire, FAQ, checklist and summary are general formats too.
+  assert.deepEqual(ids(rows).slice(0, 9), ['research-report', 'handout', 'slides', 'table', 'survey', 'faq', 'checklist', 'summary', 'business-plan']);
+  assert.equal(ids(rows).length, 174);
+  assert.equal(new Set(ids(rows)).size, 160);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -233,7 +235,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   // The filter: Japanese, English, id, and the group's name.
   assert.equal(ai.aiDocSearch(p, '議事')[0], 'minutes');
   assert.equal(ai.aiDocSearch(p, 'press')[0], 'press-release');
-  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'synopsis', 'treatment', 'script', 'speech', 'essay', 'novel']);
+  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'character-sheet', 'synopsis', 'treatment', 'screenplay', 'essay', 'novel']);
   assert.deepEqual(ids(ai.aiDocRows(p, 'zzzz')), []);
   // Saved settings are cleaned on load; the kinds of 2.4 are kept.
   const S = { docKind: 'gone', docPinned: ['faq', 'x', 'faq'], docRecent: ['script', 5, 'table'] };
@@ -488,12 +490,12 @@ test('Make a document: IR documents in three groups after public relations, one 
   const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
   const rows = ai.aiDocRows(p, '');
   const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
-  assert.deepEqual(group('8. 法定開示・適時開示'), ['年次報告書', '期中報告書', '決算速報', '適時開示・臨時報告書', '配当の開示資料', '株主総会招集通知・ガバナンス報告書', '株主総会結果の開示資料', '内部統制報告書', '証券発行の開示書類', '大株主異動の開示資料', '自己株式の開示資料', '英文開示資料']);
+  assert.deepEqual(group('8. 法定開示・適時開示'), ['年次報告書', '期中報告書', '決算速報', '適時開示・臨時報告書', '配当の開示資料', '株主総会招集通知・ガバナンス報告書', '株主総会結果の開示資料', '内部統制報告書', '証券発行の開示書類', '大株主異動の開示資料', '自己株式の開示資料']);
   assert.deepEqual(group('9. IR資料'), ['統合報告書・アニュアルレポート', 'サステナビリティ報告書', '決算説明資料', '決算発表・説明会の開催案内', '説明会スクリプト・書き起こし', '中長期経営計画', '企業価値向上計画書', '株主向け資料']);
   assert.deepEqual(group('10. 財務諸表'), ['貸借対照表', '損益計算書', '包括利益計算書', 'キャッシュ・フロー計算書', '株主資本等変動計算書', '注記・附属明細表', '経営者による分析（MD&A）']);
   // Every IR kind has its name in every language of the interface.
   const irKinds = ai.AI_DOC_TYPES.filter(t => ['disclosure', 'ir', 'financial'].includes(t.cat)).map(t => t.id);
-  assert.equal(irKinds.length, 27);
+  assert.equal(irKinds.length, 26);
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of irKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
@@ -506,11 +508,14 @@ test('Make a document: IR documents in three groups after public relations, one 
   first('Form 6-K', 'timely-disclosure'); first('조회공시', 'timely-disclosure');
   first('权益分派实施公告', 'dividend-notice'); first('Proxy Statement', 'agm-notice'); first('股东会决议公告', 'agm-results');
   first('SOX', 'internal-control'); first('目論見書', 'securities-offering'); first('PDMR', 'major-shareholder');
-  first('Transaction in Own Shares', 'buyback'); first('영문공시', 'english-disclosure'); first('ESGデータブック', 'sustainability-report');
+  first('Transaction in Own Shares', 'buyback'); first('영문공시', 'timely-disclosure'); first('ESGデータブック', 'sustainability-report');
   first('決算補足説明資料', 'earnings-presentation'); first('Notice of Results', 'results-briefing-notice'); first('想定問答集', 'call-script');
   first('Capital Markets Day', 'midterm-plan'); first('資本コストや株価', 'value-plan'); first('互动平台', 'shareholder-materials');
   first('財政状態計算書', 'balance-sheet'); first('利润表', 'income-statement'); first('持分変動計算書', 'equity-statement'); first('管理层讨论与分析', 'mda');
-  assert.deepEqual(ai.aiDocSearch(p, 'Strategic Report'), ['annual-filing', 'mda']);
+  // 2.30.1: the Strategic Report is part of the British annual report only; the English disclosures are found under what they translate.
+  assert.deepEqual(ai.aiDocSearch(p, 'Strategic Report'), ['annual-filing']);
+  first('決算短信（英文）', 'earnings-release'); first('株主総会招集通知（英文）', 'agm-notice');
+  first('大量保有報告書', 'major-shareholder'); first('Schedule 13G', 'major-shareholder'); first('業績予想の修正', 'timely-disclosure');
   assert.deepEqual(ai.aiDocSearch(p, '財務諸表'), ['balance-sheet', 'income-statement', 'comprehensive-income', 'cash-flow', 'equity-statement', 'fs-notes', 'mda']);
   // The prompt: the market and the accounting standard, a market with no such document, figures only from the material or the sources, a draft.
   for (const k of irKinds) for (const web of [false, true]) {
@@ -528,9 +533,9 @@ test('Make a document: IR documents in three groups after public relations, one 
   assert.match(ai.aiDocSystem('comprehensive-income', false), /mainland China there is no separate statement/);
   assert.match(ai.aiDocSystem('earnings-presentation', false), /Obsidian's slide format.*a line with only ---/);
   assert.match(ai.aiDocSystem('balance-sheet', false), /liabilities and equity, which must be equal/);
-  // An English disclosure is in English, whatever the material; the others keep its language.
-  assert.match(ai.aiDocSystem('english-disclosure', false), /Write in English, whatever the language of the material\./);
-  assert.doesNotMatch(ai.aiDocSystem('english-disclosure', false), /same language as the material/);
+  // 2.30.1: no kind of its own for an English disclosure: the language is chosen in the window.
+  assert.ok(!ai.AI_DOC_KINDS.includes('english-disclosure'));
+  assert.match(ai.aiDocSystem('earnings-release', false, undefined, '', { outLang: 'English' }), /Write the whole document in English/);
   assert.match(ai.aiDocSystem('annual-filing', false), /Write in the same language as the material/);
   // The register: the polite form of filings, notes and lists for slides and tables, set phrases of a notice of convocation.
   const reg = k => ai.aiDocRegister(k);
@@ -546,26 +551,29 @@ test('Make a document: the documents of researchers, engineers and physicians (2
   const rows = ai.aiDocRows(p, '');
   const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
   // The rows of the table in its order, out of scope (対象外) left out; 企画書, 要件定義書, リリースノート, プレスリリース and 論文 are the kinds that were already there.
-  assert.deepEqual(group('14. 研究者'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', 'カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説']);
-  assert.deepEqual(group('15. 技術者'), ['企画書', '要件定義書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録']);
-  assert.deepEqual(group('16. 医師'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
+  // 2.30.1: the groups are named by field (研究, 技術・製造, 医療); academic writing and development are listed in them too.
+  assert.deepEqual(group('14. 研究'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', '投稿用カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '研究進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説', '学位論文（卒論・修論・博論）', '書評', 'ポジションペーパー（見解書）', '百科事典']);
+  assert.deepEqual(group('15. 技術・製造'), ['企画書', '要件定義書', '仕様書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録', '技術報告書', '特許明細書']);
+  assert.deepEqual(group('16. 医療'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
   for (const out of ['図面・回路図', '処方箋', '指示書', '訪問看護指示書', '診断書', '死亡診断書・死体検案書', '出生証明書', '主治医意見書', '保険・労災用診断書', '感染症発生届'])
     assert.ok(!ai.AI_DOC_KINDS.some(k => ai.aiT(p, 'docKind_' + k) === out), out);
   // Names in every language, and different from one another.
   const proKinds = ai.AI_DOC_TYPES.filter(t => ['research', 'engineering', 'medical'].includes(t.cat)).map(t => t.id);
-  assert.equal(proKinds.length, 73);
+  assert.equal(proKinds.length, 72);
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
-    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 149, lang);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 160, lang);
   }
   // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
   const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);
   first('研究計画書', 'research-proposal'); first('IRB', 'ethics-application'); first('SOAP', 'progress-note'); first('紹介状', 'referral');
   first('8D', 'capa'); first('ヒヤリハット', 'medical-incident'); first('原著論文', 'paper'); first('要求仕様書', 'requirements'); first('Runbook', 'runbook');
   assert.deepEqual(ai.aiDocSearch(p, '臨床研究'), ['study-protocol', 'crf-design', 'adverse-event', 'case-report']);
-  assert.ok(ai.aiDocSearch(p, '研究者').includes('paper') && ai.aiDocSearch(p, '技術者').includes('release-notes'));
+  assert.ok(ai.aiDocSearch(p, '研究').includes('paper') && ai.aiDocSearch(p, '技術・製造').includes('release-notes'));
+  // 2.30.1: a quotation is found among the planning documents too, and a technical report and a patent among engineering.
+  assert.ok(ai.aiDocSearch(p, '企画').includes('quotation') && ai.aiDocSearch(p, '技術・製造').includes('patent'));
   // Templates (雛形): marked, made without web research, blanks for what the note does not give.
   const tpl = ['lab-notebook', 'grant-financial-report', 'calculation', 'bom', 'test-report', 'inspection-record', 'progress-note', 'admission-note', 'operative-report', 'anesthesia-record', 'care-plan', 'claim-note', 'adverse-event'];
   for (const k of proKinds) {
