@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.31.2
+
+- **Decorate the text** (in Let AI improve the note, with Make it rich) no longer leaves asterisks in colored text. Live Preview does not show Markdown inside HTML, so a word that was both colored and bold showed as `**green**`. Bold, italic and highlight inside the colored or resized text, or around it, are now written as HTML (`<b>`, `<i>`, `<mark>`), and the AI is asked to write them that way.
+- **Check spelling and grammar** now capitalizes a sentence that starts in lowercase, and a name or a scientific name written in lowercase (camellia sinensis → Camellia sinensis), in languages that capitalize them and in every type of document. Words written that way on purpose (iPhone, a user name, a command or code) and fragments of notes that are not sentences stay as they are. Before, it often left them, even when Let AI improve the note had said it would fix them.
+
 ## 2.31.1
 
 - **The plugin is about half its size**: `main.js` of a release is now 2.5 MB instead of 4.7 MB, so it downloads and syncs faster and stays far from the 5 MB that Obsidian Sync Standard syncs. The release file is `main.js` of the repository compressed with Brotli, with a few lines that unpack it when Obsidian loads the plugin (about 20 ms). It unpacks to the same bytes: its first lines give the SHA-256 of the readable `main.js` and the command to get it back. Nothing is downloaded, and nothing else changes.
