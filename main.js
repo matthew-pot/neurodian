@@ -25553,7 +25553,12 @@ async function imRunAll(p,file,runs,range){
       await aiStart(p,a,ed,v);
       await imWaitIdle(p,file,before);
     }
-  }finally{imAutoNow=null;if(tr)p.ai.trackers.delete(tr);}
+  }finally{
+    imAutoNow=null;if(tr)p.ai.trackers.delete(tr);
+    // 2.26.4: each step selects the text it works on; at the end the cursor is left at the end of that text, with nothing
+    // selected, so that a key pressed next (Enter) cannot replace the whole note.
+    if(!p.dead)try{const e=(await imView(p,file))?.editor;if(e?.somethingSelected?.())e.setCursor(e.getCursor('to'));}catch(e){console.error('Neurodian',e);}
+  }
 }
 // The suggestions, as many as the limit in each part, which can be changed (or removed) here, and Make it rich (off
 // when the window opens) to show the ways to make the note richer; resolves with those checked, or null.

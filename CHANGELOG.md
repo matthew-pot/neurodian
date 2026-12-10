@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.4
+
+- Fixed: when Let AI improve the note finished, the text it had worked on was left selected, so pressing Enter (or typing) next replaced most of the note. The selection is now cleared, with the cursor at the end of that text. If this happened to you, Undo (Cmd/Ctrl+Z) in the note brings the text back while the note is still open.
+
 ## 2.26.3
 
 - Let AI improve the note: a link embedded from words goes to a note of the vault only when the AI chose the vault. When the AI named no target, or one that is not on the list, it goes to a website; before, it went to the default of Embed a link from words, which could be Obsidian (a note of the vault).
