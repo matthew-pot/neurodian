@@ -586,3 +586,92 @@ test('graph (2.12.11): the domain and range of each function, and of all of them
     assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
 });
 
+
+test('substances and elements (2.27.0): found by name and by formula, nothing sent', () => {
+  const ja = plugin('ja'), en = plugin('en');
+  const all = M.mCompounds(), subs = all.filter(c => c.kind !== 'e');
+  assert.equal(all.filter(c => c.kind === 'e').length, 118);
+  assert.ok(subs.length >= 450, 'substances: ' + subs.length);
+  // Every entry is read by the chemistry field, and has an English and a Japanese name.
+  for (const c of all) {
+    assert.ok(c.key, c.f + ' is not read');
+    assert.ok(c.names.en?.[0] && c.names.ja?.[0], c.f + ' has no name');
+    assert.doesNotThrow(() => M.mParseReaction(c.f), c.f);
+  }
+  // By name, in Japanese and in English; part of a name too.
+  const first = (p, q) => M.mSearchCompounds(p, q)[0]?.c.f;
+  assert.equal(first(ja, '水酸化ナトリウム'), 'NaOH');
+  assert.equal(first(en, 'sodium hydroxide'), 'NaOH');
+  assert.equal(first(ja, '硫酸'), 'H2SO4');
+  assert.equal(first(ja, '硫酸イオン'), 'SO4^2-');
+  assert.equal(first(en, 'ethanol'), 'CH3CH2OH');
+  assert.equal(first(ja, '鉄'), 'Fe');
+  assert.equal(first(en, 'iron'), 'Fe');
+  assert.equal(first(plugin('de'), 'eisen'), 'Fe');
+  assert.ok(M.mSearchCompounds(ja, '塩化').length >= 6);
+  assert.deepEqual(M.mSearchCompounds(en, 'na'), []);
+  // By formula: the atoms and the charge decide, not the order they are written in.
+  const names = (p, t) => M.mCompoundsOf(t).map(c => M.mCompoundName(p, c));
+  assert.deepEqual(names(ja, 'H2SO4'), ['硫酸']);
+  assert.deepEqual(names(ja, '2NaOH(aq)'), ['水酸化ナトリウム']);
+  assert.deepEqual(names(ja, 'HONa'), ['水酸化ナトリウム']);
+  assert.deepEqual(names(ja, 'SO4^2-'), ['硫酸イオン']);
+  assert.deepEqual(names(ja, 'SO4'), []);
+  assert.deepEqual(names(ja, 'Fe'), ['鉄']);
+  assert.deepEqual(names(ja, 'Fe^3+'), ['鉄(III)イオン']);
+  // A molecular formula names the isomers of the list; the rational formula names one.
+  assert.deepEqual(names(en, 'C2H6O').sort(), ['dimethyl ether', 'ethanol']);
+  assert.deepEqual(names(en, 'CH3CH2OH'), ['ethanol']);
+  assert.deepEqual(names(en, 'C6H12O6').sort(), ['fructose', 'galactose', 'glucose']);
+  // Formulas that begin as typed, also in small letters.
+  const begin = t => M.mCompleteFormula(t).map(c => c.f);
+  assert.ok(begin('H2S').includes('H2SO4') && begin('H2S').includes('H2SO3') && !begin('H2S').includes('H2S'));
+  assert.equal(begin('h2so')[0], 'H2SO4');
+  assert.deepEqual(begin('N'), []);
+});
+
+test('the chemistry field offers the list (2.27.0): a name becomes its formula, a formula is completed and named', () => {
+  const ja = plugin('ja'), en = plugin('en');
+  // The substance at the cursor, without its coefficient; the number of a name stays with it.
+  assert.deepEqual(M.mChemSegment('2 H2 + O2 -> 2 H2O', 3), { from: 2, to: 4, text: 'H2' });
+  assert.deepEqual(M.mChemSegment('2 H2 + O2 -> 2 H2O', 18), { from: 15, to: 18, text: 'H2O' });
+  assert.deepEqual(M.mChemSegment('HCl + 2-propanol', 16), { from: 6, to: 16, text: '2-propanol' });
+  assert.equal(M.mChemSegment('H2 + O2 ->[\\Delta] water', 24).text, 'water');
+  const put = (p, text) => { const s = M.mChemSuggest(p, text, text.length); return s ? { kind: s.kind, text: M.mApplyHint(text, s, s.cands[0].f) } : null; };
+  assert.deepEqual(put(ja, 'HCl + 水酸化ナトリウム'), { kind: 'name', text: 'HCl + NaOH' });
+  assert.deepEqual(put(en, '2 sodium hydroxide'), { kind: 'name', text: '2 NaOH' });
+  assert.deepEqual(put(en, 'CH4 + 2 O2 -> carbon dioxide'), { kind: 'name', text: 'CH4 + 2 O2 -> CO2' });
+  assert.deepEqual(put(en, 'h2so'), { kind: 'formula', text: 'H2SO4' });
+  assert.equal(M.mChemSuggest(en, 'H2S', 3).kind, 'formula');
+  assert.equal(M.mChemSuggest(en, 'Xx9', 3), null);
+  // Under the reaction: the names of the substances the list knows, each once.
+  const text = (p, t) => M.mChemText(p, M.mChemResult(M.mParseReaction(t)), M.mOpts(p));
+  assert.match(text(ja, '2 H2 + O2 -> 2 H2O'), /名称: H2 水素,  O2 酸素,  H2O 水$/);
+  assert.match(text(en, 'HCl + NaOH -> NaCl + H2O'), /Names: HCl hydrogen chloride,  NaOH sodium hydroxide,  NaCl sodium chloride,  H2O water$/);
+  assert.doesNotMatch(text(en, 'Xe2O9'), /Names/);
+  // A formula of the list typed in the formula field is offered as chemistry; two letters are not.
+  assert.deepEqual(M.mFieldCompound('H_2SO_4').map(c => c.f), ['H2SO4']);
+  assert.deepEqual(M.mFieldCompound('NaCl').map(c => c.f), ['NaCl']);
+  assert.deepEqual(M.mFieldCompound('CO'), []);
+  assert.deepEqual(M.mFieldCompound('C_2H_6O').map(c => c.f).sort(), ['CH3CH2OH', 'CH3OCH3']);
+  assert.deepEqual(M.mFieldCompound('SO_4^{2-}').map(c => c.f), ['SO4^2-']);
+  assert.deepEqual(M.mFieldCompound('Fe'), []);
+  // From a formula to its names, for the substance at the cursor; an isomer chosen is written as the list writes it.
+  const named = (p, text, at = text.length) => { const n = M.mChemNamed(p, text, at); return n ? n.names.map((x, i) => x + ' ' + n.cands[i].f) : null; };
+  assert.deepEqual(named(ja, 'H2SO4'), ['硫酸 H2SO4']);
+  assert.deepEqual(named(ja, 'HCl + 2 NaOH'), ['水酸化ナトリウム NaOH']);
+  assert.deepEqual(named(ja, 'HCl + 2 NaOH', 2), ['塩化水素 HCl']);
+  assert.deepEqual(named(en, 'C2H6O').sort(), ['dimethyl ether CH3OCH3', 'ethanol CH3CH2OH']);
+  assert.deepEqual(named(ja, 'Fe'), ['鉄 Fe']);
+  assert.deepEqual(named(ja, 'Cu^2+'), ['銅(II)イオン Cu^2+']);
+  assert.equal(named(ja, 'Xe2O9'), null);
+  assert.equal(named(ja, '水'), null);
+  { const t = '2 C2H6O + O2', n = M.mChemNamed(en, t, 7); assert.equal(M.mApplyHint(t, n, n.cands.find(c => c.names.en[0] === 'ethanol').f), '2 CH3CH2OH + O2'); }
+  for (const lang of Object.keys(ai.aiText)) for (const k of ['mChemByName', 'mChemIsNamed', 'mChemComplete', 'mChemNames'])
+    assert.ok(ai.aiT({ lang }, k) && ai.aiT({ lang }, k) !== k, lang + ' ' + k);
+});
+
+test('the Japanese names of the elements are the list of the build, not labels of Wikidata (2.27.0)', () => {
+  const ja = z => M.mElementName(plugin('ja'), z);
+  assert.deepEqual([1, 5, 9, 14, 15, 16, 33, 50, 53, 78, 113, 118].map(ja), ['水素', 'ホウ素', 'フッ素', 'ケイ素', 'リン', '硫黄', 'ヒ素', 'スズ', 'ヨウ素', '白金', 'ニホニウム', 'オガネソン']);
+});

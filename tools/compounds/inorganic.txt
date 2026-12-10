@@ -1,0 +1,283 @@
+# Inorganic substances of Enter a formula… (2.27.0). One per line:  formula | English names; … | Japanese names; …
+# See ions.txt for the rules. A hydrate is written with * (CuSO4*5H2O).
+# --- elements as substances ---
+H2 | hydrogen; dihydrogen; molecular hydrogen | 水素; 水素分子
+N2 | nitrogen; dinitrogen; molecular nitrogen | 窒素; 窒素分子
+O2 | oxygen; dioxygen; molecular oxygen | 酸素; 酸素分子
+O3 | ozone | オゾン
+F2 | fluorine; difluorine | フッ素; フッ素分子
+Cl2 | chlorine; dichlorine | 塩素; 塩素分子
+Br2 | bromine; dibromine | 臭素; 臭素分子
+I2 | iodine; diiodine | ヨウ素; ヨウ素分子
+P4 | white phosphorus; tetraphosphorus | 黄リン; 白リン
+S8 | octasulfur; cyclooctasulfur | 八硫黄; 斜方硫黄
+# --- water, hydrides, simple molecules ---
+H2O | water | 水
+H2O2 | hydrogen peroxide | 過酸化水素
+NH3 | ammonia | アンモニア
+N2H4 | hydrazine | ヒドラジン
+HF | hydrogen fluoride; hydrofluoric acid | フッ化水素; フッ化水素酸
+HCl | hydrogen chloride; hydrochloric acid | 塩化水素; 塩酸
+HBr | hydrogen bromide; hydrobromic acid | 臭化水素; 臭化水素酸
+HI | hydrogen iodide; hydroiodic acid | ヨウ化水素; ヨウ化水素酸
+H2S | hydrogen sulfide | 硫化水素
+HCN | hydrogen cyanide; hydrocyanic acid | シアン化水素; 青酸
+PH3 | phosphine | ホスフィン; リン化水素
+SiH4 | silane | シラン
+B2H6 | diborane | ジボラン
+NaH | sodium hydride | 水素化ナトリウム
+CaH2 | calcium hydride | 水素化カルシウム
+LiAlH4 | lithium aluminium hydride; lithium aluminum hydride | 水素化アルミニウムリチウム
+NaBH4 | sodium borohydride | 水素化ホウ素ナトリウム
+# --- oxides ---
+CO | carbon monoxide | 一酸化炭素
+CO2 | carbon dioxide | 二酸化炭素
+NO | nitric oxide; nitrogen monoxide | 一酸化窒素
+NO2 | nitrogen dioxide | 二酸化窒素
+N2O | nitrous oxide; dinitrogen monoxide | 一酸化二窒素; 亜酸化窒素
+N2O4 | dinitrogen tetroxide | 四酸化二窒素
+N2O5 | dinitrogen pentoxide | 五酸化二窒素
+SO2 | sulfur dioxide | 二酸化硫黄
+SO3 | sulfur trioxide | 三酸化硫黄
+P4O10 | phosphorus pentoxide; tetraphosphorus decaoxide | 十酸化四リン; 五酸化二リン
+SiO2 | silicon dioxide; silica | 二酸化ケイ素; シリカ
+Li2O | lithium oxide | 酸化リチウム
+Na2O | sodium oxide | 酸化ナトリウム
+Na2O2 | sodium peroxide | 過酸化ナトリウム
+K2O | potassium oxide | 酸化カリウム
+MgO | magnesium oxide | 酸化マグネシウム
+CaO | calcium oxide; quicklime | 酸化カルシウム; 生石灰
+BaO | barium oxide | 酸化バリウム
+BaO2 | barium peroxide | 過酸化バリウム
+Al2O3 | aluminium oxide; aluminum oxide; alumina | 酸化アルミニウム; アルミナ
+ZnO | zinc oxide | 酸化亜鉛
+FeO | iron(II) oxide; ferrous oxide | 酸化鉄(II)
+Fe2O3 | iron(III) oxide; ferric oxide | 酸化鉄(III)
+Fe3O4 | iron(II,III) oxide; magnetite | 四酸化三鉄; 酸化鉄(II,III) | cid 16211978
+Cu2O | copper(I) oxide; cuprous oxide | 酸化銅(I)
+CuO | copper(II) oxide; cupric oxide | 酸化銅(II)
+Ag2O | silver oxide; silver(I) oxide | 酸化銀 | cid 9794626
+HgO | mercury(II) oxide; mercuric oxide | 酸化水銀(II)
+PbO | lead(II) oxide; lead monoxide | 酸化鉛(II)
+PbO2 | lead dioxide; lead(IV) oxide | 酸化鉛(IV); 二酸化鉛
+MnO2 | manganese dioxide; manganese(IV) oxide | 酸化マンガン(IV); 二酸化マンガン
+Cr2O3 | chromium(III) oxide | 酸化クロム(III)
+CrO3 | chromium trioxide; chromium(VI) oxide | 酸化クロム(VI); 三酸化クロム
+TiO2 | titanium dioxide; titanium(IV) oxide | 酸化チタン(IV); 二酸化チタン
+V2O5 | vanadium pentoxide; vanadium(V) oxide | 酸化バナジウム(V); 五酸化バナジウム
+SnO2 | tin dioxide; tin(IV) oxide | 酸化スズ(IV)
+NiO | nickel(II) oxide; nickel oxide | 酸化ニッケル(II)
+CoO | cobalt(II) oxide | 酸化コバルト(II)
+B2O3 | boron trioxide; boric oxide | 酸化ホウ素
+As2O3 | arsenic trioxide | 三酸化二ヒ素; 無水亜ヒ酸
+Cl2O7 | dichlorine heptoxide | 七酸化二塩素
+OF2 | oxygen difluoride | 二フッ化酸素
+# --- acids ---
+H2SO4 | sulfuric acid | 硫酸
+H2SO3 | sulfurous acid | 亜硫酸
+HNO3 | nitric acid | 硝酸
+HNO2 | nitrous acid | 亜硝酸
+H3PO4 | phosphoric acid; orthophosphoric acid | リン酸
+H3PO3 | phosphorous acid; phosphonic acid | 亜リン酸; ホスホン酸
+H2CO3 | carbonic acid | 炭酸
+H3BO3 | boric acid | ホウ酸
+H2SiO3 | metasilicic acid; silicic acid | ケイ酸; メタケイ酸
+HClO | hypochlorous acid | 次亜塩素酸
+HClO2 | chlorous acid | 亜塩素酸
+HClO3 | chloric acid | 塩素酸
+HClO4 | perchloric acid | 過塩素酸
+H2CrO4 | chromic acid | クロム酸
+HMnO4 | permanganic acid | 過マンガン酸
+H2S2O3 | thiosulfuric acid | チオ硫酸
+H2S2O7 | disulfuric acid; pyrosulfuric acid | 二硫酸; ピロ硫酸
+# --- hydroxides ---
+LiOH | lithium hydroxide | 水酸化リチウム
+NaOH | sodium hydroxide; caustic soda | 水酸化ナトリウム; 苛性ソーダ
+KOH | potassium hydroxide; caustic potash | 水酸化カリウム; 苛性カリ
+Mg(OH)2 | magnesium hydroxide | 水酸化マグネシウム
+Ca(OH)2 | calcium hydroxide; slaked lime | 水酸化カルシウム; 消石灰
+Ba(OH)2 | barium hydroxide | 水酸化バリウム
+Al(OH)3 | aluminium hydroxide; aluminum hydroxide | 水酸化アルミニウム
+Zn(OH)2 | zinc hydroxide | 水酸化亜鉛
+Fe(OH)2 | iron(II) hydroxide; ferrous hydroxide | 水酸化鉄(II)
+Fe(OH)3 | iron(III) hydroxide; ferric hydroxide | 水酸化鉄(III)
+Cu(OH)2 | copper(II) hydroxide; cupric hydroxide | 水酸化銅(II)
+Pb(OH)2 | lead(II) hydroxide; lead hydroxide | 水酸化鉛(II)
+Cr(OH)3 | chromium(III) hydroxide | 水酸化クロム(III) | unverified: PubChem writes it as CrH6O3 (chromium with three waters)
+Ni(OH)2 | nickel(II) hydroxide; nickel hydroxide | 水酸化ニッケル(II)
+NH4OH | ammonium hydroxide; ammonia water | 水酸化アンモニウム; アンモニア水
+# --- halides ---
+LiF | lithium fluoride | フッ化リチウム
+LiCl | lithium chloride | 塩化リチウム
+NaF | sodium fluoride | フッ化ナトリウム
+NaCl | sodium chloride; table salt | 塩化ナトリウム; 食塩
+NaBr | sodium bromide | 臭化ナトリウム
+NaI | sodium iodide | ヨウ化ナトリウム
+KF | potassium fluoride | フッ化カリウム
+KCl | potassium chloride | 塩化カリウム
+KBr | potassium bromide | 臭化カリウム
+KI | potassium iodide | ヨウ化カリウム
+NH4Cl | ammonium chloride | 塩化アンモニウム
+MgCl2 | magnesium chloride | 塩化マグネシウム
+CaCl2 | calcium chloride | 塩化カルシウム
+CaF2 | calcium fluoride; fluorite | フッ化カルシウム; 蛍石
+BaCl2 | barium chloride | 塩化バリウム
+AlCl3 | aluminium chloride; aluminum chloride | 塩化アルミニウム
+ZnCl2 | zinc chloride | 塩化亜鉛
+FeCl2 | iron(II) chloride; ferrous chloride | 塩化鉄(II)
+FeCl3 | iron(III) chloride; ferric chloride | 塩化鉄(III)
+CuCl | copper(I) chloride; cuprous chloride | 塩化銅(I)
+CuCl2 | copper(II) chloride; cupric chloride | 塩化銅(II)
+AgF | silver fluoride; silver(I) fluoride | フッ化銀
+AgCl | silver chloride | 塩化銀
+AgBr | silver bromide | 臭化銀
+AgI | silver iodide | ヨウ化銀
+HgCl2 | mercury(II) chloride; mercuric chloride | 塩化水銀(II)
+Hg2Cl2 | mercury(I) chloride; mercurous chloride; calomel | 塩化水銀(I); 甘汞; カロメル
+PbCl2 | lead(II) chloride; lead chloride | 塩化鉛(II)
+PbI2 | lead(II) iodide; lead iodide | ヨウ化鉛(II)
+SnCl2 | tin(II) chloride; stannous chloride | 塩化スズ(II)
+SnCl4 | tin(IV) chloride; stannic chloride | 塩化スズ(IV)
+TiCl4 | titanium tetrachloride; titanium(IV) chloride | 塩化チタン(IV); 四塩化チタン
+SiCl4 | silicon tetrachloride | 四塩化ケイ素
+SiF4 | silicon tetrafluoride | 四フッ化ケイ素
+PCl3 | phosphorus trichloride | 三塩化リン
+PCl5 | phosphorus pentachloride | 五塩化リン
+BF3 | boron trifluoride | 三フッ化ホウ素
+BCl3 | boron trichloride | 三塩化ホウ素
+SF6 | sulfur hexafluoride | 六フッ化硫黄
+UF6 | uranium hexafluoride | 六フッ化ウラン
+XeF2 | xenon difluoride | 二フッ化キセノン
+XeF4 | xenon tetrafluoride | 四フッ化キセノン
+CoCl2 | cobalt(II) chloride; cobaltous chloride | 塩化コバルト(II)
+NiCl2 | nickel(II) chloride; nickel chloride | 塩化ニッケル(II)
+MnCl2 | manganese(II) chloride; manganous chloride | 塩化マンガン(II) | cid 24480
+CrCl3 | chromium(III) chloride; chromic chloride | 塩化クロム(III)
+SOCl2 | thionyl chloride | 塩化チオニル
+COCl2 | phosgene; carbonyl chloride | ホスゲン; 塩化カルボニル
+# --- sulfides ---
+Na2S | sodium sulfide | 硫化ナトリウム | cid 14804
+FeS | iron(II) sulfide; ferrous sulfide | 硫化鉄(II)
+FeS2 | iron disulfide; pyrite | 二硫化鉄; 黄鉄鉱
+CuS | copper(II) sulfide; cupric sulfide | 硫化銅(II)
+Cu2S | copper(I) sulfide; cuprous sulfide | 硫化銅(I)
+ZnS | zinc sulfide | 硫化亜鉛
+Ag2S | silver sulfide | 硫化銀
+PbS | lead(II) sulfide; lead sulfide; galena | 硫化鉛(II); 方鉛鉱
+HgS | mercury(II) sulfide; mercuric sulfide; cinnabar | 硫化水銀(II); 辰砂
+CdS | cadmium sulfide | 硫化カドミウム
+MnS | manganese(II) sulfide; manganese sulfide | 硫化マンガン(II)
+SnS | tin(II) sulfide; stannous sulfide | 硫化スズ(II)
+CS2 | carbon disulfide | 二硫化炭素
+# --- carbonates and hydrogencarbonates ---
+Li2CO3 | lithium carbonate | 炭酸リチウム
+Na2CO3 | sodium carbonate; soda ash | 炭酸ナトリウム
+Na2CO3*10H2O | sodium carbonate decahydrate; washing soda | 炭酸ナトリウム十水和物
+NaHCO3 | sodium bicarbonate; sodium hydrogen carbonate; baking soda | 炭酸水素ナトリウム; 重曹
+K2CO3 | potassium carbonate | 炭酸カリウム
+KHCO3 | potassium bicarbonate; potassium hydrogen carbonate | 炭酸水素カリウム
+(NH4)2CO3 | ammonium carbonate | 炭酸アンモニウム
+NH4HCO3 | ammonium bicarbonate; ammonium hydrogen carbonate | 炭酸水素アンモニウム
+MgCO3 | magnesium carbonate | 炭酸マグネシウム
+CaCO3 | calcium carbonate; limestone | 炭酸カルシウム; 石灰石
+Ca(HCO3)2 | calcium bicarbonate; calcium hydrogen carbonate | 炭酸水素カルシウム
+BaCO3 | barium carbonate | 炭酸バリウム
+ZnCO3 | zinc carbonate | 炭酸亜鉛
+CuCO3 | copper(II) carbonate; cupric carbonate | 炭酸銅(II)
+PbCO3 | lead(II) carbonate; lead carbonate | 炭酸鉛(II)
+Ag2CO3 | silver carbonate | 炭酸銀
+FeCO3 | iron(II) carbonate; ferrous carbonate | 炭酸鉄(II)
+# --- nitrates and nitrites ---
+LiNO3 | lithium nitrate | 硝酸リチウム
+NaNO3 | sodium nitrate | 硝酸ナトリウム
+NaNO2 | sodium nitrite | 亜硝酸ナトリウム
+KNO3 | potassium nitrate; saltpeter | 硝酸カリウム; 硝石
+KNO2 | potassium nitrite | 亜硝酸カリウム
+NH4NO3 | ammonium nitrate | 硝酸アンモニウム
+NH4NO2 | ammonium nitrite | 亜硝酸アンモニウム
+Mg(NO3)2 | magnesium nitrate | 硝酸マグネシウム
+Ca(NO3)2 | calcium nitrate | 硝酸カルシウム
+Ba(NO3)2 | barium nitrate | 硝酸バリウム
+Al(NO3)3 | aluminium nitrate; aluminum nitrate | 硝酸アルミニウム
+Zn(NO3)2 | zinc nitrate | 硝酸亜鉛
+Fe(NO3)3 | iron(III) nitrate; ferric nitrate | 硝酸鉄(III)
+Cu(NO3)2 | copper(II) nitrate; cupric nitrate | 硝酸銅(II)
+AgNO3 | silver nitrate | 硝酸銀
+Pb(NO3)2 | lead(II) nitrate; lead nitrate | 硝酸鉛(II)
+Hg(NO3)2 | mercury(II) nitrate; mercuric nitrate | 硝酸水銀(II)
+# --- sulfates, sulfites, thiosulfates ---
+Na2SO4 | sodium sulfate | 硫酸ナトリウム
+NaHSO4 | sodium bisulfate; sodium hydrogen sulfate | 硫酸水素ナトリウム
+Na2SO3 | sodium sulfite | 亜硫酸ナトリウム
+NaHSO3 | sodium bisulfite; sodium hydrogen sulfite | 亜硫酸水素ナトリウム
+Na2S2O3 | sodium thiosulfate | チオ硫酸ナトリウム
+K2SO4 | potassium sulfate | 硫酸カリウム
+(NH4)2SO4 | ammonium sulfate | 硫酸アンモニウム
+MgSO4 | magnesium sulfate | 硫酸マグネシウム
+CaSO4 | calcium sulfate | 硫酸カルシウム
+CaSO4*2H2O | calcium sulfate dihydrate; gypsum | 硫酸カルシウム二水和物; セッコウ
+BaSO4 | barium sulfate | 硫酸バリウム
+Al2(SO4)3 | aluminium sulfate; aluminum sulfate | 硫酸アルミニウム
+AlK(SO4)2*12H2O | potassium alum; aluminium potassium sulfate dodecahydrate; potassium aluminum sulfate dodecahydrate | ミョウバン; 硫酸カリウムアルミニウム十二水和物; カリウムミョウバン
+ZnSO4 | zinc sulfate | 硫酸亜鉛
+FeSO4 | iron(II) sulfate; ferrous sulfate | 硫酸鉄(II)
+FeSO4*7H2O | iron(II) sulfate heptahydrate; ferrous sulfate heptahydrate | 硫酸鉄(II)七水和物
+Fe2(SO4)3 | iron(III) sulfate; ferric sulfate | 硫酸鉄(III)
+CuSO4 | copper(II) sulfate; cupric sulfate; copper sulfate | 硫酸銅(II)
+CuSO4*5H2O | copper(II) sulfate pentahydrate; cupric sulfate pentahydrate; blue vitriol | 硫酸銅(II)五水和物
+Ag2SO4 | silver sulfate | 硫酸銀
+PbSO4 | lead(II) sulfate; lead sulfate | 硫酸鉛(II)
+MnSO4 | manganese(II) sulfate; manganous sulfate | 硫酸マンガン(II)
+NiSO4 | nickel(II) sulfate; nickel sulfate | 硫酸ニッケル(II)
+# --- phosphates, silicates, borates ---
+Na3PO4 | trisodium phosphate; sodium phosphate | リン酸ナトリウム; リン酸三ナトリウム
+Na2HPO4 | disodium hydrogen phosphate; disodium phosphate | リン酸水素二ナトリウム
+NaH2PO4 | sodium dihydrogen phosphate; monosodium phosphate | リン酸二水素ナトリウム
+K3PO4 | tripotassium phosphate; potassium phosphate | リン酸カリウム; リン酸三カリウム
+KH2PO4 | potassium dihydrogen phosphate; monopotassium phosphate | リン酸二水素カリウム
+(NH4)3PO4 | ammonium phosphate; triammonium phosphate | リン酸アンモニウム
+Ca3(PO4)2 | tricalcium phosphate; calcium phosphate | リン酸カルシウム
+Ca(H2PO4)2 | monocalcium phosphate; calcium dihydrogen phosphate | リン酸二水素カルシウム
+Na2SiO3 | sodium metasilicate; sodium silicate | ケイ酸ナトリウム; メタケイ酸ナトリウム
+Na2B4O7 | sodium tetraborate; borax anhydrous | 四ホウ酸ナトリウム
+# --- oxoacid salts of halogens, manganese, chromium ---
+NaClO | sodium hypochlorite | 次亜塩素酸ナトリウム
+Ca(ClO)2 | calcium hypochlorite | 次亜塩素酸カルシウム
+NaClO3 | sodium chlorate | 塩素酸ナトリウム
+KClO3 | potassium chlorate | 塩素酸カリウム
+KClO4 | potassium perchlorate | 過塩素酸カリウム
+KIO3 | potassium iodate | ヨウ素酸カリウム
+KMnO4 | potassium permanganate | 過マンガン酸カリウム
+K2CrO4 | potassium chromate | クロム酸カリウム
+K2Cr2O7 | potassium dichromate | 二クロム酸カリウム; 重クロム酸カリウム
+Na2CrO4 | sodium chromate | クロム酸ナトリウム
+Na2Cr2O7 | sodium dichromate | 二クロム酸ナトリウム
+Ag2CrO4 | silver chromate | クロム酸銀
+PbCrO4 | lead(II) chromate; lead chromate | クロム酸鉛(II)
+BaCrO4 | barium chromate | クロム酸バリウム
+(NH4)2Cr2O7 | ammonium dichromate | 二クロム酸アンモニウム
+# --- cyanides, thiocyanates, complexes ---
+NaCN | sodium cyanide | シアン化ナトリウム
+KCN | potassium cyanide | シアン化カリウム
+KSCN | potassium thiocyanate | チオシアン酸カリウム
+NH4SCN | ammonium thiocyanate | チオシアン酸アンモニウム
+K4[Fe(CN)6] | potassium ferrocyanide; potassium hexacyanoferrate(II) | ヘキサシアニド鉄(II)酸カリウム; ヘキサシアノ鉄(II)酸カリウム; フェロシアン化カリウム
+K3[Fe(CN)6] | potassium ferricyanide; potassium hexacyanoferrate(III) | ヘキサシアニド鉄(III)酸カリウム; ヘキサシアノ鉄(III)酸カリウム; フェリシアン化カリウム
+# --- carbides, nitrides, others ---
+CaC2 | calcium carbide | 炭化カルシウム; カーバイド | cid 6352
+SiC | silicon carbide | 炭化ケイ素
+Al4C3 | aluminium carbide; aluminum carbide | 炭化アルミニウム
+Mg3N2 | magnesium nitride | 窒化マグネシウム | cid 16212682
+BN | boron nitride | 窒化ホウ素
+Si3N4 | silicon nitride | 窒化ケイ素
+NaN3 | sodium azide | アジ化ナトリウム
+NaNH2 | sodium amide | ナトリウムアミド
+NH2OH | hydroxylamine | ヒドロキシルアミン
+NaAlO2 | sodium aluminate | アルミン酸ナトリウム
+Na3AlF6 | cryolite; sodium hexafluoroaluminate | 氷晶石; ヘキサフルオロアルミン酸ナトリウム
+NH4F | ammonium fluoride | フッ化アンモニウム
+(NH4)2S | ammonium sulfide | 硫化アンモニウム
+CaSiO3 | calcium silicate; calcium metasilicate | ケイ酸カルシウム
+Ni(CO)4 | nickel tetracarbonyl; nickel carbonyl | テトラカルボニルニッケル; ニッケルカルボニル
+Fe(CO)5 | iron pentacarbonyl | ペンタカルボニル鉄
+GaAs | gallium arsenide | ヒ化ガリウム; ガリウムヒ素

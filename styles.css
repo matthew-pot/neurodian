@@ -582,6 +582,10 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-math-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--text-warning, orange) 10%, transparent); font-size: var(--font-ui-smaller); }
 .nd-math-hint-label, .nd-math-hint-none { color: var(--text-muted); }
 .nd-math-hint-cand { height: 24px; padding: 0 8px; font-family: var(--font-monospace); }
+/* The list of substances (2.27.0): not a warning, so without the tint; the name beside the formula in the text font. */
+.nd-math-hint.is-list { background: var(--background-secondary); }
+.nd-math-hint-name { margin-inline-start: 6px; font-family: var(--font-interface); color: var(--text-muted); }
+.nd-math-hint-name.is-first { margin-inline: 0 6px; color: var(--text-normal); }
 .nd-math-paltabs { display: flex; gap: 4px; }
 .nd-math-paltabs button { height: 24px; padding: 0 10px; background: none; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-smaller); border-radius: 6px; }
 .nd-math-paltabs button.is-active { color: var(--text-normal); background: var(--background-secondary); }

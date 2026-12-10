@@ -1,0 +1,72 @@
+# Ions of Enter a formula… (2.27.0). One per line:  formula | English names; … | Japanese names; …
+# The formula is written as the chemistry field reads it (SO4^2-, [Cu(NH3)4]^2+). The first name is the one shown.
+# Checked by tools/build-compounds.js: the formula is read by the plugin, and its atoms and charge are those PubChem
+# gives for the first English name that PubChem knows. Japanese names follow the nomenclature of the Chemical Society
+# of Japan (日本化学会 化合物命名法) and the high-school textbooks; they are written here, not taken from Wikidata.
+H+ | hydrogen ion; proton | 水素イオン; プロトン
+H3O+ | hydronium; oxonium; hydronium ion | オキソニウムイオン; ヒドロニウムイオン
+Li+ | lithium ion; lithium cation | リチウムイオン
+Na+ | sodium ion; sodium cation | ナトリウムイオン
+K+ | potassium ion; potassium cation | カリウムイオン
+Ag+ | silver ion; silver cation; silver(1+) | 銀イオン; 銀(I)イオン
+NH4+ | ammonium; ammonium ion | アンモニウムイオン
+Cu+ | copper(1+); cuprous ion; copper(I) ion | 銅(I)イオン
+Mg^2+ | magnesium ion; magnesium cation | マグネシウムイオン
+Ca^2+ | calcium ion; calcium cation | カルシウムイオン
+Sr^2+ | strontium ion; strontium cation | ストロンチウムイオン
+Ba^2+ | barium ion; barium cation | バリウムイオン
+Zn^2+ | zinc ion; zinc cation | 亜鉛イオン
+Fe^2+ | ferrous ion; iron(2+); iron(II) ion | 鉄(II)イオン
+Fe^3+ | ferric ion; iron(3+); iron(III) ion | 鉄(III)イオン
+Cu^2+ | cupric ion; copper(2+); copper(II) ion | 銅(II)イオン
+Pb^2+ | lead(2+); lead ion; lead(II) ion | 鉛(II)イオン
+Mn^2+ | manganese(2+); manganous ion; manganese(II) ion | マンガン(II)イオン
+Ni^2+ | nickel(2+); nickel ion; nickel(II) ion | ニッケル(II)イオン
+Co^2+ | cobalt(2+); cobaltous ion; cobalt(II) ion | コバルト(II)イオン
+Sn^2+ | tin(2+); stannous ion; tin(II) ion | スズ(II)イオン
+Cd^2+ | cadmium ion; cadmium(2+) | カドミウムイオン
+Hg^2+ | mercury(2+); mercuric ion; mercury(II) ion | 水銀(II)イオン
+Hg2^2+ | dimercury(2+); mercurous ion; mercury(I) ion | 水銀(I)イオン
+Al^3+ | aluminum ion; aluminium ion; aluminum cation | アルミニウムイオン
+Cr^3+ | chromium(3+); chromic ion; chromium(III) ion | クロム(III)イオン
+H- | hydride | 水素化物イオン
+F- | fluoride; fluoride ion | フッ化物イオン
+Cl- | chloride; chloride ion | 塩化物イオン
+Br- | bromide; bromide ion | 臭化物イオン
+I- | iodide; iodide ion | ヨウ化物イオン
+OH- | hydroxide; hydroxide ion | 水酸化物イオン
+O^2- | oxide; oxide ion | 酸化物イオン
+O2^2- | peroxide; peroxide ion | 過酸化物イオン | unverified: PubChem has no entry for the bare ion
+S^2- | sulfide; sulfide ion | 硫化物イオン
+N^3- | nitride; nitride ion | 窒化物イオン | unverified: PubChem has no entry for the bare ion
+NO3- | nitrate; nitrate ion | 硝酸イオン
+NO2- | nitrite; nitrite ion | 亜硝酸イオン
+HCO3- | bicarbonate; hydrogencarbonate; hydrogen carbonate | 炭酸水素イオン
+CO3^2- | carbonate; carbonate ion | 炭酸イオン
+HSO4- | hydrogen sulfate; bisulfate; hydrogensulfate | 硫酸水素イオン
+SO4^2- | sulfate; sulfate ion; sulphate | 硫酸イオン
+HSO3- | hydrogen sulfite; bisulfite; hydrogensulfite | 亜硫酸水素イオン
+SO3^2- | sulfite; sulfite ion | 亜硫酸イオン
+S2O3^2- | thiosulfate; thiosulfate ion | チオ硫酸イオン
+H2PO4- | dihydrogen phosphate; dihydrogenphosphate | リン酸二水素イオン
+HPO4^2- | hydrogen phosphate; hydrogenphosphate | リン酸水素イオン
+PO4^3- | phosphate; phosphate ion; orthophosphate | リン酸イオン
+MnO4- | permanganate; permanganate ion | 過マンガン酸イオン
+CrO4^2- | chromate; chromate ion | クロム酸イオン
+Cr2O7^2- | dichromate; dichromate ion | 二クロム酸イオン
+ClO- | hypochlorite; hypochlorite ion | 次亜塩素酸イオン
+ClO2- | chlorite; chlorite ion | 亜塩素酸イオン
+ClO3- | chlorate; chlorate ion | 塩素酸イオン
+ClO4- | perchlorate; perchlorate ion | 過塩素酸イオン
+CN- | cyanide; cyanide ion | シアン化物イオン
+SCN- | thiocyanate; thiocyanate ion | チオシアン酸イオン
+CH3COO- | acetate; acetate ion | 酢酸イオン
+C2O4^2- | oxalate; oxalate ion; ethanedioate | シュウ酸イオン
+SiO3^2- | metasilicate; silicate | ケイ酸イオン; メタケイ酸イオン | unverified: PubChem has only the polymeric silicates
+[Ag(NH3)2]+ | diamminesilver(1+); diamminesilver(I) ion | ジアンミン銀(I)イオン | cid 5460738
+[Cu(NH3)4]^2+ | tetraamminecopper(2+); tetraamminecopper(II) ion | テトラアンミン銅(II)イオン
+[Zn(NH3)4]^2+ | tetraamminezinc(2+); tetraamminezinc(II) ion | テトラアンミン亜鉛(II)イオン | unverified: PubChem has no entry under this name
+[Zn(OH)4]^2- | tetrahydroxozincate(2-); tetrahydroxidozincate(II) ion; zincate | テトラヒドロキシド亜鉛(II)酸イオン | cid 15820948
+[Al(OH)4]- | tetrahydroxoaluminate; tetrahydroxidoaluminate ion; aluminate | テトラヒドロキシドアルミン酸イオン
+[Fe(CN)6]^4- | ferrocyanide; hexacyanoferrate(4-); hexacyanoferrate(II) ion | ヘキサシアニド鉄(II)酸イオン; ヘキサシアノ鉄(II)酸イオン
+[Fe(CN)6]^3- | ferricyanide; hexacyanoferrate(3-); hexacyanoferrate(III) ion | ヘキサシアニド鉄(III)酸イオン; ヘキサシアノ鉄(III)酸イオン

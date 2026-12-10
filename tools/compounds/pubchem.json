@@ -1,0 +1,8115 @@
+{
+ "cid:14804": [
+  {
+   "cid": 14804,
+   "formula": "Na2S",
+   "weight": 78.05,
+   "charge": 0,
+   "iupac": "disodium;sulfide",
+   "title": "Sodium Sulfide"
+  }
+ ],
+ "cid:15820948": [
+  {
+   "cid": 15820948,
+   "formula": "H4O4Zn-2",
+   "weight": 133.4,
+   "charge": -2,
+   "iupac": "zinc tetrahydroxide",
+   "title": "ZINC tetrahydroxide"
+  }
+ ],
+ "cid:16211978": [
+  {
+   "cid": 16211978,
+   "formula": "Fe3O4",
+   "weight": 231.53,
+   "charge": 0,
+   "iupac": "oxoiron;oxo(oxoferriooxy)iron",
+   "title": "Iron oxide (Fe3O4)"
+  }
+ ],
+ "cid:16212682": [
+  {
+   "cid": 16212682,
+   "formula": "Mg3N2",
+   "weight": 100.93,
+   "charge": 0,
+   "iupac": "",
+   "title": ""
+  }
+ ],
+ "cid:24480": [
+  {
+   "cid": 24480,
+   "formula": "Cl2Mn",
+   "weight": 125.84,
+   "charge": 0,
+   "iupac": "dichloromanganese",
+   "title": "Manganese (II) chloride"
+  }
+ ],
+ "cid:5460738": [
+  {
+   "cid": 5460738,
+   "formula": "AgH6N2+",
+   "weight": 141.93,
+   "charge": 1,
+   "iupac": "silver azane",
+   "title": "diamminesilver(I)"
+  }
+ ],
+ "cid:6352": [
+  {
+   "cid": 6352,
+   "formula": "C2Ca",
+   "weight": 64.1,
+   "charge": 0,
+   "iupac": "calcium acetylide",
+   "title": ""
+  }
+ ],
+ "cid:9794626": [
+  {
+   "cid": 9794626,
+   "formula": "Ag2O",
+   "weight": 231.736,
+   "charge": 0,
+   "iupac": "disilver;oxygen(2-)",
+   "title": "Disilver oxide"
+  }
+ ],
+ "name:1,2-dibromoethane": [
+  {
+   "cid": 7839,
+   "formula": "C2H4Br2",
+   "weight": 187.86,
+   "charge": 0,
+   "iupac": "1,2-dibromoethane",
+   "title": "1,2-Dibromoethane"
+  }
+ ],
+ "name:1,2-dichloroethane": [
+  {
+   "cid": 11,
+   "formula": "C2H4Cl2",
+   "weight": 98.96,
+   "charge": 0,
+   "iupac": "1,2-dichloroethane",
+   "title": "1,2-Dichloroethane"
+  }
+ ],
+ "name:1,2-ethanediol": [
+  {
+   "cid": 174,
+   "formula": "C2H6O2",
+   "weight": 62.07,
+   "charge": 0,
+   "iupac": "ethane-1,2-diol",
+   "title": "Ethylene Glycol"
+  }
+ ],
+ "name:1,3-butadiene": [
+  {
+   "cid": 7845,
+   "formula": "C4H6",
+   "weight": 54.09,
+   "charge": 0,
+   "iupac": "buta-1,3-diene",
+   "title": "1,3-Butadiene"
+  }
+ ],
+ "name:1,3-dihydroxypropan-2-one": [
+  {
+   "cid": 670,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "1,3-dihydroxypropan-2-one",
+   "title": "Dihydroxyacetone"
+  }
+ ],
+ "name:1-butanol": [
+  {
+   "cid": 263,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-1-ol",
+   "title": "1-Butanol"
+  }
+ ],
+ "name:1-butene": [
+  {
+   "cid": 7844,
+   "formula": "C4H8",
+   "weight": 56.11,
+   "charge": 0,
+   "iupac": "but-1-ene",
+   "title": "1-Butene"
+  }
+ ],
+ "name:1-propanol": [
+  {
+   "cid": 1031,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-1-ol",
+   "title": "1-Propanol"
+  }
+ ],
+ "name:2,3-dihydroxypropanal": [
+  {
+   "cid": 751,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "2,3-dihydroxypropanal",
+   "title": "Glyceraldehyde"
+  }
+ ],
+ "name:2,4,6-trinitrophenol": [
+  {
+   "cid": 6954,
+   "formula": "C6H3N3O7",
+   "weight": 229.1,
+   "charge": 0,
+   "iupac": "2,4,6-trinitrophenol",
+   "title": "Picric Acid"
+  }
+ ],
+ "name:2,4,6-trinitrotoluene": [
+  {
+   "cid": 8376,
+   "formula": "C7H5N3O6",
+   "weight": 227.13,
+   "charge": 0,
+   "iupac": "2-methyl-1,3,5-trinitrobenzene",
+   "title": "2,4,6-Trinitrotoluene"
+  }
+ ],
+ "name:2-aminopropanoic acid": [
+  {
+   "cid": 5950,
+   "formula": "C3H7NO2",
+   "weight": 89.09,
+   "charge": 0,
+   "iupac": "(2S)-2-aminopropanoic acid",
+   "title": "L-Alanine"
+  }
+ ],
+ "name:2-butanol": [
+  {
+   "cid": 6568,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-2-ol",
+   "title": "(+-)-2-Butanol"
+  }
+ ],
+ "name:2-butanone": [
+  {
+   "cid": 6569,
+   "formula": "C4H8O",
+   "weight": 72.11,
+   "charge": 0,
+   "iupac": "butan-2-one",
+   "title": "Methyl Ethyl Ketone"
+  }
+ ],
+ "name:2-deoxy-d-ribose": [
+  {
+   "cid": 5460005,
+   "formula": "C5H10O4",
+   "weight": 134.13,
+   "charge": 0,
+   "iupac": "(3S,4R)-3,4,5-trihydroxypentanal",
+   "title": "2-Deoxyribose, D-"
+  }
+ ],
+ "name:2-hydroxybenzoic acid": [
+  {
+   "cid": 338,
+   "formula": "C7H6O3",
+   "weight": 138.12,
+   "charge": 0,
+   "iupac": "2-hydroxybenzoic acid",
+   "title": "Salicylic Acid"
+  }
+ ],
+ "name:2-hydroxypropanoic acid": [
+  {
+   "cid": 612,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "2-hydroxypropanoic acid",
+   "title": "Lactic Acid"
+  }
+ ],
+ "name:2-methyl-1,3-butadiene": [
+  {
+   "cid": 6557,
+   "formula": "C5H8",
+   "weight": 68.12,
+   "charge": 0,
+   "iupac": "2-methylbuta-1,3-diene",
+   "title": "Isoprene"
+  }
+ ],
+ "name:2-methyl-2-propanol": [
+  {
+   "cid": 6386,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "2-methylpropan-2-ol",
+   "title": "tert-Butanol"
+  }
+ ],
+ "name:2-methylphenol": [
+  {
+   "cid": 335,
+   "formula": "C7H8O",
+   "weight": 108.14,
+   "charge": 0,
+   "iupac": "2-methylphenol",
+   "title": "O-Cresol"
+  }
+ ],
+ "name:2-methylpropane": [
+  {
+   "cid": 6360,
+   "formula": "C4H10",
+   "weight": 58.12,
+   "charge": 0,
+   "iupac": "2-methylpropane",
+   "title": "Isobutane"
+  }
+ ],
+ "name:2-naphthol": [
+  {
+   "cid": 8663,
+   "formula": "C10H8O",
+   "weight": 144.17,
+   "charge": 0,
+   "iupac": "naphthalen-2-ol",
+   "title": "2-Naphthol"
+  }
+ ],
+ "name:2-propanol": [
+  {
+   "cid": 3776,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-2-ol",
+   "title": "Isopropanol"
+  }
+ ],
+ "name:2-propanone": [
+  {
+   "cid": 180,
+   "formula": "C3H6O",
+   "weight": 58.08,
+   "charge": 0,
+   "iupac": "propan-2-one",
+   "title": "Acetone"
+  }
+ ],
+ "name:acetaldehyde": [
+  {
+   "cid": 177,
+   "formula": "C2H4O",
+   "weight": 44.05,
+   "charge": 0,
+   "iupac": "acetaldehyde",
+   "title": "Acetaldehyde"
+  }
+ ],
+ "name:acetamide": [
+  {
+   "cid": 178,
+   "formula": "C2H5NO",
+   "weight": 59.07,
+   "charge": 0,
+   "iupac": "acetamide",
+   "title": "Acetamide"
+  }
+ ],
+ "name:acetanilide": [
+  {
+   "cid": 904,
+   "formula": "C8H9NO",
+   "weight": 135.16,
+   "charge": 0,
+   "iupac": "N-phenylacetamide",
+   "title": "Acetanilide"
+  }
+ ],
+ "name:acetate": [
+  {
+   "cid": 175,
+   "formula": "C2H3O2-",
+   "weight": 59.04,
+   "charge": -1,
+   "iupac": "acetate",
+   "title": "Acetate"
+  }
+ ],
+ "name:acetate ion": [
+  {
+   "cid": 175,
+   "formula": "C2H3O2-",
+   "weight": 59.04,
+   "charge": -1,
+   "iupac": "acetate",
+   "title": "Acetate"
+  }
+ ],
+ "name:acetic acid": [
+  {
+   "cid": 176,
+   "formula": "C2H4O2",
+   "weight": 60.05,
+   "charge": 0,
+   "iupac": "acetic acid",
+   "title": "Acetic Acid"
+  }
+ ],
+ "name:acetic anhydride": [
+  {
+   "cid": 7918,
+   "formula": "C4H6O3",
+   "weight": 102.09,
+   "charge": 0,
+   "iupac": "acetyl acetate",
+   "title": "Acetic Anhydride"
+  }
+ ],
+ "name:acetone": [
+  {
+   "cid": 180,
+   "formula": "C3H6O",
+   "weight": 58.08,
+   "charge": 0,
+   "iupac": "propan-2-one",
+   "title": "Acetone"
+  }
+ ],
+ "name:acetonitrile": [
+  {
+   "cid": 6342,
+   "formula": "C2H3N",
+   "weight": 41.05,
+   "charge": 0,
+   "iupac": "acetonitrile",
+   "title": "Acetonitrile"
+  }
+ ],
+ "name:acetophenone": [
+  {
+   "cid": 7410,
+   "formula": "C8H8O",
+   "weight": 120.15,
+   "charge": 0,
+   "iupac": "1-phenylethanone",
+   "title": "Acetophenone"
+  }
+ ],
+ "name:acetyl chloride": [
+  {
+   "cid": 6367,
+   "formula": "C2H3ClO",
+   "weight": 78.5,
+   "charge": 0,
+   "iupac": "acetyl chloride",
+   "title": "Acetyl chloride"
+  }
+ ],
+ "name:acetylene": [
+  {
+   "cid": 6326,
+   "formula": "C2H2",
+   "weight": 26.04,
+   "charge": 0,
+   "iupac": "acetylene",
+   "title": "Acetylene"
+  }
+ ],
+ "name:acetylsalicylic acid": [
+  {
+   "cid": 2244,
+   "formula": "C9H8O4",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "2-acetyloxybenzoic acid",
+   "title": "Aspirin"
+  }
+ ],
+ "name:acrylic acid": [
+  {
+   "cid": 6581,
+   "formula": "C3H4O2",
+   "weight": 72.06,
+   "charge": 0,
+   "iupac": "prop-2-enoic acid",
+   "title": "Acrylic Acid"
+  }
+ ],
+ "name:acrylonitrile": [
+  {
+   "cid": 7855,
+   "formula": "C3H3N",
+   "weight": 53.06,
+   "charge": 0,
+   "iupac": "prop-2-enenitrile",
+   "title": "Acrylonitrile"
+  }
+ ],
+ "name:adipic acid": [
+  {
+   "cid": 196,
+   "formula": "C6H10O4",
+   "weight": 146.14,
+   "charge": 0,
+   "iupac": "hexanedioic acid",
+   "title": "Adipic Acid"
+  }
+ ],
+ "name:alanine": [
+  {
+   "cid": 5950,
+   "formula": "C3H7NO2",
+   "weight": 89.09,
+   "charge": 0,
+   "iupac": "(2S)-2-aminopropanoic acid",
+   "title": "L-Alanine"
+  }
+ ],
+ "name:alpha-linolenic acid": [
+  {
+   "cid": 5280934,
+   "formula": "C18H30O2",
+   "weight": 278.4,
+   "charge": 0,
+   "iupac": "(9Z,12Z,15Z)-octadeca-9,12,15-trienoic acid",
+   "title": "Linolenic Acid"
+  }
+ ],
+ "name:alumina": [
+  {
+   "cid": 9989226,
+   "formula": "Al2O3",
+   "weight": 101.961,
+   "charge": 0,
+   "iupac": "dialuminum;tris(oxygen(2-))",
+   "title": "Alumina"
+  }
+ ],
+ "name:aluminate": [
+  {
+   "cid": 114790,
+   "formula": "AlH4O4-",
+   "weight": 95.011,
+   "charge": -1,
+   "iupac": "aluminum tetrahydroxide",
+   "title": "Aluminate"
+  }
+ ],
+ "name:aluminium carbide": [
+  {
+   "cid": 9855504,
+   "formula": "C3H12Al4",
+   "weight": 156.05,
+   "charge": 0,
+   "iupac": "",
+   "title": "Aluminium carbide"
+  }
+ ],
+ "name:aluminium chloride": [
+  {
+   "cid": 24012,
+   "formula": "AlCl3",
+   "weight": 133.34,
+   "charge": 0,
+   "iupac": "trichloroalumane",
+   "title": "Aluminum Chloride"
+  }
+ ],
+ "name:aluminium hydroxide": [
+  {
+   "cid": 10176082,
+   "formula": "AlH3O3",
+   "weight": 78.004,
+   "charge": 0,
+   "iupac": "aluminum trihydroxide",
+   "title": "Aluminum Hydroxide"
+  }
+ ],
+ "name:aluminium ion": [
+  {
+   "cid": 104727,
+   "formula": "Al+3",
+   "weight": 26.981538,
+   "charge": 3,
+   "iupac": "aluminum(3+)",
+   "title": "Aluminum Cation"
+  }
+ ],
+ "name:aluminium nitrate": [
+  {
+   "cid": 26053,
+   "formula": "AlN3O9",
+   "weight": 213,
+   "charge": 0,
+   "iupac": "aluminum trinitrate",
+   "title": "Aluminum nitrate"
+  }
+ ],
+ "name:aluminium oxide": [
+  {
+   "cid": 9989226,
+   "formula": "Al2O3",
+   "weight": 101.961,
+   "charge": 0,
+   "iupac": "dialuminum;tris(oxygen(2-))",
+   "title": "Alumina"
+  }
+ ],
+ "name:aluminium potassium sulfate dodecahydrate": [
+  {
+   "cid": 62667,
+   "formula": "AlH24KO20S2",
+   "weight": 474.4,
+   "charge": 0,
+   "iupac": "aluminum;potassium;disulfate;dodecahydrate",
+   "title": "Aluminum potassium sulfate dodecahydrate"
+  }
+ ],
+ "name:aluminium sulfate": [
+  {
+   "cid": 24850,
+   "formula": "Al2O12S3",
+   "weight": 342.2,
+   "charge": 0,
+   "iupac": "dialuminum;trisulfate",
+   "title": "Aluminum Sulfate"
+  }
+ ],
+ "name:aluminum carbide": [
+  {
+   "cid": 16685054,
+   "formula": "C3Al4",
+   "weight": 143.96,
+   "charge": 0,
+   "iupac": "alumanylidynemethyl(alumanylidynemethylalumanylidenemethylidene)alumane",
+   "title": "Aluminum carbide (Al4C3)"
+  }
+ ],
+ "name:aluminum cation": [
+  {
+   "cid": 104727,
+   "formula": "Al+3",
+   "weight": 26.981538,
+   "charge": 3,
+   "iupac": "aluminum(3+)",
+   "title": "Aluminum Cation"
+  }
+ ],
+ "name:aluminum chloride": [
+  {
+   "cid": 24012,
+   "formula": "AlCl3",
+   "weight": 133.34,
+   "charge": 0,
+   "iupac": "trichloroalumane",
+   "title": "Aluminum Chloride"
+  }
+ ],
+ "name:aluminum hydroxide": [
+  {
+   "cid": 10176082,
+   "formula": "AlH3O3",
+   "weight": 78.004,
+   "charge": 0,
+   "iupac": "aluminum trihydroxide",
+   "title": "Aluminum Hydroxide"
+  }
+ ],
+ "name:aluminum ion": [
+  {
+   "cid": 104727,
+   "formula": "Al+3",
+   "weight": 26.981538,
+   "charge": 3,
+   "iupac": "aluminum(3+)",
+   "title": "Aluminum Cation"
+  }
+ ],
+ "name:aluminum nitrate": [
+  {
+   "cid": 26053,
+   "formula": "AlN3O9",
+   "weight": 213,
+   "charge": 0,
+   "iupac": "aluminum trinitrate",
+   "title": "Aluminum nitrate"
+  }
+ ],
+ "name:aluminum oxide": [
+  {
+   "cid": 9989226,
+   "formula": "Al2O3",
+   "weight": 101.961,
+   "charge": 0,
+   "iupac": "dialuminum;tris(oxygen(2-))",
+   "title": "Alumina"
+  }
+ ],
+ "name:aluminum sulfate": [
+  {
+   "cid": 24850,
+   "formula": "Al2O12S3",
+   "weight": 342.2,
+   "charge": 0,
+   "iupac": "dialuminum;trisulfate",
+   "title": "Aluminum Sulfate"
+  }
+ ],
+ "name:aminoacetic acid": [
+  {
+   "cid": 750,
+   "formula": "C2H5NO2",
+   "weight": 75.07,
+   "charge": 0,
+   "iupac": "2-aminoacetic acid",
+   "title": "Glycine"
+  }
+ ],
+ "name:aminobenzene": [
+  {
+   "cid": 6115,
+   "formula": "C6H7N",
+   "weight": 93.13,
+   "charge": 0,
+   "iupac": "aniline",
+   "title": "Aniline"
+  }
+ ],
+ "name:ammonia": [
+  {
+   "cid": 222,
+   "formula": "H3N",
+   "weight": 17.031,
+   "charge": 0,
+   "iupac": "azane",
+   "title": "Ammonia"
+  }
+ ],
+ "name:ammonia water": [
+  {
+   "cid": 14923,
+   "formula": "H5NO",
+   "weight": 35.046,
+   "charge": 0,
+   "iupac": "azanium hydroxide",
+   "title": "Ammonium Hydroxide"
+  }
+ ],
+ "name:ammonium": [
+  {
+   "cid": 223,
+   "formula": "H4N+",
+   "weight": 18.039,
+   "charge": 1,
+   "iupac": "azanium",
+   "title": "Ammonium"
+  }
+ ],
+ "name:ammonium acetate": [
+  {
+   "cid": 517165,
+   "formula": "C2H7NO2",
+   "weight": 77.08,
+   "charge": 0,
+   "iupac": "azanium acetate",
+   "title": "Ammonium Acetate"
+  }
+ ],
+ "name:ammonium bicarbonate": [
+  {
+   "cid": 14013,
+   "formula": "CH5NO3",
+   "weight": 79.056,
+   "charge": 0,
+   "iupac": "azanium hydrogen carbonate",
+   "title": "Ammonium Bicarbonate"
+  }
+ ],
+ "name:ammonium carbonate": [
+  {
+   "cid": 517111,
+   "formula": "CH8N2O3",
+   "weight": 96.09,
+   "charge": 0,
+   "iupac": "diazanium;carbonate",
+   "title": "Ammonium Carbonate"
+  }
+ ],
+ "name:ammonium chloride": [
+  {
+   "cid": 25517,
+   "formula": "ClH4N",
+   "weight": 53.49,
+   "charge": 0,
+   "iupac": "azanium chloride",
+   "title": "Ammonium Chloride"
+  }
+ ],
+ "name:ammonium dichromate": [
+  {
+   "cid": 24600,
+   "formula": "Cr2H8N2O7",
+   "weight": 252.07,
+   "charge": 0,
+   "iupac": "diazanium;oxido-(oxido(dioxo)chromio)oxy-dioxochromium",
+   "title": "Ammonium dichromate"
+  }
+ ],
+ "name:ammonium fluoride": [
+  {
+   "cid": 25516,
+   "formula": "FH4N",
+   "weight": 37.037,
+   "charge": 0,
+   "iupac": "azanium fluoride",
+   "title": "Ammonium fluoride"
+  }
+ ],
+ "name:ammonium hydrogen carbonate": [
+  {
+   "cid": 14013,
+   "formula": "CH5NO3",
+   "weight": 79.056,
+   "charge": 0,
+   "iupac": "azanium hydrogen carbonate",
+   "title": "Ammonium Bicarbonate"
+  }
+ ],
+ "name:ammonium hydroxide": [
+  {
+   "cid": 14923,
+   "formula": "H5NO",
+   "weight": 35.046,
+   "charge": 0,
+   "iupac": "azanium hydroxide",
+   "title": "Ammonium Hydroxide"
+  }
+ ],
+ "name:ammonium ion": [
+  {
+   "cid": 223,
+   "formula": "H4N+",
+   "weight": 18.039,
+   "charge": 1,
+   "iupac": "azanium",
+   "title": "Ammonium"
+  }
+ ],
+ "name:ammonium nitrate": [
+  {
+   "cid": 22985,
+   "formula": "H4N2O3",
+   "weight": 80.044,
+   "charge": 0,
+   "iupac": "azanium nitrate",
+   "title": "Ammonium nitrate"
+  }
+ ],
+ "name:ammonium nitrite": [
+  {
+   "cid": 26004,
+   "formula": "H4N2O2",
+   "weight": 64.044,
+   "charge": 0,
+   "iupac": "azanium nitrite",
+   "title": "Ammonium nitrite"
+  }
+ ],
+ "name:ammonium phosphate": [
+  {
+   "cid": 24540,
+   "formula": "H9N2O4P",
+   "weight": 132.06,
+   "charge": 0,
+   "iupac": "diazanium;hydrogen phosphate",
+   "title": "Diammonium hydrogen phosphate"
+  }
+ ],
+ "name:ammonium sulfate": [
+  {
+   "cid": 6097028,
+   "formula": "H8N2O4S",
+   "weight": 132.14,
+   "charge": 0,
+   "iupac": "diazanium;sulfate",
+   "title": "Ammonium Sulfate"
+  }
+ ],
+ "name:ammonium sulfide": [
+  {
+   "cid": 25519,
+   "formula": "H8N2S",
+   "weight": 68.15,
+   "charge": 0,
+   "iupac": "diazanium;sulfide",
+   "title": "Ammonium sulfide"
+  }
+ ],
+ "name:ammonium thiocyanate": [
+  {
+   "cid": 15666,
+   "formula": "CH4N2S",
+   "weight": 76.12,
+   "charge": 0,
+   "iupac": "azanium thiocyanate",
+   "title": "Ammonium thiocyanate"
+  }
+ ],
+ "name:aniline": [
+  {
+   "cid": 6115,
+   "formula": "C6H7N",
+   "weight": 93.13,
+   "charge": 0,
+   "iupac": "aniline",
+   "title": "Aniline"
+  }
+ ],
+ "name:aniline hydrochloride": [
+  {
+   "cid": 8870,
+   "formula": "C6H8ClN",
+   "weight": 129.59,
+   "charge": 0,
+   "iupac": "aniline;hydrochloride",
+   "title": "Benzenamine hydrochloride (1:1)"
+  }
+ ],
+ "name:anilinium chloride": [
+  {
+   "cid": 8870,
+   "formula": "C6H8ClN",
+   "weight": 129.59,
+   "charge": 0,
+   "iupac": "aniline;hydrochloride",
+   "title": "Benzenamine hydrochloride (1:1)"
+  }
+ ],
+ "name:anthracene": [
+  {
+   "cid": 8418,
+   "formula": "C14H10",
+   "weight": 178.23,
+   "charge": 0,
+   "iupac": "anthracene",
+   "title": "Anthracene"
+  }
+ ],
+ "name:arsenic trioxide": [
+  {
+   "cid": 14888,
+   "formula": "As2O3",
+   "weight": 197.841,
+   "charge": 0,
+   "iupac": "bis(arsenic(3+));tris(oxygen(2-))",
+   "title": "Arsenic Trioxide"
+  }
+ ],
+ "name:ascorbic acid": [
+  {
+   "cid": 54670067,
+   "formula": "C6H8O6",
+   "weight": 176.12,
+   "charge": 0,
+   "iupac": "(2R)-2-[(1S)-1,2-dihydroxyethyl]-3,4-dihydroxy-2H-furan-5-one",
+   "title": "L-Ascorbic Acid"
+  }
+ ],
+ "name:aspartic acid": [
+  {
+   "cid": 5960,
+   "formula": "C4H7NO4",
+   "weight": 133.1,
+   "charge": 0,
+   "iupac": "(2S)-2-aminobutanedioic acid",
+   "title": "L-Aspartic Acid"
+  }
+ ],
+ "name:aspirin": [
+  {
+   "cid": 2244,
+   "formula": "C9H8O4",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "2-acetyloxybenzoic acid",
+   "title": "Aspirin"
+  }
+ ],
+ "name:baking soda": [
+  {
+   "cid": 516892,
+   "formula": "CHNaO3",
+   "weight": 84.007,
+   "charge": 0,
+   "iupac": "sodium hydrogen carbonate",
+   "title": "Sodium Bicarbonate"
+  }
+ ],
+ "name:barium carbonate": [
+  {
+   "cid": 10563,
+   "formula": "CBaO3",
+   "weight": 197.34,
+   "charge": 0,
+   "iupac": "barium(2+) carbonate",
+   "title": "Barium Carbonate"
+  }
+ ],
+ "name:barium cation": [
+  {
+   "cid": 104810,
+   "formula": "Ba+2",
+   "weight": 137.33,
+   "charge": 2,
+   "iupac": "barium(2+)",
+   "title": "Barium Ion"
+  }
+ ],
+ "name:barium chloride": [
+  {
+   "cid": 25204,
+   "formula": "BaCl2",
+   "weight": 208.23,
+   "charge": 0,
+   "iupac": "barium(2+) dichloride",
+   "title": "Barium chloride"
+  }
+ ],
+ "name:barium chromate": [
+  {
+   "cid": 25136,
+   "formula": "BaCrO4",
+   "weight": 253.32,
+   "charge": 0,
+   "iupac": "barium(2+);dioxido(dioxo)chromium",
+   "title": "Barium chromate"
+  }
+ ],
+ "name:barium hydroxide": [
+  {
+   "cid": 6093286,
+   "formula": "BaH2O2",
+   "weight": 171.34,
+   "charge": 0,
+   "iupac": "barium(2+) dihydroxide",
+   "title": "Barium hydroxide"
+  }
+ ],
+ "name:barium ion": [
+  {
+   "cid": 104810,
+   "formula": "Ba+2",
+   "weight": 137.33,
+   "charge": 2,
+   "iupac": "barium(2+)",
+   "title": "Barium Ion"
+  }
+ ],
+ "name:barium nitrate": [
+  {
+   "cid": 24798,
+   "formula": "BaN2O6",
+   "weight": 261.34,
+   "charge": 0,
+   "iupac": "barium(2+) dinitrate",
+   "title": "Barium nitrate"
+  }
+ ],
+ "name:barium oxide": [
+  {
+   "cid": 62392,
+   "formula": "BaO",
+   "weight": 153.33,
+   "charge": 0,
+   "iupac": "oxobarium",
+   "title": "Barium oxide"
+  }
+ ],
+ "name:barium peroxide": [
+  {
+   "cid": 14773,
+   "formula": "BaO2",
+   "weight": 169.33,
+   "charge": 0,
+   "iupac": "barium(2+) peroxide",
+   "title": "Barium peroxide"
+  }
+ ],
+ "name:barium sulfate": [
+  {
+   "cid": 24414,
+   "formula": "BaO4S",
+   "weight": 233.39,
+   "charge": 0,
+   "iupac": "barium(2+) sulfate",
+   "title": "Barium Sulfate"
+  }
+ ],
+ "name:benzaldehyde": [
+  {
+   "cid": 240,
+   "formula": "C7H6O",
+   "weight": 106.12,
+   "charge": 0,
+   "iupac": "benzaldehyde",
+   "title": "Benzaldehyde"
+  }
+ ],
+ "name:benzene": [
+  {
+   "cid": 241,
+   "formula": "C6H6",
+   "weight": 78.11,
+   "charge": 0,
+   "iupac": "benzene",
+   "title": "Benzene"
+  }
+ ],
+ "name:benzene-1,2-dicarboxylic acid": [
+  {
+   "cid": 1017,
+   "formula": "C8H6O4",
+   "weight": 166.13,
+   "charge": 0,
+   "iupac": "phthalic acid",
+   "title": "Phthalic Acid"
+  }
+ ],
+ "name:benzene-1,4-dicarboxylic acid": [
+  {
+   "cid": 7489,
+   "formula": "C8H6O4",
+   "weight": 166.13,
+   "charge": 0,
+   "iupac": "terephthalic acid",
+   "title": "Terephthalic Acid"
+  }
+ ],
+ "name:benzenediazonium chloride": [
+  {
+   "cid": 60992,
+   "formula": "C6H5ClN2",
+   "weight": 140.57,
+   "charge": 0,
+   "iupac": "benzenediazonium chloride",
+   "title": "Benzenediazonium chloride"
+  }
+ ],
+ "name:benzenesulfonic acid": [
+  {
+   "cid": 7371,
+   "formula": "C6H6O3S",
+   "weight": 158.18,
+   "charge": 0,
+   "iupac": "benzenesulfonic acid",
+   "title": "Benzenesulfonic Acid"
+  }
+ ],
+ "name:benzoic acid": [
+  {
+   "cid": 243,
+   "formula": "C7H6O2",
+   "weight": 122.12,
+   "charge": 0,
+   "iupac": "benzoic acid",
+   "title": "Benzoic Acid"
+  }
+ ],
+ "name:benzyl alcohol": [
+  {
+   "cid": 244,
+   "formula": "C7H8O",
+   "weight": 108.14,
+   "charge": 0,
+   "iupac": "phenylmethanol",
+   "title": "Benzyl Alcohol"
+  }
+ ],
+ "name:beta-naphthol": [
+  {
+   "cid": 8663,
+   "formula": "C10H8O",
+   "weight": 144.17,
+   "charge": 0,
+   "iupac": "naphthalen-2-ol",
+   "title": "2-Naphthol"
+  }
+ ],
+ "name:bicarbonate": [
+  {
+   "cid": 769,
+   "formula": "CHO3-",
+   "weight": 61.017,
+   "charge": -1,
+   "iupac": "hydrogen carbonate",
+   "title": "Bicarbonate Ion"
+  }
+ ],
+ "name:bisulfate": [
+  {
+   "cid": 61778,
+   "formula": "HO4S-",
+   "weight": 97.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfate",
+   "title": "Sulfate, hydrogen"
+  }
+ ],
+ "name:bisulfite": [
+  {
+   "cid": 104748,
+   "formula": "HO3S-",
+   "weight": 81.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfite",
+   "title": "Bisulfite"
+  }
+ ],
+ "name:blue vitriol": [
+  {
+   "cid": 24462,
+   "formula": "CuO4S",
+   "weight": 159.61,
+   "charge": 0,
+   "iupac": "copper sulfate",
+   "title": "Copper Sulfate"
+  }
+ ],
+ "name:borax anhydrous": [
+  {
+   "cid": 10219853,
+   "formula": "B4Na2O7",
+   "weight": 201.2,
+   "charge": 0,
+   "iupac": "disodium;3,7-dioxido-2,4,6,8,9-pentaoxa-1,3,5,7-tetraborabicyclo[3.3.1]nonane",
+   "title": "Sodium Tetraborate"
+  }
+ ],
+ "name:boric acid": [
+  {
+   "cid": 7628,
+   "formula": "BH3O3",
+   "weight": 61.84,
+   "charge": 0,
+   "iupac": "boric acid",
+   "title": "Boric Acid"
+  }
+ ],
+ "name:boric oxide": [
+  {
+   "cid": 11073337,
+   "formula": "B2O3",
+   "weight": 69.63,
+   "charge": 0,
+   "iupac": "2,4,5-trioxa-1,3-diborabicyclo[1.1.1]pentane",
+   "title": "Boron oxide (B2O3)"
+  }
+ ],
+ "name:boron nitride": [
+  {
+   "cid": 66227,
+   "formula": "BN",
+   "weight": 24.82,
+   "charge": 0,
+   "iupac": "azanylidyneborane",
+   "title": "Boron Nitride"
+  }
+ ],
+ "name:boron trichloride": [
+  {
+   "cid": 25135,
+   "formula": "BCl3",
+   "weight": 117.2,
+   "charge": 0,
+   "iupac": "trichloroborane",
+   "title": "Boron Trichloride"
+  }
+ ],
+ "name:boron trifluoride": [
+  {
+   "cid": 6356,
+   "formula": "BF3",
+   "weight": 67.81,
+   "charge": 0,
+   "iupac": "trifluoroborane",
+   "title": "Boron trifluoride"
+  }
+ ],
+ "name:boron trioxide": [
+  {
+   "cid": 518682,
+   "formula": "B2O3",
+   "weight": 69.63,
+   "charge": 0,
+   "iupac": "oxo(oxoboranyloxy)borane",
+   "title": "Boron trioxide"
+  }
+ ],
+ "name:bromide": [
+  {
+   "cid": 259,
+   "formula": "Br-",
+   "weight": 79.9,
+   "charge": -1,
+   "iupac": "bromide",
+   "title": "Bromide ion"
+  }
+ ],
+ "name:bromide ion": [
+  {
+   "cid": 259,
+   "formula": "Br-",
+   "weight": 79.9,
+   "charge": -1,
+   "iupac": "bromide",
+   "title": "Bromide ion"
+  }
+ ],
+ "name:bromine": [
+  {
+   "cid": 24408,
+   "formula": "Br2",
+   "weight": 159.81,
+   "charge": 0,
+   "iupac": "molecular bromine",
+   "title": "Bromine"
+  }
+ ],
+ "name:bromobenzene": [
+  {
+   "cid": 7961,
+   "formula": "C6H5Br",
+   "weight": 157.01,
+   "charge": 0,
+   "iupac": "bromobenzene",
+   "title": "Bromobenzene"
+  }
+ ],
+ "name:bromoethane": [
+  {
+   "cid": 6332,
+   "formula": "C2H5Br",
+   "weight": 108.97,
+   "charge": 0,
+   "iupac": "bromoethane",
+   "title": "Ethyl Bromide"
+  }
+ ],
+ "name:but-1-ene": [
+  {
+   "cid": 7844,
+   "formula": "C4H8",
+   "weight": 56.11,
+   "charge": 0,
+   "iupac": "but-1-ene",
+   "title": "1-Butene"
+  }
+ ],
+ "name:buta-1,3-diene": [
+  {
+   "cid": 7845,
+   "formula": "C4H6",
+   "weight": 54.09,
+   "charge": 0,
+   "iupac": "buta-1,3-diene",
+   "title": "1,3-Butadiene"
+  }
+ ],
+ "name:butan-1-ol": [
+  {
+   "cid": 263,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-1-ol",
+   "title": "1-Butanol"
+  }
+ ],
+ "name:butan-2-ol": [
+  {
+   "cid": 6568,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-2-ol",
+   "title": "(+-)-2-Butanol"
+  }
+ ],
+ "name:butane": [
+  {
+   "cid": 7843,
+   "formula": "C4H10",
+   "weight": 58.12,
+   "charge": 0,
+   "iupac": "butane",
+   "title": "Butane"
+  }
+ ],
+ "name:butanoic acid": [
+  {
+   "cid": 264,
+   "formula": "C4H8O2",
+   "weight": 88.11,
+   "charge": 0,
+   "iupac": "butanoic acid",
+   "title": "Butyric Acid"
+  }
+ ],
+ "name:butanone": [
+  {
+   "cid": 6569,
+   "formula": "C4H8O",
+   "weight": 72.11,
+   "charge": 0,
+   "iupac": "butan-2-one",
+   "title": "Methyl Ethyl Ketone"
+  }
+ ],
+ "name:butyric acid": [
+  {
+   "cid": 264,
+   "formula": "C4H8O2",
+   "weight": 88.11,
+   "charge": 0,
+   "iupac": "butanoic acid",
+   "title": "Butyric Acid"
+  }
+ ],
+ "name:cadmium ion": [
+  {
+   "cid": 31193,
+   "formula": "Cd+2",
+   "weight": 112.41,
+   "charge": 2,
+   "iupac": "cadmium(2+)",
+   "title": "Cadmium cation"
+  }
+ ],
+ "name:cadmium sulfide": [
+  {
+   "cid": 14783,
+   "formula": "CdS",
+   "weight": 144.48,
+   "charge": 0,
+   "iupac": "sulfanylidenecadmium",
+   "title": "Cadmium Sulfide"
+  }
+ ],
+ "name:cadmium(2+)": [
+  {
+   "cid": 31193,
+   "formula": "Cd+2",
+   "weight": 112.41,
+   "charge": 2,
+   "iupac": "cadmium(2+)",
+   "title": "Cadmium cation"
+  }
+ ],
+ "name:caffeine": [
+  {
+   "cid": 2519,
+   "formula": "C8H10N4O2",
+   "weight": 194.19,
+   "charge": 0,
+   "iupac": "1,3,7-trimethylpurine-2,6-dione",
+   "title": "Caffeine"
+  }
+ ],
+ "name:calcium acetate": [
+  {
+   "cid": 6116,
+   "formula": "C4H6CaO4",
+   "weight": 158.17,
+   "charge": 0,
+   "iupac": "calcium diacetate",
+   "title": "Calcium Acetate"
+  }
+ ],
+ "name:calcium bicarbonate": [
+  {
+   "cid": 10176262,
+   "formula": "C2H2CaO6",
+   "weight": 162.11,
+   "charge": 0,
+   "iupac": "calcium hydrogen carbonate",
+   "title": "Calcium bicarbonate"
+  }
+ ],
+ "name:calcium carbide": [],
+ "name:calcium carbonate": [
+  {
+   "cid": 10112,
+   "formula": "CCaO3",
+   "weight": 100.09,
+   "charge": 0,
+   "iupac": "calcium carbonate",
+   "title": "Calcium Carbonate"
+  }
+ ],
+ "name:calcium cation": [
+  {
+   "cid": 271,
+   "formula": "Ca+2",
+   "weight": 40.08,
+   "charge": 2,
+   "iupac": "calcium(2+)",
+   "title": "Calcium Cation"
+  }
+ ],
+ "name:calcium chloride": [
+  {
+   "cid": 5284359,
+   "formula": "CaCl2",
+   "weight": 110.98,
+   "charge": 0,
+   "iupac": "calcium dichloride",
+   "title": "Calcium Chloride"
+  }
+ ],
+ "name:calcium dihydrogen phosphate": [
+  {
+   "cid": 24454,
+   "formula": "CaH4O8P2",
+   "weight": 234.05,
+   "charge": 0,
+   "iupac": "calcium bis(dihydrogen phosphate)",
+   "title": "Calcium Dihydrogen Phosphate"
+  }
+ ],
+ "name:calcium fluoride": [
+  {
+   "cid": 84512,
+   "formula": "CaF2",
+   "weight": 78.07,
+   "charge": 0,
+   "iupac": "calcium difluoride",
+   "title": "Calcium Fluoride"
+  }
+ ],
+ "name:calcium hydride": [
+  {
+   "cid": 3033859,
+   "formula": "CaH2",
+   "weight": 42.09,
+   "charge": 0,
+   "iupac": "calcium hydride",
+   "title": "Calcium hydride"
+  }
+ ],
+ "name:calcium hydrogen carbonate": [
+  {
+   "cid": 10176262,
+   "formula": "C2H2CaO6",
+   "weight": 162.11,
+   "charge": 0,
+   "iupac": "calcium hydrogen carbonate",
+   "title": "Calcium bicarbonate"
+  }
+ ],
+ "name:calcium hydroxide": [
+  {
+   "cid": 6093208,
+   "formula": "CaH2O2",
+   "weight": 74.09,
+   "charge": 0,
+   "iupac": "calcium dihydroxide",
+   "title": "Calcium Hydroxide"
+  }
+ ],
+ "name:calcium hypochlorite": [
+  {
+   "cid": 24504,
+   "formula": "CaCl2O2",
+   "weight": 142.98,
+   "charge": 0,
+   "iupac": "calcium dihypochlorite",
+   "title": "Calcium hypochlorite"
+  }
+ ],
+ "name:calcium ion": [
+  {
+   "cid": 271,
+   "formula": "Ca+2",
+   "weight": 40.08,
+   "charge": 2,
+   "iupac": "calcium(2+)",
+   "title": "Calcium Cation"
+  }
+ ],
+ "name:calcium metasilicate": [
+  {
+   "cid": 26370,
+   "formula": "CaO3Si",
+   "weight": 116.16,
+   "charge": 0,
+   "iupac": "calcium dioxido(oxo)silane",
+   "title": "Wollastonite (Ca(SiO3))"
+  }
+ ],
+ "name:calcium nitrate": [
+  {
+   "cid": 24963,
+   "formula": "CaN2O6",
+   "weight": 164.09,
+   "charge": 0,
+   "iupac": "calcium dinitrate",
+   "title": "Calcium nitrate"
+  }
+ ],
+ "name:calcium oxide": [
+  {
+   "cid": 14778,
+   "formula": "CaO",
+   "weight": 56.08,
+   "charge": 0,
+   "iupac": "oxocalcium",
+   "title": "Calcium Oxide"
+  }
+ ],
+ "name:calcium phosphate": [
+  {
+   "cid": 24456,
+   "formula": "Ca3O8P2",
+   "weight": 310.18,
+   "charge": 0,
+   "iupac": "tricalcium diphosphate",
+   "title": "Tricalcium Phosphate"
+  }
+ ],
+ "name:calcium silicate": [
+  {
+   "cid": 73415800,
+   "formula": "CaH6O8Si2",
+   "weight": 230.29,
+   "charge": 0,
+   "iupac": "calcium bis(trihydroxy(oxido)silane)",
+   "title": "Calcium Silicate"
+  }
+ ],
+ "name:calcium sulfate": [
+  {
+   "cid": 24497,
+   "formula": "CaO4S",
+   "weight": 136.14,
+   "charge": 0,
+   "iupac": "calcium sulfate",
+   "title": "Calcium Sulfate"
+  }
+ ],
+ "name:calcium sulfate dihydrate": [
+  {
+   "cid": 24928,
+   "formula": "CaH4O6S",
+   "weight": 172.17,
+   "charge": 0,
+   "iupac": "calcium;sulfate;dihydrate",
+   "title": "Calcium Sulfate Dihydrate"
+  }
+ ],
+ "name:calomel": [
+  {
+   "cid": 24956,
+   "formula": "Cl2Hg2",
+   "weight": 472.09,
+   "charge": 0,
+   "iupac": "chloromercury",
+   "title": "Mercury chloride (Hg2Cl2)"
+  }
+ ],
+ "name:camphor": [
+  {
+   "cid": 2537,
+   "formula": "C10H16O",
+   "weight": 152.23,
+   "charge": 0,
+   "iupac": "1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",
+   "title": "Camphor"
+  }
+ ],
+ "name:caprolactam": [
+  {
+   "cid": 7768,
+   "formula": "C6H11NO",
+   "weight": 113.16,
+   "charge": 0,
+   "iupac": "azepan-2-one",
+   "title": "Caprolactam"
+  }
+ ],
+ "name:carbamide": [
+  {
+   "cid": 1176,
+   "formula": "CH4N2O",
+   "weight": 60.056,
+   "charge": 0,
+   "iupac": "urea",
+   "title": "Urea"
+  }
+ ],
+ "name:carbon dioxide": [
+  {
+   "cid": 280,
+   "formula": "CO2",
+   "weight": 44.009,
+   "charge": 0,
+   "iupac": "carbon dioxide",
+   "title": "Carbon Dioxide"
+  }
+ ],
+ "name:carbon disulfide": [
+  {
+   "cid": 6348,
+   "formula": "CS2",
+   "weight": 76.15,
+   "charge": 0,
+   "iupac": "methanedithione",
+   "title": "Carbon Disulfide"
+  }
+ ],
+ "name:carbon monoxide": [
+  {
+   "cid": 281,
+   "formula": "CO",
+   "weight": 28.01,
+   "charge": 0,
+   "iupac": "carbon monoxide",
+   "title": "Carbon Monoxide"
+  }
+ ],
+ "name:carbon tetrachloride": [
+  {
+   "cid": 5943,
+   "formula": "CCl4",
+   "weight": 153.8,
+   "charge": 0,
+   "iupac": "tetrachloromethane",
+   "title": "Carbon Tetrachloride"
+  }
+ ],
+ "name:carbonate": [
+  {
+   "cid": 19660,
+   "formula": "CO3-2",
+   "weight": 60.009,
+   "charge": -2,
+   "iupac": "carbonate",
+   "title": "Carbonate Ion"
+  }
+ ],
+ "name:carbonate ion": [
+  {
+   "cid": 19660,
+   "formula": "CO3-2",
+   "weight": 60.009,
+   "charge": -2,
+   "iupac": "carbonate",
+   "title": "Carbonate Ion"
+  }
+ ],
+ "name:carbonic acid": [
+  {
+   "cid": 767,
+   "formula": "CH2O3",
+   "weight": 62.025,
+   "charge": 0,
+   "iupac": "carbonic acid",
+   "title": "Carbonic Acid"
+  }
+ ],
+ "name:carbonyl chloride": [
+  {
+   "cid": 137656,
+   "formula": "CClO",
+   "weight": 63.46,
+   "charge": 0,
+   "iupac": "",
+   "title": "Carbonyl Chloride"
+  }
+ ],
+ "name:caustic potash": [
+  {
+   "cid": 14797,
+   "formula": "HKO",
+   "weight": 56.106,
+   "charge": 0,
+   "iupac": "potassium hydroxide",
+   "title": "Potassium Hydroxide"
+  }
+ ],
+ "name:caustic soda": [
+  {
+   "cid": 14798,
+   "formula": "HNaO",
+   "weight": 39.997,
+   "charge": 0,
+   "iupac": "sodium hydroxide",
+   "title": "Sodium Hydroxide"
+  }
+ ],
+ "name:chlorate": [
+  {
+   "cid": 104770,
+   "formula": "ClO3-",
+   "weight": 83.45,
+   "charge": -1,
+   "iupac": "chlorate",
+   "title": "Chlorate ion"
+  }
+ ],
+ "name:chlorate ion": [
+  {
+   "cid": 104770,
+   "formula": "ClO3-",
+   "weight": 83.45,
+   "charge": -1,
+   "iupac": "chlorate",
+   "title": "Chlorate ion"
+  }
+ ],
+ "name:chloric acid": [
+  {
+   "cid": 19654,
+   "formula": "ClHO3",
+   "weight": 84.46,
+   "charge": 0,
+   "iupac": "chloric acid",
+   "title": "Chloric acid"
+  }
+ ],
+ "name:chloride": [
+  {
+   "cid": 312,
+   "formula": "Cl-",
+   "weight": 35.45,
+   "charge": -1,
+   "iupac": "chloride",
+   "title": "Chloride"
+  }
+ ],
+ "name:chloride ion": [
+  {
+   "cid": 312,
+   "formula": "Cl-",
+   "weight": 35.45,
+   "charge": -1,
+   "iupac": "chloride",
+   "title": "Chloride"
+  }
+ ],
+ "name:chlorine": [
+  {
+   "cid": 24526,
+   "formula": "Cl2",
+   "weight": 70.9,
+   "charge": 0,
+   "iupac": "molecular chlorine",
+   "title": "Chlorine"
+  }
+ ],
+ "name:chlorite": [
+  {
+   "cid": 197148,
+   "formula": "ClO2-",
+   "weight": 67.45,
+   "charge": -1,
+   "iupac": "chlorite",
+   "title": "Chlorite"
+  }
+ ],
+ "name:chlorite ion": [
+  {
+   "cid": 197148,
+   "formula": "ClO2-",
+   "weight": 67.45,
+   "charge": -1,
+   "iupac": "chlorite",
+   "title": "Chlorite"
+  }
+ ],
+ "name:chlorobenzene": [
+  {
+   "cid": 7964,
+   "formula": "C6H5Cl",
+   "weight": 112.55,
+   "charge": 0,
+   "iupac": "chlorobenzene",
+   "title": "Chlorobenzene"
+  }
+ ],
+ "name:chloroethane": [
+  {
+   "cid": 6337,
+   "formula": "C2H5Cl",
+   "weight": 64.51,
+   "charge": 0,
+   "iupac": "chloroethane",
+   "title": "Chloroethane"
+  }
+ ],
+ "name:chloroethene": [
+  {
+   "cid": 6338,
+   "formula": "C2H3Cl",
+   "weight": 62.5,
+   "charge": 0,
+   "iupac": "chloroethene",
+   "title": "Vinyl Chloride"
+  }
+ ],
+ "name:chloroform": [
+  {
+   "cid": 6212,
+   "formula": "CHCl3",
+   "weight": 119.37,
+   "charge": 0,
+   "iupac": "chloroform",
+   "title": "Chloroform"
+  }
+ ],
+ "name:chloromethane": [
+  {
+   "cid": 6327,
+   "formula": "CH3Cl",
+   "weight": 50.49,
+   "charge": 0,
+   "iupac": "chloromethane",
+   "title": "Methyl Chloride"
+  }
+ ],
+ "name:chlorous acid": [
+  {
+   "cid": 24453,
+   "formula": "ClHO2",
+   "weight": 68.46,
+   "charge": 0,
+   "iupac": "chlorous acid",
+   "title": "Chlorous acid"
+  }
+ ],
+ "name:cholesterol": [
+  {
+   "cid": 5997,
+   "formula": "C27H46O",
+   "weight": 386.7,
+   "charge": 0,
+   "iupac": "(3S,8S,9S,10R,13R,14S,17R)-10,13-dimethyl-17-[(2R)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1H-cyclopenta[a]phenanthren-3-ol",
+   "title": "Cholesterol"
+  }
+ ],
+ "name:chromate": [
+  {
+   "cid": 24461,
+   "formula": "CrO4-2",
+   "weight": 115.994,
+   "charge": -2,
+   "iupac": "dioxido(dioxo)chromium",
+   "title": "Chromate"
+  }
+ ],
+ "name:chromate ion": [
+  {
+   "cid": 24461,
+   "formula": "CrO4-2",
+   "weight": 115.994,
+   "charge": -2,
+   "iupac": "dioxido(dioxo)chromium",
+   "title": "Chromate"
+  }
+ ],
+ "name:chromic acid": [
+  {
+   "cid": 24425,
+   "formula": "CrH2O4",
+   "weight": 118.01,
+   "charge": 0,
+   "iupac": "dihydroxy(dioxo)chromium",
+   "title": "Chromic Acid"
+  }
+ ],
+ "name:chromic chloride": [
+  {
+   "cid": 24808,
+   "formula": "Cl3Cr",
+   "weight": 158.35,
+   "charge": 0,
+   "iupac": "trichlorochromium",
+   "title": "Chromium chloride (crcl3)"
+  }
+ ],
+ "name:chromic ion": [
+  {
+   "cid": 27668,
+   "formula": "Cr+3",
+   "weight": 51.996,
+   "charge": 3,
+   "iupac": "chromium(3+)",
+   "title": "Chromic Cation"
+  }
+ ],
+ "name:chromium trioxide": [
+  {
+   "cid": 14915,
+   "formula": "CrO3",
+   "weight": 99.994,
+   "charge": 0,
+   "iupac": "trioxochromium",
+   "title": "Chromium Trioxide"
+  }
+ ],
+ "name:chromium(3+)": [
+  {
+   "cid": 27668,
+   "formula": "Cr+3",
+   "weight": 51.996,
+   "charge": 3,
+   "iupac": "chromium(3+)",
+   "title": "Chromic Cation"
+  }
+ ],
+ "name:chromium(iii) chloride": [
+  {
+   "cid": 24808,
+   "formula": "Cl3Cr",
+   "weight": 158.35,
+   "charge": 0,
+   "iupac": "trichlorochromium",
+   "title": "Chromium chloride (crcl3)"
+  }
+ ],
+ "name:chromium(iii) hydroxide": [
+  {
+   "cid": 14787,
+   "formula": "CrH6O3",
+   "weight": 106.042,
+   "charge": 0,
+   "iupac": "chromium;trihydrate",
+   "title": "Chromium trihydroxide"
+  }
+ ],
+ "name:chromium(iii) ion": [
+  {
+   "cid": 27668,
+   "formula": "Cr+3",
+   "weight": 51.996,
+   "charge": 3,
+   "iupac": "chromium(3+)",
+   "title": "Chromic Cation"
+  }
+ ],
+ "name:chromium(iii) oxide": [
+  {
+   "cid": 517277,
+   "formula": "Cr2O3",
+   "weight": 151.99,
+   "charge": 0,
+   "iupac": "oxo(oxochromiooxy)chromium",
+   "title": "Chromia"
+  }
+ ],
+ "name:chromium(vi) oxide": [
+  {
+   "cid": 14915,
+   "formula": "CrO3",
+   "weight": 99.994,
+   "charge": 0,
+   "iupac": "trioxochromium",
+   "title": "Chromium Trioxide"
+  }
+ ],
+ "name:cinnabar": [
+  {
+   "cid": 62402,
+   "formula": "HgS",
+   "weight": 232.66,
+   "charge": 0,
+   "iupac": "sulfanylidenemercury",
+   "title": "Cinnabar"
+  }
+ ],
+ "name:cis-butenedioic acid": [
+  {
+   "cid": 444266,
+   "formula": "C4H4O4",
+   "weight": 116.07,
+   "charge": 0,
+   "iupac": "(Z)-but-2-enedioic acid",
+   "title": "Maleic Acid"
+  }
+ ],
+ "name:citric acid": [
+  {
+   "cid": 311,
+   "formula": "C6H8O7",
+   "weight": 192.12,
+   "charge": 0,
+   "iupac": "2-hydroxypropane-1,2,3-tricarboxylic acid",
+   "title": "Citric Acid"
+  }
+ ],
+ "name:cobalt(2+)": [
+  {
+   "cid": 104729,
+   "formula": "Co+2",
+   "weight": 58.93319,
+   "charge": 2,
+   "iupac": "cobalt(2+)",
+   "title": "Cobalt(2+)"
+  }
+ ],
+ "name:cobalt(ii) chloride": [
+  {
+   "cid": 24288,
+   "formula": "Cl2Co",
+   "weight": 129.84,
+   "charge": 0,
+   "iupac": "dichlorocobalt",
+   "title": "Cobalt(II) chloride"
+  }
+ ],
+ "name:cobalt(ii) ion": [
+  {
+   "cid": 104729,
+   "formula": "Co+2",
+   "weight": 58.93319,
+   "charge": 2,
+   "iupac": "cobalt(2+)",
+   "title": "Cobalt(2+)"
+  }
+ ],
+ "name:cobalt(ii) oxide": [
+  {
+   "cid": 14786,
+   "formula": "CoO",
+   "weight": 74.933,
+   "charge": 0,
+   "iupac": "oxocobalt",
+   "title": "Cobalt(II) oxide"
+  }
+ ],
+ "name:cobaltous chloride": [
+  {
+   "cid": 3032536,
+   "formula": "Cl2Co",
+   "weight": 129.84,
+   "charge": 0,
+   "iupac": "cobalt(2+) dichloride",
+   "title": "Cobalt chloride (cocl2)"
+  }
+ ],
+ "name:cobaltous ion": [
+  {
+   "cid": 104729,
+   "formula": "Co+2",
+   "weight": 58.93319,
+   "charge": 2,
+   "iupac": "cobalt(2+)",
+   "title": "Cobalt(2+)"
+  }
+ ],
+ "name:copper sulfate": [
+  {
+   "cid": 24462,
+   "formula": "CuO4S",
+   "weight": 159.61,
+   "charge": 0,
+   "iupac": "copper sulfate",
+   "title": "Copper Sulfate"
+  }
+ ],
+ "name:copper(1+)": [
+  {
+   "cid": 104815,
+   "formula": "Cu+",
+   "weight": 63.55,
+   "charge": 1,
+   "iupac": "copper(1+)",
+   "title": "Copper(1+)"
+  }
+ ],
+ "name:copper(2+)": [
+  {
+   "cid": 27099,
+   "formula": "Cu+2",
+   "weight": 63.55,
+   "charge": 2,
+   "iupac": "copper(2+)",
+   "title": "Copper(2+)"
+  }
+ ],
+ "name:copper(i) chloride": [
+  {
+   "cid": 62652,
+   "formula": "ClCu",
+   "weight": 99,
+   "charge": 0,
+   "iupac": "chlorocopper",
+   "title": "Cuprous chloride"
+  }
+ ],
+ "name:copper(i) ion": [
+  {
+   "cid": 104815,
+   "formula": "Cu+",
+   "weight": 63.55,
+   "charge": 1,
+   "iupac": "copper(1+)",
+   "title": "Copper(1+)"
+  }
+ ],
+ "name:copper(i) oxide": [
+  {
+   "cid": 18346908,
+   "formula": "Cu2O",
+   "weight": 143.09,
+   "charge": 0,
+   "iupac": "copper;oxocopper",
+   "title": "Copper oxide (Cu2O)"
+  }
+ ],
+ "name:copper(i) sulfide": [
+  {
+   "cid": 10130093,
+   "formula": "Cu2S",
+   "weight": 159.16,
+   "charge": 0,
+   "iupac": "bis(copper(1+));sulfide",
+   "title": "Copper sulfide (Cu2S)"
+  }
+ ],
+ "name:copper(ii) carbonate": [
+  {
+   "cid": 14452,
+   "formula": "CCuO3",
+   "weight": 123.55,
+   "charge": 0,
+   "iupac": "copper carbonate",
+   "title": "Copper carbonate"
+  }
+ ],
+ "name:copper(ii) chloride": [
+  {
+   "cid": 24014,
+   "formula": "Cl2Cu",
+   "weight": 134.45,
+   "charge": 0,
+   "iupac": "dichlorocopper",
+   "title": "Cupric Chloride"
+  }
+ ],
+ "name:copper(ii) hydroxide": [
+  {
+   "cid": 164826,
+   "formula": "CuH2O2",
+   "weight": 97.56,
+   "charge": 0,
+   "iupac": "copper dihydroxide",
+   "title": "Copper dihydroxide"
+  }
+ ],
+ "name:copper(ii) ion": [
+  {
+   "cid": 23978,
+   "formula": "Cu",
+   "weight": 63.55,
+   "charge": 0,
+   "iupac": "copper",
+   "title": "Copper"
+  }
+ ],
+ "name:copper(ii) nitrate": [
+  {
+   "cid": 18616,
+   "formula": "CuN2O6",
+   "weight": 187.56,
+   "charge": 0,
+   "iupac": "copper dinitrate",
+   "title": "Cupric nitrate"
+  }
+ ],
+ "name:copper(ii) oxide": [
+  {
+   "cid": 164827,
+   "formula": "CuO",
+   "weight": 79.55,
+   "charge": 0,
+   "iupac": "copper oxygen(2-)",
+   "title": "Cupric Oxide"
+  }
+ ],
+ "name:copper(ii) sulfate": [
+  {
+   "cid": 24462,
+   "formula": "CuO4S",
+   "weight": 159.61,
+   "charge": 0,
+   "iupac": "copper sulfate",
+   "title": "Copper Sulfate"
+  }
+ ],
+ "name:copper(ii) sulfate pentahydrate": [
+  {
+   "cid": 24463,
+   "formula": "CuH10O9S",
+   "weight": 249.69,
+   "charge": 0,
+   "iupac": "copper;sulfate;pentahydrate",
+   "title": "Copper sulfate pentahydrate"
+  }
+ ],
+ "name:copper(ii) sulfide": [
+  {
+   "cid": 165914,
+   "formula": "CuS",
+   "weight": 95.61,
+   "charge": 0,
+   "iupac": "copper sulfide",
+   "title": "Copper sulfide (CuS)"
+  }
+ ],
+ "name:cryolite": [
+  {
+   "cid": 16693908,
+   "formula": "AlF6Na3",
+   "weight": 209.941265,
+   "charge": 0,
+   "iupac": "trisodium;hexafluoroaluminum(3-)",
+   "title": "Cryolite"
+  }
+ ],
+ "name:cumene": [
+  {
+   "cid": 7406,
+   "formula": "C9H12",
+   "weight": 120.19,
+   "charge": 0,
+   "iupac": "cumene",
+   "title": "Cumene"
+  }
+ ],
+ "name:cupric carbonate": [
+  {
+   "cid": 14452,
+   "formula": "CCuO3",
+   "weight": 123.55,
+   "charge": 0,
+   "iupac": "copper carbonate",
+   "title": "Copper carbonate"
+  }
+ ],
+ "name:cupric chloride": [
+  {
+   "cid": 24014,
+   "formula": "Cl2Cu",
+   "weight": 134.45,
+   "charge": 0,
+   "iupac": "dichlorocopper",
+   "title": "Cupric Chloride"
+  }
+ ],
+ "name:cupric hydroxide": [
+  {
+   "cid": 164826,
+   "formula": "CuH2O2",
+   "weight": 97.56,
+   "charge": 0,
+   "iupac": "copper dihydroxide",
+   "title": "Copper dihydroxide"
+  }
+ ],
+ "name:cupric ion": [
+  {
+   "cid": 27099,
+   "formula": "Cu+2",
+   "weight": 63.55,
+   "charge": 2,
+   "iupac": "copper(2+)",
+   "title": "Copper(2+)"
+  }
+ ],
+ "name:cupric nitrate": [
+  {
+   "cid": 18616,
+   "formula": "CuN2O6",
+   "weight": 187.56,
+   "charge": 0,
+   "iupac": "copper dinitrate",
+   "title": "Cupric nitrate"
+  }
+ ],
+ "name:cupric oxide": [
+  {
+   "cid": 164827,
+   "formula": "CuO",
+   "weight": 79.55,
+   "charge": 0,
+   "iupac": "copper oxygen(2-)",
+   "title": "Cupric Oxide"
+  }
+ ],
+ "name:cupric sulfate": [
+  {
+   "cid": 24462,
+   "formula": "CuO4S",
+   "weight": 159.61,
+   "charge": 0,
+   "iupac": "copper sulfate",
+   "title": "Copper Sulfate"
+  }
+ ],
+ "name:cupric sulfate pentahydrate": [
+  {
+   "cid": 24463,
+   "formula": "CuH10O9S",
+   "weight": 249.69,
+   "charge": 0,
+   "iupac": "copper;sulfate;pentahydrate",
+   "title": "Copper sulfate pentahydrate"
+  }
+ ],
+ "name:cupric sulfide": [
+  {
+   "cid": 165914,
+   "formula": "CuS",
+   "weight": 95.61,
+   "charge": 0,
+   "iupac": "copper sulfide",
+   "title": "Copper sulfide (CuS)"
+  }
+ ],
+ "name:cuprous chloride": [
+  {
+   "cid": 62652,
+   "formula": "ClCu",
+   "weight": 99,
+   "charge": 0,
+   "iupac": "chlorocopper",
+   "title": "Cuprous chloride"
+  }
+ ],
+ "name:cuprous ion": [
+  {
+   "cid": 104815,
+   "formula": "Cu+",
+   "weight": 63.55,
+   "charge": 1,
+   "iupac": "copper(1+)",
+   "title": "Copper(1+)"
+  }
+ ],
+ "name:cuprous oxide": [
+  {
+   "cid": 10313194,
+   "formula": "Cu2O",
+   "weight": 143.09,
+   "charge": 0,
+   "iupac": "bis(copper(1+));oxygen(2-)",
+   "title": "Cuprous Oxide"
+  }
+ ],
+ "name:cuprous sulfide": [
+  {
+   "cid": 10130093,
+   "formula": "Cu2S",
+   "weight": 159.16,
+   "charge": 0,
+   "iupac": "bis(copper(1+));sulfide",
+   "title": "Copper sulfide (Cu2S)"
+  }
+ ],
+ "name:cyanide": [
+  {
+   "cid": 5975,
+   "formula": "CN-",
+   "weight": 26.017,
+   "charge": -1,
+   "iupac": "cyanide",
+   "title": "Cyanide"
+  }
+ ],
+ "name:cyanide ion": [
+  {
+   "cid": 5975,
+   "formula": "CN-",
+   "weight": 26.017,
+   "charge": -1,
+   "iupac": "cyanide",
+   "title": "Cyanide"
+  }
+ ],
+ "name:cyclohexane": [
+  {
+   "cid": 8078,
+   "formula": "C6H12",
+   "weight": 84.16,
+   "charge": 0,
+   "iupac": "cyclohexane",
+   "title": "Cyclohexane"
+  }
+ ],
+ "name:cyclohexanol": [
+  {
+   "cid": 7966,
+   "formula": "C6H12O",
+   "weight": 100.16,
+   "charge": 0,
+   "iupac": "cyclohexanol",
+   "title": "Cyclohexanol"
+  }
+ ],
+ "name:cyclohexanone": [
+  {
+   "cid": 7967,
+   "formula": "C6H10O",
+   "weight": 98.14,
+   "charge": 0,
+   "iupac": "cyclohexanone",
+   "title": "Cyclohexanone"
+  }
+ ],
+ "name:cyclooctasulfur": [
+  {
+   "cid": 66348,
+   "formula": "S8",
+   "weight": 256.5,
+   "charge": 0,
+   "iupac": "octathiocane",
+   "title": "Cyclooctasulfur"
+  }
+ ],
+ "name:cysteine": [
+  {
+   "cid": 5862,
+   "formula": "C3H7NO2S",
+   "weight": 121.16,
+   "charge": 0,
+   "iupac": "(2R)-2-amino-3-sulfanylpropanoic acid",
+   "title": "L-(+)-Cysteine"
+  }
+ ],
+ "name:d-fructose": [
+  {
+   "cid": 2723872,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3S,4R,5R)-2-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Fructose"
+  }
+ ],
+ "name:d-galactose": [
+  {
+   "cid": 6036,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3R,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Galactose"
+  }
+ ],
+ "name:d-glucose": [
+  {
+   "cid": 5793,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3R,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Glucose"
+  }
+ ],
+ "name:d-ribose": [
+  {
+   "cid": 10975657,
+   "formula": "C5H10O5",
+   "weight": 150.13,
+   "charge": 0,
+   "iupac": "(3R,4R,5R)-oxane-2,3,4,5-tetrol",
+   "title": "D-Ribose"
+  }
+ ],
+ "name:deoxyribose": [
+  {
+   "cid": 9828112,
+   "formula": "C5H10O4",
+   "weight": 134.13,
+   "charge": 0,
+   "iupac": "(4S,5R)-5-(hydroxymethyl)oxolane-2,4-diol",
+   "title": "Deoxyribose"
+  }
+ ],
+ "name:dextrose": [
+  {
+   "cid": 5793,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3R,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Glucose"
+  }
+ ],
+ "name:diamminesilver(1+)": [],
+ "name:diamminesilver(i) ion": [],
+ "name:diborane": [
+  {
+   "cid": 12544637,
+   "formula": "B2H6",
+   "weight": 27.67,
+   "charge": 0,
+   "iupac": "borane",
+   "title": "CID 12544637"
+  }
+ ],
+ "name:dibromine": [
+  {
+   "cid": 24408,
+   "formula": "Br2",
+   "weight": 159.81,
+   "charge": 0,
+   "iupac": "molecular bromine",
+   "title": "Bromine"
+  }
+ ],
+ "name:dichlorine": [
+  {
+   "cid": 24526,
+   "formula": "Cl2",
+   "weight": 70.9,
+   "charge": 0,
+   "iupac": "molecular chlorine",
+   "title": "Chlorine"
+  }
+ ],
+ "name:dichlorine heptoxide": [
+  {
+   "cid": 123272,
+   "formula": "Cl2O7",
+   "weight": 182.9,
+   "charge": 0,
+   "iupac": "perchloryl perchlorate",
+   "title": "Chlorine oxide (Cl2O7)"
+  }
+ ],
+ "name:dichloromethane": [
+  {
+   "cid": 6344,
+   "formula": "CH2Cl2",
+   "weight": 84.93,
+   "charge": 0,
+   "iupac": "dichloromethane",
+   "title": "Dichloromethane"
+  }
+ ],
+ "name:dichromate": [
+  {
+   "cid": 24503,
+   "formula": "Cr2O7-2",
+   "weight": 215.99,
+   "charge": -2,
+   "iupac": "oxido-(oxido(dioxo)chromio)oxy-dioxochromium",
+   "title": "Dichromate ion"
+  }
+ ],
+ "name:dichromate ion": [
+  {
+   "cid": 24503,
+   "formula": "Cr2O7-2",
+   "weight": 215.99,
+   "charge": -2,
+   "iupac": "oxido-(oxido(dioxo)chromio)oxy-dioxochromium",
+   "title": "Dichromate ion"
+  }
+ ],
+ "name:diethyl ether": [
+  {
+   "cid": 3283,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "ethoxyethane",
+   "title": "Diethyl Ether"
+  }
+ ],
+ "name:difluorine": [
+  {
+   "cid": 24524,
+   "formula": "F2",
+   "weight": 37.99680632,
+   "charge": 0,
+   "iupac": "molecular fluorine",
+   "title": "Fluorine"
+  }
+ ],
+ "name:dihydrogen": [
+  {
+   "cid": 783,
+   "formula": "H2",
+   "weight": 2.016,
+   "charge": 0,
+   "iupac": "molecular hydrogen",
+   "title": "Hydrogen"
+  }
+ ],
+ "name:dihydrogen phosphate": [
+  {
+   "cid": 1003,
+   "formula": "H2O4P-",
+   "weight": 96.987,
+   "charge": -1,
+   "iupac": "dihydrogen phosphate",
+   "title": "Dihydrogenphosphate"
+  }
+ ],
+ "name:dihydrogenphosphate": [
+  {
+   "cid": 1003,
+   "formula": "H2O4P-",
+   "weight": 96.987,
+   "charge": -1,
+   "iupac": "dihydrogen phosphate",
+   "title": "Dihydrogenphosphate"
+  }
+ ],
+ "name:dihydroxyacetone": [
+  {
+   "cid": 670,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "1,3-dihydroxypropan-2-one",
+   "title": "Dihydroxyacetone"
+  }
+ ],
+ "name:diiodine": [
+  {
+   "cid": 807,
+   "formula": "I2",
+   "weight": 253.8089,
+   "charge": 0,
+   "iupac": "molecular iodine",
+   "title": "Iodine"
+  }
+ ],
+ "name:dimercury(2+)": [],
+ "name:dimethyl ether": [
+  {
+   "cid": 8254,
+   "formula": "C2H6O",
+   "weight": 46.07,
+   "charge": 0,
+   "iupac": "methoxymethane",
+   "title": "Dimethyl Ether"
+  }
+ ],
+ "name:dimethyl sulfoxide": [
+  {
+   "cid": 679,
+   "formula": "C2H6OS",
+   "weight": 78.14,
+   "charge": 0,
+   "iupac": "methylsulfinylmethane",
+   "title": "Dimethyl Sulfoxide"
+  }
+ ],
+ "name:dimethylamine": [
+  {
+   "cid": 674,
+   "formula": "C2H7N",
+   "weight": 45.08,
+   "charge": 0,
+   "iupac": "N-methylmethanamine",
+   "title": "Dimethylamine"
+  }
+ ],
+ "name:dimethylformamide": [
+  {
+   "cid": 6228,
+   "formula": "C3H7NO",
+   "weight": 73.09,
+   "charge": 0,
+   "iupac": "N,N-dimethylformamide",
+   "title": "Dimethylformamide"
+  }
+ ],
+ "name:dinitrogen": [
+  {
+   "cid": 947,
+   "formula": "N2",
+   "weight": 28.014,
+   "charge": 0,
+   "iupac": "molecular nitrogen",
+   "title": "Nitrogen"
+  }
+ ],
+ "name:dinitrogen monoxide": [
+  {
+   "cid": 948,
+   "formula": "N2O",
+   "weight": 44.013,
+   "charge": 0,
+   "iupac": "nitrous oxide",
+   "title": "Nitrous Oxide"
+  }
+ ],
+ "name:dinitrogen pentoxide": [
+  {
+   "cid": 66242,
+   "formula": "N2O5",
+   "weight": 108.01,
+   "charge": 0,
+   "iupac": "nitro nitrate",
+   "title": "Nitrogen oxide (N2O5)"
+  }
+ ],
+ "name:dinitrogen tetroxide": [
+  {
+   "cid": 25352,
+   "formula": "N2O4",
+   "weight": 92.011,
+   "charge": 0,
+   "iupac": "",
+   "title": "Nitrogen oxide (N2O4)"
+  }
+ ],
+ "name:dioxygen": [
+  {
+   "cid": 977,
+   "formula": "O2",
+   "weight": 31.999,
+   "charge": 0,
+   "iupac": "molecular oxygen",
+   "title": "Oxygen"
+  }
+ ],
+ "name:disodium hydrogen phosphate": [
+  {
+   "cid": 24203,
+   "formula": "HNa2O4P",
+   "weight": 141.959,
+   "charge": 0,
+   "iupac": "disodium;hydrogen phosphate",
+   "title": "Sodium Phosphate, Dibasic"
+  }
+ ],
+ "name:disodium phosphate": [
+  {
+   "cid": 24203,
+   "formula": "HNa2O4P",
+   "weight": 141.959,
+   "charge": 0,
+   "iupac": "disodium;hydrogen phosphate",
+   "title": "Sodium Phosphate, Dibasic"
+  }
+ ],
+ "name:disulfuric acid": [
+  {
+   "cid": 62682,
+   "formula": "H2O7S2",
+   "weight": 178.15,
+   "charge": 0,
+   "iupac": "sulfo hydrogen sulfate",
+   "title": "Disulfuric acid"
+  }
+ ],
+ "name:dmf": [
+  {
+   "cid": 6228,
+   "formula": "C3H7NO",
+   "weight": 73.09,
+   "charge": 0,
+   "iupac": "N,N-dimethylformamide",
+   "title": "Dimethylformamide"
+  }
+ ],
+ "name:dmso": [
+  {
+   "cid": 679,
+   "formula": "C2H6OS",
+   "weight": 78.14,
+   "charge": 0,
+   "iupac": "methylsulfinylmethane",
+   "title": "Dimethyl Sulfoxide"
+  }
+ ],
+ "name:epsilon-caprolactam": [
+  {
+   "cid": 7768,
+   "formula": "C6H11NO",
+   "weight": 113.16,
+   "charge": 0,
+   "iupac": "azepan-2-one",
+   "title": "Caprolactam"
+  }
+ ],
+ "name:ethanal": [
+  {
+   "cid": 177,
+   "formula": "C2H4O",
+   "weight": 44.05,
+   "charge": 0,
+   "iupac": "acetaldehyde",
+   "title": "Acetaldehyde"
+  }
+ ],
+ "name:ethanamine": [
+  {
+   "cid": 6341,
+   "formula": "C2H7N",
+   "weight": 45.08,
+   "charge": 0,
+   "iupac": "ethanamine",
+   "title": "Ethylamine"
+  }
+ ],
+ "name:ethane": [
+  {
+   "cid": 6324,
+   "formula": "C2H6",
+   "weight": 30.07,
+   "charge": 0,
+   "iupac": "ethane",
+   "title": "Ethane"
+  }
+ ],
+ "name:ethane-1,2-diol": [
+  {
+   "cid": 174,
+   "formula": "C2H6O2",
+   "weight": 62.07,
+   "charge": 0,
+   "iupac": "ethane-1,2-diol",
+   "title": "Ethylene Glycol"
+  }
+ ],
+ "name:ethanedioate": [
+  {
+   "cid": 71081,
+   "formula": "C2O4-2",
+   "weight": 88.02,
+   "charge": -2,
+   "iupac": "oxalate",
+   "title": "Oxalate"
+  }
+ ],
+ "name:ethanedioic acid": [
+  {
+   "cid": 971,
+   "formula": "C2H2O4",
+   "weight": 90.03,
+   "charge": 0,
+   "iupac": "oxalic acid",
+   "title": "Oxalic Acid"
+  }
+ ],
+ "name:ethanethiol": [
+  {
+   "cid": 6343,
+   "formula": "C2H6S",
+   "weight": 62.14,
+   "charge": 0,
+   "iupac": "ethanethiol",
+   "title": "Ethanethiol"
+  }
+ ],
+ "name:ethanoic acid": [
+  {
+   "cid": 176,
+   "formula": "C2H4O2",
+   "weight": 60.05,
+   "charge": 0,
+   "iupac": "acetic acid",
+   "title": "Acetic Acid"
+  }
+ ],
+ "name:ethanol": [
+  {
+   "cid": 702,
+   "formula": "C2H6O",
+   "weight": 46.07,
+   "charge": 0,
+   "iupac": "ethanol",
+   "title": "Ethanol"
+  }
+ ],
+ "name:ethene": [
+  {
+   "cid": 6325,
+   "formula": "C2H4",
+   "weight": 28.05,
+   "charge": 0,
+   "iupac": "ethene",
+   "title": "Ethylene"
+  }
+ ],
+ "name:ethoxyethane": [
+  {
+   "cid": 3283,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "ethoxyethane",
+   "title": "Diethyl Ether"
+  }
+ ],
+ "name:ethyl acetate": [
+  {
+   "cid": 8857,
+   "formula": "C4H8O2",
+   "weight": 88.11,
+   "charge": 0,
+   "iupac": "ethyl acetate",
+   "title": "Ethyl Acetate"
+  }
+ ],
+ "name:ethyl alcohol": [
+  {
+   "cid": 702,
+   "formula": "C2H6O",
+   "weight": 46.07,
+   "charge": 0,
+   "iupac": "ethanol",
+   "title": "Ethanol"
+  }
+ ],
+ "name:ethyl bromide": [
+  {
+   "cid": 6332,
+   "formula": "C2H5Br",
+   "weight": 108.97,
+   "charge": 0,
+   "iupac": "bromoethane",
+   "title": "Ethyl Bromide"
+  }
+ ],
+ "name:ethyl chloride": [
+  {
+   "cid": 6337,
+   "formula": "C2H5Cl",
+   "weight": 64.51,
+   "charge": 0,
+   "iupac": "chloroethane",
+   "title": "Chloroethane"
+  }
+ ],
+ "name:ethyl ether": [
+  {
+   "cid": 3283,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "ethoxyethane",
+   "title": "Diethyl Ether"
+  }
+ ],
+ "name:ethyl mercaptan": [
+  {
+   "cid": 6343,
+   "formula": "C2H6S",
+   "weight": 62.14,
+   "charge": 0,
+   "iupac": "ethanethiol",
+   "title": "Ethanethiol"
+  }
+ ],
+ "name:ethylamine": [
+  {
+   "cid": 6341,
+   "formula": "C2H7N",
+   "weight": 45.08,
+   "charge": 0,
+   "iupac": "ethanamine",
+   "title": "Ethylamine"
+  }
+ ],
+ "name:ethylbenzene": [
+  {
+   "cid": 7500,
+   "formula": "C8H10",
+   "weight": 106.16,
+   "charge": 0,
+   "iupac": "ethylbenzene",
+   "title": "Ethylbenzene"
+  }
+ ],
+ "name:ethylene": [
+  {
+   "cid": 6325,
+   "formula": "C2H4",
+   "weight": 28.05,
+   "charge": 0,
+   "iupac": "ethene",
+   "title": "Ethylene"
+  }
+ ],
+ "name:ethylene dibromide": [
+  {
+   "cid": 7839,
+   "formula": "C2H4Br2",
+   "weight": 187.86,
+   "charge": 0,
+   "iupac": "1,2-dibromoethane",
+   "title": "1,2-Dibromoethane"
+  }
+ ],
+ "name:ethylene dichloride": [
+  {
+   "cid": 11,
+   "formula": "C2H4Cl2",
+   "weight": 98.96,
+   "charge": 0,
+   "iupac": "1,2-dichloroethane",
+   "title": "1,2-Dichloroethane"
+  }
+ ],
+ "name:ethylene glycol": [
+  {
+   "cid": 174,
+   "formula": "C2H6O2",
+   "weight": 62.07,
+   "charge": 0,
+   "iupac": "ethane-1,2-diol",
+   "title": "Ethylene Glycol"
+  }
+ ],
+ "name:ethylene oxide": [
+  {
+   "cid": 6354,
+   "formula": "C2H4O",
+   "weight": 44.05,
+   "charge": 0,
+   "iupac": "oxirane",
+   "title": "Ethylene Oxide"
+  }
+ ],
+ "name:ethyne": [
+  {
+   "cid": 6326,
+   "formula": "C2H2",
+   "weight": 26.04,
+   "charge": 0,
+   "iupac": "acetylene",
+   "title": "Acetylene"
+  }
+ ],
+ "name:ferric chloride": [
+  {
+   "cid": 24380,
+   "formula": "Cl3Fe",
+   "weight": 162.2,
+   "charge": 0,
+   "iupac": "trichloroiron",
+   "title": "Iron chloride (FeCl3)"
+  }
+ ],
+ "name:ferric hydroxide": [
+  {
+   "cid": 73964,
+   "formula": "FeH3O3",
+   "weight": 106.87,
+   "charge": 0,
+   "iupac": "iron(3+) trihydroxide",
+   "title": "Ferric Hydroxide"
+  }
+ ],
+ "name:ferric ion": [
+  {
+   "cid": 29936,
+   "formula": "Fe+3",
+   "weight": 55.84,
+   "charge": 3,
+   "iupac": "iron(3+)",
+   "title": "Ferric cation"
+  }
+ ],
+ "name:ferric nitrate": [
+  {
+   "cid": 25251,
+   "formula": "FeN3O9",
+   "weight": 241.86,
+   "charge": 0,
+   "iupac": "iron(3+) trinitrate",
+   "title": "Ferric nitrate"
+  }
+ ],
+ "name:ferric oxide": [
+  {
+   "cid": 518696,
+   "formula": "Fe2O3",
+   "weight": 159.69,
+   "charge": 0,
+   "iupac": "oxo(oxoferriooxy)iron",
+   "title": "Iron oxide (Fe2O3)"
+  }
+ ],
+ "name:ferric sulfate": [
+  {
+   "cid": 24826,
+   "formula": "Fe2O12S3",
+   "weight": 399.9,
+   "charge": 0,
+   "iupac": "bis(iron(3+));trisulfate",
+   "title": "Ferric Sulfate"
+  }
+ ],
+ "name:ferricyanide": [
+  {
+   "cid": 439210,
+   "formula": "C6FeN6-3",
+   "weight": 211.95,
+   "charge": -3,
+   "iupac": "iron(3+) hexacyanide",
+   "title": "Ferricyanide"
+  }
+ ],
+ "name:ferrocyanide": [
+  {
+   "cid": 9552077,
+   "formula": "C6FeN6-4",
+   "weight": 211.95,
+   "charge": -4,
+   "iupac": "iron(2+) hexacyanide",
+   "title": "Ferrocyanide ion"
+  }
+ ],
+ "name:ferrous carbonate": [
+  {
+   "cid": 11248,
+   "formula": "CFeO3",
+   "weight": 115.85,
+   "charge": 0,
+   "iupac": "iron(2+) carbonate",
+   "title": "Ferrous Carbonate"
+  }
+ ],
+ "name:ferrous chloride": [
+  {
+   "cid": 24458,
+   "formula": "Cl2Fe",
+   "weight": 126.75,
+   "charge": 0,
+   "iupac": "dichloroiron",
+   "title": "Ferrous Chloride"
+  }
+ ],
+ "name:ferrous hydroxide": [
+  {
+   "cid": 10129897,
+   "formula": "FeH2O2",
+   "weight": 89.86,
+   "charge": 0,
+   "iupac": "iron(2+) dihydroxide",
+   "title": "Ferrous hydroxide"
+  }
+ ],
+ "name:ferrous ion": [
+  {
+   "cid": 27284,
+   "formula": "Fe+2",
+   "weight": 55.84,
+   "charge": 2,
+   "iupac": "iron(2+)",
+   "title": "Ferrous cation"
+  }
+ ],
+ "name:ferrous oxide": [
+  {
+   "cid": 449809,
+   "formula": "FeO",
+   "weight": 71.84,
+   "charge": 0,
+   "iupac": "iron(2+);oxygen(2-)",
+   "title": "Ferrous oxide"
+  }
+ ],
+ "name:ferrous sulfate": [
+  {
+   "cid": 24393,
+   "formula": "FeO4S",
+   "weight": 151.91,
+   "charge": 0,
+   "iupac": "iron(2+) sulfate",
+   "title": "Ferrous Sulfate"
+  }
+ ],
+ "name:ferrous sulfate heptahydrate": [
+  {
+   "cid": 62662,
+   "formula": "FeH14O11S",
+   "weight": 278.02,
+   "charge": 0,
+   "iupac": "iron(2+);sulfate;heptahydrate",
+   "title": "Ferrous sulfate heptahydrate"
+  }
+ ],
+ "name:ferrous sulfide": [
+  {
+   "cid": 14828,
+   "formula": "FeS",
+   "weight": 87.91,
+   "charge": 0,
+   "iupac": "sulfanylideneiron",
+   "title": "Ferrous sulfide"
+  }
+ ],
+ "name:fluoride": [
+  {
+   "cid": 28179,
+   "formula": "F-",
+   "weight": 18.99840316,
+   "charge": -1,
+   "iupac": "fluoride",
+   "title": "Fluoride Ion"
+  }
+ ],
+ "name:fluoride ion": [
+  {
+   "cid": 28179,
+   "formula": "F-",
+   "weight": 18.99840316,
+   "charge": -1,
+   "iupac": "fluoride",
+   "title": "Fluoride Ion"
+  }
+ ],
+ "name:fluorine": [
+  {
+   "cid": 24524,
+   "formula": "F2",
+   "weight": 37.99680632,
+   "charge": 0,
+   "iupac": "molecular fluorine",
+   "title": "Fluorine"
+  }
+ ],
+ "name:fluorite": [
+  {
+   "cid": 24617,
+   "formula": "CaF2",
+   "weight": 78.07,
+   "charge": 0,
+   "iupac": "calcium difluoride",
+   "title": "Fluorite"
+  }
+ ],
+ "name:formaldehyde": [
+  {
+   "cid": 712,
+   "formula": "CH2O",
+   "weight": 30.026,
+   "charge": 0,
+   "iupac": "formaldehyde",
+   "title": "Formaldehyde"
+  }
+ ],
+ "name:formamide": [
+  {
+   "cid": 713,
+   "formula": "CH3NO",
+   "weight": 45.041,
+   "charge": 0,
+   "iupac": "formamide",
+   "title": "Formamide"
+  }
+ ],
+ "name:formic acid": [
+  {
+   "cid": 284,
+   "formula": "CH2O2",
+   "weight": 46.025,
+   "charge": 0,
+   "iupac": "formic acid",
+   "title": "Formic Acid"
+  }
+ ],
+ "name:fructose": [
+  {
+   "cid": 2723872,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3S,4R,5R)-2-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Fructose"
+  }
+ ],
+ "name:fumaric acid": [
+  {
+   "cid": 444972,
+   "formula": "C4H4O4",
+   "weight": 116.07,
+   "charge": 0,
+   "iupac": "(E)-but-2-enedioic acid",
+   "title": "Fumaric Acid"
+  }
+ ],
+ "name:galactose": [
+  {
+   "cid": 6036,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3R,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Galactose"
+  }
+ ],
+ "name:galena": [
+  {
+   "cid": 14819,
+   "formula": "PbS",
+   "weight": 239,
+   "charge": 0,
+   "iupac": "sulfanylidenelead",
+   "title": "Galena"
+  }
+ ],
+ "name:gallium arsenide": [
+  {
+   "cid": 14770,
+   "formula": "AsGa",
+   "weight": 144.645,
+   "charge": 0,
+   "iupac": "gallanylidynearsane",
+   "title": "Gallium arsenide"
+  }
+ ],
+ "name:glucose": [
+  {
+   "cid": 5793,
+   "formula": "C6H12O6",
+   "weight": 180.16,
+   "charge": 0,
+   "iupac": "(3R,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "title": "D-Glucose"
+  }
+ ],
+ "name:glutamic acid": [
+  {
+   "cid": 33032,
+   "formula": "C5H9NO4",
+   "weight": 147.13,
+   "charge": 0,
+   "iupac": "(2S)-2-aminopentanedioic acid",
+   "title": "L-Glutamic Acid"
+  }
+ ],
+ "name:glyceraldehyde": [
+  {
+   "cid": 751,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "2,3-dihydroxypropanal",
+   "title": "Glyceraldehyde"
+  }
+ ],
+ "name:glycerin": [
+  {
+   "cid": 753,
+   "formula": "C3H8O3",
+   "weight": 92.09,
+   "charge": 0,
+   "iupac": "propane-1,2,3-triol",
+   "title": "Glycerol"
+  }
+ ],
+ "name:glycerol": [
+  {
+   "cid": 753,
+   "formula": "C3H8O3",
+   "weight": 92.09,
+   "charge": 0,
+   "iupac": "propane-1,2,3-triol",
+   "title": "Glycerol"
+  }
+ ],
+ "name:glyceryl trinitrate": [
+  {
+   "cid": 4510,
+   "formula": "C3H5N3O9",
+   "weight": 227.09,
+   "charge": 0,
+   "iupac": "1,3-dinitrooxypropan-2-yl nitrate",
+   "title": "Nitroglycerin"
+  }
+ ],
+ "name:glycine": [
+  {
+   "cid": 750,
+   "formula": "C2H5NO2",
+   "weight": 75.07,
+   "charge": 0,
+   "iupac": "2-aminoacetic acid",
+   "title": "Glycine"
+  }
+ ],
+ "name:gypsum": [],
+ "name:heptane": [
+  {
+   "cid": 8900,
+   "formula": "C7H16",
+   "weight": 100.2,
+   "charge": 0,
+   "iupac": "heptane",
+   "title": "Heptane"
+  }
+ ],
+ "name:hexacyanoferrate(3-)": [],
+ "name:hexacyanoferrate(4-)": [
+  {
+   "cid": 9552077,
+   "formula": "C6FeN6-4",
+   "weight": 211.95,
+   "charge": -4,
+   "iupac": "iron(2+) hexacyanide",
+   "title": "Ferrocyanide ion"
+  }
+ ],
+ "name:hexacyanoferrate(ii) ion": [],
+ "name:hexacyanoferrate(iii) ion": [],
+ "name:hexadecanoic acid": [
+  {
+   "cid": 985,
+   "formula": "C16H32O2",
+   "weight": 256.42,
+   "charge": 0,
+   "iupac": "hexadecanoic acid",
+   "title": "Palmitic Acid"
+  }
+ ],
+ "name:hexamethylenediamine": [
+  {
+   "cid": 16402,
+   "formula": "C6H16N2",
+   "weight": 116.2,
+   "charge": 0,
+   "iupac": "hexane-1,6-diamine",
+   "title": "Hexamethylenediamine"
+  }
+ ],
+ "name:hexane": [
+  {
+   "cid": 8058,
+   "formula": "C6H14",
+   "weight": 86.18,
+   "charge": 0,
+   "iupac": "hexane",
+   "title": "Hexane"
+  }
+ ],
+ "name:hexane-1,6-diamine": [
+  {
+   "cid": 16402,
+   "formula": "C6H16N2",
+   "weight": 116.2,
+   "charge": 0,
+   "iupac": "hexane-1,6-diamine",
+   "title": "Hexamethylenediamine"
+  }
+ ],
+ "name:hexanedioic acid": [
+  {
+   "cid": 196,
+   "formula": "C6H10O4",
+   "weight": 146.14,
+   "charge": 0,
+   "iupac": "hexanedioic acid",
+   "title": "Adipic Acid"
+  }
+ ],
+ "name:hydrazine": [
+  {
+   "cid": 9321,
+   "formula": "H4N2",
+   "weight": 32.046,
+   "charge": 0,
+   "iupac": "hydrazine",
+   "title": "Hydrazine"
+  }
+ ],
+ "name:hydride": [
+  {
+   "cid": 166653,
+   "formula": "H-",
+   "weight": 1.008,
+   "charge": -1,
+   "iupac": "hydride",
+   "title": "Hydride"
+  }
+ ],
+ "name:hydrobromic acid": [
+  {
+   "cid": 260,
+   "formula": "BrH",
+   "weight": 80.91,
+   "charge": 0,
+   "iupac": "bromane",
+   "title": "Hydrogen Bromide"
+  }
+ ],
+ "name:hydrochloric acid": [
+  {
+   "cid": 313,
+   "formula": "ClH",
+   "weight": 36.46,
+   "charge": 0,
+   "iupac": "chlorane",
+   "title": "Hydrochloric Acid"
+  }
+ ],
+ "name:hydrocyanic acid": [
+  {
+   "cid": 768,
+   "formula": "CHN",
+   "weight": 27.025,
+   "charge": 0,
+   "iupac": "formonitrile",
+   "title": "Hydrogen Cyanide"
+  }
+ ],
+ "name:hydrofluoric acid": [
+  {
+   "cid": 14917,
+   "formula": "FH",
+   "weight": 20.0064,
+   "charge": 0,
+   "iupac": "fluorane",
+   "title": "Hydrofluoric Acid"
+  }
+ ],
+ "name:hydrogen": [
+  {
+   "cid": 783,
+   "formula": "H2",
+   "weight": 2.016,
+   "charge": 0,
+   "iupac": "molecular hydrogen",
+   "title": "Hydrogen"
+  }
+ ],
+ "name:hydrogen bromide": [
+  {
+   "cid": 260,
+   "formula": "BrH",
+   "weight": 80.91,
+   "charge": 0,
+   "iupac": "bromane",
+   "title": "Hydrogen Bromide"
+  }
+ ],
+ "name:hydrogen carbonate": [
+  {
+   "cid": 769,
+   "formula": "CHO3-",
+   "weight": 61.017,
+   "charge": -1,
+   "iupac": "hydrogen carbonate",
+   "title": "Bicarbonate Ion"
+  }
+ ],
+ "name:hydrogen chloride": [
+  {
+   "cid": 313,
+   "formula": "ClH",
+   "weight": 36.46,
+   "charge": 0,
+   "iupac": "chlorane",
+   "title": "Hydrochloric Acid"
+  }
+ ],
+ "name:hydrogen cyanide": [
+  {
+   "cid": 768,
+   "formula": "CHN",
+   "weight": 27.025,
+   "charge": 0,
+   "iupac": "formonitrile",
+   "title": "Hydrogen Cyanide"
+  }
+ ],
+ "name:hydrogen fluoride": [
+  {
+   "cid": 14917,
+   "formula": "FH",
+   "weight": 20.0064,
+   "charge": 0,
+   "iupac": "fluorane",
+   "title": "Hydrofluoric Acid"
+  }
+ ],
+ "name:hydrogen iodide": [
+  {
+   "cid": 24841,
+   "formula": "HI",
+   "weight": 127.9124,
+   "charge": 0,
+   "iupac": "iodane",
+   "title": "Hydrogen iodide"
+  }
+ ],
+ "name:hydrogen ion": [
+  {
+   "cid": 1038,
+   "formula": "H+",
+   "weight": 1.008,
+   "charge": 1,
+   "iupac": "hydron",
+   "title": "Hydrogen cation"
+  }
+ ],
+ "name:hydrogen peroxide": [
+  {
+   "cid": 784,
+   "formula": "H2O2",
+   "weight": 34.015,
+   "charge": 0,
+   "iupac": "hydrogen peroxide",
+   "title": "Hydrogen Peroxide"
+  }
+ ],
+ "name:hydrogen phosphate": [
+  {
+   "cid": 3681305,
+   "formula": "HO4P-2",
+   "weight": 95.979,
+   "charge": -2,
+   "iupac": "hydrogen phosphate",
+   "title": "Hydrogen phosphate"
+  }
+ ],
+ "name:hydrogen sulfate": [
+  {
+   "cid": 61778,
+   "formula": "HO4S-",
+   "weight": 97.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfate",
+   "title": "Sulfate, hydrogen"
+  }
+ ],
+ "name:hydrogen sulfide": [
+  {
+   "cid": 402,
+   "formula": "H2S",
+   "weight": 34.08,
+   "charge": 0,
+   "iupac": "sulfane",
+   "title": "Hydrogen Sulfide"
+  }
+ ],
+ "name:hydrogen sulfite": [
+  {
+   "cid": 104748,
+   "formula": "HO3S-",
+   "weight": 81.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfite",
+   "title": "Bisulfite"
+  }
+ ],
+ "name:hydrogencarbonate": [
+  {
+   "cid": 769,
+   "formula": "CHO3-",
+   "weight": 61.017,
+   "charge": -1,
+   "iupac": "hydrogen carbonate",
+   "title": "Bicarbonate Ion"
+  }
+ ],
+ "name:hydrogenphosphate": [
+  {
+   "cid": 3681305,
+   "formula": "HO4P-2",
+   "weight": 95.979,
+   "charge": -2,
+   "iupac": "hydrogen phosphate",
+   "title": "Hydrogen phosphate"
+  }
+ ],
+ "name:hydrogensulfate": [
+  {
+   "cid": 61778,
+   "formula": "HO4S-",
+   "weight": 97.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfate",
+   "title": "Sulfate, hydrogen"
+  }
+ ],
+ "name:hydrogensulfite": [
+  {
+   "cid": 104748,
+   "formula": "HO3S-",
+   "weight": 81.07,
+   "charge": -1,
+   "iupac": "hydrogen sulfite",
+   "title": "Bisulfite"
+  }
+ ],
+ "name:hydroiodic acid": [
+  {
+   "cid": 24841,
+   "formula": "HI",
+   "weight": 127.9124,
+   "charge": 0,
+   "iupac": "iodane",
+   "title": "Hydrogen iodide"
+  }
+ ],
+ "name:hydronium": [
+  {
+   "cid": 123332,
+   "formula": "H3O+",
+   "weight": 19.023,
+   "charge": 1,
+   "iupac": "oxidanium",
+   "title": "Oxonium"
+  }
+ ],
+ "name:hydronium ion": [
+  {
+   "cid": 123332,
+   "formula": "H3O+",
+   "weight": 19.023,
+   "charge": 1,
+   "iupac": "oxidanium",
+   "title": "Oxonium"
+  }
+ ],
+ "name:hydroxide": [
+  {
+   "cid": 961,
+   "formula": "HO-",
+   "weight": 17.007,
+   "charge": -1,
+   "iupac": "hydroxide",
+   "title": "Hydroxide"
+  }
+ ],
+ "name:hydroxide ion": [
+  {
+   "cid": 961,
+   "formula": "HO-",
+   "weight": 17.007,
+   "charge": -1,
+   "iupac": "hydroxide",
+   "title": "Hydroxide"
+  }
+ ],
+ "name:hydroxylamine": [
+  {
+   "cid": 787,
+   "formula": "H3NO",
+   "weight": 33.03,
+   "charge": 0,
+   "iupac": "hydroxylamine",
+   "title": "Hydroxylamine"
+  }
+ ],
+ "name:hypochlorite": [
+  {
+   "cid": 61739,
+   "formula": "ClO-",
+   "weight": 51.45,
+   "charge": -1,
+   "iupac": "hypochlorite",
+   "title": "Hypochlorite"
+  }
+ ],
+ "name:hypochlorite ion": [
+  {
+   "cid": 61739,
+   "formula": "ClO-",
+   "weight": 51.45,
+   "charge": -1,
+   "iupac": "hypochlorite",
+   "title": "Hypochlorite"
+  }
+ ],
+ "name:hypochlorous acid": [
+  {
+   "cid": 24341,
+   "formula": "ClHO",
+   "weight": 52.46,
+   "charge": 0,
+   "iupac": "hypochlorous acid",
+   "title": "Hypochlorous Acid"
+  }
+ ],
+ "name:iodide": [
+  {
+   "cid": 30165,
+   "formula": "I-",
+   "weight": 126.9045,
+   "charge": -1,
+   "iupac": "iodide",
+   "title": "Iodide Ion"
+  }
+ ],
+ "name:iodide ion": [
+  {
+   "cid": 30165,
+   "formula": "I-",
+   "weight": 126.9045,
+   "charge": -1,
+   "iupac": "iodide",
+   "title": "Iodide Ion"
+  }
+ ],
+ "name:iodine": [
+  {
+   "cid": 807,
+   "formula": "I2",
+   "weight": 253.8089,
+   "charge": 0,
+   "iupac": "molecular iodine",
+   "title": "Iodine"
+  }
+ ],
+ "name:iodoform": [
+  {
+   "cid": 6374,
+   "formula": "CHI3",
+   "weight": 393.732,
+   "charge": 0,
+   "iupac": "iodoform",
+   "title": "Iodoform"
+  }
+ ],
+ "name:iodomethane": [
+  {
+   "cid": 6328,
+   "formula": "CH3I",
+   "weight": 141.939,
+   "charge": 0,
+   "iupac": "iodomethane",
+   "title": "Methyl iodide"
+  }
+ ],
+ "name:iron disulfide": [
+  {
+   "cid": 14788,
+   "formula": "FeS2",
+   "weight": 119.98,
+   "charge": 0,
+   "iupac": "bis(sulfanylidene)iron",
+   "title": "Pyrite"
+  }
+ ],
+ "name:iron pentacarbonyl": [
+  {
+   "cid": 26040,
+   "formula": "C5FeO5",
+   "weight": 195.9,
+   "charge": 0,
+   "iupac": "formaldehyde;iron",
+   "title": "Iron pentacarbonyl"
+  }
+ ],
+ "name:iron(2+)": [
+  {
+   "cid": 27284,
+   "formula": "Fe+2",
+   "weight": 55.84,
+   "charge": 2,
+   "iupac": "iron(2+)",
+   "title": "Ferrous cation"
+  }
+ ],
+ "name:iron(3+)": [
+  {
+   "cid": 29936,
+   "formula": "Fe+3",
+   "weight": 55.84,
+   "charge": 3,
+   "iupac": "iron(3+)",
+   "title": "Ferric cation"
+  }
+ ],
+ "name:iron(ii) carbonate": [
+  {
+   "cid": 11248,
+   "formula": "CFeO3",
+   "weight": 115.85,
+   "charge": 0,
+   "iupac": "iron(2+) carbonate",
+   "title": "Ferrous Carbonate"
+  }
+ ],
+ "name:iron(ii) chloride": [
+  {
+   "cid": 24458,
+   "formula": "Cl2Fe",
+   "weight": 126.75,
+   "charge": 0,
+   "iupac": "dichloroiron",
+   "title": "Ferrous Chloride"
+  }
+ ],
+ "name:iron(ii) hydroxide": [
+  {
+   "cid": 10129897,
+   "formula": "FeH2O2",
+   "weight": 89.86,
+   "charge": 0,
+   "iupac": "iron(2+) dihydroxide",
+   "title": "Ferrous hydroxide"
+  }
+ ],
+ "name:iron(ii) ion": [
+  {
+   "cid": 27284,
+   "formula": "Fe+2",
+   "weight": 55.84,
+   "charge": 2,
+   "iupac": "iron(2+)",
+   "title": "Ferrous cation"
+  }
+ ],
+ "name:iron(ii) oxide": [
+  {
+   "cid": 449809,
+   "formula": "FeO",
+   "weight": 71.84,
+   "charge": 0,
+   "iupac": "iron(2+);oxygen(2-)",
+   "title": "Ferrous oxide"
+  }
+ ],
+ "name:iron(ii) sulfate": [
+  {
+   "cid": 24393,
+   "formula": "FeO4S",
+   "weight": 151.91,
+   "charge": 0,
+   "iupac": "iron(2+) sulfate",
+   "title": "Ferrous Sulfate"
+  }
+ ],
+ "name:iron(ii) sulfate heptahydrate": [
+  {
+   "cid": 62662,
+   "formula": "FeH14O11S",
+   "weight": 278.02,
+   "charge": 0,
+   "iupac": "iron(2+);sulfate;heptahydrate",
+   "title": "Ferrous sulfate heptahydrate"
+  }
+ ],
+ "name:iron(ii) sulfide": [
+  {
+   "cid": 14828,
+   "formula": "FeS",
+   "weight": 87.91,
+   "charge": 0,
+   "iupac": "sulfanylideneiron",
+   "title": "Ferrous sulfide"
+  }
+ ],
+ "name:iron(ii,iii) oxide": [],
+ "name:iron(iii) chloride": [
+  {
+   "cid": 24380,
+   "formula": "Cl3Fe",
+   "weight": 162.2,
+   "charge": 0,
+   "iupac": "trichloroiron",
+   "title": "Iron chloride (FeCl3)"
+  }
+ ],
+ "name:iron(iii) hydroxide": [],
+ "name:iron(iii) ion": [
+  {
+   "cid": 29936,
+   "formula": "Fe+3",
+   "weight": 55.84,
+   "charge": 3,
+   "iupac": "iron(3+)",
+   "title": "Ferric cation"
+  }
+ ],
+ "name:iron(iii) nitrate": [
+  {
+   "cid": 25251,
+   "formula": "FeN3O9",
+   "weight": 241.86,
+   "charge": 0,
+   "iupac": "iron(3+) trinitrate",
+   "title": "Ferric nitrate"
+  }
+ ],
+ "name:iron(iii) oxide": [],
+ "name:iron(iii) sulfate": [
+  {
+   "cid": 24826,
+   "formula": "Fe2O12S3",
+   "weight": 399.9,
+   "charge": 0,
+   "iupac": "bis(iron(3+));trisulfate",
+   "title": "Ferric Sulfate"
+  }
+ ],
+ "name:isobutane": [
+  {
+   "cid": 6360,
+   "formula": "C4H10",
+   "weight": 58.12,
+   "charge": 0,
+   "iupac": "2-methylpropane",
+   "title": "Isobutane"
+  }
+ ],
+ "name:isoprene": [
+  {
+   "cid": 6557,
+   "formula": "C5H8",
+   "weight": 68.12,
+   "charge": 0,
+   "iupac": "2-methylbuta-1,3-diene",
+   "title": "Isoprene"
+  }
+ ],
+ "name:isopropanol": [
+  {
+   "cid": 3776,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-2-ol",
+   "title": "Isopropanol"
+  }
+ ],
+ "name:isopropyl alcohol": [
+  {
+   "cid": 3776,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-2-ol",
+   "title": "Isopropanol"
+  }
+ ],
+ "name:isopropylbenzene": [
+  {
+   "cid": 7406,
+   "formula": "C9H12",
+   "weight": 120.19,
+   "charge": 0,
+   "iupac": "cumene",
+   "title": "Cumene"
+  }
+ ],
+ "name:l-alanine": [
+  {
+   "cid": 5950,
+   "formula": "C3H7NO2",
+   "weight": 89.09,
+   "charge": 0,
+   "iupac": "(2S)-2-aminopropanoic acid",
+   "title": "L-Alanine"
+  }
+ ],
+ "name:l-aspartic acid": [
+  {
+   "cid": 5960,
+   "formula": "C4H7NO4",
+   "weight": 133.1,
+   "charge": 0,
+   "iupac": "(2S)-2-aminobutanedioic acid",
+   "title": "L-Aspartic Acid"
+  }
+ ],
+ "name:l-cysteine": [
+  {
+   "cid": 5862,
+   "formula": "C3H7NO2S",
+   "weight": 121.16,
+   "charge": 0,
+   "iupac": "(2R)-2-amino-3-sulfanylpropanoic acid",
+   "title": "L-(+)-Cysteine"
+  }
+ ],
+ "name:l-glutamic acid": [
+  {
+   "cid": 33032,
+   "formula": "C5H9NO4",
+   "weight": 147.13,
+   "charge": 0,
+   "iupac": "(2S)-2-aminopentanedioic acid",
+   "title": "L-Glutamic Acid"
+  }
+ ],
+ "name:l-lysine": [
+  {
+   "cid": 5962,
+   "formula": "C6H14N2O2",
+   "weight": 146.19,
+   "charge": 0,
+   "iupac": "(2S)-2,6-diaminohexanoic acid",
+   "title": "L-Lysine"
+  }
+ ],
+ "name:l-methionine": [
+  {
+   "cid": 6137,
+   "formula": "C5H11NO2S",
+   "weight": 149.21,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-4-methylsulfanylbutanoic acid",
+   "title": "L-Methionine"
+  }
+ ],
+ "name:l-phenylalanine": [
+  {
+   "cid": 6140,
+   "formula": "C9H11NO2",
+   "weight": 165.19,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-phenylpropanoic acid",
+   "title": "L-Phenylalanine"
+  }
+ ],
+ "name:l-serine": [
+  {
+   "cid": 5951,
+   "formula": "C3H7NO3",
+   "weight": 105.09,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-hydroxypropanoic acid",
+   "title": "L-Serine"
+  }
+ ],
+ "name:l-tyrosine": [
+  {
+   "cid": 6057,
+   "formula": "C9H11NO3",
+   "weight": 181.19,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-(4-hydroxyphenyl)propanoic acid",
+   "title": "L-Tyrosine"
+  }
+ ],
+ "name:lactic acid": [
+  {
+   "cid": 612,
+   "formula": "C3H6O3",
+   "weight": 90.08,
+   "charge": 0,
+   "iupac": "2-hydroxypropanoic acid",
+   "title": "Lactic Acid"
+  }
+ ],
+ "name:lactose": [
+  {
+   "cid": 6134,
+   "formula": "C12H22O11",
+   "weight": 342.3,
+   "charge": 0,
+   "iupac": "(2R,3R,4S,5R,6S)-2-(hydroxymethyl)-6-[(2R,3S,4R,5R,6R)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxane-3,4,5-triol",
+   "title": "beta-Lactose"
+  }
+ ],
+ "name:lead acetate": [],
+ "name:lead carbonate": [
+  {
+   "cid": 11727,
+   "formula": "CO3Pb",
+   "weight": 267,
+   "charge": 0,
+   "iupac": "lead(2+) carbonate",
+   "title": "Lead carbonate (PbCO3)"
+  }
+ ],
+ "name:lead chloride": [
+  {
+   "cid": 24459,
+   "formula": "Cl2Pb",
+   "weight": 278,
+   "charge": 0,
+   "iupac": "dichlorolead",
+   "title": "Lead chloride"
+  }
+ ],
+ "name:lead chromate": [
+  {
+   "cid": 24460,
+   "formula": "CrO4Pb",
+   "weight": 323,
+   "charge": 0,
+   "iupac": "dioxido(dioxo)chromium;lead(2+)",
+   "title": "Lead Chromate"
+  }
+ ],
+ "name:lead dioxide": [
+  {
+   "cid": 14793,
+   "formula": "O2Pb",
+   "weight": 239,
+   "charge": 0,
+   "iupac": "dioxolead",
+   "title": "Lead dioxide"
+  }
+ ],
+ "name:lead hydroxide": [
+  {
+   "cid": 9859601,
+   "formula": "H2O2Pb",
+   "weight": 241,
+   "charge": 0,
+   "iupac": "lead(2+) dihydroxide",
+   "title": "Lead hydroxide (Pb(OH)2)"
+  }
+ ],
+ "name:lead iodide": [
+  {
+   "cid": 24931,
+   "formula": "I2Pb",
+   "weight": 461,
+   "charge": 0,
+   "iupac": "diiodolead",
+   "title": "Lead iodide"
+  }
+ ],
+ "name:lead ion": [
+  {
+   "cid": 73212,
+   "formula": "Pb+2",
+   "weight": 207,
+   "charge": 2,
+   "iupac": "lead(2+)",
+   "title": "Lead, elemental"
+  }
+ ],
+ "name:lead monoxide": [
+  {
+   "cid": 14827,
+   "formula": "OPb",
+   "weight": 223,
+   "charge": 0,
+   "iupac": "oxolead",
+   "title": "Litharge (PbO)"
+  }
+ ],
+ "name:lead nitrate": [
+  {
+   "cid": 24924,
+   "formula": "N2O6Pb",
+   "weight": 331,
+   "charge": 0,
+   "iupac": "lead(2+) dinitrate",
+   "title": "Lead nitrate"
+  }
+ ],
+ "name:lead sulfate": [
+  {
+   "cid": 24008,
+   "formula": "O4PbS",
+   "weight": 303,
+   "charge": 0,
+   "iupac": "lead(2+) sulfate",
+   "title": "Lead sulfate"
+  }
+ ],
+ "name:lead sulfide": [
+  {
+   "cid": 14819,
+   "formula": "PbS",
+   "weight": 239,
+   "charge": 0,
+   "iupac": "sulfanylidenelead",
+   "title": "Galena"
+  }
+ ],
+ "name:lead(2+)": [
+  {
+   "cid": 73212,
+   "formula": "Pb+2",
+   "weight": 207,
+   "charge": 2,
+   "iupac": "lead(2+)",
+   "title": "Lead, elemental"
+  }
+ ],
+ "name:lead(ii) acetate": [
+  {
+   "cid": 9317,
+   "formula": "C4H6O4Pb",
+   "weight": 325,
+   "charge": 0,
+   "iupac": "lead(2+) diacetate",
+   "title": "Lead diacetate"
+  }
+ ],
+ "name:lead(ii) carbonate": [
+  {
+   "cid": 11727,
+   "formula": "CO3Pb",
+   "weight": 267,
+   "charge": 0,
+   "iupac": "lead(2+) carbonate",
+   "title": "Lead carbonate (PbCO3)"
+  }
+ ],
+ "name:lead(ii) chloride": [
+  {
+   "cid": 24459,
+   "formula": "Cl2Pb",
+   "weight": 278,
+   "charge": 0,
+   "iupac": "dichlorolead",
+   "title": "Lead chloride"
+  }
+ ],
+ "name:lead(ii) chromate": [
+  {
+   "cid": 24460,
+   "formula": "CrO4Pb",
+   "weight": 323,
+   "charge": 0,
+   "iupac": "dioxido(dioxo)chromium;lead(2+)",
+   "title": "Lead Chromate"
+  }
+ ],
+ "name:lead(ii) hydroxide": [
+  {
+   "cid": 9859601,
+   "formula": "H2O2Pb",
+   "weight": 241,
+   "charge": 0,
+   "iupac": "lead(2+) dihydroxide",
+   "title": "Lead hydroxide (Pb(OH)2)"
+  }
+ ],
+ "name:lead(ii) iodide": [
+  {
+   "cid": 24931,
+   "formula": "I2Pb",
+   "weight": 461,
+   "charge": 0,
+   "iupac": "diiodolead",
+   "title": "Lead iodide"
+  }
+ ],
+ "name:lead(ii) ion": [],
+ "name:lead(ii) nitrate": [
+  {
+   "cid": 24924,
+   "formula": "N2O6Pb",
+   "weight": 331,
+   "charge": 0,
+   "iupac": "lead(2+) dinitrate",
+   "title": "Lead nitrate"
+  }
+ ],
+ "name:lead(ii) oxide": [
+  {
+   "cid": 14827,
+   "formula": "OPb",
+   "weight": 223,
+   "charge": 0,
+   "iupac": "oxolead",
+   "title": "Litharge (PbO)"
+  }
+ ],
+ "name:lead(ii) sulfate": [
+  {
+   "cid": 24008,
+   "formula": "O4PbS",
+   "weight": 303,
+   "charge": 0,
+   "iupac": "lead(2+) sulfate",
+   "title": "Lead sulfate"
+  }
+ ],
+ "name:lead(ii) sulfide": [
+  {
+   "cid": 9794739,
+   "formula": "PbS",
+   "weight": 239,
+   "charge": 0,
+   "iupac": "lead(2+) sulfide",
+   "title": "Lead sulfide (PbS)"
+  }
+ ],
+ "name:lead(iv) oxide": [
+  {
+   "cid": 14793,
+   "formula": "O2Pb",
+   "weight": 239,
+   "charge": 0,
+   "iupac": "dioxolead",
+   "title": "Lead dioxide"
+  }
+ ],
+ "name:limestone": [],
+ "name:linoleic acid": [
+  {
+   "cid": 5280450,
+   "formula": "C18H32O2",
+   "weight": 280.4,
+   "charge": 0,
+   "iupac": "(9Z,12Z)-octadeca-9,12-dienoic acid",
+   "title": "Linoleic Acid"
+  }
+ ],
+ "name:linolenic acid": [
+  {
+   "cid": 5280934,
+   "formula": "C18H30O2",
+   "weight": 278.4,
+   "charge": 0,
+   "iupac": "(9Z,12Z,15Z)-octadeca-9,12,15-trienoic acid",
+   "title": "Linolenic Acid"
+  }
+ ],
+ "name:lithium aluminium hydride": [
+  {
+   "cid": 28112,
+   "formula": "AlH4Li",
+   "weight": 38,
+   "charge": 0,
+   "iupac": "lithium alumanuide",
+   "title": "Lithium aluminum hydride"
+  }
+ ],
+ "name:lithium aluminum hydride": [
+  {
+   "cid": 28112,
+   "formula": "AlH4Li",
+   "weight": 38,
+   "charge": 0,
+   "iupac": "lithium alumanuide",
+   "title": "Lithium aluminum hydride"
+  }
+ ],
+ "name:lithium carbonate": [
+  {
+   "cid": 11125,
+   "formula": "CLi2O3",
+   "weight": 73.9,
+   "charge": 0,
+   "iupac": "dilithium;carbonate",
+   "title": "Lithium Carbonate"
+  }
+ ],
+ "name:lithium cation": [
+  {
+   "cid": 28486,
+   "formula": "Li+",
+   "weight": 7,
+   "charge": 1,
+   "iupac": "lithium(1+)",
+   "title": "Lithium Cation"
+  }
+ ],
+ "name:lithium chloride": [
+  {
+   "cid": 433294,
+   "formula": "ClLi",
+   "weight": 42.4,
+   "charge": 0,
+   "iupac": "lithium chloride",
+   "title": "Lithium Chloride"
+  }
+ ],
+ "name:lithium fluoride": [
+  {
+   "cid": 224478,
+   "formula": "FLi",
+   "weight": 26,
+   "charge": 0,
+   "iupac": "lithium fluoride",
+   "title": "Lithium fluoride"
+  }
+ ],
+ "name:lithium hydroxide": [
+  {
+   "cid": 3939,
+   "formula": "HLiO",
+   "weight": 24,
+   "charge": 0,
+   "iupac": "lithium hydroxide",
+   "title": "Lithium Hydroxide"
+  }
+ ],
+ "name:lithium ion": [
+  {
+   "cid": 28486,
+   "formula": "Li+",
+   "weight": 7,
+   "charge": 1,
+   "iupac": "lithium(1+)",
+   "title": "Lithium Cation"
+  }
+ ],
+ "name:lithium nitrate": [
+  {
+   "cid": 10129889,
+   "formula": "LiNO3",
+   "weight": 69,
+   "charge": 0,
+   "iupac": "lithium nitrate",
+   "title": "Lithium nitrate"
+  }
+ ],
+ "name:lithium oxide": [
+  {
+   "cid": 166630,
+   "formula": "Li2O",
+   "weight": 29.9,
+   "charge": 0,
+   "iupac": "dilithium;oxygen(2-)",
+   "title": "Lithium oxide"
+  }
+ ],
+ "name:lysine": [
+  {
+   "cid": 5962,
+   "formula": "C6H14N2O2",
+   "weight": 146.19,
+   "charge": 0,
+   "iupac": "(2S)-2,6-diaminohexanoic acid",
+   "title": "L-Lysine"
+  }
+ ],
+ "name:magnesium carbonate": [
+  {
+   "cid": 11029,
+   "formula": "CMgO3",
+   "weight": 84.31,
+   "charge": 0,
+   "iupac": "magnesium carbonate",
+   "title": "Magnesium Carbonate"
+  }
+ ],
+ "name:magnesium cation": [
+  {
+   "cid": 888,
+   "formula": "Mg+2",
+   "weight": 24.305,
+   "charge": 2,
+   "iupac": "magnesium(2+)",
+   "title": "Magnesium Cation"
+  }
+ ],
+ "name:magnesium chloride": [
+  {
+   "cid": 5360315,
+   "formula": "Cl2Mg",
+   "weight": 95.21,
+   "charge": 0,
+   "iupac": "magnesium dichloride",
+   "title": "Magnesium Chloride"
+  }
+ ],
+ "name:magnesium hydroxide": [
+  {
+   "cid": 73981,
+   "formula": "H2MgO2",
+   "weight": 58.32,
+   "charge": 0,
+   "iupac": "magnesium dihydroxide",
+   "title": "Magnesium Hydroxide"
+  }
+ ],
+ "name:magnesium ion": [
+  {
+   "cid": 888,
+   "formula": "Mg+2",
+   "weight": 24.305,
+   "charge": 2,
+   "iupac": "magnesium(2+)",
+   "title": "Magnesium Cation"
+  }
+ ],
+ "name:magnesium nitrate": [
+  {
+   "cid": 25212,
+   "formula": "MgN2O6",
+   "weight": 148.32,
+   "charge": 0,
+   "iupac": "magnesium dinitrate",
+   "title": "Magnesium nitrate"
+  }
+ ],
+ "name:magnesium nitride": [],
+ "name:magnesium oxide": [
+  {
+   "cid": 14792,
+   "formula": "MgO",
+   "weight": 40.305,
+   "charge": 0,
+   "iupac": "oxomagnesium",
+   "title": "Magnesium Oxide"
+  }
+ ],
+ "name:magnesium sulfate": [
+  {
+   "cid": 24083,
+   "formula": "MgO4S",
+   "weight": 120.37,
+   "charge": 0,
+   "iupac": "magnesium sulfate",
+   "title": "Sulfuric acid magnesium salt (1:1)"
+  }
+ ],
+ "name:magnetite": [],
+ "name:maleic acid": [
+  {
+   "cid": 444266,
+   "formula": "C4H4O4",
+   "weight": 116.07,
+   "charge": 0,
+   "iupac": "(Z)-but-2-enedioic acid",
+   "title": "Maleic Acid"
+  }
+ ],
+ "name:maleic anhydride": [
+  {
+   "cid": 7923,
+   "formula": "C4H2O3",
+   "weight": 98.06,
+   "charge": 0,
+   "iupac": "furan-2,5-dione",
+   "title": "Maleic Anhydride"
+  }
+ ],
+ "name:maltose": [
+  {
+   "cid": 439186,
+   "formula": "C12H22O11",
+   "weight": 342.3,
+   "charge": 0,
+   "iupac": "(2R,3S,4S,5R,6R)-2-(hydroxymethyl)-6-[(2R,3S,4R,5R)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxane-3,4,5-triol",
+   "title": "Maltose"
+  }
+ ],
+ "name:manganese dioxide": [
+  {
+   "cid": 14801,
+   "formula": "MnO2",
+   "weight": 86.937,
+   "charge": 0,
+   "iupac": "dioxomanganese",
+   "title": "Manganese dioxide"
+  }
+ ],
+ "name:manganese sulfide": [
+  {
+   "cid": 87809,
+   "formula": "MnS",
+   "weight": 87.01,
+   "charge": 0,
+   "iupac": "sulfanylidenemanganese",
+   "title": "Manganese sulfide (MNS)"
+  }
+ ],
+ "name:manganese(2+)": [
+  {
+   "cid": 27854,
+   "formula": "Mn+2",
+   "weight": 54.93804,
+   "charge": 2,
+   "iupac": "manganese(2+)",
+   "title": "Manganese(2+)"
+  }
+ ],
+ "name:manganese(ii) chloride": [],
+ "name:manganese(ii) ion": [
+  {
+   "cid": 27854,
+   "formula": "Mn+2",
+   "weight": 54.93804,
+   "charge": 2,
+   "iupac": "manganese(2+)",
+   "title": "Manganese(2+)"
+  }
+ ],
+ "name:manganese(ii) sulfate": [
+  {
+   "cid": 24580,
+   "formula": "MnO4S",
+   "weight": 151,
+   "charge": 0,
+   "iupac": "manganese(2+) sulfate",
+   "title": "Manganese Sulfate"
+  }
+ ],
+ "name:manganese(ii) sulfide": [
+  {
+   "cid": 87809,
+   "formula": "MnS",
+   "weight": 87.01,
+   "charge": 0,
+   "iupac": "sulfanylidenemanganese",
+   "title": "Manganese sulfide (MNS)"
+  }
+ ],
+ "name:manganese(iv) oxide": [
+  {
+   "cid": 14801,
+   "formula": "MnO2",
+   "weight": 86.937,
+   "charge": 0,
+   "iupac": "dioxomanganese",
+   "title": "Manganese dioxide"
+  }
+ ],
+ "name:manganous chloride": [],
+ "name:manganous ion": [
+  {
+   "cid": 27854,
+   "formula": "Mn+2",
+   "weight": 54.93804,
+   "charge": 2,
+   "iupac": "manganese(2+)",
+   "title": "Manganese(2+)"
+  }
+ ],
+ "name:manganous sulfate": [
+  {
+   "cid": 24580,
+   "formula": "MnO4S",
+   "weight": 151,
+   "charge": 0,
+   "iupac": "manganese(2+) sulfate",
+   "title": "Manganese Sulfate"
+  }
+ ],
+ "name:mercuric chloride": [
+  {
+   "cid": 24085,
+   "formula": "Cl2Hg",
+   "weight": 271.5,
+   "charge": 0,
+   "iupac": "dichloromercury",
+   "title": "Mercuric Chloride"
+  }
+ ],
+ "name:mercuric ion": [
+  {
+   "cid": 26623,
+   "formula": "Hg+2",
+   "weight": 200.59,
+   "charge": 2,
+   "iupac": "mercury(2+)",
+   "title": "Mercuric cation"
+  }
+ ],
+ "name:mercuric nitrate": [
+  {
+   "cid": 24864,
+   "formula": "HgN2O6",
+   "weight": 324.6,
+   "charge": 0,
+   "iupac": "mercury(2+) dinitrate",
+   "title": "Mercuric nitrate"
+  }
+ ],
+ "name:mercuric oxide": [
+  {
+   "cid": 30856,
+   "formula": "HgO",
+   "weight": 216.59,
+   "charge": 0,
+   "iupac": "oxomercury",
+   "title": "Mercuric oxide"
+  }
+ ],
+ "name:mercuric sulfide": [
+  {
+   "cid": 10220267,
+   "formula": "HgS",
+   "weight": 232.66,
+   "charge": 0,
+   "iupac": "mercury(2+) sulfide",
+   "title": "Mercuric Sulfide"
+  }
+ ],
+ "name:mercurous chloride": [
+  {
+   "cid": 24182,
+   "formula": "ClHg",
+   "weight": 236.04,
+   "charge": 0,
+   "iupac": "chloromercury",
+   "title": "Mercurous Chloride"
+  }
+ ],
+ "name:mercurous ion": [
+  {
+   "cid": 6914533,
+   "formula": "Hg2+2",
+   "weight": 401.18,
+   "charge": 2,
+   "iupac": "mercury(1+)",
+   "title": "Mercury(I) ion"
+  }
+ ],
+ "name:mercury(2+)": [
+  {
+   "cid": 26623,
+   "formula": "Hg+2",
+   "weight": 200.59,
+   "charge": 2,
+   "iupac": "mercury(2+)",
+   "title": "Mercuric cation"
+  }
+ ],
+ "name:mercury(i) chloride": [
+  {
+   "cid": 24956,
+   "formula": "Cl2Hg2",
+   "weight": 472.09,
+   "charge": 0,
+   "iupac": "chloromercury",
+   "title": "Mercury chloride (Hg2Cl2)"
+  }
+ ],
+ "name:mercury(i) ion": [
+  {
+   "cid": 6914533,
+   "formula": "Hg2+2",
+   "weight": 401.18,
+   "charge": 2,
+   "iupac": "mercury(1+)",
+   "title": "Mercury(I) ion"
+  }
+ ],
+ "name:mercury(ii) chloride": [
+  {
+   "cid": 24085,
+   "formula": "Cl2Hg",
+   "weight": 271.5,
+   "charge": 0,
+   "iupac": "dichloromercury",
+   "title": "Mercuric Chloride"
+  }
+ ],
+ "name:mercury(ii) ion": [
+  {
+   "cid": 23931,
+   "formula": "Hg",
+   "weight": 200.59,
+   "charge": 0,
+   "iupac": "mercury",
+   "title": "Mercury"
+  }
+ ],
+ "name:mercury(ii) nitrate": [
+  {
+   "cid": 24864,
+   "formula": "HgN2O6",
+   "weight": 324.6,
+   "charge": 0,
+   "iupac": "mercury(2+) dinitrate",
+   "title": "Mercuric nitrate"
+  }
+ ],
+ "name:mercury(ii) oxide": [
+  {
+   "cid": 30856,
+   "formula": "HgO",
+   "weight": 216.59,
+   "charge": 0,
+   "iupac": "oxomercury",
+   "title": "Mercuric oxide"
+  }
+ ],
+ "name:mercury(ii) sulfide": [
+  {
+   "cid": 62402,
+   "formula": "HgS",
+   "weight": 232.66,
+   "charge": 0,
+   "iupac": "sulfanylidenemercury",
+   "title": "Cinnabar"
+  }
+ ],
+ "name:metasilicate": [
+  {
+   "cid": 11966308,
+   "formula": "O10Si3-8",
+   "weight": 244.25,
+   "charge": -8,
+   "iupac": "dioxido-bis(trioxidosilyloxy)silane",
+   "title": "Metasilicate"
+  }
+ ],
+ "name:metasilicic acid": [
+  {
+   "cid": 14768,
+   "formula": "H2O3Si",
+   "weight": 78.099,
+   "charge": 0,
+   "iupac": "dihydroxy(oxo)silane",
+   "title": "Metasilicic acid"
+  }
+ ],
+ "name:methacrylic acid": [
+  {
+   "cid": 4093,
+   "formula": "C4H6O2",
+   "weight": 86.09,
+   "charge": 0,
+   "iupac": "2-methylprop-2-enoic acid",
+   "title": "Methacrylic Acid"
+  }
+ ],
+ "name:methanal": [
+  {
+   "cid": 712,
+   "formula": "CH2O",
+   "weight": 30.026,
+   "charge": 0,
+   "iupac": "formaldehyde",
+   "title": "Formaldehyde"
+  }
+ ],
+ "name:methanamine": [
+  {
+   "cid": 6329,
+   "formula": "CH5N",
+   "weight": 31.057,
+   "charge": 0,
+   "iupac": "methanamine",
+   "title": "Methylamine"
+  }
+ ],
+ "name:methane": [
+  {
+   "cid": 297,
+   "formula": "CH4",
+   "weight": 16.043,
+   "charge": 0,
+   "iupac": "methane",
+   "title": "Methane"
+  }
+ ],
+ "name:methanethiol": [
+  {
+   "cid": 878,
+   "formula": "CH4S",
+   "weight": 48.11,
+   "charge": 0,
+   "iupac": "methanethiol",
+   "title": "Methanethiol"
+  }
+ ],
+ "name:methanoic acid": [
+  {
+   "cid": 284,
+   "formula": "CH2O2",
+   "weight": 46.025,
+   "charge": 0,
+   "iupac": "formic acid",
+   "title": "Formic Acid"
+  }
+ ],
+ "name:methanol": [
+  {
+   "cid": 887,
+   "formula": "CH4O",
+   "weight": 32.042,
+   "charge": 0,
+   "iupac": "methanol",
+   "title": "Methanol"
+  }
+ ],
+ "name:methionine": [
+  {
+   "cid": 6137,
+   "formula": "C5H11NO2S",
+   "weight": 149.21,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-4-methylsulfanylbutanoic acid",
+   "title": "L-Methionine"
+  }
+ ],
+ "name:methoxymethane": [
+  {
+   "cid": 8254,
+   "formula": "C2H6O",
+   "weight": 46.07,
+   "charge": 0,
+   "iupac": "methoxymethane",
+   "title": "Dimethyl Ether"
+  }
+ ],
+ "name:methyl acetate": [
+  {
+   "cid": 6584,
+   "formula": "C3H6O2",
+   "weight": 74.08,
+   "charge": 0,
+   "iupac": "methyl acetate",
+   "title": "Methyl Acetate"
+  }
+ ],
+ "name:methyl alcohol": [
+  {
+   "cid": 887,
+   "formula": "CH4O",
+   "weight": 32.042,
+   "charge": 0,
+   "iupac": "methanol",
+   "title": "Methanol"
+  }
+ ],
+ "name:methyl chloride": [
+  {
+   "cid": 6327,
+   "formula": "CH3Cl",
+   "weight": 50.49,
+   "charge": 0,
+   "iupac": "chloromethane",
+   "title": "Methyl Chloride"
+  }
+ ],
+ "name:methyl ethyl ketone": [
+  {
+   "cid": 6569,
+   "formula": "C4H8O",
+   "weight": 72.11,
+   "charge": 0,
+   "iupac": "butan-2-one",
+   "title": "Methyl Ethyl Ketone"
+  }
+ ],
+ "name:methyl formate": [
+  {
+   "cid": 7865,
+   "formula": "C2H4O2",
+   "weight": 60.05,
+   "charge": 0,
+   "iupac": "methyl formate",
+   "title": "Methyl formate"
+  }
+ ],
+ "name:methyl iodide": [
+  {
+   "cid": 6328,
+   "formula": "CH3I",
+   "weight": 141.939,
+   "charge": 0,
+   "iupac": "iodomethane",
+   "title": "Methyl iodide"
+  }
+ ],
+ "name:methyl mercaptan": [
+  {
+   "cid": 878,
+   "formula": "CH4S",
+   "weight": 48.11,
+   "charge": 0,
+   "iupac": "methanethiol",
+   "title": "Methanethiol"
+  }
+ ],
+ "name:methyl methacrylate": [
+  {
+   "cid": 6658,
+   "formula": "C5H8O2",
+   "weight": 100.12,
+   "charge": 0,
+   "iupac": "methyl 2-methylprop-2-enoate",
+   "title": "Methyl Methacrylate"
+  }
+ ],
+ "name:methyl salicylate": [
+  {
+   "cid": 4133,
+   "formula": "C8H8O3",
+   "weight": 152.15,
+   "charge": 0,
+   "iupac": "methyl 2-hydroxybenzoate",
+   "title": "Methyl Salicylate"
+  }
+ ],
+ "name:methylacetylene": [
+  {
+   "cid": 6335,
+   "formula": "C3H4",
+   "weight": 40.06,
+   "charge": 0,
+   "iupac": "prop-1-yne",
+   "title": "Propyne"
+  }
+ ],
+ "name:methylamine": [
+  {
+   "cid": 6329,
+   "formula": "CH5N",
+   "weight": 31.057,
+   "charge": 0,
+   "iupac": "methanamine",
+   "title": "Methylamine"
+  }
+ ],
+ "name:methylbenzene": [
+  {
+   "cid": 1140,
+   "formula": "C7H8",
+   "weight": 92.14,
+   "charge": 0,
+   "iupac": "toluene",
+   "title": "Toluene"
+  }
+ ],
+ "name:methylene chloride": [
+  {
+   "cid": 6344,
+   "formula": "CH2Cl2",
+   "weight": 84.93,
+   "charge": 0,
+   "iupac": "dichloromethane",
+   "title": "Dichloromethane"
+  }
+ ],
+ "name:molecular hydrogen": [
+  {
+   "cid": 783,
+   "formula": "H2",
+   "weight": 2.016,
+   "charge": 0,
+   "iupac": "molecular hydrogen",
+   "title": "Hydrogen"
+  }
+ ],
+ "name:molecular nitrogen": [
+  {
+   "cid": 947,
+   "formula": "N2",
+   "weight": 28.014,
+   "charge": 0,
+   "iupac": "molecular nitrogen",
+   "title": "Nitrogen"
+  }
+ ],
+ "name:molecular oxygen": [
+  {
+   "cid": 977,
+   "formula": "O2",
+   "weight": 31.999,
+   "charge": 0,
+   "iupac": "molecular oxygen",
+   "title": "Oxygen"
+  }
+ ],
+ "name:monocalcium phosphate": [
+  {
+   "cid": 24454,
+   "formula": "CaH4O8P2",
+   "weight": 234.05,
+   "charge": 0,
+   "iupac": "calcium bis(dihydrogen phosphate)",
+   "title": "Calcium Dihydrogen Phosphate"
+  }
+ ],
+ "name:monopotassium phosphate": [
+  {
+   "cid": 516951,
+   "formula": "H2KO4P",
+   "weight": 136.086,
+   "charge": 0,
+   "iupac": "potassium dihydrogen phosphate",
+   "title": "Monobasic potassium phosphate"
+  }
+ ],
+ "name:monosodium phosphate": [
+  {
+   "cid": 23672064,
+   "formula": "H2NaO4P",
+   "weight": 119.977,
+   "charge": 0,
+   "iupac": "sodium dihydrogen phosphate",
+   "title": "Monosodium phosphate"
+  }
+ ],
+ "name:n,n-dimethylformamide": [
+  {
+   "cid": 6228,
+   "formula": "C3H7NO",
+   "weight": 73.09,
+   "charge": 0,
+   "iupac": "N,N-dimethylformamide",
+   "title": "Dimethylformamide"
+  }
+ ],
+ "name:n-butane": [
+  {
+   "cid": 7843,
+   "formula": "C4H10",
+   "weight": 58.12,
+   "charge": 0,
+   "iupac": "butane",
+   "title": "Butane"
+  }
+ ],
+ "name:n-butanol": [
+  {
+   "cid": 263,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-1-ol",
+   "title": "1-Butanol"
+  }
+ ],
+ "name:n-heptane": [
+  {
+   "cid": 8900,
+   "formula": "C7H16",
+   "weight": 100.2,
+   "charge": 0,
+   "iupac": "heptane",
+   "title": "Heptane"
+  }
+ ],
+ "name:n-hexane": [
+  {
+   "cid": 8058,
+   "formula": "C6H14",
+   "weight": 86.18,
+   "charge": 0,
+   "iupac": "hexane",
+   "title": "Hexane"
+  }
+ ],
+ "name:n-octane": [
+  {
+   "cid": 356,
+   "formula": "C8H18",
+   "weight": 114.23,
+   "charge": 0,
+   "iupac": "octane",
+   "title": "Octane"
+  }
+ ],
+ "name:n-pentane": [
+  {
+   "cid": 8003,
+   "formula": "C5H12",
+   "weight": 72.15,
+   "charge": 0,
+   "iupac": "pentane",
+   "title": "Pentane"
+  }
+ ],
+ "name:n-phenylacetamide": [
+  {
+   "cid": 904,
+   "formula": "C8H9NO",
+   "weight": 135.16,
+   "charge": 0,
+   "iupac": "N-phenylacetamide",
+   "title": "Acetanilide"
+  }
+ ],
+ "name:n-propanol": [
+  {
+   "cid": 1031,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-1-ol",
+   "title": "1-Propanol"
+  }
+ ],
+ "name:naphthalene": [
+  {
+   "cid": 931,
+   "formula": "C10H8",
+   "weight": 128.17,
+   "charge": 0,
+   "iupac": "naphthalene",
+   "title": "Naphthalene"
+  }
+ ],
+ "name:nickel carbonyl": [
+  {
+   "cid": 26039,
+   "formula": "C4NiO4",
+   "weight": 170.73,
+   "charge": 0,
+   "iupac": "carbon monoxide;nickel",
+   "title": "Nickel tetracarbonyl"
+  }
+ ],
+ "name:nickel chloride": [
+  {
+   "cid": 24385,
+   "formula": "Cl2Ni",
+   "weight": 129.6,
+   "charge": 0,
+   "iupac": "dichloronickel",
+   "title": "Nickel Dichloride"
+  }
+ ],
+ "name:nickel hydroxide": [
+  {
+   "cid": 61534,
+   "formula": "H2NiO2",
+   "weight": 92.708,
+   "charge": 0,
+   "iupac": "nickel(2+) dihydroxide",
+   "title": "Nickel Dihydroxide"
+  }
+ ],
+ "name:nickel ion": [
+  {
+   "cid": 935,
+   "formula": "Ni",
+   "weight": 58.693,
+   "charge": 0,
+   "iupac": "nickel",
+   "title": "Nickel"
+  }
+ ],
+ "name:nickel oxide": [
+  {
+   "cid": 14805,
+   "formula": "NiO",
+   "weight": 74.693,
+   "charge": 0,
+   "iupac": "oxonickel",
+   "title": "Nickel trioxide"
+  }
+ ],
+ "name:nickel sulfate": [
+  {
+   "cid": 24586,
+   "formula": "NiO4S",
+   "weight": 154.76,
+   "charge": 0,
+   "iupac": "nickel(2+) sulfate",
+   "title": "Nickel Sulfate"
+  }
+ ],
+ "name:nickel tetracarbonyl": [
+  {
+   "cid": 26039,
+   "formula": "C4NiO4",
+   "weight": 170.73,
+   "charge": 0,
+   "iupac": "carbon monoxide;nickel",
+   "title": "Nickel tetracarbonyl"
+  }
+ ],
+ "name:nickel(2+)": [
+  {
+   "cid": 934,
+   "formula": "Ni+2",
+   "weight": 58.693,
+   "charge": 2,
+   "iupac": "nickel(2+)",
+   "title": "Nickel cation"
+  }
+ ],
+ "name:nickel(ii) chloride": [
+  {
+   "cid": 24385,
+   "formula": "Cl2Ni",
+   "weight": 129.6,
+   "charge": 0,
+   "iupac": "dichloronickel",
+   "title": "Nickel Dichloride"
+  }
+ ],
+ "name:nickel(ii) hydroxide": [
+  {
+   "cid": 61534,
+   "formula": "H2NiO2",
+   "weight": 92.708,
+   "charge": 0,
+   "iupac": "nickel(2+) dihydroxide",
+   "title": "Nickel Dihydroxide"
+  }
+ ],
+ "name:nickel(ii) ion": [
+  {
+   "cid": 934,
+   "formula": "Ni+2",
+   "weight": 58.693,
+   "charge": 2,
+   "iupac": "nickel(2+)",
+   "title": "Nickel cation"
+  }
+ ],
+ "name:nickel(ii) oxide": [
+  {
+   "cid": 179931,
+   "formula": "NiO",
+   "weight": 74.693,
+   "charge": 0,
+   "iupac": "nickel(2+);oxygen(2-)",
+   "title": "Nickel Monoxide"
+  }
+ ],
+ "name:nickel(ii) sulfate": [
+  {
+   "cid": 24586,
+   "formula": "NiO4S",
+   "weight": 154.76,
+   "charge": 0,
+   "iupac": "nickel(2+) sulfate",
+   "title": "Nickel Sulfate"
+  }
+ ],
+ "name:nicotine": [
+  {
+   "cid": 89594,
+   "formula": "C10H14N2",
+   "weight": 162.23,
+   "charge": 0,
+   "iupac": "3-[(2S)-1-methylpyrrolidin-2-yl]pyridine",
+   "title": "Nicotine"
+  }
+ ],
+ "name:nitrate": [
+  {
+   "cid": 943,
+   "formula": "NO3-",
+   "weight": 62.005,
+   "charge": -1,
+   "iupac": "nitrate",
+   "title": "Nitrate"
+  }
+ ],
+ "name:nitrate ion": [
+  {
+   "cid": 943,
+   "formula": "NO3-",
+   "weight": 62.005,
+   "charge": -1,
+   "iupac": "nitrate",
+   "title": "Nitrate"
+  }
+ ],
+ "name:nitric acid": [
+  {
+   "cid": 944,
+   "formula": "HNO3",
+   "weight": 63.013,
+   "charge": 0,
+   "iupac": "nitric acid",
+   "title": "Nitric Acid"
+  }
+ ],
+ "name:nitric oxide": [
+  {
+   "cid": 145068,
+   "formula": "NO",
+   "weight": 30.006,
+   "charge": 0,
+   "iupac": "nitric oxide",
+   "title": "Nitric Oxide"
+  }
+ ],
+ "name:nitride": [],
+ "name:nitride ion": [],
+ "name:nitrite": [
+  {
+   "cid": 946,
+   "formula": "NO2-",
+   "weight": 46.006,
+   "charge": -1,
+   "iupac": "nitrite",
+   "title": "Nitrite"
+  }
+ ],
+ "name:nitrite ion": [
+  {
+   "cid": 946,
+   "formula": "NO2-",
+   "weight": 46.006,
+   "charge": -1,
+   "iupac": "nitrite",
+   "title": "Nitrite"
+  }
+ ],
+ "name:nitrobenzene": [
+  {
+   "cid": 7416,
+   "formula": "C6H5NO2",
+   "weight": 123.11,
+   "charge": 0,
+   "iupac": "nitrobenzene",
+   "title": "Nitrobenzene"
+  }
+ ],
+ "name:nitrogen": [
+  {
+   "cid": 947,
+   "formula": "N2",
+   "weight": 28.014,
+   "charge": 0,
+   "iupac": "molecular nitrogen",
+   "title": "Nitrogen"
+  }
+ ],
+ "name:nitrogen dioxide": [
+  {
+   "cid": 3032552,
+   "formula": "NO2",
+   "weight": 46.006,
+   "charge": 0,
+   "iupac": "",
+   "title": "Nitrogen Dioxide"
+  }
+ ],
+ "name:nitrogen monoxide": [
+  {
+   "cid": 145068,
+   "formula": "NO",
+   "weight": 30.006,
+   "charge": 0,
+   "iupac": "nitric oxide",
+   "title": "Nitric Oxide"
+  }
+ ],
+ "name:nitroglycerin": [
+  {
+   "cid": 4510,
+   "formula": "C3H5N3O9",
+   "weight": 227.09,
+   "charge": 0,
+   "iupac": "1,3-dinitrooxypropan-2-yl nitrate",
+   "title": "Nitroglycerin"
+  }
+ ],
+ "name:nitrous acid": [
+  {
+   "cid": 24529,
+   "formula": "HNO2",
+   "weight": 47.014,
+   "charge": 0,
+   "iupac": "nitrous acid",
+   "title": "Nitrous Acid"
+  }
+ ],
+ "name:nitrous oxide": [
+  {
+   "cid": 948,
+   "formula": "N2O",
+   "weight": 44.013,
+   "charge": 0,
+   "iupac": "nitrous oxide",
+   "title": "Nitrous Oxide"
+  }
+ ],
+ "name:o-cresol": [
+  {
+   "cid": 335,
+   "formula": "C7H8O",
+   "weight": 108.14,
+   "charge": 0,
+   "iupac": "2-methylphenol",
+   "title": "O-Cresol"
+  }
+ ],
+ "name:octadecanoic acid": [
+  {
+   "cid": 5281,
+   "formula": "C18H36O2",
+   "weight": 284.5,
+   "charge": 0,
+   "iupac": "octadecanoic acid",
+   "title": "Stearic Acid"
+  }
+ ],
+ "name:octane": [
+  {
+   "cid": 356,
+   "formula": "C8H18",
+   "weight": 114.23,
+   "charge": 0,
+   "iupac": "octane",
+   "title": "Octane"
+  }
+ ],
+ "name:octasulfur": [
+  {
+   "cid": 66348,
+   "formula": "S8",
+   "weight": 256.5,
+   "charge": 0,
+   "iupac": "octathiocane",
+   "title": "Cyclooctasulfur"
+  }
+ ],
+ "name:oleic acid": [
+  {
+   "cid": 445639,
+   "formula": "C18H34O2",
+   "weight": 282.5,
+   "charge": 0,
+   "iupac": "(Z)-octadec-9-enoic acid",
+   "title": "Oleic Acid"
+  }
+ ],
+ "name:orthophosphate": [
+  {
+   "cid": 1061,
+   "formula": "O4P-3",
+   "weight": 94.971,
+   "charge": -3,
+   "iupac": "phosphate",
+   "title": "Phosphate"
+  }
+ ],
+ "name:orthophosphoric acid": [
+  {
+   "cid": 1004,
+   "formula": "H3O4P",
+   "weight": 97.995,
+   "charge": 0,
+   "iupac": "phosphoric acid",
+   "title": "Phosphoric Acid"
+  }
+ ],
+ "name:oxalate": [
+  {
+   "cid": 71081,
+   "formula": "C2O4-2",
+   "weight": 88.02,
+   "charge": -2,
+   "iupac": "oxalate",
+   "title": "Oxalate"
+  }
+ ],
+ "name:oxalate ion": [
+  {
+   "cid": 71081,
+   "formula": "C2O4-2",
+   "weight": 88.02,
+   "charge": -2,
+   "iupac": "oxalate",
+   "title": "Oxalate"
+  }
+ ],
+ "name:oxalic acid": [
+  {
+   "cid": 971,
+   "formula": "C2H2O4",
+   "weight": 90.03,
+   "charge": 0,
+   "iupac": "oxalic acid",
+   "title": "Oxalic Acid"
+  }
+ ],
+ "name:oxalic acid dihydrate": [
+  {
+   "cid": 61373,
+   "formula": "C2H6O6",
+   "weight": 126.07,
+   "charge": 0,
+   "iupac": "oxalic acid;dihydrate",
+   "title": "Oxalic acid dihydrate"
+  }
+ ],
+ "name:oxide": [
+  {
+   "cid": 190217,
+   "formula": "O-2",
+   "weight": 15.999,
+   "charge": -2,
+   "iupac": "oxygen(2-)",
+   "title": "Oxide"
+  }
+ ],
+ "name:oxide ion": [
+  {
+   "cid": 190217,
+   "formula": "O-2",
+   "weight": 15.999,
+   "charge": -2,
+   "iupac": "oxygen(2-)",
+   "title": "Oxide"
+  }
+ ],
+ "name:oxirane": [
+  {
+   "cid": 6354,
+   "formula": "C2H4O",
+   "weight": 44.05,
+   "charge": 0,
+   "iupac": "oxirane",
+   "title": "Ethylene Oxide"
+  }
+ ],
+ "name:oxonium": [
+  {
+   "cid": 123332,
+   "formula": "H3O+",
+   "weight": 19.023,
+   "charge": 1,
+   "iupac": "oxidanium",
+   "title": "Oxonium"
+  }
+ ],
+ "name:oxygen": [
+  {
+   "cid": 977,
+   "formula": "O2",
+   "weight": 31.999,
+   "charge": 0,
+   "iupac": "molecular oxygen",
+   "title": "Oxygen"
+  }
+ ],
+ "name:oxygen difluoride": [
+  {
+   "cid": 24547,
+   "formula": "F2O",
+   "weight": 53.996,
+   "charge": 0,
+   "iupac": "fluoro hypofluorite",
+   "title": "Oxygen difluoride"
+  }
+ ],
+ "name:ozone": [
+  {
+   "cid": 24823,
+   "formula": "O3",
+   "weight": 47.998,
+   "charge": 0,
+   "iupac": "ozone",
+   "title": "Ozone"
+  }
+ ],
+ "name:palmitic acid": [
+  {
+   "cid": 985,
+   "formula": "C16H32O2",
+   "weight": 256.42,
+   "charge": 0,
+   "iupac": "hexadecanoic acid",
+   "title": "Palmitic Acid"
+  }
+ ],
+ "name:pentane": [
+  {
+   "cid": 8003,
+   "formula": "C5H12",
+   "weight": 72.15,
+   "charge": 0,
+   "iupac": "pentane",
+   "title": "Pentane"
+  }
+ ],
+ "name:perchlorate": [
+  {
+   "cid": 123351,
+   "formula": "ClO4-",
+   "weight": 99.45,
+   "charge": -1,
+   "iupac": "perchlorate",
+   "title": "Perchlorate"
+  }
+ ],
+ "name:perchlorate ion": [
+  {
+   "cid": 123351,
+   "formula": "ClO4-",
+   "weight": 99.45,
+   "charge": -1,
+   "iupac": "perchlorate",
+   "title": "Perchlorate"
+  }
+ ],
+ "name:perchloric acid": [
+  {
+   "cid": 24247,
+   "formula": "ClHO4",
+   "weight": 100.46,
+   "charge": 0,
+   "iupac": "perchloric acid",
+   "title": "Perchloric Acid"
+  }
+ ],
+ "name:permanganate": [
+  {
+   "cid": 24401,
+   "formula": "MnO4-",
+   "weight": 118.936,
+   "charge": -1,
+   "iupac": "permanganate",
+   "title": "Permanganate"
+  }
+ ],
+ "name:permanganate ion": [
+  {
+   "cid": 24401,
+   "formula": "MnO4-",
+   "weight": 118.936,
+   "charge": -1,
+   "iupac": "permanganate",
+   "title": "Permanganate"
+  }
+ ],
+ "name:permanganic acid": [
+  {
+   "cid": 422689,
+   "formula": "HMnO4",
+   "weight": 119.944,
+   "charge": 0,
+   "iupac": "permanganic acid",
+   "title": "Permanganic acid"
+  }
+ ],
+ "name:peroxide": [
+  {
+   "cid": 784,
+   "formula": "H2O2",
+   "weight": 34.015,
+   "charge": 0,
+   "iupac": "hydrogen peroxide",
+   "title": "Hydrogen Peroxide"
+  }
+ ],
+ "name:peroxide ion": [],
+ "name:phenol": [
+  {
+   "cid": 996,
+   "formula": "C6H6O",
+   "weight": 94.11,
+   "charge": 0,
+   "iupac": "phenol",
+   "title": "Phenol"
+  }
+ ],
+ "name:phenylalanine": [
+  {
+   "cid": 6140,
+   "formula": "C9H11NO2",
+   "weight": 165.19,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-phenylpropanoic acid",
+   "title": "L-Phenylalanine"
+  }
+ ],
+ "name:phosgene": [
+  {
+   "cid": 6371,
+   "formula": "CCl2O",
+   "weight": 98.91,
+   "charge": 0,
+   "iupac": "carbonyl dichloride",
+   "title": "Phosgene"
+  }
+ ],
+ "name:phosphate": [
+  {
+   "cid": 1061,
+   "formula": "O4P-3",
+   "weight": 94.971,
+   "charge": -3,
+   "iupac": "phosphate",
+   "title": "Phosphate"
+  }
+ ],
+ "name:phosphate ion": [
+  {
+   "cid": 1061,
+   "formula": "O4P-3",
+   "weight": 94.971,
+   "charge": -3,
+   "iupac": "phosphate",
+   "title": "Phosphate"
+  }
+ ],
+ "name:phosphine": [
+  {
+   "cid": 24404,
+   "formula": "H3P",
+   "weight": 33.998,
+   "charge": 0,
+   "iupac": "phosphane",
+   "title": "Phosphine"
+  }
+ ],
+ "name:phosphonic acid": [
+  {
+   "cid": 407,
+   "formula": "H3O3P",
+   "weight": 81.996,
+   "charge": 0,
+   "iupac": "phosphonic acid",
+   "title": "Phosphonic acid"
+  }
+ ],
+ "name:phosphoric acid": [
+  {
+   "cid": 1004,
+   "formula": "H3O4P",
+   "weight": 97.995,
+   "charge": 0,
+   "iupac": "phosphoric acid",
+   "title": "Phosphoric Acid"
+  }
+ ],
+ "name:phosphorous acid": [
+  {
+   "cid": 107909,
+   "formula": "H3O3P",
+   "weight": 81.996,
+   "charge": 0,
+   "iupac": "phosphorous acid",
+   "title": "Phosphorous acid"
+  }
+ ],
+ "name:phosphorus pentachloride": [
+  {
+   "cid": 24819,
+   "formula": "Cl5P",
+   "weight": 208.2,
+   "charge": 0,
+   "iupac": "pentachloro-lambda5-phosphane",
+   "title": "Phosphorus pentachloride"
+  }
+ ],
+ "name:phosphorus pentoxide": [
+  {
+   "cid": 6326975,
+   "formula": "O5P2",
+   "weight": 141.94,
+   "charge": 0,
+   "iupac": "",
+   "title": "Phosphorus pentoxide"
+  }
+ ],
+ "name:phosphorus trichloride": [
+  {
+   "cid": 24387,
+   "formula": "Cl3P",
+   "weight": 137.33,
+   "charge": 0,
+   "iupac": "trichlorophosphane",
+   "title": "Phosphorus trichloride"
+  }
+ ],
+ "name:phthalic acid": [
+  {
+   "cid": 1017,
+   "formula": "C8H6O4",
+   "weight": 166.13,
+   "charge": 0,
+   "iupac": "phthalic acid",
+   "title": "Phthalic Acid"
+  }
+ ],
+ "name:phthalic anhydride": [
+  {
+   "cid": 6811,
+   "formula": "C8H4O3",
+   "weight": 148.11,
+   "charge": 0,
+   "iupac": "2-benzofuran-1,3-dione",
+   "title": "Phthalic Anhydride"
+  }
+ ],
+ "name:picric acid": [
+  {
+   "cid": 6954,
+   "formula": "C6H3N3O7",
+   "weight": 229.1,
+   "charge": 0,
+   "iupac": "2,4,6-trinitrophenol",
+   "title": "Picric Acid"
+  }
+ ],
+ "name:potassium alum": [
+  {
+   "cid": 24856,
+   "formula": "AlKO8S2",
+   "weight": 258.21,
+   "charge": 0,
+   "iupac": "aluminum;potassium;disulfate",
+   "title": "Potassium Alum"
+  }
+ ],
+ "name:potassium aluminum sulfate dodecahydrate": [
+  {
+   "cid": 62667,
+   "formula": "AlH24KO20S2",
+   "weight": 474.4,
+   "charge": 0,
+   "iupac": "aluminum;potassium;disulfate;dodecahydrate",
+   "title": "Aluminum potassium sulfate dodecahydrate"
+  }
+ ],
+ "name:potassium bicarbonate": [
+  {
+   "cid": 516893,
+   "formula": "CHKO3",
+   "weight": 100.115,
+   "charge": 0,
+   "iupac": "potassium hydrogen carbonate",
+   "title": "Potassium Bicarbonate"
+  }
+ ],
+ "name:potassium bromide": [
+  {
+   "cid": 253877,
+   "formula": "BrK",
+   "weight": 119,
+   "charge": 0,
+   "iupac": "potassium bromide",
+   "title": "Potassium Bromide"
+  }
+ ],
+ "name:potassium carbonate": [
+  {
+   "cid": 11430,
+   "formula": "CK2O3",
+   "weight": 138.205,
+   "charge": 0,
+   "iupac": "dipotassium;carbonate",
+   "title": "Potassium Carbonate"
+  }
+ ],
+ "name:potassium cation": [
+  {
+   "cid": 813,
+   "formula": "K+",
+   "weight": 39.0983,
+   "charge": 1,
+   "iupac": "potassium(1+)",
+   "title": "Potassium Cation"
+  }
+ ],
+ "name:potassium chlorate": [
+  {
+   "cid": 6426889,
+   "formula": "ClKO3",
+   "weight": 122.55,
+   "charge": 0,
+   "iupac": "potassium chlorate",
+   "title": "Potassium Chlorate"
+  }
+ ],
+ "name:potassium chloride": [
+  {
+   "cid": 4873,
+   "formula": "ClK",
+   "weight": 74.55,
+   "charge": 0,
+   "iupac": "potassium chloride",
+   "title": "Potassium Chloride"
+  }
+ ],
+ "name:potassium chromate": [
+  {
+   "cid": 24597,
+   "formula": "CrK2O4",
+   "weight": 194.19,
+   "charge": 0,
+   "iupac": "dipotassium;dioxido(dioxo)chromium",
+   "title": "Potassium Chromate"
+  }
+ ],
+ "name:potassium cyanide": [
+  {
+   "cid": 9032,
+   "formula": "CKN",
+   "weight": 65.116,
+   "charge": 0,
+   "iupac": "potassium cyanide",
+   "title": "Potassium Cyanide"
+  }
+ ],
+ "name:potassium dichromate": [
+  {
+   "cid": 24502,
+   "formula": "Cr2K2O7",
+   "weight": 294.18,
+   "charge": 0,
+   "iupac": "dipotassium;oxido-(oxido(dioxo)chromio)oxy-dioxochromium",
+   "title": "Potassium Dichromate"
+  }
+ ],
+ "name:potassium dihydrogen phosphate": [
+  {
+   "cid": 516951,
+   "formula": "H2KO4P",
+   "weight": 136.086,
+   "charge": 0,
+   "iupac": "potassium dihydrogen phosphate",
+   "title": "Monobasic potassium phosphate"
+  }
+ ],
+ "name:potassium ferricyanide": [
+  {
+   "cid": 26250,
+   "formula": "C6FeK3N6",
+   "weight": 329.24,
+   "charge": 0,
+   "iupac": "tripotassium;iron(3+);hexacyanide",
+   "title": "Potassium ferricyanide"
+  }
+ ],
+ "name:potassium ferrocyanide": [
+  {
+   "cid": 9605257,
+   "formula": "C6FeK4N6",
+   "weight": 368.34,
+   "charge": 0,
+   "iupac": "tetrapotassium;iron(2+);hexacyanide",
+   "title": "Potassium Ferrocyanide"
+  }
+ ],
+ "name:potassium fluoride": [
+  {
+   "cid": 522689,
+   "formula": "FK",
+   "weight": 58.0967,
+   "charge": 0,
+   "iupac": "potassium fluoride",
+   "title": "Potassium Fluoride"
+  }
+ ],
+ "name:potassium hexacyanoferrate(ii)": [
+  {
+   "cid": 9605257,
+   "formula": "C6FeK4N6",
+   "weight": 368.34,
+   "charge": 0,
+   "iupac": "tetrapotassium;iron(2+);hexacyanide",
+   "title": "Potassium Ferrocyanide"
+  }
+ ],
+ "name:potassium hexacyanoferrate(iii)": [],
+ "name:potassium hydrogen carbonate": [
+  {
+   "cid": 516893,
+   "formula": "CHKO3",
+   "weight": 100.115,
+   "charge": 0,
+   "iupac": "potassium hydrogen carbonate",
+   "title": "Potassium Bicarbonate"
+  }
+ ],
+ "name:potassium hydroxide": [
+  {
+   "cid": 14797,
+   "formula": "HKO",
+   "weight": 56.106,
+   "charge": 0,
+   "iupac": "potassium hydroxide",
+   "title": "Potassium Hydroxide"
+  }
+ ],
+ "name:potassium iodate": [
+  {
+   "cid": 23665710,
+   "formula": "IKO3",
+   "weight": 214.001,
+   "charge": 0,
+   "iupac": "potassium iodate",
+   "title": "Potassium Iodate"
+  }
+ ],
+ "name:potassium iodide": [
+  {
+   "cid": 4875,
+   "formula": "IK",
+   "weight": 166.0028,
+   "charge": 0,
+   "iupac": "potassium iodide",
+   "title": "Potassium Iodide"
+  }
+ ],
+ "name:potassium ion": [
+  {
+   "cid": 813,
+   "formula": "K+",
+   "weight": 39.0983,
+   "charge": 1,
+   "iupac": "potassium(1+)",
+   "title": "Potassium Cation"
+  }
+ ],
+ "name:potassium nitrate": [
+  {
+   "cid": 24434,
+   "formula": "KNO3",
+   "weight": 101.103,
+   "charge": 0,
+   "iupac": "potassium nitrate",
+   "title": "Potassium Nitrate"
+  }
+ ],
+ "name:potassium nitrite": [
+  {
+   "cid": 516910,
+   "formula": "KNO2",
+   "weight": 85.104,
+   "charge": 0,
+   "iupac": "potassium nitrite",
+   "title": "Potassium nitrite"
+  }
+ ],
+ "name:potassium oxide": [
+  {
+   "cid": 9989219,
+   "formula": "K2O",
+   "weight": 94.196,
+   "charge": 0,
+   "iupac": "dipotassium;oxygen(2-)",
+   "title": "Potassium oxide"
+  }
+ ],
+ "name:potassium perchlorate": [
+  {
+   "cid": 516900,
+   "formula": "ClKO4",
+   "weight": 138.55,
+   "charge": 0,
+   "iupac": "potassium perchlorate",
+   "title": "Potassium Perchlorate"
+  }
+ ],
+ "name:potassium permanganate": [
+  {
+   "cid": 516875,
+   "formula": "KMnO4",
+   "weight": 158.034,
+   "charge": 0,
+   "iupac": "potassium permanganate",
+   "title": "Potassium Permanganate"
+  }
+ ],
+ "name:potassium phosphate": [
+  {
+   "cid": 516951,
+   "formula": "H2KO4P",
+   "weight": 136.086,
+   "charge": 0,
+   "iupac": "potassium dihydrogen phosphate",
+   "title": "Monobasic potassium phosphate"
+  }
+ ],
+ "name:potassium sulfate": [
+  {
+   "cid": 24507,
+   "formula": "K2O4S",
+   "weight": 174.26,
+   "charge": 0,
+   "iupac": "dipotassium;sulfate",
+   "title": "Potassium Sulfate"
+  }
+ ],
+ "name:potassium thiocyanate": [
+  {
+   "cid": 516872,
+   "formula": "CKNS",
+   "weight": 97.18,
+   "charge": 0,
+   "iupac": "potassium thiocyanate",
+   "title": "Potassium thiocyanate"
+  }
+ ],
+ "name:propan-1-ol": [
+  {
+   "cid": 1031,
+   "formula": "C3H8O",
+   "weight": 60.1,
+   "charge": 0,
+   "iupac": "propan-1-ol",
+   "title": "1-Propanol"
+  }
+ ],
+ "name:propanal": [
+  {
+   "cid": 527,
+   "formula": "C3H6O",
+   "weight": 58.08,
+   "charge": 0,
+   "iupac": "propanal",
+   "title": "Propanal"
+  }
+ ],
+ "name:propane": [
+  {
+   "cid": 6334,
+   "formula": "C3H8",
+   "weight": 44.1,
+   "charge": 0,
+   "iupac": "propane",
+   "title": "Propane"
+  }
+ ],
+ "name:propane-1,2,3-triol": [
+  {
+   "cid": 53436613,
+   "formula": "C21H56O21",
+   "weight": 644.7,
+   "charge": 0,
+   "iupac": "propane-1,2,3-triol",
+   "title": "Propane-1,2,3-triol"
+  }
+ ],
+ "name:propanoic acid": [
+  {
+   "cid": 1032,
+   "formula": "C3H6O2",
+   "weight": 74.08,
+   "charge": 0,
+   "iupac": "propanoic acid",
+   "title": "Propionic Acid"
+  }
+ ],
+ "name:propanone": [
+  {
+   "cid": 180,
+   "formula": "C3H6O",
+   "weight": 58.08,
+   "charge": 0,
+   "iupac": "propan-2-one",
+   "title": "Acetone"
+  }
+ ],
+ "name:propene": [
+  {
+   "cid": 8252,
+   "formula": "C3H6",
+   "weight": 42.08,
+   "charge": 0,
+   "iupac": "prop-1-ene",
+   "title": "Propylene"
+  }
+ ],
+ "name:propenoic acid": [
+  {
+   "cid": 6581,
+   "formula": "C3H4O2",
+   "weight": 72.06,
+   "charge": 0,
+   "iupac": "prop-2-enoic acid",
+   "title": "Acrylic Acid"
+  }
+ ],
+ "name:propionaldehyde": [
+  {
+   "cid": 527,
+   "formula": "C3H6O",
+   "weight": 58.08,
+   "charge": 0,
+   "iupac": "propanal",
+   "title": "Propanal"
+  }
+ ],
+ "name:propionic acid": [
+  {
+   "cid": 1032,
+   "formula": "C3H6O2",
+   "weight": 74.08,
+   "charge": 0,
+   "iupac": "propanoic acid",
+   "title": "Propionic Acid"
+  }
+ ],
+ "name:propylene": [
+  {
+   "cid": 8252,
+   "formula": "C3H6",
+   "weight": 42.08,
+   "charge": 0,
+   "iupac": "prop-1-ene",
+   "title": "Propylene"
+  }
+ ],
+ "name:propyne": [
+  {
+   "cid": 6335,
+   "formula": "C3H4",
+   "weight": 40.06,
+   "charge": 0,
+   "iupac": "prop-1-yne",
+   "title": "Propyne"
+  }
+ ],
+ "name:proton": [
+  {
+   "cid": 5460653,
+   "formula": "H+",
+   "weight": 1.0078250319,
+   "charge": 1,
+   "iupac": "proton",
+   "title": "Proton"
+  }
+ ],
+ "name:pyridine": [
+  {
+   "cid": 1049,
+   "formula": "C5H5N",
+   "weight": 79.1,
+   "charge": 0,
+   "iupac": "pyridine",
+   "title": "Pyridine"
+  }
+ ],
+ "name:pyrite": [
+  {
+   "cid": 14788,
+   "formula": "FeS2",
+   "weight": 119.98,
+   "charge": 0,
+   "iupac": "bis(sulfanylidene)iron",
+   "title": "Pyrite"
+  }
+ ],
+ "name:pyrosulfuric acid": [
+  {
+   "cid": 62682,
+   "formula": "H2O7S2",
+   "weight": 178.15,
+   "charge": 0,
+   "iupac": "sulfo hydrogen sulfate",
+   "title": "Disulfuric acid"
+  }
+ ],
+ "name:quicklime": [
+  {
+   "cid": 14778,
+   "formula": "CaO",
+   "weight": 56.08,
+   "charge": 0,
+   "iupac": "oxocalcium",
+   "title": "Calcium Oxide"
+  }
+ ],
+ "name:ribose": [
+  {
+   "cid": 10975657,
+   "formula": "C5H10O5",
+   "weight": 150.13,
+   "charge": 0,
+   "iupac": "(3R,4R,5R)-oxane-2,3,4,5-tetrol",
+   "title": "D-Ribose"
+  }
+ ],
+ "name:saccharose": [
+  {
+   "cid": 5988,
+   "formula": "C12H22O11",
+   "weight": 342.3,
+   "charge": 0,
+   "iupac": "(2R,3R,4S,5S,6R)-2-[(2S,3S,4S,5R)-3,4-dihydroxy-2,5-bis(hydroxymethyl)oxolan-2-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+   "title": "Sucrose"
+  }
+ ],
+ "name:salicylic acid": [
+  {
+   "cid": 338,
+   "formula": "C7H6O3",
+   "weight": 138.12,
+   "charge": 0,
+   "iupac": "2-hydroxybenzoic acid",
+   "title": "Salicylic Acid"
+  }
+ ],
+ "name:saltpeter": [
+  {
+   "cid": 24434,
+   "formula": "KNO3",
+   "weight": 101.103,
+   "charge": 0,
+   "iupac": "potassium nitrate",
+   "title": "Potassium Nitrate"
+  }
+ ],
+ "name:sec-butanol": [
+  {
+   "cid": 6568,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "butan-2-ol",
+   "title": "(+-)-2-Butanol"
+  }
+ ],
+ "name:serine": [
+  {
+   "cid": 5951,
+   "formula": "C3H7NO3",
+   "weight": 105.09,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-hydroxypropanoic acid",
+   "title": "L-Serine"
+  }
+ ],
+ "name:silane": [
+  {
+   "cid": 23953,
+   "formula": "H4Si",
+   "weight": 32.117,
+   "charge": 0,
+   "iupac": "silane",
+   "title": "Silane"
+  }
+ ],
+ "name:silica": [
+  {
+   "cid": 24261,
+   "formula": "O2Si",
+   "weight": 60.084,
+   "charge": 0,
+   "iupac": "dioxosilane",
+   "title": "Silica"
+  }
+ ],
+ "name:silicate": [
+  {
+   "cid": 104812,
+   "formula": "O4Si-4",
+   "weight": 92.08,
+   "charge": -4,
+   "iupac": "silicate",
+   "title": "Silicate"
+  }
+ ],
+ "name:silicic acid": [
+  {
+   "cid": 14942,
+   "formula": "H4O4Si",
+   "weight": 96.11,
+   "charge": 0,
+   "iupac": "silicic acid",
+   "title": "Orthosilicic acid"
+  }
+ ],
+ "name:silicon carbide": [
+  {
+   "cid": 9863,
+   "formula": "CSi",
+   "weight": 40.096,
+   "charge": 0,
+   "iupac": "methanidylidynesilanylium",
+   "title": "Silicon carbide"
+  }
+ ],
+ "name:silicon dioxide": [
+  {
+   "cid": 24261,
+   "formula": "O2Si",
+   "weight": 60.084,
+   "charge": 0,
+   "iupac": "dioxosilane",
+   "title": "Silica"
+  }
+ ],
+ "name:silicon nitride": [
+  {
+   "cid": 3084099,
+   "formula": "N4Si3",
+   "weight": 140.28,
+   "charge": 0,
+   "iupac": "2,4,6,7-tetraza-1,3,5-trisilahexacyclo[3.1.1.01,4.02,5.03,6.03,7]heptane",
+   "title": "Trisilicon tetranitride"
+  }
+ ],
+ "name:silicon tetrachloride": [
+  {
+   "cid": 24816,
+   "formula": "Cl4Si",
+   "weight": 169.9,
+   "charge": 0,
+   "iupac": "tetrachlorosilane",
+   "title": "Silicon tetrachloride"
+  }
+ ],
+ "name:silicon tetrafluoride": [
+  {
+   "cid": 24556,
+   "formula": "F4Si",
+   "weight": 104.079,
+   "charge": 0,
+   "iupac": "tetrafluorosilane",
+   "title": "Silicon tetrafluoride"
+  }
+ ],
+ "name:silver bromide": [
+  {
+   "cid": 66199,
+   "formula": "AgBr",
+   "weight": 187.77,
+   "charge": 0,
+   "iupac": "bromosilver",
+   "title": "Silver bromide"
+  }
+ ],
+ "name:silver carbonate": [
+  {
+   "cid": 92796,
+   "formula": "CAg2O3",
+   "weight": 275.745,
+   "charge": 0,
+   "iupac": "disilver;carbonate",
+   "title": "Silver carbonate"
+  }
+ ],
+ "name:silver cation": [
+  {
+   "cid": 104755,
+   "formula": "Ag+",
+   "weight": 107.868,
+   "charge": 1,
+   "iupac": "silver(1+)",
+   "title": "Silver cation"
+  }
+ ],
+ "name:silver chloride": [
+  {
+   "cid": 24561,
+   "formula": "AgCl",
+   "weight": 143.32,
+   "charge": 0,
+   "iupac": "chlorosilver",
+   "title": "Silver Chloride"
+  }
+ ],
+ "name:silver chromate": [
+  {
+   "cid": 62666,
+   "formula": "Ag2CrO4",
+   "weight": 331.73,
+   "charge": 0,
+   "iupac": "disilver;dioxido(dioxo)chromium",
+   "title": "Silver chromate"
+  }
+ ],
+ "name:silver fluoride": [
+  {
+   "cid": 165912,
+   "formula": "AgF",
+   "weight": 126.867,
+   "charge": 0,
+   "iupac": "silver fluoride",
+   "title": "Silver fluoride"
+  }
+ ],
+ "name:silver iodide": [
+  {
+   "cid": 24563,
+   "formula": "AgI",
+   "weight": 234.773,
+   "charge": 0,
+   "iupac": "iodosilver",
+   "title": "Silver iodide"
+  }
+ ],
+ "name:silver ion": [
+  {
+   "cid": 104755,
+   "formula": "Ag+",
+   "weight": 107.868,
+   "charge": 1,
+   "iupac": "silver(1+)",
+   "title": "Silver cation"
+  }
+ ],
+ "name:silver nitrate": [
+  {
+   "cid": 24470,
+   "formula": "AgNO3",
+   "weight": 169.873,
+   "charge": 0,
+   "iupac": "silver nitrate",
+   "title": "Silver Nitrate"
+  }
+ ],
+ "name:silver oxide": [],
+ "name:silver sulfate": [
+  {
+   "cid": 159865,
+   "formula": "Ag2O4S",
+   "weight": 311.8,
+   "charge": 0,
+   "iupac": "disilver;sulfate",
+   "title": "Silver sulfate"
+  }
+ ],
+ "name:silver sulfide": [
+  {
+   "cid": 166738,
+   "formula": "Ag2S",
+   "weight": 247.8,
+   "charge": 0,
+   "iupac": "disilver;sulfide",
+   "title": "Silver sulfide"
+  }
+ ],
+ "name:silver(1+)": [
+  {
+   "cid": 104755,
+   "formula": "Ag+",
+   "weight": 107.868,
+   "charge": 1,
+   "iupac": "silver(1+)",
+   "title": "Silver cation"
+  }
+ ],
+ "name:silver(i) fluoride": [],
+ "name:silver(i) oxide": [],
+ "name:slaked lime": [
+  {
+   "cid": 6093208,
+   "formula": "CaH2O2",
+   "weight": 74.09,
+   "charge": 0,
+   "iupac": "calcium dihydroxide",
+   "title": "Calcium Hydroxide"
+  }
+ ],
+ "name:soda ash": [
+  {
+   "cid": 10340,
+   "formula": "CNa2O3",
+   "weight": 105.988,
+   "charge": 0,
+   "iupac": "disodium;carbonate",
+   "title": "Sodium Carbonate"
+  }
+ ],
+ "name:sodium acetate": [
+  {
+   "cid": 31372,
+   "formula": "C2H3NaO2",
+   "weight": 82.03,
+   "charge": 0,
+   "iupac": "sodium acetate",
+   "title": "Sodium acetate"
+  }
+ ],
+ "name:sodium aluminate": [
+  {
+   "cid": 14766,
+   "formula": "AlNaO2",
+   "weight": 81.97,
+   "charge": 0,
+   "iupac": "sodium dioxoalumanuide",
+   "title": "Sodium aluminate"
+  }
+ ],
+ "name:sodium amide": [
+  {
+   "cid": 24533,
+   "formula": "H2NNa",
+   "weight": 39.013,
+   "charge": 0,
+   "iupac": "sodium azanide",
+   "title": "Sodium amide"
+  }
+ ],
+ "name:sodium azide": [
+  {
+   "cid": 33557,
+   "formula": "N3Na",
+   "weight": 65.01,
+   "charge": 0,
+   "iupac": "sodium azide",
+   "title": "Sodium Azide"
+  }
+ ],
+ "name:sodium benzoate": [
+  {
+   "cid": 517055,
+   "formula": "C7H5NaO2",
+   "weight": 144.1,
+   "charge": 0,
+   "iupac": "sodium benzoate",
+   "title": "Sodium Benzoate"
+  }
+ ],
+ "name:sodium bicarbonate": [
+  {
+   "cid": 516892,
+   "formula": "CHNaO3",
+   "weight": 84.007,
+   "charge": 0,
+   "iupac": "sodium hydrogen carbonate",
+   "title": "Sodium Bicarbonate"
+  }
+ ],
+ "name:sodium bisulfate": [
+  {
+   "cid": 516919,
+   "formula": "HNaO4S",
+   "weight": 120.06,
+   "charge": 0,
+   "iupac": "sodium hydrogen sulfate",
+   "title": "Sodium Bisulfate"
+  }
+ ],
+ "name:sodium bisulfite": [
+  {
+   "cid": 23665763,
+   "formula": "HNaO3S",
+   "weight": 104.06,
+   "charge": 0,
+   "iupac": "sodium hydrogen sulfite",
+   "title": "Sodium Bisulfite"
+  }
+ ],
+ "name:sodium borohydride": [
+  {
+   "cid": 4311764,
+   "formula": "BH4Na",
+   "weight": 37.84,
+   "charge": 0,
+   "iupac": "sodium boranuide",
+   "title": "Sodium borohydride"
+  }
+ ],
+ "name:sodium bromide": [
+  {
+   "cid": 253881,
+   "formula": "BrNa",
+   "weight": 102.89,
+   "charge": 0,
+   "iupac": "sodium bromide",
+   "title": "Sodium Bromide"
+  }
+ ],
+ "name:sodium carbonate": [
+  {
+   "cid": 10340,
+   "formula": "CNa2O3",
+   "weight": 105.988,
+   "charge": 0,
+   "iupac": "disodium;carbonate",
+   "title": "Sodium Carbonate"
+  }
+ ],
+ "name:sodium carbonate decahydrate": [
+  {
+   "cid": 151402,
+   "formula": "CH20Na2O13",
+   "weight": 286.14,
+   "charge": 0,
+   "iupac": "disodium;carbonate;decahydrate",
+   "title": "Sodium Carbonate Decahydrate"
+  }
+ ],
+ "name:sodium cation": [
+  {
+   "cid": 923,
+   "formula": "Na+",
+   "weight": 22.9897693,
+   "charge": 1,
+   "iupac": "sodium(1+)",
+   "title": "Sodium Ion"
+  }
+ ],
+ "name:sodium chlorate": [
+  {
+   "cid": 516902,
+   "formula": "ClNaO3",
+   "weight": 106.44,
+   "charge": 0,
+   "iupac": "sodium chlorate",
+   "title": "Sodium Chlorate"
+  }
+ ],
+ "name:sodium chloride": [
+  {
+   "cid": 5234,
+   "formula": "ClNa",
+   "weight": 58.44,
+   "charge": 0,
+   "iupac": "sodium chloride",
+   "title": "Sodium Chloride"
+  }
+ ],
+ "name:sodium chromate": [
+  {
+   "cid": 24488,
+   "formula": "CrNa2O4",
+   "weight": 161.973,
+   "charge": 0,
+   "iupac": "disodium;dioxido(dioxo)chromium",
+   "title": "Sodium Chromate"
+  }
+ ],
+ "name:sodium cyanide": [
+  {
+   "cid": 8929,
+   "formula": "CNNa",
+   "weight": 49.007,
+   "charge": 0,
+   "iupac": "sodium cyanide",
+   "title": "Sodium Cyanide"
+  }
+ ],
+ "name:sodium dichromate": [
+  {
+   "cid": 25408,
+   "formula": "Cr2Na2O7",
+   "weight": 261.97,
+   "charge": 0,
+   "iupac": "disodium;oxido-(oxido(dioxo)chromio)oxy-dioxochromium",
+   "title": "Sodium Dichromate"
+  }
+ ],
+ "name:sodium dihydrogen phosphate": [
+  {
+   "cid": 23672064,
+   "formula": "H2NaO4P",
+   "weight": 119.977,
+   "charge": 0,
+   "iupac": "sodium dihydrogen phosphate",
+   "title": "Monosodium phosphate"
+  }
+ ],
+ "name:sodium ethanolate": [
+  {
+   "cid": 2723922,
+   "formula": "C2H5NaO",
+   "weight": 68.05,
+   "charge": 0,
+   "iupac": "sodium ethanolate",
+   "title": "Sodium ethoxide"
+  }
+ ],
+ "name:sodium ethoxide": [
+  {
+   "cid": 2723922,
+   "formula": "C2H5NaO",
+   "weight": 68.05,
+   "charge": 0,
+   "iupac": "sodium ethanolate",
+   "title": "Sodium ethoxide"
+  }
+ ],
+ "name:sodium fluoride": [
+  {
+   "cid": 5235,
+   "formula": "FNa",
+   "weight": 41.9881724,
+   "charge": 0,
+   "iupac": "sodium fluoride",
+   "title": "Sodium Fluoride"
+  }
+ ],
+ "name:sodium formate": [
+  {
+   "cid": 2723810,
+   "formula": "CHNaO2",
+   "weight": 68.007,
+   "charge": 0,
+   "iupac": "sodium formate",
+   "title": "Sodium Formate"
+  }
+ ],
+ "name:sodium hexafluoroaluminate": [
+  {
+   "cid": 16693908,
+   "formula": "AlF6Na3",
+   "weight": 209.941265,
+   "charge": 0,
+   "iupac": "trisodium;hexafluoroaluminum(3-)",
+   "title": "Cryolite"
+  }
+ ],
+ "name:sodium hydride": [
+  {
+   "cid": 24758,
+   "formula": "HNa",
+   "weight": 23.9977,
+   "charge": 0,
+   "iupac": "sodium hydride",
+   "title": "Sodium hydride"
+  }
+ ],
+ "name:sodium hydrogen carbonate": [
+  {
+   "cid": 516892,
+   "formula": "CHNaO3",
+   "weight": 84.007,
+   "charge": 0,
+   "iupac": "sodium hydrogen carbonate",
+   "title": "Sodium Bicarbonate"
+  }
+ ],
+ "name:sodium hydrogen sulfate": [
+  {
+   "cid": 516919,
+   "formula": "HNaO4S",
+   "weight": 120.06,
+   "charge": 0,
+   "iupac": "sodium hydrogen sulfate",
+   "title": "Sodium Bisulfate"
+  }
+ ],
+ "name:sodium hydrogen sulfite": [
+  {
+   "cid": 23665763,
+   "formula": "HNaO3S",
+   "weight": 104.06,
+   "charge": 0,
+   "iupac": "sodium hydrogen sulfite",
+   "title": "Sodium Bisulfite"
+  }
+ ],
+ "name:sodium hydroxide": [
+  {
+   "cid": 14798,
+   "formula": "HNaO",
+   "weight": 39.997,
+   "charge": 0,
+   "iupac": "sodium hydroxide",
+   "title": "Sodium Hydroxide"
+  }
+ ],
+ "name:sodium hypochlorite": [
+  {
+   "cid": 23665760,
+   "formula": "ClNaO",
+   "weight": 74.44,
+   "charge": 0,
+   "iupac": "sodium hypochlorite",
+   "title": "Sodium Hypochlorite"
+  }
+ ],
+ "name:sodium iodide": [
+  {
+   "cid": 5238,
+   "formula": "INa",
+   "weight": 149.8942,
+   "charge": 0,
+   "iupac": "sodium iodide",
+   "title": "Sodium Iodide"
+  }
+ ],
+ "name:sodium ion": [
+  {
+   "cid": 923,
+   "formula": "Na+",
+   "weight": 22.9897693,
+   "charge": 1,
+   "iupac": "sodium(1+)",
+   "title": "Sodium Ion"
+  }
+ ],
+ "name:sodium metasilicate": [
+  {
+   "cid": 23266,
+   "formula": "Na2O3Si",
+   "weight": 122.063,
+   "charge": 0,
+   "iupac": "disodium;dioxido(oxo)silane",
+   "title": "Sodium Silicate"
+  }
+ ],
+ "name:sodium nitrate": [
+  {
+   "cid": 24268,
+   "formula": "NNaO3",
+   "weight": 84.995,
+   "charge": 0,
+   "iupac": "sodium nitrate",
+   "title": "Sodium Nitrate"
+  }
+ ],
+ "name:sodium nitrite": [
+  {
+   "cid": 23668193,
+   "formula": "NNaO2",
+   "weight": 68.995,
+   "charge": 0,
+   "iupac": "sodium nitrite",
+   "title": "Sodium Nitrite"
+  }
+ ],
+ "name:sodium oxalate": [
+  {
+   "cid": 6125,
+   "formula": "C2Na2O4",
+   "weight": 134,
+   "charge": 0,
+   "iupac": "disodium;oxalate",
+   "title": "Sodium Oxalate"
+  }
+ ],
+ "name:sodium oxide": [
+  {
+   "cid": 73971,
+   "formula": "Na2O",
+   "weight": 61.979,
+   "charge": 0,
+   "iupac": "disodium;oxygen(2-)",
+   "title": "Sodium oxide"
+  }
+ ],
+ "name:sodium peroxide": [
+  {
+   "cid": 14803,
+   "formula": "Na2O2",
+   "weight": 77.978,
+   "charge": 0,
+   "iupac": "disodium;peroxide",
+   "title": "Sodium peroxide"
+  }
+ ],
+ "name:sodium phenolate": [
+  {
+   "cid": 4445035,
+   "formula": "C6H5NaO",
+   "weight": 116.09,
+   "charge": 0,
+   "iupac": "sodium phenoxide",
+   "title": "Phenolate Sodium"
+  }
+ ],
+ "name:sodium phenoxide": [
+  {
+   "cid": 66602278,
+   "formula": "C6H6NaO",
+   "weight": 117.1,
+   "charge": 0,
+   "iupac": "",
+   "title": "Sodium phenoxide"
+  }
+ ],
+ "name:sodium phosphate": [
+  {
+   "cid": 21225609,
+   "formula": "NaO4P-2",
+   "weight": 117.961,
+   "charge": -2,
+   "iupac": "sodium phosphate",
+   "title": "Sodium phosphate"
+  }
+ ],
+ "name:sodium silicate": [
+  {
+   "cid": 23266,
+   "formula": "Na2O3Si",
+   "weight": 122.063,
+   "charge": 0,
+   "iupac": "disodium;dioxido(oxo)silane",
+   "title": "Sodium Silicate"
+  }
+ ],
+ "name:sodium stearate": [
+  {
+   "cid": 2724691,
+   "formula": "C18H35NaO2",
+   "weight": 306.5,
+   "charge": 0,
+   "iupac": "sodium octadecanoate",
+   "title": "Sodium Stearate"
+  }
+ ],
+ "name:sodium sulfate": [
+  {
+   "cid": 24436,
+   "formula": "Na2O4S",
+   "weight": 142.04,
+   "charge": 0,
+   "iupac": "disodium;sulfate",
+   "title": "Sodium Sulfate"
+  }
+ ],
+ "name:sodium sulfide": [
+  {
+   "cid": 237873,
+   "formula": "HNa2S+",
+   "weight": 79.06,
+   "charge": 1,
+   "iupac": "disodium;sulfanide",
+   "title": "Sodium sulfide, hydrated, with not less than 30% water"
+  }
+ ],
+ "name:sodium sulfite": [
+  {
+   "cid": 24437,
+   "formula": "Na2O3S",
+   "weight": 126.05,
+   "charge": 0,
+   "iupac": "disodium;sulfite",
+   "title": "Sodium Sulfite"
+  }
+ ],
+ "name:sodium tetraborate": [
+  {
+   "cid": 10219853,
+   "formula": "B4Na2O7",
+   "weight": 201.2,
+   "charge": 0,
+   "iupac": "disodium;3,7-dioxido-2,4,6,8,9-pentaoxa-1,3,5,7-tetraborabicyclo[3.3.1]nonane",
+   "title": "Sodium Tetraborate"
+  }
+ ],
+ "name:sodium thiosulfate": [
+  {
+   "cid": 24477,
+   "formula": "Na2O3S2",
+   "weight": 158.11,
+   "charge": 0,
+   "iupac": "disodium;dioxido-oxo-sulfanylidene-lambda6-sulfane",
+   "title": "Sodium Thiosulfate"
+  }
+ ],
+ "name:stannic chloride": [
+  {
+   "cid": 24287,
+   "formula": "Cl4Sn",
+   "weight": 260.5,
+   "charge": 0,
+   "iupac": "tetrachlorostannane",
+   "title": "Tin tetrachloride"
+  }
+ ],
+ "name:stannous chloride": [
+  {
+   "cid": 24479,
+   "formula": "Cl2Sn",
+   "weight": 189.61,
+   "charge": 0,
+   "iupac": "dichlorotin",
+   "title": "Stannous Chloride"
+  }
+ ],
+ "name:stannous ion": [
+  {
+   "cid": 104883,
+   "formula": "Sn+2",
+   "weight": 118.71,
+   "charge": 2,
+   "iupac": "tin(2+)",
+   "title": "Stannous cation"
+  }
+ ],
+ "name:stannous sulfide": [
+  {
+   "cid": 10130046,
+   "formula": "SSn",
+   "weight": 150.78,
+   "charge": 0,
+   "iupac": "tin(2+) sulfide",
+   "title": "Tin sulfide (SnS)"
+  }
+ ],
+ "name:stearic acid": [
+  {
+   "cid": 5281,
+   "formula": "C18H36O2",
+   "weight": 284.5,
+   "charge": 0,
+   "iupac": "octadecanoic acid",
+   "title": "Stearic Acid"
+  }
+ ],
+ "name:strontium cation": [
+  {
+   "cid": 104798,
+   "formula": "Sr+2",
+   "weight": 87.62,
+   "charge": 2,
+   "iupac": "strontium(2+)",
+   "title": "Strontium cation"
+  }
+ ],
+ "name:strontium ion": [
+  {
+   "cid": 104798,
+   "formula": "Sr+2",
+   "weight": 87.62,
+   "charge": 2,
+   "iupac": "strontium(2+)",
+   "title": "Strontium cation"
+  }
+ ],
+ "name:styrene": [
+  {
+   "cid": 7501,
+   "formula": "C8H8",
+   "weight": 104.15,
+   "charge": 0,
+   "iupac": "styrene",
+   "title": "Styrene"
+  }
+ ],
+ "name:sucrose": [
+  {
+   "cid": 5988,
+   "formula": "C12H22O11",
+   "weight": 342.3,
+   "charge": 0,
+   "iupac": "(2R,3R,4S,5S,6R)-2-[(2S,3S,4S,5R)-3,4-dihydroxy-2,5-bis(hydroxymethyl)oxolan-2-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+   "title": "Sucrose"
+  }
+ ],
+ "name:sulfate": [
+  {
+   "cid": 1117,
+   "formula": "O4S-2",
+   "weight": 96.07,
+   "charge": -2,
+   "iupac": "sulfate",
+   "title": "Sulfate Ion"
+  }
+ ],
+ "name:sulfate ion": [
+  {
+   "cid": 1117,
+   "formula": "O4S-2",
+   "weight": 96.07,
+   "charge": -2,
+   "iupac": "sulfate",
+   "title": "Sulfate Ion"
+  }
+ ],
+ "name:sulfide": [
+  {
+   "cid": 29109,
+   "formula": "S-2",
+   "weight": 32.07,
+   "charge": -2,
+   "iupac": "sulfide",
+   "title": "Sulfide ion"
+  }
+ ],
+ "name:sulfide ion": [
+  {
+   "cid": 29109,
+   "formula": "S-2",
+   "weight": 32.07,
+   "charge": -2,
+   "iupac": "sulfide",
+   "title": "Sulfide ion"
+  }
+ ],
+ "name:sulfite": [
+  {
+   "cid": 1099,
+   "formula": "O3S-2",
+   "weight": 80.07,
+   "charge": -2,
+   "iupac": "sulfite",
+   "title": "Sulfite"
+  }
+ ],
+ "name:sulfite ion": [
+  {
+   "cid": 1099,
+   "formula": "O3S-2",
+   "weight": 80.07,
+   "charge": -2,
+   "iupac": "sulfite",
+   "title": "Sulfite"
+  }
+ ],
+ "name:sulfur dioxide": [
+  {
+   "cid": 1119,
+   "formula": "O2S",
+   "weight": 64.07,
+   "charge": 0,
+   "iupac": "sulfur dioxide",
+   "title": "Sulfur Dioxide"
+  }
+ ],
+ "name:sulfur hexafluoride": [
+  {
+   "cid": 17358,
+   "formula": "F6S",
+   "weight": 146.06,
+   "charge": 0,
+   "iupac": "hexafluoro-lambda6-sulfane",
+   "title": "Sulfur Hexafluoride"
+  }
+ ],
+ "name:sulfur trioxide": [
+  {
+   "cid": 24682,
+   "formula": "O3S",
+   "weight": 80.07,
+   "charge": 0,
+   "iupac": "sulfur trioxide",
+   "title": "Sulfur trioxide"
+  }
+ ],
+ "name:sulfuric acid": [
+  {
+   "cid": 1118,
+   "formula": "H2O4S",
+   "weight": 98.08,
+   "charge": 0,
+   "iupac": "sulfuric acid",
+   "title": "Sulfuric Acid"
+  }
+ ],
+ "name:sulfurous acid": [
+  {
+   "cid": 1100,
+   "formula": "H2O3S",
+   "weight": 82.08,
+   "charge": 0,
+   "iupac": "sulfurous acid",
+   "title": "Sulfurous Acid"
+  }
+ ],
+ "name:sulphate": [
+  {
+   "cid": 1117,
+   "formula": "O4S-2",
+   "weight": 96.07,
+   "charge": -2,
+   "iupac": "sulfate",
+   "title": "Sulfate Ion"
+  }
+ ],
+ "name:table salt": [
+  {
+   "cid": 5234,
+   "formula": "ClNa",
+   "weight": 58.44,
+   "charge": 0,
+   "iupac": "sodium chloride",
+   "title": "Sodium Chloride"
+  }
+ ],
+ "name:tartaric acid": [
+  {
+   "cid": 444305,
+   "formula": "C4H6O6",
+   "weight": 150.09,
+   "charge": 0,
+   "iupac": "(2R,3R)-2,3-dihydroxybutanedioic acid",
+   "title": "L-Tartaric acid"
+  }
+ ],
+ "name:terephthalic acid": [
+  {
+   "cid": 7489,
+   "formula": "C8H6O4",
+   "weight": 166.13,
+   "charge": 0,
+   "iupac": "terephthalic acid",
+   "title": "Terephthalic Acid"
+  }
+ ],
+ "name:tert-butanol": [
+  {
+   "cid": 6386,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "2-methylpropan-2-ol",
+   "title": "tert-Butanol"
+  }
+ ],
+ "name:tert-butyl alcohol": [
+  {
+   "cid": 6386,
+   "formula": "C4H10O",
+   "weight": 74.12,
+   "charge": 0,
+   "iupac": "2-methylpropan-2-ol",
+   "title": "tert-Butanol"
+  }
+ ],
+ "name:tetraamminecopper(2+)": [
+  {
+   "cid": 61847,
+   "formula": "CuH12N4+2",
+   "weight": 131.67,
+   "charge": 2,
+   "iupac": "copper azane",
+   "title": "Tetraamminecopper(2+)"
+  }
+ ],
+ "name:tetraamminecopper(ii) ion": [
+  {
+   "cid": 61847,
+   "formula": "CuH12N4+2",
+   "weight": 131.67,
+   "charge": 2,
+   "iupac": "copper azane",
+   "title": "Tetraamminecopper(2+)"
+  }
+ ],
+ "name:tetraamminezinc(2+)": [],
+ "name:tetraamminezinc(ii) ion": [],
+ "name:tetrachloromethane": [
+  {
+   "cid": 5943,
+   "formula": "CCl4",
+   "weight": 153.8,
+   "charge": 0,
+   "iupac": "tetrachloromethane",
+   "title": "Carbon Tetrachloride"
+  }
+ ],
+ "name:tetrafluoroethylene": [
+  {
+   "cid": 8301,
+   "formula": "C2F4",
+   "weight": 100.01,
+   "charge": 0,
+   "iupac": "1,1,2,2-tetrafluoroethene",
+   "title": "Tetrafluoroethylene"
+  }
+ ],
+ "name:tetrahydrofuran": [
+  {
+   "cid": 8028,
+   "formula": "C4H8O",
+   "weight": 72.11,
+   "charge": 0,
+   "iupac": "oxolane",
+   "title": "Tetrahydrofuran"
+  }
+ ],
+ "name:tetrahydroxidoaluminate ion": [],
+ "name:tetrahydroxidozincate(ii) ion": [],
+ "name:tetrahydroxoaluminate": [],
+ "name:tetrahydroxozincate(2-)": [],
+ "name:tetraphosphorus": [
+  {
+   "cid": 123286,
+   "formula": "P4",
+   "weight": 123.895048,
+   "charge": 0,
+   "iupac": "1,2,3,4-tetraphosphatricyclo[1.1.0.02,4]butane",
+   "title": "Tetraphosphorus"
+  }
+ ],
+ "name:tetraphosphorus decaoxide": [
+  {
+   "cid": 14812,
+   "formula": "O10P4",
+   "weight": 283.89,
+   "charge": 0,
+   "iupac": "2,4,6,8,9,10-hexaoxa-1lambda5,3lambda5,5lambda5,7lambda5-tetraphosphatricyclo[3.3.1.13,7]decane 1,3,5,7-tetraoxide",
+   "title": "Phosphorus oxide (P4O10)"
+  }
+ ],
+ "name:thiocyanate": [
+  {
+   "cid": 9322,
+   "formula": "CNS-",
+   "weight": 58.08,
+   "charge": -1,
+   "iupac": "thiocyanate",
+   "title": "Thiocyanate"
+  }
+ ],
+ "name:thiocyanate ion": [
+  {
+   "cid": 9322,
+   "formula": "CNS-",
+   "weight": 58.08,
+   "charge": -1,
+   "iupac": "thiocyanate",
+   "title": "Thiocyanate"
+  }
+ ],
+ "name:thionyl chloride": [
+  {
+   "cid": 24386,
+   "formula": "Cl2OS",
+   "weight": 118.97,
+   "charge": 0,
+   "iupac": "thionyl dichloride",
+   "title": "Thionyl Chloride"
+  }
+ ],
+ "name:thiosulfate": [
+  {
+   "cid": 439208,
+   "formula": "HO3S2-",
+   "weight": 113.14,
+   "charge": -1,
+   "iupac": "hydroxy-oxido-oxo-sulfanylidene-lambda6-sulfane",
+   "title": "Thiosulfate"
+  }
+ ],
+ "name:thiosulfate ion": [
+  {
+   "cid": 1084,
+   "formula": "O3S2-2",
+   "weight": 112.13,
+   "charge": -2,
+   "iupac": "dioxido-oxo-sulfanylidene-lambda6-sulfane",
+   "title": "Thiosulfate ion"
+  }
+ ],
+ "name:thiosulfuric acid": [
+  {
+   "cid": 24478,
+   "formula": "H2O3S2",
+   "weight": 114.15,
+   "charge": 0,
+   "iupac": "sulfurothioic O-acid",
+   "title": "Thiosulfuric acid"
+  }
+ ],
+ "name:tin dioxide": [
+  {
+   "cid": 16747781,
+   "formula": "O2Sn",
+   "weight": 150.71,
+   "charge": 0,
+   "iupac": "bis(oxygen(2-));tin(4+)",
+   "title": "Tin oxide (SnO2)"
+  }
+ ],
+ "name:tin(2+)": [
+  {
+   "cid": 104883,
+   "formula": "Sn+2",
+   "weight": 118.71,
+   "charge": 2,
+   "iupac": "tin(2+)",
+   "title": "Stannous cation"
+  }
+ ],
+ "name:tin(ii) chloride": [
+  {
+   "cid": 24479,
+   "formula": "Cl2Sn",
+   "weight": 189.61,
+   "charge": 0,
+   "iupac": "dichlorotin",
+   "title": "Stannous Chloride"
+  }
+ ],
+ "name:tin(ii) ion": [],
+ "name:tin(ii) sulfide": [
+  {
+   "cid": 20977370,
+   "formula": "SSn-2",
+   "weight": 150.78,
+   "charge": -2,
+   "iupac": "tin sulfide",
+   "title": "tin(II) sulfide"
+  }
+ ],
+ "name:tin(iv) chloride": [
+  {
+   "cid": 24287,
+   "formula": "Cl4Sn",
+   "weight": 260.5,
+   "charge": 0,
+   "iupac": "tetrachlorostannane",
+   "title": "Tin tetrachloride"
+  }
+ ],
+ "name:tin(iv) oxide": [
+  {
+   "cid": 16747781,
+   "formula": "O2Sn",
+   "weight": 150.71,
+   "charge": 0,
+   "iupac": "bis(oxygen(2-));tin(4+)",
+   "title": "Tin oxide (SnO2)"
+  }
+ ],
+ "name:titanium dioxide": [
+  {
+   "cid": 26042,
+   "formula": "O2Ti",
+   "weight": 79.866,
+   "charge": 0,
+   "iupac": "dioxotitanium",
+   "title": "Titanium dioxide"
+  }
+ ],
+ "name:titanium tetrachloride": [
+  {
+   "cid": 24193,
+   "formula": "Cl4Ti",
+   "weight": 189.7,
+   "charge": 0,
+   "iupac": "tetrachlorotitanium",
+   "title": "Titanium Tetrachloride"
+  }
+ ],
+ "name:titanium(iv) chloride": [],
+ "name:titanium(iv) oxide": [
+  {
+   "cid": 26042,
+   "formula": "O2Ti",
+   "weight": 79.866,
+   "charge": 0,
+   "iupac": "dioxotitanium",
+   "title": "Titanium dioxide"
+  }
+ ],
+ "name:tnt": [
+  {
+   "cid": 8376,
+   "formula": "C7H5N3O6",
+   "weight": 227.13,
+   "charge": 0,
+   "iupac": "2-methyl-1,3,5-trinitrobenzene",
+   "title": "2,4,6-Trinitrotoluene"
+  }
+ ],
+ "name:toluene": [
+  {
+   "cid": 1140,
+   "formula": "C7H8",
+   "weight": 92.14,
+   "charge": 0,
+   "iupac": "toluene",
+   "title": "Toluene"
+  }
+ ],
+ "name:trans-butenedioic acid": [
+  {
+   "cid": 444972,
+   "formula": "C4H4O4",
+   "weight": 116.07,
+   "charge": 0,
+   "iupac": "(E)-but-2-enedioic acid",
+   "title": "Fumaric Acid"
+  }
+ ],
+ "name:triammonium phosphate": [
+  {
+   "cid": 159282,
+   "formula": "H12N3O4P",
+   "weight": 149.09,
+   "charge": 0,
+   "iupac": "triazanium;phosphate",
+   "title": "Ammonium phosphate, tribasic"
+  }
+ ],
+ "name:tricalcium phosphate": [
+  {
+   "cid": 24456,
+   "formula": "Ca3O8P2",
+   "weight": 310.18,
+   "charge": 0,
+   "iupac": "tricalcium diphosphate",
+   "title": "Tricalcium Phosphate"
+  }
+ ],
+ "name:trichloromethane": [
+  {
+   "cid": 6212,
+   "formula": "CHCl3",
+   "weight": 119.37,
+   "charge": 0,
+   "iupac": "chloroform",
+   "title": "Chloroform"
+  }
+ ],
+ "name:triethylamine": [
+  {
+   "cid": 8471,
+   "formula": "C6H15N",
+   "weight": 101.19,
+   "charge": 0,
+   "iupac": "N,N-diethylethanamine",
+   "title": "Triethylamine"
+  }
+ ],
+ "name:triiodomethane": [
+  {
+   "cid": 6374,
+   "formula": "CHI3",
+   "weight": 393.732,
+   "charge": 0,
+   "iupac": "iodoform",
+   "title": "Iodoform"
+  }
+ ],
+ "name:trimethylamine": [
+  {
+   "cid": 1146,
+   "formula": "C3H9N",
+   "weight": 59.11,
+   "charge": 0,
+   "iupac": "N,N-dimethylmethanamine",
+   "title": "Trimethylamine"
+  }
+ ],
+ "name:tripotassium phosphate": [
+  {
+   "cid": 62657,
+   "formula": "K3O4P",
+   "weight": 212.266,
+   "charge": 0,
+   "iupac": "tripotassium;phosphate",
+   "title": "Potassium Phosphate, Tribasic"
+  }
+ ],
+ "name:trisodium phosphate": [
+  {
+   "cid": 24243,
+   "formula": "Na3O4P",
+   "weight": 163.941,
+   "charge": 0,
+   "iupac": "trisodium;phosphate",
+   "title": "Trisodium Phosphate"
+  }
+ ],
+ "name:tyrosine": [
+  {
+   "cid": 6057,
+   "formula": "C9H11NO3",
+   "weight": 181.19,
+   "charge": 0,
+   "iupac": "(2S)-2-amino-3-(4-hydroxyphenyl)propanoic acid",
+   "title": "L-Tyrosine"
+  }
+ ],
+ "name:uranium hexafluoride": [
+  {
+   "cid": 24560,
+   "formula": "F6U",
+   "weight": 352.0193,
+   "charge": 0,
+   "iupac": "hexafluorouranium",
+   "title": "Uranium hexafluoride"
+  }
+ ],
+ "name:urea": [
+  {
+   "cid": 1176,
+   "formula": "CH4N2O",
+   "weight": 60.056,
+   "charge": 0,
+   "iupac": "urea",
+   "title": "Urea"
+  }
+ ],
+ "name:vanadium pentoxide": [
+  {
+   "cid": 14814,
+   "formula": "O5V2",
+   "weight": 181.88,
+   "charge": 0,
+   "iupac": "dioxovanadiooxy(dioxo)vanadium",
+   "title": "Vanadium oxide (V2O5)"
+  }
+ ],
+ "name:vanadium(v) oxide": [
+  {
+   "cid": 14814,
+   "formula": "O5V2",
+   "weight": 181.88,
+   "charge": 0,
+   "iupac": "dioxovanadiooxy(dioxo)vanadium",
+   "title": "Vanadium oxide (V2O5)"
+  }
+ ],
+ "name:vinyl acetate": [
+  {
+   "cid": 7904,
+   "formula": "C4H6O2",
+   "weight": 86.09,
+   "charge": 0,
+   "iupac": "ethenyl acetate",
+   "title": "Vinyl Acetate"
+  }
+ ],
+ "name:vinyl chloride": [
+  {
+   "cid": 6338,
+   "formula": "C2H3Cl",
+   "weight": 62.5,
+   "charge": 0,
+   "iupac": "chloroethene",
+   "title": "Vinyl Chloride"
+  }
+ ],
+ "name:vinylbenzene": [
+  {
+   "cid": 7501,
+   "formula": "C8H8",
+   "weight": 104.15,
+   "charge": 0,
+   "iupac": "styrene",
+   "title": "Styrene"
+  }
+ ],
+ "name:vitamin c": [
+  {
+   "cid": 54670067,
+   "formula": "C6H8O6",
+   "weight": 176.12,
+   "charge": 0,
+   "iupac": "(2R)-2-[(1S)-1,2-dihydroxyethyl]-3,4-dihydroxy-2H-furan-5-one",
+   "title": "L-Ascorbic Acid"
+  }
+ ],
+ "name:washing soda": [
+  {
+   "cid": 10340,
+   "formula": "CNa2O3",
+   "weight": 105.988,
+   "charge": 0,
+   "iupac": "disodium;carbonate",
+   "title": "Sodium Carbonate"
+  }
+ ],
+ "name:water": [
+  {
+   "cid": 962,
+   "formula": "H2O",
+   "weight": 18.015,
+   "charge": 0,
+   "iupac": "oxidane",
+   "title": "Water"
+  }
+ ],
+ "name:white phosphorus": [
+  {
+   "cid": 5462309,
+   "formula": "P",
+   "weight": 30.973762,
+   "charge": 0,
+   "iupac": "phosphane",
+   "title": "Phosphorus"
+  }
+ ],
+ "name:xenon difluoride": [
+  {
+   "cid": 83674,
+   "formula": "F2Xe",
+   "weight": 169.29,
+   "charge": 0,
+   "iupac": "difluoroxenon",
+   "title": "Xenon difluoride"
+  }
+ ],
+ "name:xenon tetrafluoride": [
+  {
+   "cid": 123324,
+   "formula": "F4Xe",
+   "weight": 207.29,
+   "charge": 0,
+   "iupac": "tetrafluoroxenon",
+   "title": "Xenon tetrafluoride"
+  }
+ ],
+ "name:zinc carbonate": [
+  {
+   "cid": 19005,
+   "formula": "CO3Zn",
+   "weight": 125.4,
+   "charge": 0,
+   "iupac": "zinc carbonate",
+   "title": "Zinc Carbonate"
+  }
+ ],
+ "name:zinc cation": [
+  {
+   "cid": 32051,
+   "formula": "Zn+2",
+   "weight": 65.4,
+   "charge": 2,
+   "iupac": "zinc(2+)",
+   "title": "Zinc(2+)"
+  }
+ ],
+ "name:zinc chloride": [
+  {
+   "cid": 5727,
+   "formula": "Cl2Zn",
+   "weight": 136.3,
+   "charge": 0,
+   "iupac": "dichlorozinc",
+   "title": "Zinc Chloride"
+  }
+ ],
+ "name:zinc hydroxide": [
+  {
+   "cid": 9812759,
+   "formula": "H2O2Zn",
+   "weight": 99.4,
+   "charge": 0,
+   "iupac": "zinc dihydroxide",
+   "title": "Zinc Hydroxide"
+  }
+ ],
+ "name:zinc ion": [
+  {
+   "cid": 32051,
+   "formula": "Zn+2",
+   "weight": 65.4,
+   "charge": 2,
+   "iupac": "zinc(2+)",
+   "title": "Zinc(2+)"
+  }
+ ],
+ "name:zinc nitrate": [
+  {
+   "cid": 24518,
+   "formula": "N2O6Zn",
+   "weight": 189.4,
+   "charge": 0,
+   "iupac": "zinc dinitrate",
+   "title": "Zinc Nitrate"
+  }
+ ],
+ "name:zinc oxide": [
+  {
+   "cid": 3007857,
+   "formula": "OZn",
+   "weight": 81.4,
+   "charge": 0,
+   "iupac": "zinc oxygen(2-)",
+   "title": "Zinc Oxide"
+  }
+ ],
+ "name:zinc sulfate": [
+  {
+   "cid": 24424,
+   "formula": "O4SZn",
+   "weight": 161.4,
+   "charge": 0,
+   "iupac": "zinc sulfate",
+   "title": "Zinc Sulfate"
+  }
+ ],
+ "name:zinc sulfide": [
+  {
+   "cid": 9833931,
+   "formula": "SZn",
+   "weight": 97.4,
+   "charge": 0,
+   "iupac": "zinc sulfide",
+   "title": "Zinc Sulfide"
+  }
+ ],
+ "name:zincate": [
+  {
+   "cid": 24424,
+   "formula": "O4SZn",
+   "weight": 161.4,
+   "charge": 0,
+   "iupac": "zinc sulfate",
+   "title": "Zinc Sulfate"
+  }
+ ]
+}

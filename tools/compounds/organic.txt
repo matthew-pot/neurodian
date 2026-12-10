@@ -1,0 +1,176 @@
+# Organic compounds of Enter a formula… (2.27.0). One per line:  formula | English names; … | Japanese names; …
+# See ions.txt for the rules. The formula is the rational formula that tells isomers apart (CH3CH2OH, CH3OCH3);
+# a compound is also found by its molecular formula (C2H6O), with every compound of that composition.
+# --- alkanes, cycloalkanes ---
+CH4 | methane | メタン
+C2H6 | ethane | エタン
+C3H8 | propane | プロパン
+CH3CH2CH2CH3 | butane; n-butane | ブタン
+(CH3)3CH | isobutane; 2-methylpropane | イソブタン; 2-メチルプロパン
+CH3(CH2)3CH3 | pentane; n-pentane | ペンタン
+CH3(CH2)4CH3 | hexane; n-hexane | ヘキサン
+CH3(CH2)5CH3 | heptane; n-heptane | ヘプタン
+CH3(CH2)6CH3 | octane; n-octane | オクタン
+C6H12 | cyclohexane | シクロヘキサン
+# --- alkenes, alkynes, dienes ---
+CH2=CH2 | ethylene; ethene | エチレン; エテン
+CH2=CHCH3 | propylene; propene | プロペン; プロピレン
+CH2=CHCH2CH3 | 1-butene; but-1-ene | 1-ブテン
+CH2=CHCH=CH2 | 1,3-butadiene; buta-1,3-diene | 1,3-ブタジエン
+CH2=C(CH3)CH=CH2 | isoprene; 2-methyl-1,3-butadiene | イソプレン
+CH≡CH | acetylene; ethyne | アセチレン; エチン
+CH≡CCH3 | propyne; methylacetylene | プロピン; メチルアセチレン
+# --- aromatic hydrocarbons ---
+C6H6 | benzene | ベンゼン
+C6H5CH3 | toluene; methylbenzene | トルエン
+C6H5CH=CH2 | styrene; vinylbenzene | スチレン
+C6H5CH2CH3 | ethylbenzene | エチルベンゼン
+C6H5CH(CH3)2 | cumene; isopropylbenzene | クメン
+C10H8 | naphthalene | ナフタレン
+C14H10 | anthracene | アントラセン
+# --- halogen compounds ---
+CH3Cl | chloromethane; methyl chloride | クロロメタン; 塩化メチル
+CH2Cl2 | dichloromethane; methylene chloride | ジクロロメタン; 塩化メチレン
+CHCl3 | chloroform; trichloromethane | クロロホルム; トリクロロメタン
+CCl4 | carbon tetrachloride; tetrachloromethane | 四塩化炭素; テトラクロロメタン
+CHI3 | iodoform; triiodomethane | ヨードホルム
+CH3I | iodomethane; methyl iodide | ヨードメタン; ヨウ化メチル
+CH3CH2Cl | chloroethane; ethyl chloride | クロロエタン; 塩化エチル
+CH3CH2Br | bromoethane; ethyl bromide | ブロモエタン; 臭化エチル
+CH2ClCH2Cl | 1,2-dichloroethane; ethylene dichloride | 1,2-ジクロロエタン
+CH2BrCH2Br | 1,2-dibromoethane; ethylene dibromide | 1,2-ジブロモエタン
+CH2=CHCl | vinyl chloride; chloroethene | 塩化ビニル; クロロエテン; クロロエチレン
+CF2=CF2 | tetrafluoroethylene | テトラフルオロエチレン
+C6H5Cl | chlorobenzene | クロロベンゼン
+C6H5Br | bromobenzene | ブロモベンゼン
+# --- alcohols, ethers ---
+CH3OH | methanol; methyl alcohol | メタノール; メチルアルコール
+CH3CH2OH | ethanol; ethyl alcohol | エタノール; エチルアルコール
+CH3CH2CH2OH | 1-propanol; propan-1-ol; n-propanol | 1-プロパノール
+(CH3)2CHOH | 2-propanol; isopropyl alcohol; isopropanol | 2-プロパノール; イソプロピルアルコール
+CH3(CH2)3OH | 1-butanol; butan-1-ol; n-butanol | 1-ブタノール
+CH3CH2CH(OH)CH3 | 2-butanol; butan-2-ol; sec-butanol | 2-ブタノール
+(CH3)3COH | tert-butyl alcohol; 2-methyl-2-propanol; tert-butanol | 2-メチル-2-プロパノール; tert-ブチルアルコール
+HOCH2CH2OH | ethylene glycol; ethane-1,2-diol; 1,2-ethanediol | エチレングリコール; 1,2-エタンジオール
+HOCH2CH(OH)CH2OH | glycerol; glycerin; propane-1,2,3-triol | グリセリン; グリセロール; 1,2,3-プロパントリオール
+C6H5CH2OH | benzyl alcohol | ベンジルアルコール
+C6H11OH | cyclohexanol | シクロヘキサノール
+CH3OCH3 | dimethyl ether; methoxymethane | ジメチルエーテル
+CH3CH2OCH2CH3 | diethyl ether; ethoxyethane; ethyl ether | ジエチルエーテル
+C4H8O | tetrahydrofuran | テトラヒドロフラン
+C2H4O | ethylene oxide; oxirane | エチレンオキシド; オキシラン; 酸化エチレン
+# --- phenols ---
+C6H5OH | phenol | フェノール
+C6H4(OH)COOH | salicylic acid; 2-hydroxybenzoic acid | サリチル酸
+C6H4(CH3)OH | o-cresol; 2-methylphenol | o-クレゾール
+C6H2(NO2)3OH | picric acid; 2,4,6-trinitrophenol | ピクリン酸; 2,4,6-トリニトロフェノール
+C10H7OH | 2-naphthol; beta-naphthol | 2-ナフトール; β-ナフトール
+# --- aldehydes, ketones ---
+HCHO | formaldehyde; methanal | ホルムアルデヒド; メタナール
+CH3CHO | acetaldehyde; ethanal | アセトアルデヒド; エタナール
+CH3CH2CHO | propionaldehyde; propanal | プロピオンアルデヒド; プロパナール
+C6H5CHO | benzaldehyde | ベンズアルデヒド
+CH3COCH3 | acetone; propanone; 2-propanone | アセトン; プロパノン
+CH3COCH2CH3 | 2-butanone; methyl ethyl ketone; butanone | 2-ブタノン; エチルメチルケトン; メチルエチルケトン
+C6H10O | cyclohexanone | シクロヘキサノン
+C6H5COCH3 | acetophenone | アセトフェノン
+# --- carboxylic acids ---
+HCOOH | formic acid; methanoic acid | ギ酸
+CH3COOH | acetic acid; ethanoic acid | 酢酸
+CH3CH2COOH | propionic acid; propanoic acid | プロピオン酸
+CH3(CH2)2COOH | butyric acid; butanoic acid | 酪酸; ブタン酸
+CH3(CH2)14COOH | palmitic acid; hexadecanoic acid | パルミチン酸
+CH3(CH2)16COOH | stearic acid; octadecanoic acid | ステアリン酸
+C17H33COOH | oleic acid | オレイン酸
+C17H31COOH | linoleic acid | リノール酸
+C17H29COOH | alpha-linolenic acid; linolenic acid | リノレン酸; α-リノレン酸
+CH2=CHCOOH | acrylic acid; propenoic acid | アクリル酸
+CH2=C(CH3)COOH | methacrylic acid | メタクリル酸
+(COOH)2 | oxalic acid; ethanedioic acid | シュウ酸
+(COOH)2*2H2O | oxalic acid dihydrate | シュウ酸二水和物
+HOOC(CH2)4COOH | adipic acid; hexanedioic acid | アジピン酸
+CH3CH(OH)COOH | lactic acid; 2-hydroxypropanoic acid | 乳酸
+C4H6O6 | tartaric acid | 酒石酸
+C6H8O7 | citric acid | クエン酸
+C4H4O4 | maleic acid; cis-butenedioic acid | マレイン酸
+C4H4O4 | fumaric acid; trans-butenedioic acid | フマル酸
+C6H5COOH | benzoic acid | 安息香酸
+C6H4(COOH)2 | phthalic acid; benzene-1,2-dicarboxylic acid | フタル酸
+C6H4(COOH)2 | terephthalic acid; benzene-1,4-dicarboxylic acid | テレフタル酸
+# --- acid derivatives ---
+(CH3CO)2O | acetic anhydride | 無水酢酸
+C4H2O3 | maleic anhydride | 無水マレイン酸
+C8H4O3 | phthalic anhydride | 無水フタル酸
+CH3COCl | acetyl chloride | 塩化アセチル
+HCOOCH3 | methyl formate | ギ酸メチル
+CH3COOCH3 | methyl acetate | 酢酸メチル
+CH3COOCH2CH3 | ethyl acetate | 酢酸エチル
+CH3COOCH=CH2 | vinyl acetate | 酢酸ビニル
+CH2=C(CH3)COOCH3 | methyl methacrylate | メタクリル酸メチル
+C6H4(OH)COOCH3 | methyl salicylate | サリチル酸メチル
+C6H4(OCOCH3)COOH | aspirin; acetylsalicylic acid | アセチルサリチル酸; アスピリン
+CH3COONa | sodium acetate | 酢酸ナトリウム
+HCOONa | sodium formate | ギ酸ナトリウム
+C6H5COONa | sodium benzoate | 安息香酸ナトリウム
+C6H5ONa | sodium phenoxide; sodium phenolate | ナトリウムフェノキシド
+CH3CH2ONa | sodium ethoxide; sodium ethanolate | ナトリウムエトキシド
+(CH3COO)2Ca | calcium acetate | 酢酸カルシウム
+(CH3COO)2Pb | lead(II) acetate; lead acetate | 酢酸鉛(II)
+CH3COONH4 | ammonium acetate | 酢酸アンモニウム
+Na2C2O4 | sodium oxalate | シュウ酸ナトリウム
+C17H35COONa | sodium stearate | ステアリン酸ナトリウム
+# --- nitrogen compounds ---
+CH3NH2 | methylamine; methanamine | メチルアミン
+CH3CH2NH2 | ethylamine; ethanamine | エチルアミン
+(CH3)2NH | dimethylamine | ジメチルアミン
+(CH3)3N | trimethylamine | トリメチルアミン
+(CH3CH2)3N | triethylamine | トリエチルアミン
+H2N(CH2)6NH2 | hexamethylenediamine; hexane-1,6-diamine | ヘキサメチレンジアミン
+C6H5NH2 | aniline; aminobenzene | アニリン
+C6H5NH3Cl | aniline hydrochloride; anilinium chloride | アニリン塩酸塩; 塩酸アニリン; 塩化アニリニウム
+C6H5NHCOCH3 | acetanilide; N-phenylacetamide | アセトアニリド
+C6H5NO2 | nitrobenzene | ニトロベンゼン
+C6H2(CH3)(NO2)3 | 2,4,6-trinitrotoluene; TNT | 2,4,6-トリニトロトルエン; TNT
+C6H5N2Cl | benzenediazonium chloride | 塩化ベンゼンジアゾニウム
+CH3CONH2 | acetamide | アセトアミド
+HCONH2 | formamide | ホルムアミド
+HCON(CH3)2 | N,N-dimethylformamide; dimethylformamide; DMF | N,N-ジメチルホルムアミド; DMF
+(NH2)2CO | urea; carbamide | 尿素
+CH3CN | acetonitrile | アセトニトリル
+CH2=CHCN | acrylonitrile | アクリロニトリル
+C5H5N | pyridine | ピリジン
+C3H5(ONO2)3 | nitroglycerin; glyceryl trinitrate | ニトログリセリン
+C6H11NO | caprolactam; epsilon-caprolactam | ε-カプロラクタム; カプロラクタム
+# --- sulfur compounds ---
+(CH3)2SO | dimethyl sulfoxide; DMSO | ジメチルスルホキシド; DMSO
+C6H5SO3H | benzenesulfonic acid | ベンゼンスルホン酸
+CH3SH | methanethiol; methyl mercaptan | メタンチオール; メチルメルカプタン
+CH3CH2SH | ethanethiol; ethyl mercaptan | エタンチオール; エチルメルカプタン
+# --- amino acids ---
+H2NCH2COOH | glycine; aminoacetic acid | グリシン
+CH3CH(NH2)COOH | alanine; L-alanine; 2-aminopropanoic acid | アラニン
+C3H7NO3 | serine; L-serine | セリン
+C3H7NO2S | cysteine; L-cysteine | システイン
+C5H11NO2S | methionine; L-methionine | メチオニン
+C4H7NO4 | aspartic acid; L-aspartic acid | アスパラギン酸
+C5H9NO4 | glutamic acid; L-glutamic acid | グルタミン酸
+C6H14N2O2 | lysine; L-lysine | リシン; リジン
+C9H11NO2 | phenylalanine; L-phenylalanine | フェニルアラニン
+C9H11NO3 | tyrosine; L-tyrosine | チロシン
+# --- sugars ---
+C6H12O6 | glucose; D-glucose; dextrose | グルコース; ブドウ糖
+C6H12O6 | fructose; D-fructose | フルクトース; 果糖
+C6H12O6 | galactose; D-galactose | ガラクトース
+C12H22O11 | sucrose; saccharose | スクロース; ショ糖
+C12H22O11 | maltose | マルトース; 麦芽糖
+C12H22O11 | lactose | ラクトース; 乳糖
+C5H10O5 | ribose; D-ribose | リボース
+C5H10O4 | deoxyribose; 2-deoxy-D-ribose | デオキシリボース
+# --- others ---
+C6H8O6 | ascorbic acid; vitamin C | アスコルビン酸; ビタミンC
+C8H10N4O2 | caffeine | カフェイン
+C10H16O | camphor | ショウノウ; カンファー; 樟脳; カンフル
+C27H46O | cholesterol | コレステロール
+HOCH2CH(OH)CHO | glyceraldehyde; 2,3-dihydroxypropanal | グリセルアルデヒド
+HOCH2COCH2OH | dihydroxyacetone; 1,3-dihydroxypropan-2-one | ジヒドロキシアセトン
+C10H14N2 | nicotine | ニコチン

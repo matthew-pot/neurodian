@@ -2,6 +2,18 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.27.0
+
+- Enter a formula: substances and elements are found by name and by formula, from a built-in list (nothing is sent).
+  - The list: the 118 elements and 493 substances (67 ions, 267 inorganic substances, 159 organic compounds), each a formula with its names in Japanese, in English and, where Wikidata has a label, in the other interface languages.
+  - A name typed in the chemistry field becomes its formula: under the field, the substances with that name are offered (`水酸化ナトリウム` or `sodium hydroxide` → `NaOH`, `鉄` → `Fe`), also in the middle of an equation and after a coefficient.
+  - A formula typed is named: under the field, the substances with that formula are offered with their names (`H2SO4` → sulfuric acid, `Fe` → iron, `Cu^2+` → copper(II) ion), for the substance at the cursor. A molecular formula offers each isomer of the list, and pressing one writes its rational formula (`C2H6O` → ethanol `CH3CH2OH`, dimethyl ether `CH3OCH3`).
+  - A formula being typed is completed: `H2S` offers `H2SO4`, `H2SO3`…; small letters too (`h2so` → `H2SO4`).
+  - Under a formula or an equation, the names of the substances the list knows are shown beside the molar masses. The atoms and the charge decide, not the order they are written in; a molecular formula shows the isomers of the list (`C2H6O`: ethanol / dimethyl ether), a rational formula the one it writes (`CH3CH2OH`).
+  - In the formula field, the name of a substance or an element is offered among the suggestions and opens in the chemistry field; so are the substances of a formula typed there (`H_2SO_4` → sulfuric acid, `C_2H_6O` → ethanol, dimethyl ether).
+  - How the list is checked: it is built by `tools/build-compounds.js`, which writes nothing unless every formula is read by the plugin and has the atoms, the charge and the molar mass that PubChem gives for its English name (488 of 493; the 5 PubChem has no matching entry for are marked in the list with the reason). Wikidata's chemical formula is compared too. Japanese names are written in the list after the nomenclature of the Chemical Society of Japan; they are not taken from Wikidata or Wikipedia.
+- The Japanese names of the elements in the periodic table are now a list in the build, after the periodic table of the Chemical Society of Japan, instead of Wikidata's labels (the 118 names did not change).
+
 ## 2.26.8
 
 - Enter a formula: the built-in collection of formulas, theorems, laws and constants was checked entry by entry, and about 100 entries were corrected.
