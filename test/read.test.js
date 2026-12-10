@@ -60,6 +60,25 @@ test('Editor commands also run in reading view', () => {
   assert.equal(ai.ndAnyModeCmd(none, { id: 'z', name: 'z', editorCallback: () => {} }).checkCallback(true), false);
 });
 
+test('Reading view with nothing selected: only the actions on the whole note', () => {
+  assert.equal(ai.ndReadWholeOk({ wholeNote: true }), true);
+  assert.equal(ai.ndReadWholeOk({ retitleMenu: true }), true);
+  assert.equal(ai.ndReadWholeOk({ dictPanel: true }), true);
+  for (const a of [{}, { emptyOk: true }, { noteInput: true }, { panel: true }, { tasksMenu: true }, undefined]) assert.equal(ai.ndReadWholeOk(a), false);
+  // A command of an action on a line is not offered then; one on the whole note is.
+  const view = Object.assign(new MarkdownView(), { file: {}, getMode: () => 'preview', containerEl: { ownerDocument: { getSelection: () => null } },
+    previewMode: { containerEl: { contains: () => false } }, editor: { getValue: () => 'text', setCursor() {}, offsetToPos: o => o } });
+  const p = { app: { workspace: { getActiveViewOfType: () => view } } };
+  const cmd = (act) => ai.ndAnyModeCmd(p, { id: 'x', name: 'x', editorCheckCallback: () => true }, act).checkCallback(true);
+  assert.equal(cmd({}), false);
+  assert.equal(cmd(undefined), false);
+  assert.equal(cmd({ wholeNote: true }), true);
+  assert.equal(cmd('list'), true);
+  // aiStart refuses an action on a line there.
+  const q = { s: { ai: {} }, lang: 'en', ndReadCmd: null };
+  assert.equal(ai.ndReadStart(q, {}, view, ai.ndReadNone()), true);
+});
+
 test('aiStart leaves editing view alone, and an embed', () => {
   const p = {};
   assert.equal(ai.ndReadStart(p, {}, { getMode: () => 'source' }, undefined), false);

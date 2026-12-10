@@ -10195,8 +10195,8 @@ async function aiRoute(p,job,ctx){
 
 // ---- Modals ----
 class AIListModal extends FuzzySuggestModal{
-  constructor(p,onChoose){super(p.app);this.p=p;this.onChoose=onChoose;this.setPlaceholder(aiT(p,'chooseAction'));}
-  getItems(){return aiVisible();}
+  constructor(p,onChoose,keep){super(p.app);this.p=p;this.onChoose=onChoose;this.keep=keep;this.setPlaceholder(aiT(p,'chooseAction'));}
+  getItems(){return this.keep?aiVisible().filter(this.keep):aiVisible();}
   getItemText(a){return aiT(this.p,a.labelKey);}
   onChooseItem(a){this.onChoose(a);}
 }
@@ -10788,17 +10788,21 @@ function aiSetup(p){
       if(!a.emptyOk && !aiHasTarget(editor))return false;
       if(!checking){p.ndPromptPick=null;aiStart(p,a,editor,info);}
       return true;
-    }}));
+    }},a));
   p.addCommand(ndAnyModeCmd(p,{id:'ai-actions',name:ND_SPARK+T('list'),icon:'sparkles',editorCheckCallback:(checking,editor,info)=>{
     if(!aiHasTarget(editor))return false;
-    if(!checking)new AIListModal(p,a=>{p.ndPromptPick=null;aiStart(p,a,editor,info);}).open();
+    const none=info?.getMode?.()==='preview' && !p.ndReadCmd?.sel;
+    if(!checking)new AIListModal(p,a=>{p.ndPromptPick=null;aiStart(p,a,editor,info);},none?ndReadWholeOk:null).open();
     return true;
-  }}));
+  }},'list'));
   p.addCommand({id:'ai-cancel',name:T('cancel'),icon:'square',callback:()=>aiCancelAll(p)});
   // 2.12.9: the actions that had only a menu item, and Saved instructions, as commands.
   aiMoreCommands(p);
   // 2.12.11: the AI dictionary, also with no note open.
-  p.addCommand({id:'ai-define',name:T('dictionary'),icon:'book-a',callback:()=>{const v=p.app.workspace.getActiveViewOfType?.(MarkdownView);if(v?.editor)aiDictFromEditor(p,v.editor,v);else aiDictOpen(p,{});}});
+  p.addCommand({id:'ai-define',name:T('dictionary'),icon:'book-a',callback:()=>{const v=p.app.workspace.getActiveViewOfType?.(MarkdownView);if(v?.editor){
+    // 2.22.2: in reading view, the text selected there (not the hidden editor's).
+    if(v.getMode?.()==='preview'){const t=ndReadTargetNow(p,v);aiDictFromEditor(p,v.editor,v,t?.ok?t:{text:''});}else aiDictFromEditor(p,v.editor,v);
+  }else aiDictOpen(p,{});}});
   p.addCommand({id:'ai-proof-genre',name:T('pfGenreField')+'…',icon:'file-type',callback:()=>new AISiteModal(p,'genre',id=>aiPfSetNotice(p,id)).open()});
   p.addCommand({id:'ai-proof-settings',name:T('pfSettingsTitle')+'…',icon:'settings-2',callback:()=>new AIPfSettingsModal(p).open()});
   p.addCommand(ndAnyModeCmd(p,{id:'ai-math-input',name:T('mathInput'),icon:'sigma',editorCallback:(editor,info)=>mOpen(p,editor,info)}));
@@ -10925,10 +10929,13 @@ function aiMenuRender(p,target,list,editor,info,tg,blocked,only){
     if(g && acts.length>1){
       target.addItem(i=>{
         i.setTitle(aiEmo(x)+aiT(p,g.labelKey)).setIcon(g.icon);
+        // 2.22.2: reading view with nothing selected: a group of actions none of which works on the whole note.
+        if(ndReadIsNone(tg) && !acts.some(ndReadWholeOk)){i.setDisabled(true);return;}
         const sub=typeof i.setSubmenu==='function'?i.setSubmenu():null;
         if(sub){for(const a of acts)aiMenuItem(p,sub,a,editor,info,tg,blocked,true);return;}
         // Without submenus: a list of its actions.
-        i.setDisabled(!!blocked).onClick(()=>new AIOptionModal(p,acts.map(a=>({id:a.id,label:aiT(p,a.labelKey)})),aiT(p,g.labelKey),o=>aiStart(p,aiAction(o.id),editor,info,tg)).open());
+        const can=ndReadIsNone(tg)?acts.filter(ndReadWholeOk):acts;
+        i.setDisabled(!!blocked||!can.length).onClick(()=>new AIOptionModal(p,can.map(a=>({id:a.id,label:aiT(p,a.labelKey)})),aiT(p,g.labelKey),o=>aiStart(p,aiAction(o.id),editor,info,tg)).open());
       });
       continue;
     }
@@ -10939,6 +10946,12 @@ function aiMenuRender(p,target,list,editor,info,tg,blocked,only){
 function aiMenuItem(p,target,a,editor,info,tg,blocked,inGroup){
   // In the submenu of its group, an item has no emoji of its own: the group's is before the group's name.
   const e=inGroup?'':aiEmo(a.id);
+  // 2.22.2: reading view with nothing selected: only the actions on the whole note.
+  if(ndReadIsNone(tg)){
+    if(!ndReadWholeOk(a)){target.addItem(i=>i.setTitle(e+aiT(p,inGroup && a.groupLabelKey?a.groupLabelKey:a.menuLabelKey||a.labelKey)).setIcon(a.icon).setDisabled(true));return;}
+    // An action on the whole note: the note (selected when editing view opens).
+    if(a.wholeNote)tg={...aiWholeNote(editor,{ok:false,reason:'noTarget'}),read:true,sel:false};
+  }
   if(inGroup && a.groupLabelKey && !a.citeMenu){target.addItem(i=>i.setTitle(e+aiT(p,a.groupLabelKey)).setIcon(a.icon).setDisabled(!(a.wholeNote?aiWholeNote(editor,tg):tg).ok||!!blocked).onClick(()=>aiStart(p,a,editor,info,tg)));return;}
   if(a.proofMenu){target.addItem(i=>{i.setTitle(e+aiT(p,a.menuLabelKey)).setIcon(a.icon).setDisabled(!!blocked);if(!blocked)aiPfMenu(p,i,editor,info,tg);});return;}
   if(a.id==='ai-run-instruction'){target.addItem(i=>{i.setTitle(e+aiT(p,a.menuLabelKey||a.labelKey)).setIcon(a.icon);aiRunMenu(p,i,editor,info,tg,!!blocked);});return;}
@@ -10964,9 +10977,10 @@ function aiPanelMenu(p,anchor){
   if(!view){
     menu.addItem(i=>i.setTitle(aiT(p,'aiNoEditor')).setIcon('file-text').setDisabled(true));
   }else{
-    // 2.22.2: in reading view, the text selected there (with nothing selected, the actions that need a place switch to editing view).
-    const editor=view.editor,read=view.getMode?.()==='preview',tg=read?(ndReadTargetNow(p,view)||{ok:false,reason:'noTarget',read:true,sel:false}):aiTarget(editor),known=p.ai?.probe?.key===aiProbeKey(p)?p.ai.probe.result:null;
+    // 2.22.2: in reading view, the text selected there (with nothing selected, only the actions on the whole note).
+    const editor=view.editor,read=view.getMode?.()==='preview',tg=read?(ndReadTargetNow(p,view)||ndReadNone()):aiTarget(editor),known=p.ai?.probe?.key===aiProbeKey(p)?p.ai.probe.result:null;
     if(!known||!known.ok)aiProbe(p);
+    if(read && !tg.sel)try{editor.setCursor(editor.offsetToPos(aiFrontmatterEnd(editor.getValue())));}catch{}
     const blocked=aiBlockedFolder(p,view.file),failed=!!(known && !known.ok);
     if(blocked)menu.addItem(i=>i.setTitle(p.t('aiBlocked').replace('{folder}',blocked)).setIcon('lock').setDisabled(true));
     else if(failed)menu.addItem(i=>i.setTitle(aiT(p,'noCli',{name:aiNeeds(p)})).setIcon('alert-triangle').onClick(()=>aiProbe(p).then(r=>{if(!r.ok)aiNotice(p,aiErrorText(p,new AIError(r.kind,r.version)));})));
@@ -22379,8 +22393,14 @@ function ndSelMenuItems(p,menu,sel){
 // ---- AI actions in reading view (2.22.2) ----
 // An action chosen in reading view (from the right-click menu, a command or the ✨ button) switches the note to editing
 // view and runs there, as if chosen in it: the text selected in reading view is found in the note's source and
-// selected (with nothing selected, the cursor goes to the end of the paragraph, list item or heading right-clicked).
-// The result is then written, followed and undone as in editing view.
+// selected. Reading view has no cursor: with nothing selected, only the actions on the whole note can be chosen
+// (ndReadWholeOk), not those on a line or at the cursor. The result is then written, followed and undone as in
+// editing view.
+// The actions that can be chosen in reading view with nothing selected.
+const ndReadWholeOk=a=>!!(a && (a.wholeNote||a.retitleMenu||a.dictPanel));
+// Reading view with nothing selected: the target given to the menus then.
+const ndReadNone=()=>({ok:false,reason:'noTarget',read:true,sel:false});
+const ndReadIsNone=tg=>!!(tg?.read && !tg.sel);
 // A token of Markdown that reading view does not show as text: emphasis, code marks, an escape, the parts of a link
 // around its text, an HTML tag, a footnote mark.
 const ND_READ_MARK='(?:\\*{1,3}|_{1,3}|~~|==|`+|\\\\(?=[^\\s])|\\[\\[[^\\]|\\n]*\\||\\[\\[|\\]\\]|\\]\\([^)\\n]*\\)|\\[|\\]|<[^>\\n]*>|\\^)';
@@ -22423,29 +22443,16 @@ function ndReadLineOffsets(doc,first,last){
   let b=a;for(let k=first;k<=last && k<lines.length;k++)b+=lines[k].length+(k<last?1:0);
   return [a,Math.min(b,doc.length)];
 }
-// The text a block shows, without the lists nested in it.
-function ndReadOwnText(el){
-  const c=el.cloneNode(true);
-  c.querySelectorAll?.('ul,ol,.list-collapse-indicator,.collapse-indicator').forEach(x=>x.remove());
-  return String(c.textContent||'').trim();
-}
-// The target in the source: what is selected (sel: {text, nodeA, nodeF}), or the block under a node (el).
-// read: from reading view; sel: the user chose that text (with nothing selected, whole-note actions use the note).
+// The target in the source of the text selected in reading view (sel: {text, nodeA, nodeF}): found in the lines of the
+// blocks it starts and ends in.
 function ndReadTarget(view,o){
   const doc=ndReadDoc(view);
-  const ls=(o.text?[o.nodeA,o.nodeF]:[o.el]).map(n=>ndReadLines(view,n)).filter(Boolean);
-  if(!ls.length)return null;
+  const ls=[o.nodeA,o.nodeF].map(n=>ndReadLines(view,n)).filter(Boolean);
+  if(!ls.length||!o.text)return null;
   const first=Math.min(...ls.map(x=>x.lineStart)),last=Math.max(...ls.map(x=>x.lineEnd));
-  const [a,b]=ndReadLineOffsets(doc,first,last),part=doc.slice(a,b);
-  let from=a,to=b;
-  if(o.text){const m=ndReadFind(part,o.text);if(m){from=a+m[0];to=a+m[1];}}
-  else{
-    const el=o.el?.nodeType===1?o.el:o.el?.parentElement,blk=el?.closest?.('li,p,h1,h2,h3,h4,h5,h6,td,th,dt,dd,figcaption');
-    const m=blk && view.previewMode?.containerEl?.contains(blk)?ndReadFind(part,ndReadOwnText(blk)):null;
-    if(m){from=a+m[0];to=a+m[1];}
-  }
-  const tg=aiResolveTarget(doc,from,to);
-  return {...tg,read:true,sel:!!o.text};
+  const [a,b]=ndReadLineOffsets(doc,first,last),m=ndReadFind(doc.slice(a,b),o.text);
+  const tg=m?aiResolveTarget(doc,a+m[0],a+m[1]):aiResolveTarget(doc,a,b);
+  return {...tg,read:true,sel:true};
 }
 // A markdown note in reading view that holds the node (not in an embed, not on a canvas), or null.
 function ndReadViewAt(p,node){
@@ -22466,16 +22473,15 @@ function ndReadTargetNow(p,view){
   return null;
 }
 // The note switched to editing view, with the target (or the last one of its menu) selected; its editor, or null.
-async function ndReadEdit(p,view,target){
+async function ndReadEdit(p,view,target,none){
   try{
     const r=target?.ok?target:null;
     await view.setState({...view.getState(),mode:'source'},{history:false});
     // The editor puts back its last cursor a moment after it is shown: the target is selected after that.
     await new Promise(res=>window.setTimeout(res,60));
     const ed=view.editor;if(!ed||view.getMode?.()!=='source')return null;
-    if(r && r.to>=r.from && r.to<=ed.getValue().length){
-      if(r.sel===false)ed.setCursor(ed.offsetToPos(r.to));else ed.setSelection(ed.offsetToPos(r.from),ed.offsetToPos(r.to));
-    }
+    if(r && r.to>=r.from && r.to<=ed.getValue().length)ed.setSelection(ed.offsetToPos(r.from),ed.offsetToPos(r.to));
+    else if(none)ed.setCursor(ed.offsetToPos(aiFrontmatterEnd(ed.getValue())));
     ed.focus?.();
     return ed;
   }catch(e){console.error('[Neurodian]',e);return null;}
@@ -22486,8 +22492,12 @@ function ndReadStart(p,a,info,target){
   if(info?.getMode?.()!=='preview'||target?.embed)return false;
   const tg=target?.read?target:target?null:ndReadTargetNow(p,info);
   const keep=target && !target.read?target:undefined;
+  // Nothing selected (a command checks this too, in ndAnyModeCmd): only the actions on the whole note.
+  const c=p.ndReadCmd && p.ndReadCmd.view===info && Date.now()-p.ndReadCmd.at<ND_SEL_KEEP?p.ndReadCmd:null;
+  const none=tg?!tg.ok && ndReadIsNone(tg):keep?!!(c && !c.sel):true;
+  if(none && !ndReadWholeOk(a)){aiNotice(p,aiT(p,'noTarget'));return true;}
   // The text selected is also given as the target, whatever the editor's selection becomes.
-  ndReadEdit(p,info,tg).then(ed=>{
+  ndReadEdit(p,info,tg,none).then(ed=>{
     if(!ed||p.dead)return;
     const doc=ed.getValue(),sel=tg?.ok && tg.sel && doc.slice(tg.from,tg.to)===tg.text?aiResolveTarget(doc,tg.from,tg.to):undefined;
     aiStart(p,a,ed,info,keep||sel);
@@ -22495,18 +22505,16 @@ function ndReadStart(p,a,info,target){
   return true;
 }
 // 2.22.2: Obsidian runs editor commands only in editing view. These run in reading view too: there the hidden
-// editor's selection is first made the text selected in the note (or, with none, the end of its first line), and
-// aiStart takes it from there (ndReadStart).
+// editor's selection is first made the text selected in the note, and aiStart takes it from there (ndReadStart).
+// With nothing selected, only the commands of actions on the whole note (ok(a), a: the action) can be run.
 function ndReadPrep(p,v){
   const ed=v.editor,tg=ndReadTargetNow(p,v);
   try{
     if(tg?.ok){ed.setSelection(ed.offsetToPos(tg.from),ed.offsetToPos(tg.to));p.ndReadCmd={view:v,sel:true,at:Date.now()};return;}
-    const doc=ed.getValue(),fm=aiFrontmatterEnd(doc),m=/\S/.exec(doc.slice(fm));
-    let at=doc.length;if(m){const e=doc.indexOf('\n',fm+m.index);at=e<0?doc.length:e;}
-    ed.setCursor(ed.offsetToPos(at));p.ndReadCmd={view:v,sel:false,at:Date.now()};
+    ed.setCursor(ed.offsetToPos(aiFrontmatterEnd(ed.getValue())));p.ndReadCmd={view:v,sel:false,at:Date.now()};
   }catch{}
 }
-function ndAnyModeCmd(p,cmd){
+function ndAnyModeCmd(p,cmd,act){
   const ec=cmd.editorCheckCallback,eb=cmd.editorCallback;
   if(!ec && !eb)return cmd;
   // The editor callback is kept as ndEditorCheck, for the tests.
@@ -22514,7 +22522,7 @@ function ndAnyModeCmd(p,cmd){
   c.checkCallback=checking=>{
     const v=p.app.workspace.getActiveViewOfType?.(MarkdownView);
     if(!v?.editor||!v.file)return false;
-    if(v.getMode?.()==='preview')ndReadPrep(p,v);
+    if(v.getMode?.()==='preview'){ndReadPrep(p,v);if(!p.ndReadCmd?.sel && act!=='list' && !ndReadWholeOk(act))return false;}
     if(ec)return ec(checking,v.editor,v);
     if(!checking)eb(v.editor,v);
     return true;
@@ -22527,8 +22535,10 @@ const ndReadLast=(p,view)=>{const r=p.ndReadRange;return r && r.view===view && D
 function ndReadMenuItems(p,menu,rd){
   const view=rd.view;
   if(!view?.editor||view.getMode?.()!=='preview')return;
-  const tg=ndReadTarget(view,rd);
+  const tg=rd.text?ndReadTarget(view,rd):ndReadNone();
   if(!tg)return;
+  // The hidden editor's cursor at the start of the body: whole-note actions are offered on the note.
+  if(!tg.sel)try{view.editor.setCursor(view.editor.offsetToPos(aiFrontmatterEnd(view.editor.getValue())));}catch{}
   p.ndReadRange={view,tg,at:Date.now()};
   menu.addSeparator?.();
   aiMenu(p,menu,view.editor,view,tg);
@@ -22903,7 +22913,7 @@ function aiMoreCommands(p){
     if(!aiCmdOk(editor,a))return false;
     if(!checking){p.ndPromptPick=null;aiStart(p,a,editor,info,target?target(editor):undefined);}
     return true;
-  }}));
+  }},a));
   for(const a of aiVisible()){
     if(!a.noCommand||AI_CMD_ELSEWHERE.has(a.id)||a.quizMenu)continue;
     reg(a.id,AI_EMBED_LABELS[a.id]?T('embedCmd')+': '+T(AI_EMBED_LABELS[a.id]):T(a.labelKey),a.icon,a);
@@ -26653,7 +26663,7 @@ for(const [lang,t] of Object.entries(ND_TEXT.aiTextMemory))Object.assign(aiText[
 ClaudeNoteCli.revjInternals={aiRubyMode,AI_RUBY_MODES,ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
 ClaudeNoteCli.scoreInternals={scRenderBlock,scRegisterRender,scDraw,scLabel,scHintOnce,scLayout,scSvg,scBaseOf,scBeamGroups,scTextW,scTempoText,SC_GLYPHS,ScErr,scQ,scParse,scWrite,scCheck,scPack,scGenerate,scLocalCreate,scEditRead,scApplyOps,scApplyOp,scChangedMeasures,scMeasureTexts,scChordParse,scChordText,scChordTones,scVoice,scNumeralParse,scNumeralChord,scScalePitches,scNotesRead,scChordListRead,scSyllables,scSetLyrics,scWordsRead,scKeyParse,scKeyAbc,scKeyName,scInterpText,scInterval,scFromAi,scAiMelody,scAiProgression,scAiSystem,scAiStdin,scErrMsg,scLooksAbc,scNamedFind,scMidi,scPitchParse,scPitchName,scTidyKey,scKeyBySemis,scKeyInterval,aiScoreExecute,aiScoreCreateAi,aiScoreEditAi,aiFootnoteFill,AI_SCORE,AI_SCORE_SCHEMA,AI_SCORE_EDIT_SCHEMA,SC_NAMED,SC_SCALES,SC_SCALE_IDS,SC_QUALITIES,SC_AI_LINE,SC_KEY_CHOICES};
 ClaudeNoteCli.aiInternals={AI_PAGE,aiPageDataPath,aiPageLoadData,aiPageSaveData,AI_PAGE_STORE,aiPfGenre,aiPfPrompt,AI_PF_AUTO,AIPageModal,aiPageClean,aiPageDoc,aiPageMeta,aiPageBlock,aiPageBlockText,aiPageSrcdoc,aiPageSystem,aiPageExecute,aiPageMake,aiPageRefresh,aiPageTick,aiRenderPage,aiPageMaterial,AIPfGenreModal,aiPfMenu,AILatestModal,aiLatestExecute,aiSubscribe,ndDeletion,ndDeleteScope,ndDeleteGuard,ndTrashCopy,aiEditEmpties,aiApplyEdits,aiMenuLayout,AI_MENU_MOVES,aiEditPlan,aiEditsResult,aiRouteSystem,aiExecute,vcJoin,vcStart,vcStop,vcInstructRun,vcNotReady,VCInstructModal,viRun,VI_SHORTCUT,voiceSort,voiceDefault,XV,xvParts,xvTranscribe,swOpen,ndFileEngine,ND_ENGINES,ND_VOICE_PART,tkPriority,tkFields,tkTaskLine,tkChecklistMd,tkBaseFile,tkBasesWrite,tkBasesDir,cvParse,cvCanvas,cvLayout,cvSize,cvWrite,cvFromEditor,CV_FORMATS,fdNotes,fdSafeName,rtTitles,rtPath,rtRename,rtPrompt,fdOrganizePrompt,fdPropose,fdWrite,fdRun,fdMenu,FD_ACTIONS,FD_EMOJI,aiTagsLinksPick,AI_FORMS,AI_FORM_BY,AI_FORM_SITES,AI_FORM_SITE_BY,AI_MARKET_SITES,AI_FORM_CATS,aiFormMode,aiFormProfile,aiFormRule,aiFormCite,aiFormGuessLang,aiFormSplit,aiFormLabel,aiFormDefault,aiFormBasisText,aiFormBasis,aiSiteItems,aiSiteName,aiSiteTogglePin,AI_PICKERS,cloudVoice,cloudTranscribe,ND_ENGINES,jaWikiUrl,jaWikiStrip,jaWikiClean,JA_WIKI_RULE,claudeGuard,ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
-Object.assign(ClaudeNoteCli.aiInternals,{ndReadFind,ndReadTarget,ndReadViewAt,ndReadLines,ndReadMenuItems,ndAnyModeCmd,ndReadStart,ndReadTargetNow,ndReadPrep,ndReadLineOffsets,aiCheckGenre,aiCheckGenreUse,AIPfRunModal,AI_THINK_KINDS,AI_THINK_IDS,AI_ACTIONS_THINK,aiThinkPrompt,aiThinkFinalize,aiThinkLines,aiThinkMarkdown,aiThinkCount,AIThinkModal,AIDictModal,ndDur,aiDictRelated,aiDictGroups,AI_DICT_RELATIONS,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
+Object.assign(ClaudeNoteCli.aiInternals,{ndReadFind,ndReadTarget,ndReadViewAt,ndReadLines,ndReadMenuItems,ndAnyModeCmd,ndReadStart,ndReadTargetNow,ndReadPrep,ndReadWholeOk,ndReadNone,ndReadLineOffsets,aiCheckGenre,aiCheckGenreUse,AIPfRunModal,AI_THINK_KINDS,AI_THINK_IDS,AI_ACTIONS_THINK,aiThinkPrompt,aiThinkFinalize,aiThinkLines,aiThinkMarkdown,aiThinkCount,AIThinkModal,AIDictModal,ndDur,aiDictRelated,aiDictGroups,AI_DICT_RELATIONS,aiDictPrompt,aiDictClean,aiDictMarkdown,aiDictBlockedUrl,AI_DICT_SCHEMA,aiDictFromEditor,dNum,dParse,dModel,dDefaultSpec,dChartSvg,dSourceOf,dSourceAt,dAiPrompt,dAiRead,dTableMd,D_AI_SCHEMA,aiMenuSituation,aiMenuFits,AI_MENU_EMOJI,aiEmo,aiNoteContextOf,aiWithNote,AI_NOTE_RULE,aiContextFor,aiMoreCommands,aiCmdOk,aiSavedCmdNames});
 ClaudeNoteCli.mathInternals={gRestrictOf,gConds,gFieldRestrict,gInterval,G_COLORS_DARK,gSplitFns,mFieldWords,mWordsBefore,mOneWord,mWordsReaction,mTextEscape,mFormulaName,mRefs,mCollection,mRefsUnpacked:()=>mRefsCache!==null,mFormulaDesc,mNameKey,mRefKey,mRefKeys,mSuggestFormulas,gFnOf,gPlot,gSourceOf,gLabel,gTicks,gTickText,gAutoY,gNumber,gPiEnds,G_COLORS,M_RESTORE_SCHEMA,mFromNodes,mChemFromModel,mUnexplained,mSymbolCount,mTidyPrompt,M_ELEMENTS,M_ELEMENT_NAMES,mElementName,mBlockOf,mPeriodicPos,mParseSpecies,mParseReaction,mBalance,mMolar,mCe,mCeText,mCePlain,mCeSafe,mChemResult,mChemHints,mCaseCandidates,mApplyHint,MathErr,mQ,mF,mAdd,mSub,mMul,mDiv,mPow,mFact,mCmp,mShow,mSig,mDecimal,mTex,mEval,mResult,mVars,mFromTex,mTexNormalize,mTexIncomplete,mTexSafe,mTexDomain,mTexStripAnswer,mPmValues,mName,mLhsName,M_FORMULAS,M_SYMBOL_MEANINGS,mOpts,mValueTex,mResultText,mChemText,mSearchFormulas,mFormulaAt,mInsertIntoNote,mIsAnswer,mErrText,mWordsPrompt,M_WORDS_SCHEMA,mMeaningsText,MathPanel,mOpen,mBalanced,M_PAL_MATH,M_PAL_LOGIC,M_PAL_CHEM,M_HELP,M_SETTINGS};
 Object.defineProperties(ClaudeNoteCli.mathInternals,{M_REFS:{get:mRefs},M_COLLECTION:{get:mCollection}});
 ClaudeNoteCli.tasksInternals={TK_METHODS,TK_IDS,TK_DEFAULTS,TK_RANGE,TK_JUDGED,tkS,tkN,tkBuild,tkEmptyState,tkNormalize,tkPrompt,tkSchema,tkGenerate,tkLimit,tkGanttPlan,tkGanttCols,tkWbsRows,tkBlocks,tkCells,tkCol,tkLangOfHead,tkCarryRows,tkNewestClosed,tkUpdateOps,tkCountOf,tkKbRead,tkKbTable,tkRouteRun,tkWeekOf,tkAdd,tkMinutes,tkNumber,tkStates,tkClasses,tkTitle,tkAbout,tkName,tkLong,tkApply,tkCarry,tkReview,tkDayNext,tkClosedNext,tkZtdNext,tkKbForm,tkKbWip,tkRedraw,tkCount,tkWriteEmpty,TK_ROUTE_HINT};
