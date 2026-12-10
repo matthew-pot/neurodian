@@ -22280,6 +22280,47 @@ function ndEmbedNode(p,node){
   const file=ndEmbedFile(p,view,em),kind=file?ndExtKind(file.extension):null;
   return kind && ND_EMBED_MENU[kind]?{view,el:em,file,kind}:null;
 }
+// 2.26.7: an embed in a note shown in Page Strider's continuous view (not being edited there): {view, frame, file,
+// kind, n}, where n counts the embeds of the same file before it in that note — or null.
+function ndStriderEmbedAt(p,node){
+  const elx=node?.nodeType===1?node:node?.parentElement;
+  const em=elx?.closest?.('.internal-embed[src]');
+  if(!em||em.parentElement?.closest?.('.internal-embed'))return null;
+  let view=null;
+  p.app.workspace.iterateAllLeaves(l=>{const v=l.view;if(!view && v?.getViewType?.()==='page-strider' && v.containerEl?.contains(em))view=v;});
+  if(!view||!Array.isArray(view.frames))return null;
+  if(view.editing?.frame?.el?.contains?.(em))return null;
+  const frame=view.frames.find(f=>f?.el?.contains?.(em)&&f.file instanceof TFile);
+  if(!frame)return null;
+  const of=x=>{const src=String(x.getAttribute('src')||'').split('#')[0].trim();const f=src?p.app.metadataCache.getFirstLinkpathDest(src,frame.file.path):null;return f instanceof TFile?f:null;};
+  const file=of(em),kind=file?ndExtKind(file.extension):null;
+  if(!kind||!ND_EMBED_MENU[kind])return null;
+  const same=[...frame.el.querySelectorAll('.internal-embed[src]')].filter(x=>!x.parentElement?.closest?.('.internal-embed') && of(x)===file);
+  return {view,frame,file,kind,n:Math.max(0,same.indexOf(em))};
+}
+async function ndStriderEmbedMenu(p,se,cx,show){
+  try{
+    const {view,frame,file}=se,note=frame.file,leaf=view.leaf;
+    const doc=await p.app.vault.cachedRead(note);
+    const lines=[];doc.split('\n').forEach((t,i)=>{const e=ndEmbedOf(t.replace(/\r$/,''));if(e && p.app.metadataCache.getFirstLinkpathDest(e.path,note.path)===file)lines.push(i);});
+    const line=lines[Math.min(se.n,lines.length-1)];
+    await leaf.openFile(note,{active:true,state:{mode:'source'},eState:line==null?undefined:{line}});
+    // The embed, once the editor shows it.
+    for(let i=0;i<40;i++){
+      await new Promise(r=>setTimeout(r,100));
+      const v=leaf.view;if(v?.getViewType?.()!=='markdown'||v.file!==note)continue;
+      const els=[...v.containerEl.querySelectorAll('.internal-embed[src]')].filter(x=>!x.parentElement?.closest?.('.internal-embed') && ndEmbedFile(p,v,x)===file);
+      if(!els.length)continue;
+      let el=els[0];
+      if(line!=null && v.editor?.cm){let best=Infinity;for(const x of els){let off=-1;try{off=v.editor.cm.posAtDOM(x);}catch{}const d=Math.abs(v.editor.offsetToPos(Math.max(0,off)).line-line);if(off>=0 && d<best){best=d;el=x;}}}
+      const emb=ndEmbedNode(p,el);if(!emb)return;
+      el.scrollIntoView?.({block:'nearest'});
+      const r=el.getBoundingClientRect();
+      show({menu:{emb},x:Math.min(Math.max(cx,r.left+8),r.right-8),y:r.top+Math.min(40,r.height/2)});
+      return;
+    }
+  }catch(e){console.error('Neurodian',e);}
+}
 // The line of the note that holds the embed: its offset, or -1. Lines that are one embed of the same file, the
 // n-th of them as the element is the n-th of those embeds shown in the same place (a section in reading view).
 function ndEmbedLineOf(p,emb,doc){
@@ -22628,6 +22669,10 @@ function ndSelSetup(p){
     p.registerDomEvent(doc,'selectionchange',()=>{const s=ndSelNow(p,doc);if(s)p.ndSel=s;});
     p.registerDomEvent(doc,'contextmenu',e=>{
       ndSelDrop();p.ndSelInEmbed=0;
+      // 2.26.7: an embed in Page Strider's continuous view: the tab goes to the normal editor, and the menu of that embed
+      // is shown there (an AI action edits the note, and the note is edited in the normal editor).
+      const se=ndStriderEmbedAt(p,e.target);
+      if(se){e.preventDefault();e.stopPropagation();ndStriderEmbedMenu(p,se,e.clientX,x=>ndSelShow(x.menu,x.x,x.y));return;}
       const s=ndSelNow(p,doc),emb=ndEmbedNode(p,e.target);
       // On an embed (2.12.2) its actions, unless the text selected is in that embed: then those on the selection.
       // 2.22.2: a note in reading view: the actions on the text selected, or on the block right-clicked, in the note itself.

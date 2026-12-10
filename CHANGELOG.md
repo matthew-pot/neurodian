@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.26.7
+
+- Right-click on a PDF, image, audio, video or note embedded in a note shown in Page Strider's continuous view: the tab switches to the normal editor of that note, and the menu with ✨ AI actions for that embed is shown there. Before, no AI actions were offered there.
+
 ## 2.26.6
 
 - Fixed: when Let AI improve the note finished with a box written below the text (such as the result of Check the content), the cursor was left inside the box, so Live Preview showed it as raw Markdown. The cursor is now placed just before the box (or table).
