@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.24.1
+
+- Let AI improve the note: Run is the only question. The actions chosen no longer stop to ask anything: the AI chooses, when it reads the note, the site of an embed, the language of a translation, the kind of a document and the way to manage the tasks; the diagram action finds the format that fits best, Retitle takes the name it finds best, an image is the first found, and sizes and the rest are those of the settings. What each action would show for confirmation is applied (each change can be undone). The permission to run a command is still always asked.
+- Let AI improve the note no longer suggests the AI dictionary or Enter a formula, which show their result or need your input in a window.
+- Let AI improve the note waits for Retitle to find the names before the run ends.
+
 ## 2.24.0
 
 - Let AI improve the note: the window has a new switch, **Make it rich** (off each time the window opens). Switched on, it also shows the ways the AI suggests to make the note richer: decorating the text (size, color, bold, underline, highlight, the words kept as they are, shown line by line before it is applied) and embedding images, videos, maps, link cards and web pages where the note names something they would help with, as well as diagrams, charts and made images. Each embed goes on a line of its own after the paragraph it belongs to, through its usual window; cancelled, nothing is left behind. The limit of suggestions applies to each part.

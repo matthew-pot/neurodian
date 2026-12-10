@@ -262,3 +262,57 @@ test('Decorate: only decoration is kept, and a change of words is warned about',
     assert.match(diffs[1].warning, /words seem to have changed/);
   } finally { onModal = () => {}; }
 });
+
+test('Run is the only question (2.24.1): the AI chooses the site, the language, the kind and the way to manage tasks', () => {
+  const p = { s: { ai: {} }, save() {} };
+  const prompt = ai.imCheckPrompt(ai.imCandidates(p), 'English', ai.imRichCandidates(p));
+  assert.match(prompt, /"ai-video": [^\n]*\(choice: youtube, [^\n]*vimeo/);
+  assert.match(prompt, /"ai-translate": [^\n]*\(choice: the code of the language/);
+  assert.match(prompt, /"ai-document": [^\n]*\(choice: [^\n]*report/);
+  assert.match(prompt, /"ai-tasks": [^\n]*\(choice: brain-dump/);
+  assert.match(prompt, /put in "choice" the one that fits this note best/);
+  assert.equal(ai.imChoiceOk(ai.aiAction('ai-video'), 'vimeo'), 'vimeo');
+  assert.equal(ai.imChoiceOk(ai.aiAction('ai-video'), 'nowhere'), '', 'not one of its sites');
+  assert.equal(ai.imChoiceOk(ai.aiAction('ai-translate'), 'ja'), 'ja');
+  assert.equal(ai.imChoiceOk(ai.aiAction('ai-translate'), 'xx-nope'), '');
+  assert.equal(ai.imChoiceOk(ai.aiAction('ai-summarize'), 'anything'), '', 'nothing to choose');
+  // Those that show their result in a window or need your own input there are not suggested.
+  const ids = ai.imCandidates(p).map(a => a.id);
+  for (const id of ['ai-define', 'ai-math-input']) assert.ok(!ids.includes(id), id);
+  assert.equal(ai.aiT({ lang: 'ja' }, 'imDesc').includes('何も尋ねずに'), true);
+});
+
+test('the windows of the actions go on by themselves while the suggestions run, and only then', async () => {
+  const kinds = [...ai.IM_AUTO.keys()].map(C => C.name);
+  for (const k of ['AISiteModal', 'AIDiagramModal', 'AITranslateModal', 'AIDocModal', 'TasksModal', 'AIDiffModal', 'AIChecklistModal', 'AIOptionModal', 'AICommonsModal']) assert.ok(kinds.includes(k), k);
+  for (const k of ['Approval', 'IMModal', 'AIPromptModal']) assert.ok(!kinds.includes(k), k + ' is always asked');
+  const go = name => ai.IM_AUTO.get([...ai.IM_AUTO.keys()].find(C => C.name === name));
+  // A confirmation is applied.
+  const diff = { close() { this.closed = true; } };
+  go('AIDiffModal')(diff, '');
+  assert.deepEqual([diff.answer, diff.closed], [true, true]);
+  // A list: the AI's choice, or the first.
+  const chosen = [];
+  const opt = { items: [{ id: 'fit' }, { id: 'small' }], close() {}, onChooseItem(o) { chosen.push(o.id); } };
+  go('AIOptionModal')(opt, 'small'); go('AIOptionModal')(opt, '');
+  assert.deepEqual(chosen, ['small', 'fit']);
+  // A site: the AI's choice, kept only if it is one of the sites (set checks it).
+  const site = { set(id) { this.site = id; }, run() { this.ran = true; } };
+  go('AISiteModal')(site, 'vimeo');
+  assert.deepEqual([site.site, site.ran], ['vimeo', true]);
+  // A diagram: the format the action finds best.
+  const dg = { sel: 'gantt', run() { this.ran = this.sel; } };
+  go('AIDiagramModal')(dg, '');
+  assert.equal(dg.ran, 'auto');
+  // Outside a run, a window waits for you.
+  let answered = 0;
+  onModal = () => { answered++; };
+  try {
+    const C = [...ai.IM_AUTO.keys()].find(C => C.name === 'AIDiffModal');
+    const m = new C({ app: {} }, { title: '', before: '', after: '' }, () => {});
+    m.onClose = () => {}; m.open();
+    await new Promise(r => setTimeout(r, 80));
+    assert.equal(m.answer, undefined);
+    assert.equal(answered, 1);
+  } finally { onModal = () => {}; }
+});
