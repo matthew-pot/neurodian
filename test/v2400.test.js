@@ -40,5 +40,5 @@ test('The windows name what the actions really run on', () => {
   const texts = n => [n.text, ...n.kids.flatMap(texts)].filter(Boolean);
   const root = node();
   ai.aiTuneRow({ s: { provider: 'local', ai: { provider: 'panel' }, models: { local: 'gemma3:1b' } }, t: k => ({ model: 'Model', effort: 'Effort' })[k] || k, modelChoices: {} }, root, 'ai-translate');
-  assert.deepEqual(texts(root).slice(0, 2), ['Model (Local LLM)', 'Default (gemma3:1b)']);
+  assert.deepEqual(texts(root).slice(0, 2), ['Model (Local LLM)', 'Same as the panel (gemma3:1b)']);
 });

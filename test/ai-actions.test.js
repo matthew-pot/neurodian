@@ -463,10 +463,10 @@ test('Diagram or table: a run with the format chosen, a request, and the automat
   assert.equal(calls.length, 0);
   r = await ai.aiDgRun('設計して実装する', ctx, { format: 'gantt', request: '' });
   assert.match(r.reason, /日付も期間もない/);
-  // Automatic: a light model picks among the formats that fit, then the format is made
+  // Automatic: the action's model (2.43.0: the panel's) picks among the formats that fit, then the format is made
   replies.push({ format: 'bullet-list' }, { items: [{ text: '設計', level: 0 }, { text: '実装', level: 0 }], unmetRequests: [] });
   r = await ai.aiDgRun('設計して実装する', ctx, { format: 'auto', request: '' });
-  assert.equal(calls[0].model, 'haiku');
+  assert.equal(calls[0].model, undefined);
   assert.ok(!/\bbar:/.test(calls[0].system), 'no numbers: no charts offered');
   assert.equal(r.markdown, '- 設計\n- 実装');
   assert.match(r.notice, /AIが選んだ形式：箇条書き/);
@@ -1317,6 +1317,9 @@ test('Models per provider: Claude aliases become reasoning effort elsewhere', ()
   // Each provider keeps its own models per action; a Claude model never reaches Codex.
   const a = ai.aiAction('ai-translate');
   const q = { s: { ai: { provider: 'codex', models: { 'ai-translate': 'opus' }, codexModels: {} } } };
+  // 2.43.0: none chosen: the panel's (Codex's default here); "action": the action's own.
+  assert.equal(ai.aiModel(q, a), '');
+  q.s.ai.codexModels['ai-translate'] = 'action';
   assert.equal(ai.aiModel(q, a), '@standard:medium');
   q.s.ai.codexModels['ai-translate'] = 'gpt-y';
   assert.equal(ai.aiModel(q, a), 'gpt-y');
@@ -1729,7 +1732,8 @@ test('Codex: each action names a class and an effort, never a model of Codex', (
   // No model name of Codex in the actions.
   for (const [id, c] of Object.entries(want)) assert.ok(!/gpt|sol|terra|luna|astra/i.test(JSON.stringify(ai.aiAction(id).codex)), id);
   const p = { s: { ai: { provider: 'codex', models: {}, codexModels: {}, routerModels: {}, actionEfforts: {}, codexTiers: {} }, models: {} }, save() {} };
-  const run = id => { const a = ai.aiAction(id); return ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)); };
+  // The action's own model ("action"; since 2.43.0 the panel's is the default).
+  const run = id => { const a = ai.aiAction(id); p.s.ai.codexModels[a.modelOf || id] ??= 'action'; return ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)); };
   // No class given a model: Codex's default model with the action's effort.
   assert.deepEqual(run('ai-review'), { model: '', effort: 'high' });
   assert.deepEqual(run('ai-run-instruction-replace'), { model: '', effort: 'high' });
@@ -1754,7 +1758,9 @@ test('Codex: each action names a class and an effort, never a model of Codex', (
   assert.deepEqual(run('ai-map'), { model: '', effort: 'low' });
   assert.equal(ai.aiCodexShown(p, 'm-std'), 'M Std');
   // Claude and OpenRouter are not affected by the classes.
-  assert.equal(ai.aiModel({ s: { ai: { provider: 'claude', models: {} } } }, ai.aiAction('ai-review')), 'opus');
+  assert.equal(ai.aiModel({ s: { ai: { provider: 'claude', models: { 'ai-review': 'action' } } } }, ai.aiAction('ai-review')), 'opus');
+  // 2.43.0: none chosen: the panel's model (none here: Claude Code's own default), not Opus.
+  assert.equal(ai.aiModel({ s: { ai: { provider: 'claude', models: {} }, models: {} } }, ai.aiAction('ai-review')), '');
   assert.deepEqual(ai.aiModelFor(p, 'claude', 'opus'), { model: 'opus', effort: '' });
   // Saved classes are cleaned on load.
   const S = { codexTiers: { light: ' a ', top: 3, bogus: 'x', strong: '' } };
@@ -1806,6 +1812,7 @@ test('Model and thinking effort chosen for an action reach every provider', () =
   // Codex and OpenRouter: their own choices, kept apart; a chosen effort replaces the tier's.
   p.s.ai.provider = 'codex';
   assert.equal(ai.aiEffort(p, a), '');
+  p.s.ai.codexModels['ai-translate'] = 'action';
   assert.equal(ai.aiModel(p, a), '@standard:medium');
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet', ''), { model: '', effort: 'medium' });
   ai.aiTuneSet(p, 'ai-translate', 'effort', 'xhigh');
@@ -2140,7 +2147,7 @@ test('Debug code (2.7.2): after Write code…, Opus and its Codex class, with th
   const a = ai.aiAction('ai-debug');
   assert.deepEqual([a.model, a.codex, a.applyMode, a.fixedMode, a.noCommand, a.debugPicker, a.codeBlock], ['opus', 'strong:high', 'replace', true, true, true, true]);
   // Opus 5.5 is kept as Claude Code's alias; with Codex the action runs the class Claude's Opus stands for.
-  const p = { s: { ai: { provider: 'codex', models: {}, codexModels: {}, routerModels: {}, actionEfforts: {}, codexTiers: { strong: 'm-strong' } }, models: {} }, save() {} };
+  const p = { s: { ai: { provider: 'codex', models: {}, codexModels: { 'ai-debug': 'action' }, routerModels: {}, actionEfforts: {}, codexTiers: { strong: 'm-strong' } }, models: {} }, save() {} };
   assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), ai.aiModelFor(p, 'codex', 'opus', ''));
   assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), { model: 'm-strong', effort: 'high' });
   // The choice made in the window is the action's own, per provider.

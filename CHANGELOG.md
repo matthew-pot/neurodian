@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.43.0
+
+- The AI actions run the model chosen in the chat panel unless one is chosen for the action: **Same as the panel** is the default of every action, in Settings → AI actions → Model and thinking effort for each action, in the windows of the actions, in their submenus and for the AI dictionary. With the panel’s model, the panel’s thinking effort too. The model Neurodian chose for each action before (Haiku, Sonnet or Opus with Claude Code, a class with Codex) is now **Recommended for this action**, one of the choices; **Another model** takes any model by name. A model chosen for an action before stays.
+
 ## 2.42.0
 
 - The AI actions follow the panel’s provider (Settings → AI actions → Provider: Same as the panel) also in vaults set up before 2.40.0: the Claude Code saved for them then, the default of that time, becomes Same as the panel once. Before, with the panel on a local LLM, Codex or an API gateway, the AI actions still used Claude Code and showed “Model (Claude Code)”. To use Claude Code for them anyway, choose it again; it then stays.

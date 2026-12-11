@@ -47,14 +47,14 @@ const row = p => { const root = node(); ai.aiTuneRow(p, root, 'ai-prompt'); retu
 test('API gateways: the service, Claude Code and Codex through one, and no Auto where there is none', () => {
   try {
     let t = row(gw({ ai: { provider: 'openrouter' }, gwService: 'vercel', models: {} }));
-    assert.deepEqual(t.slice(0, 2), ['Model (Vercel AI Gateway)', 'Default (not set: choose a model)']);
+    assert.deepEqual(t.slice(0, 2), ['Model (Vercel AI Gateway)', 'Same as the panel (not set: choose a model)']);
     t = row(gw({ ai: { provider: 'openrouter' }, gwService: 'openrouter', models: {} }));
-    assert.deepEqual(t.slice(0, 2), ['Model (OpenRouter)', 'Default (openrouter/auto)']);
+    assert.deepEqual(t.slice(0, 2), ['Model (OpenRouter)', 'Same as the panel (openrouter/auto)']);
     t = row(gw({ ai: { provider: 'claude' }, claudeAuth: 'openrouter', models: {} }));
     assert.equal(t[0], 'Model (Claude Code → OpenRouter)');
     // Codex through a gateway: the gateway's model and the gateway's names, not Codex's classes.
     t = row(gw({ ai: { provider: 'codex' }, codexAuth: 'gateway', gwService: 'vercel', models: { openrouter: 'openai/gpt-5.1-codex' } }));
-    assert.deepEqual(t.slice(0, 3), ['Model (Codex → Vercel AI Gateway)', 'Default (openai/gpt-5.1-codex)', 'openai/gpt-5.1-codex']);
+    assert.deepEqual(t.slice(0, 4), ['Model (Codex → Vercel AI Gateway)', 'Same as the panel (openai/gpt-5.1-codex)', 'Recommended for this action (openai/gpt-5.1-codex)', 'openai/gpt-5.1-codex']);
     assert.ok(!t.includes('gpt-5.5'));
   } finally { ai.gwRename({ gwService: 'openrouter' }); }
 });
