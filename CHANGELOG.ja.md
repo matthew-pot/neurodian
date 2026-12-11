@@ -4,7 +4,7 @@ Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインI
 
 ## 2.36.0
 
-- **🌐 APIゲートウェイ**: 接続先「OpenRouter」を、API ゲートウェイ全般の接続先に広げました。設定 → 接続 →「**APIゲートウェイ**」でサービスを選びます。**OpenRouter**（既定。これまでどおり）、**Vercel AI Gateway**、**Cloudflare AI Gateway**、**Portkey**、**Kong AI Gateway**、**Together AI**、**Fireworks AI**、**DeepInfra**、**LiteLLM**、**Bifrost**、**SiliconFlow**、**Alibaba Cloud Model Studio**、**Volcano Engine Ark**、**OfoxAI**、**Yomi API**、**Router One**、「**その他（OpenAI 互換）**」から選べます。パネルとAIアクションの接続先の名前は選んだサービス名になり、モデル欄にはそのサービスのモデル一覧が出ます。
+- **🌐 APIゲートウェイ**: 接続先「OpenRouter」を、APIゲートウェイ全般の接続先に広げました。設定 → 接続 →「**APIゲートウェイ**」でサービスを選びます。**OpenRouter**（既定。これまでどおり）、**Vercel AI Gateway**、**Cloudflare AI Gateway**、**Portkey**、**Kong AI Gateway**、**Together AI**、**Fireworks AI**、**DeepInfra**、**LiteLLM**、**Bifrost**、**SiliconFlow**、**Alibaba Cloud Model Studio**、**Volcano Engine Ark**、**OfoxAI**、**Yomi API**、**Router One**、「**その他（OpenAI 互換）**」から選べます。パネルとAIアクションの接続先の名前は選んだサービス名になり、モデル欄にはそのサービスのモデル一覧が出ます。
 - サービスごとに「**URL**」（入力済み。別リージョンや自前のサーバーで変更し、Cloudflare はアカウントとゲートウェイ、Kong はルートを補います）、「**APIキー**」、「**追加ヘッダー**」（例：認証付き Cloudflare ゲートウェイの `cf-aig-authorization`。Portkey はキーを専用ヘッダーでも送ります）を保存します。キーとヘッダーは秘密情報の保管場所に保存します。LiteLLM、Bifrost、Kong、その他はキー不要で、モデルを選んでいなければサーバーの最初のモデルを使います。提供型のサービスではモデルの選択を求めます。パネルで選んだモデルはサービスごとに記憶します。
 - サービスが構造化出力や思考量（`response_format`、`reasoning_effort`）を受け付けない場合は、それを外して送り直します（JSON の形は指示文に残ります）。思考量は、選んだときだけ送ります。
 - OpenRouter 以外のサービスでは、Web 検索を使うアクションとチャットへの PDF 添付は使えない旨を表示します。OpenRouter の APIキー欄は、Claude Code の OpenRouter 経由と画像生成で使うため残ります。これまでの OpenRouter の設定、会話、アクション別モデルはそのまま引き継がれます。

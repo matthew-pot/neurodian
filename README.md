@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Your notes, reworked with a right-click. Your AI chats, kept as a log in your notes.<br>With Claude Code, Codex, OpenRouter or a local LLM.</p>
+<p align="center">Your notes, reworked with a right-click. Your AI chats, kept as a log in your notes.<br>With Claude Code, Codex, OpenRouter and other API gateways, or a local LLM.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Install in Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -43,6 +43,10 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 With **Memory** (on by default), the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
 
+### Any model, through the API gateway you use
+
+Choose the provider **OpenRouter**, then pick the service you use in Settings → Connection → **API gateway**: OpenRouter itself or one of 15 others, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API and Router One, or any other OpenAI-compatible API. The chat and the AI actions then go through it with your own key, and the provider is named after it. Each service keeps its own URL, key and headers; self-hosted gateways such as LiteLLM, Bifrost and Kong need no key.
+
 ### Or keep it all on your computer
 
 Choose **Local LLM** as the provider, and the chat and most AI actions run on a model on your own computer with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai): no account, no API key, no usage fees, and the text they send goes only to that server. Install one, download a model (for example `ollama pull qwen3:4b`) and choose it in the panel. Actions that search the web, and making images, still need another provider.
@@ -61,7 +65,7 @@ Choose **Local LLM** as the provider, and the chat and most AI actions run on a 
 2. Set up at least one provider:
    - **Claude Code**: install it, run `claude` once in a terminal and sign in.
    - **Codex**: install it and run `codex` once to sign in.
-   - **OpenRouter**: paste an API key in Neurodian’s settings.
+   - **OpenRouter or another API gateway**: choose the service in Neurodian’s settings (Connection → API gateway) and paste its API key.
    - **Local LLM**: start [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai) with a model (for example `ollama pull qwen3:4b`).
 3. Select any text, right-click and choose **✨ AI actions**. To chat, click **Neurodian** in the status bar.
 
@@ -84,6 +88,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🌐 API gateways** (2.36.0): the provider OpenRouter now also connects to 15 other API gateways and model hosts (Vercel AI Gateway, Cloudflare AI Gateway, Portkey, LiteLLM, Together AI, Alibaba Cloud Model Studio and more) or any OpenAI-compatible API, each with its own URL, API key and headers. Your OpenRouter settings stay as they are.
 - **🖥️ Local LLM** (2.34.0): a fourth provider, for a model that runs on your computer with Ollama or LM Studio. The chat and most AI actions then work without an account or an internet connection, and the text they send goes only to that server; actions that search the web, and making images, still need another provider.
 - **🌱 Add detail and 🧹 Tidy up** (2.32.0): two new AI actions, right after Structure the note, that Let AI improve the note also suggests. Add detail writes in what the note leaves out (steps, reasons, conditions, what a term means, an example); a fact it adds comes with a source checked by the plugin, as a footnote, and an added sentence whose source cannot be checked is left out. Tidy up removes what is not needed: a point made twice, filler, asides. Both show the text before and after, and one undo reverts them.
 - **🔗 Embed a link from words and 🎙️ podcasts** (2.25.0): Embed a link from words is an item of its own in the AI menu, and makes a link card or a plain link, as you choose. Embed content from words also embeds podcasts (from 17 services by country, such as Apple Podcasts, Spotify and NetEase Cloud Music). With nothing selected, both ask for the words in a window. After an embed, the cursor is at its end. Make a document… gains Simulation.
@@ -120,13 +125,14 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
 - [Memory](#memory) is on by default, and nothing is remembered until you approve it. Consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions; turn Memory off in the settings to stop it.
 - With **Local LLM**, the text the chat and AI actions send to the AI goes only to the local LLM server set in the settings (by default Ollama on your own computer).
+- With another **API gateway**, the text the chat and AI actions send goes to the service chosen in the settings (and from there to the model’s provider), with your own key.
 
-> **Not affiliated with Anthropic, OpenAI, OpenRouter, Ollama or LM Studio.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+> **Not affiliated with Anthropic, OpenAI, OpenRouter, Ollama, LM Studio or the other API gateways named here.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
 ## Requirements
 
 - Obsidian desktop 1.11.4 or later. Verified on macOS; Windows and Linux are supported by design but not yet verified.
-- At least one provider: Claude Code 2.1.335 or later, Codex (a version with `codex exec --output-schema`), an OpenRouter API key, or a local LLM server (Ollama or LM Studio).
+- At least one provider: Claude Code 2.1.335 or later, Codex (a version with `codex exec --output-schema`), an API key for OpenRouter or another API gateway (none for a self-hosted one), or a local LLM server (Ollama or LM Studio).
 - Optional: ffmpeg (long audio and video), yt-dlp (videos from sites), whisper.cpp (offline voice input).
 
 ## Documentation
@@ -150,6 +156,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - **Codex** uses `codex app-server`. Sign in with `codex` first. Selecting the model field fetches the list of models the CLI can use; you can also type a model ID.
 - Choosing **API key** under **Codex sign-in** runs Codex with the OpenAI API key saved in the settings. `codex app-server` does not read the environment variable `OPENAI_API_KEY`, so the plugin registers the key with Codex. To avoid overwriting your ChatGPT sign-in, it then uses a separate folder, `~/.claude-note-cli/codex`, with a copy of the settings in `~/.codex/config.toml`. Switching the sign-in method starts a new Codex conversation.
 - **OpenRouter** needs an API key saved in the settings, which is kept in Obsidian's secret storage. The environment variable `OPENROUTER_API_KEY` also works. Fetching the model list needs an internet connection.
+- **Another API gateway**: in Settings → Connection → **API gateway**, choose Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API, Router One or **Other (OpenAI-compatible)**. Each keeps its own URL (filled in: change it for another region or your own server, and complete Cloudflare’s account and gateway or Kong’s route), API key and extra headers (one `Name: value` a line, such as `cf-aig-authorization` for an authenticated Cloudflare gateway), in Obsidian’s secret storage. The provider is then named after the service and the model field lists its models: a hosted service needs a model chosen, a self-hosted one (LiteLLM, Bifrost, Kong, Other) uses its first. Web search in AI actions and PDFs in the chat are OpenRouter’s own and not available through another gateway. The OpenRouter API key stays in the settings for Claude Code through OpenRouter and for making images.
 - **Local LLM** uses the OpenAI-compatible API of a server on your computer: Ollama (`http://localhost:11434/v1`, the default) or LM Studio (`http://localhost:1234/v1`), set in **Local LLM URL**. Selecting the model field lists the server’s models; with none chosen, the first one is used. An API key is needed only if the server asks for one. AI actions ask the model not to think unless you choose a thinking effort, as a small model may otherwise think for minutes; a model that always thinks (such as `qwen3:4b`) is slower in the chat than one that does not (such as `gemma3`). PDFs, web search and making images are not available with it.
 - If a CLI can't be found, enter the full path of its executable in Neurodian's settings. On a Mac, `command -v claude` or `command -v codex` in a terminal shows it.
 - The model and thinking effort are remembered per provider. **Automatic** uses the provider's default. Which effort levels a model accepts depends on the model.
@@ -234,6 +241,7 @@ Run AI on the selected text (or the line with the cursor; the whole note for Add
 - **Claude Code** (default) runs your local `claude` non-interactively, so your Claude subscription sign-in is used and no API key is needed.
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
 - **OpenRouter** sends one request per call with the OpenRouter API key saved in the settings.
+- **Another API gateway** sends one request per call to the service chosen, with its key and headers. A parameter it refuses (structured output, thinking effort) is left out and the request sent again; thinking effort is sent only when one is chosen.
 
 Each provider has its own model per action. Left empty, Claude Code uses **Opus** where accuracy matters most: Write code…, Debug code, Explain › In detail, Add sources, Show related sources, Check the content (all four), Come up with ideas (all three), Suggest a rewrite…, Make an image…, Collect the latest…, Make a document…, Run with instruction…, Run selected instruction, Diagram or table… and Read text or transcribe (the text of images, scanned PDF pages and video frames) (and a retried translation); **Haiku** for Embed map and Stock chart, which only pick out a place or a ticker; and **Sonnet** for the other actions (including Check spelling and grammar and Make notation consistent, which replace the text without a confirmation, and the embeds that tell an official page from a copy).
 
@@ -344,6 +352,7 @@ With Codex the plugin names no model of Codex itself, since Codex’s models are
 | Host | Used for |
 | --- | --- |
 | `openrouter.ai` | The chat and AI actions when OpenRouter is the provider; the list of its models. Never contacted unless you choose OpenRouter and save an API key |
+| The service chosen in **API gateway** (for example `ai-gateway.vercel.sh`, `api.together.xyz`, or your own server) | The chat and AI actions when that service is chosen; the list of its models. Never contacted unless you choose it |
 | `api.openai.com`, `api.groq.com`, `api.deepgram.com`, `generativelanguage.googleapis.com`, `api.aquavoice.com`, `platform-api.wisprflow.ai`, `acp-api.amivoice.com`, `apis.daglo.ai`, `api.sarvam.ai`, `openspeech.bytedance.com`, `iat-api.xfyun.cn`, your CLOVA Speech Invoke URL, `api.amberscript.com`, `www.happyscribe.com` (and its upload storage), `api.deepl.com` | Voice input, only for the speech service you choose and give a key for |
 | `api.crossref.org`, `openlibrary.org`, `ndlsearch.ndl.go.jp` | Add sources and Show related sources: checking that a paper (DOI) or a book exists |
 | `www.youtube.com` | Embed video: checking that a YouTube video exists (oEmbed) |
@@ -487,6 +496,7 @@ Use the **+** on the left of the input field to attach one or more files. You ca
 - **Claude Code**: images (PNG, JPEG, GIF, WebP, up to 5 MB) are sent as images. For other files, the plugin passes their path in the vault and Claude Code reads them.
 - **Codex**: images are sent as images; for other files the path is passed.
 - **OpenRouter**: images and PDFs are sent as they are. Text files (up to 300 KB) are included in the message. Other formats can't be sent.
+- **Another API gateway**: images are sent as they are and text files (up to 300 KB) are included in the message. PDFs can’t be sent.
 
 ## Commands and permissions
 

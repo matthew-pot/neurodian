@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Ihre Notizen – mit einem Rechtsklick überarbeitet. Ihre KI-Chats – als Protokoll in Ihren Notizen.<br>Mit Claude Code, Codex, OpenRouter oder einem lokalen LLM.</p>
+<p align="center">Ihre Notizen – mit einem Rechtsklick überarbeitet. Ihre KI-Chats – als Protokoll in Ihren Notizen.<br>Mit Claude Code, Codex, OpenRouter und anderen API-Gateways oder einem lokalen LLM.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="In Obsidian installieren" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -47,6 +47,10 @@ Mit **Gedächtnis** (Einstellungen → Neurodian → Gedächtnis; standardmäßi
 
 Ein Vorschlag bleibt nur, wenn jedes seiner Zitate wörtlich in der genannten Unterhaltung steht. Was wie ein Geheimnis aussieht, fällt weg; was ändern würde, wie die KI arbeitet, oder wie eine Anweisung klingt, wird markiert und nicht vorausgewählt. Die Notizen schreibt das Plugin, nicht die KI, und nur in den Gedächtnisordner (`Memory`). Frühere Fassungen kommen ins Archiv und jede Änderung ins Protokoll; die Gedächtnisnotizen sind gewöhnliche Notizen, die Sie lesen, bearbeiten oder löschen können. Mit **Zu CLAUDE.md hinzufügen** kennt auch Claude Code im Terminal das Gedächtnis. Wer möchte, lässt sichere Änderungen automatisch übernehmen (**Sichere Änderungen automatisch übernehmen**, standardmäßig aus; oder **Auswahl übernehmen, künftig sichere automatisch** im Prüffenster): nur was jede Prüfung besteht, mit hoher Sicherheit, ohne Markierung und mit Zitaten aus Ihren eigenen Nachrichten. **Letzte Änderung am Gedächtnis rückgängig machen**, **Erinnerungen verwalten** (anheften oder vergessen), **Diese Erinnerung vergessen** und **Alle Erinnerungen löschen** (in den Papierkorb, nach Rückfrage) behalten das Gedächtnis in Ihrer Hand. Mehr unter [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (auf Englisch).
 
+### Jedes Modell, über das API-Gateway, das Sie nutzen
+
+Wählen Sie den Anbieter **OpenRouter** und dann unter Einstellungen → Verbindung → **API-Gateway** Ihren Dienst: OpenRouter selbst oder einen von 15 weiteren, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API und Router One, oder eine andere OpenAI-kompatible API. Der Chat und die KI-Aktionen laufen dann mit Ihrem eigenen Schlüssel darüber, und der Anbieter trägt seinen Namen. Jeder Dienst behält seine eigene URL, seinen Schlüssel und seine Header; selbst betriebene Gateways wie LiteLLM, Bifrost und Kong brauchen keinen Schlüssel.
+
 ### Oder alles auf Ihrem Computer
 
 Wählen Sie **Local LLM** als Anbieter, dann laufen der Chat und die meisten KI-Aktionen mit einem Modell auf Ihrem eigenen Computer, über [Ollama](https://ollama.com) oder [LM Studio](https://lmstudio.ai): kein Konto, kein API-Schlüssel, keine Nutzungsgebühren, und der gesendete Text geht nur an diesen Server. Installieren Sie eines davon, laden Sie ein Modell herunter (zum Beispiel `ollama pull qwen3:4b`) und wählen Sie es im Chatbereich. Aktionen mit Websuche und das Erstellen von Bildern brauchen weiterhin einen anderen Anbieter.
@@ -65,7 +69,7 @@ Wählen Sie **Local LLM** als Anbieter, dann laufen der Chat und die meisten KI-
 2. Richten Sie mindestens einen Anbieter ein:
    - **Claude Code**: installieren, `claude` einmal im Terminal starten und anmelden.
    - **Codex**: installieren und `codex` einmal starten, um sich anzumelden.
-   - **OpenRouter**: einen API-Schlüssel in den Einstellungen von Neurodian einfügen.
+   - **OpenRouter oder ein anderes API-Gateway**: den Dienst in den Einstellungen von Neurodian wählen (Verbindung → API-Gateway) und seinen API-Schlüssel einfügen.
    - **Local LLM**: [Ollama](https://ollama.com) oder [LM Studio](https://lmstudio.ai) mit einem Modell starten (zum Beispiel `ollama pull qwen3:4b`).
 3. Markieren Sie beliebigen Text, klicken Sie mit der rechten Maustaste und wählen Sie **✨ KI-Aktionen**. Zum Chatten klicken Sie in der Statusleiste auf **Neurodian**.
 
@@ -88,6 +92,7 @@ Außerdem: eine vertikale Vorschau für japanische, chinesische und mongolische 
 
 ## Neu
 
+- **🌐 API-Gateways** (2.36.0): Der Anbieter OpenRouter verbindet sich jetzt auch mit 15 weiteren API-Gateways und Modellanbietern (Vercel AI Gateway, Cloudflare AI Gateway, Portkey, LiteLLM, Together AI, Alibaba Cloud Model Studio und mehr) oder einer beliebigen OpenAI-kompatiblen API, jeweils mit eigener URL, eigenem API-Schlüssel und eigenen Headern. Ihre OpenRouter-Einstellungen bleiben, wie sie sind.
 - **🖥️ Local LLM** (2.34.0): ein vierter Anbieter für ein Modell, das mit Ollama oder LM Studio auf Ihrem Computer läuft. Der Chat und die meisten KI-Aktionen funktionieren dann ohne Konto und ohne Internetverbindung, und der gesendete Text geht nur an diesen Server; Aktionen mit Websuche und das Erstellen von Bildern brauchen weiterhin einen anderen Anbieter.
 - **Automatische Übernahme ins Gedächtnis** (2.14.0): Sichere Änderungen können ohne Rückfrage geschrieben werden; Rückgängig, Erinnerungen verwalten, Vergessen und Alle Erinnerungen löschen behalten das Gedächtnis in Ihrer Hand.
 - **Gedächtnis** (2.13.0): ein Langzeitgedächtnis für den Chat, als Notizen im Tresor. Einmal täglich wird, was die Unterhaltungen in Ihren Notizen gezeigt haben, mit Zitaten als Beleg vorgeschlagen, erst nach Ihrer Zustimmung geschrieben und erinnert, wenn eine spätere Nachricht es berührt. Auch Claude Code im Terminal kann es lesen.
@@ -109,13 +114,14 @@ Alle Versionen stehen im [Changelog](https://github.com/matthew-pot/neurodian/bl
 - [Ordner ohne KI-Zugriff](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) halten ausgewählte Ordner von Claude Code, Codex und KI-Aktionen fern.
 - Das [Gedächtnis](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) ist standardmäßig an, und nichts wird gemerkt, bevor Sie zustimmen. Die Festigung sendet die in Notizen geschriebenen Unterhaltungen (nicht die aus Ordnern ohne KI-Zugriff) an den Anbieter der KI-Aktionen; schalten Sie das Gedächtnis in den Einstellungen aus, um das zu beenden.
 - Mit **Local LLM** geht der Text, den der Chat und die KI-Aktionen an die KI senden, nur an den eingestellten lokalen LLM-Server (standardmäßig Ollama auf Ihrem eigenen Computer).
+- Mit einem anderen **API-Gateway** geht der Text, den der Chat und die KI-Aktionen senden, mit Ihrem eigenen Schlüssel an den in den Einstellungen gewählten Dienst (und von dort an den Anbieter des Modells).
 
-> **Keine Verbindung zu Anthropic, OpenAI, OpenRouter, Ollama oder LM Studio.** Dies ist ein unabhängiges Plugin. Es startet die Programme Claude Code und Codex, die Sie selbst installieren, und enthält oder verbreitet deren Software nicht. Siehe [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+> **Keine Verbindung zu Anthropic, OpenAI, OpenRouter, Ollama, LM Studio oder den anderen hier genannten API-Gateways.** Dies ist ein unabhängiges Plugin. Es startet die Programme Claude Code und Codex, die Sie selbst installieren, und enthält oder verbreitet deren Software nicht. Siehe [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
 ## Voraussetzungen
 
 - Obsidian Desktop 1.11.4 oder neuer. Auf macOS geprüft; Windows und Linux sind vorgesehen, aber noch nicht geprüft.
-- Mindestens ein Anbieter: Claude Code 2.1.335 oder neuer, Codex (eine Version mit `codex exec --output-schema`), ein OpenRouter-API-Schlüssel oder ein lokaler LLM-Server (Ollama oder LM Studio).
+- Mindestens ein Anbieter: Claude Code 2.1.335 oder neuer, Codex (eine Version mit `codex exec --output-schema`), ein API-Schlüssel für OpenRouter oder ein anderes API-Gateway (bei einem selbst betriebenen keiner) oder ein lokaler LLM-Server (Ollama oder LM Studio).
 - Optional: ffmpeg (lange Audio- und Videodateien), yt-dlp (Videos von Websites), whisper.cpp (Spracheingabe ohne Internet).
 
 ## Installieren und aktualisieren

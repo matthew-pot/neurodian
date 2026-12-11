@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">노트는 오른쪽 클릭 한 번으로 다듬고, AI와 나눈 대화는 노트에 기록으로 남깁니다.<br>Claude Code, Codex, OpenRouter, 로컬 LLM과 함께 사용합니다.</p>
+<p align="center">노트는 오른쪽 클릭 한 번으로 다듬고, AI와 나눈 대화는 노트에 기록으로 남깁니다.<br>Claude Code, Codex, OpenRouter 등의 API 게이트웨이, 로컬 LLM과 함께 사용합니다.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Obsidian에서 설치" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -47,6 +47,10 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 
 제안은 그 인용이 모두 지목한 대화에 글자 그대로 있을 때만 남깁니다. 비밀 정보로 보이는 것은 빼고, AI의 작동 방식을 바꾸거나 지시처럼 읽히는 것은 표시한 뒤 체크하지 않은 상태로 둡니다. 노트를 쓰는 것은 AI가 아니라 플러그인이며, 기억 폴더(`Memory`)에만 씁니다. 이전 버전은 보관 폴더에, 모든 변경은 기록에 남고, 기억 노트는 읽고 고치고 지울 수 있는 일반 노트입니다. **CLAUDE.md에 추가**를 쓰면 터미널의 Claude Code도 기억을 압니다. 원하면 안전한 변경을 자동으로 반영할 수 있습니다(**안전한 변경을 자동으로 반영**, 기본값은 꺼짐, 또는 검토 창의 **선택한 것 반영, 이후 자동 승인**). 모든 검사를 통과하고, 확신도가 높고, 표시가 없으며, 인용이 내 메시지에서 나온 것만 반영합니다. **기억의 마지막 변경 되돌리기**, **기억 관리**(고정 또는 잊기), **이 기억 잊기**, **모든 기억 삭제**(확인 후 휴지통으로)로 기억을 직접 관리할 수 있습니다. 자세한 내용은 [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)(영어)를 참고하세요.
 
+### 쓰던 API 게이트웨이로 어떤 모델이든
+
+접속처로 **OpenRouter**를 고른 뒤 설정 → 연결 → **API 게이트웨이**에서 사용하는 서비스를 고릅니다. OpenRouter 외에 Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API, Router One의 15개 서비스와 그 밖의 OpenAI 호환 API를 지원합니다. 채팅과 AI 작업은 내 키로 그 서비스를 거치며, 접속처 이름도 그 서비스 이름이 됩니다. URL·키·헤더는 서비스마다 저장하며, LiteLLM, Bifrost, Kong처럼 직접 운영하는 게이트웨이는 키가 필요 없습니다.
+
 ### 또는 모두 내 컴퓨터 안에서
 
 연결 대상으로 **Local LLM**을 고르면 채팅과 대부분의 AI 작업이 [Ollama](https://ollama.com)나 [LM Studio](https://lmstudio.ai)로 내 컴퓨터에서 실행하는 모델로 동작합니다. 계정도 API 키도 이용료도 필요 없고, 보내는 텍스트는 그 서버에만 전달됩니다. 둘 중 하나를 설치하고 모델을 내려받은 뒤(예: `ollama pull qwen3:4b`) 패널에서 고르면 됩니다. 웹 검색을 쓰는 작업과 이미지 만들기에는 다른 연결 대상이 필요합니다.
@@ -65,7 +69,7 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 2. 연결 대상을 하나 이상 준비합니다.
    - **Claude Code**: 설치한 뒤 터미널에서 `claude`를 한 번 실행해 로그인합니다.
    - **Codex**: 설치한 뒤 `codex`를 한 번 실행해 로그인합니다.
-   - **OpenRouter**: Neurodian 설정에 API 키를 붙여 넣습니다.
+   - **OpenRouter 등의 API 게이트웨이**: Neurodian 설정(연결 → API 게이트웨이)에서 서비스를 고르고 API 키를 붙여 넣습니다.
    - **Local LLM**: 모델과 함께 [Ollama](https://ollama.com)나 [LM Studio](https://lmstudio.ai)를 실행합니다(예: `ollama pull qwen3:4b`).
 3. 아무 텍스트나 선택해 오른쪽 클릭하고 **✨ AI 작업**을 고릅니다. 채팅을 하려면 상태 표시줄의 **Neurodian**을 클릭합니다.
 
@@ -88,6 +92,7 @@ Mac에서 기기 내 음성 입력을 쓰려면 `NoteSpeech.app`도 필요합니
 
 ## 새 기능
 
+- **🌐 API 게이트웨이** (2.36.0): 접속처 OpenRouter에서 다른 15개 API 게이트웨이와 모델 서비스(Vercel AI Gateway, Cloudflare AI Gateway, Portkey, LiteLLM, Together AI, Alibaba Cloud Model Studio 등)나 임의의 OpenAI 호환 API에도 연결할 수 있게 했습니다. URL·API 키·헤더는 서비스마다 저장합니다. 기존 OpenRouter 설정은 그대로 쓸 수 있습니다.
 - **🖥️ Local LLM** (2.34.0): Ollama나 LM Studio로 내 컴퓨터에서 실행하는 모델을 쓰는 네 번째 연결 대상입니다. 채팅과 대부분의 AI 작업이 계정이나 인터넷 연결 없이 동작하고, 보내는 텍스트는 그 서버에만 전달됩니다. 웹 검색을 쓰는 작업과 이미지 만들기에는 다른 연결 대상이 필요합니다.
 - **기억 자동 승인**(2.14.0): 안전한 변경은 묻지 않고 쓸 수 있습니다. 되돌리기, 기억 관리, 잊기, 모든 기억 삭제로 기억을 직접 관리할 수 있습니다.
 - **기억**(2.13.0): 채팅의 장기 기억을 보관소의 노트로 둡니다. 하루 한 번, 노트에 남은 대화에서 알게 된 것을 인용을 근거로 제안하고, 승인한 것만 쓰며, 나중의 메시지가 그것에 닿으면 떠올립니다. 터미널의 Claude Code도 읽을 수 있습니다.
@@ -109,13 +114,14 @@ Mac에서 기기 내 음성 입력을 쓰려면 `NoteSpeech.app`도 필요합니
 - [AI가 접근할 수 없는 폴더](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access)로 지정한 폴더는 Claude Code, Codex, AI 작업에서 제외됩니다.
 - [기억](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)은 기본값이 켜짐이지만, 승인하기 전에는 아무것도 기억하지 않습니다. 정리할 때 노트에 쓰인 대화(AI가 접근할 수 없는 폴더의 것은 제외)를 AI 작업의 연결 대상에 보내며, 멈추려면 설정에서 기억을 끄면 됩니다.
 - **Local LLM**을 쓰면 채팅과 AI 작업이 AI에 보내는 텍스트는 설정한 로컬 LLM 서버(기본값은 내 컴퓨터의 Ollama)에만 전달됩니다.
+- 다른 **API 게이트웨이**에서는 채팅과 AI 작업이 보내는 글이 내 키로 설정에서 고른 서비스(그리고 거기서 모델 제공처)로 갑니다.
 
-> **Anthropic, OpenAI, OpenRouter, Ollama, LM Studio와 관계가 없습니다.** 독립적인 플러그인입니다. 사용자가 직접 설치한 Claude Code와 Codex 프로그램을 실행할 뿐, 그 소프트웨어를 포함하거나 재배포하지 않습니다. [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)를 참고하세요.
+> **Anthropic, OpenAI, OpenRouter, Ollama, LM Studio 및 여기 적은 다른 API 게이트웨이와 관계가 없습니다.** 독립적인 플러그인입니다. 사용자가 직접 설치한 Claude Code와 Codex 프로그램을 실행할 뿐, 그 소프트웨어를 포함하거나 재배포하지 않습니다. [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)를 참고하세요.
 
 ## 요구 사항
 
 - Obsidian 데스크톱 1.11.4 이상. macOS에서 확인했으며, Windows와 Linux는 지원하도록 설계했지만 아직 확인하지 않았습니다.
-- 연결 대상 하나 이상: Claude Code 2.1.335 이상, Codex(`codex exec --output-schema`를 지원하는 버전), OpenRouter API 키, 또는 로컬 LLM 서버(Ollama 또는 LM Studio).
+- 연결 대상 하나 이상: Claude Code 2.1.335 이상, Codex(`codex exec --output-schema`를 지원하는 버전), OpenRouter나 다른 API 게이트웨이의 API 키(직접 운영하는 게이트웨이는 불필요), 또는 로컬 LLM 서버(Ollama 또는 LM Studio).
 - 선택: ffmpeg(긴 오디오·동영상), yt-dlp(웹사이트의 동영상), whisper.cpp(오프라인 음성 입력).
 
 ## 설치와 업데이트

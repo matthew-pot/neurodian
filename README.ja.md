@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">ノートは、右クリックで手直しできる。AIとの会話は、ノートに記録として残る。<br>Claude Code、Codex、OpenRouter、ローカルLLM で動きます。</p>
+<p align="center">ノートは、右クリックで手直しできる。AIとの会話は、ノートに記録として残る。<br>Claude Code、Codex、OpenRouter などの APIゲートウェイ、ローカルLLM で動きます。</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Obsidian でインストール" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -43,6 +43,10 @@ AIアクションはチャットがなくても使えます。単独でも、い
 
 「記憶」（初期値はオン）によって、チャットは脳と同じように、大事なことを覚えるようになります。1日1回、道具も Vault へのアクセスも持たないAIが、ノートに書かれた会話を読み、事実・好み・決定・プロジェクトなど、残す価値のあるものを提案します。提案ごとに根拠となった会話の言葉を示し、承認するまで何も記憶しません。記憶は `Memory` フォルダのふつうのノートとして読み書きでき、新しいメッセージごとに、関わる記憶がよみがえります。ターミナルの Claude Code も読めます。[記憶について詳しく](#記憶)
 
+### 使い慣れた APIゲートウェイから、好きなモデルを
+
+接続先に **OpenRouter** を選び、設定 → 接続 →「**APIゲートウェイ**」で使うサービスを選びます。OpenRouter のほか、Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Volcano Engine Ark、OfoxAI、Yomi API、Router One の15サービスと、その他の OpenAI 互換 API に対応します。チャットとAIアクションは自分のキーでそのサービスを通り、接続先の名前もそのサービス名になります。URL・キー・ヘッダーはサービスごとに保存し、LiteLLM、Bifrost、Kong のような自前のゲートウェイはキー不要です。
+
 ### すべてを自分のコンピュータの中で
 
 接続先に **Local LLM** を選ぶと、チャットとほとんどのAIアクションが、[Ollama](https://ollama.com) や [LM Studio](https://lmstudio.ai) で自分のコンピュータ上に動かすモデルで動きます。アカウントもAPIキーも利用料も要らず、送る文章はそのサーバーにだけ届きます。どちらかをインストールし、モデルをダウンロードして（例：`ollama pull qwen3:4b`）、パネルで選ぶだけです。Web 検索を使うアクションと画像の作成には、別の接続先が必要です。
@@ -61,7 +65,7 @@ AIアクションはチャットがなくても使えます。単独でも、い
 2. 接続先を1つ以上用意します。
    - **Claude Code**：インストールし、ターミナルで `claude` を一度起動してログインします。
    - **Codex**：インストールし、`codex` を一度起動してログインします。
-   - **OpenRouter**：Neurodian の設定にAPIキーを貼り付けます。
+   - **OpenRouter などの APIゲートウェイ**：Neurodian の設定（接続 →「APIゲートウェイ」）でサービスを選び、そのAPIキーを貼り付けます。
    - **Local LLM**：[Ollama](https://ollama.com) か [LM Studio](https://lmstudio.ai) を起動し、モデルを用意します（例：`ollama pull qwen3:4b`）。
 3. どこかの文を選んで右クリックし、「✨ AIアクション」を選びます。チャットを使うときは、ステータスバーの「Neurodian」をクリックします。
 
@@ -84,6 +88,7 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 
 ## 新機能
 
+- **🌐 APIゲートウェイ**（2.36.0）：接続先「OpenRouter」から、ほかの15の APIゲートウェイやモデル提供サービス（Vercel AI Gateway、Cloudflare AI Gateway、Portkey、LiteLLM、Together AI、Alibaba Cloud Model Studio など）や、任意の OpenAI 互換 API にも接続できるようにしました。URL・APIキー・ヘッダーはサービスごとに保存します。これまでの OpenRouter の設定はそのまま使えます。
 - **🖥️ Local LLM**（2.34.0）：4つ目の接続先として、Ollama や LM Studio で自分のコンピュータ上に動かすモデルを使えるようにしました。チャットとほとんどのAIアクションが、アカウントもネット接続もなしに動き、送る文章はそのサーバーにだけ届きます。Web 検索を使うアクションと画像の作成には、別の接続先が必要です。
 - **🌱 詳しくする・🧹 整理する**（2.32.0）：「ノートを構造化する」のすぐ下に加わった2つのAIアクションで、「AIにノートの改善をまかせる」も提案します。「詳しくする」は、ノートに足りないこと（手順、理由、条件、用語の意味、例）を本文の中に書き足します。書き足した事実にはプラグインが確かめた出典を脚注で付け、出典を確かめられなかった文は書き込みません。「整理する」は、同じことの繰り返し、意味のない言い回し、関係のない脇道を削ります。どちらも変更前と変更後を示し、1回の取り消しで元に戻せます。
 - **🔗 リンクを言葉から埋め込む・🎙️ ポッドキャスト**（2.25.0）：「リンクを言葉から埋め込む」がAIメニューの独立した項目になり、リンクカードか通常のリンクかを選べます。「コンテンツを言葉から埋め込む」でポッドキャスト（国別に17のサービス。Apple Podcasts・Spotify・网易云音乐など）も埋め込めます。何も選択していなければ、どちらも言葉を入力する欄を開きます。埋め込んだあと、カーソルは記法の最後に置かれます。「資料を作る…」に「シミュレーション」が加わりました。
@@ -120,13 +125,14 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 - [AIがアクセスできないフォルダ](#aiがアクセスできないフォルダ)に指定したフォルダには、Claude Code、Codex、AIアクションを近づけません。
 - [記憶](#記憶)は初期値がオンですが、承認するまで何も記憶しません。整理のときには、ノートへ書かれたやり取り（AIがアクセスできないフォルダのものは除く）をAIアクションの接続先に送ります。止めるには設定で記憶をオフにします。
 - **Local LLM** では、チャットとAIアクションがAIに送る文章は、設定したローカルLLMのサーバー（既定では自分のコンピュータ上の Ollama）にだけ届きます。
+- ほかの **APIゲートウェイ** では、チャットとAIアクションが送る文章は、設定で選んだサービス（そこからモデルの提供元）に、自分のキーで届きます。
 
-> **Anthropic、OpenAI、OpenRouter、Ollama、LM Studio とは関係ありません。** 独立したプラグインです。利用者が自分でインストールした Claude Code と Codex を起動するだけで、それらのソフトウェアを同梱・再配布しません。[NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE) を参照してください。
+> **Anthropic、OpenAI、OpenRouter、Ollama、LM Studio、およびここに挙げたほかの APIゲートウェイとは関係ありません。** 独立したプラグインです。利用者が自分でインストールした Claude Code と Codex を起動するだけで、それらのソフトウェアを同梱・再配布しません。[NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE) を参照してください。
 
 ## 動作環境
 
 - Obsidian デスクトップ版 1.11.4 以降。macOS で確認しています。Windows と Linux は設計上対応していますが、まだ確認していません。
-- 接続先を1つ以上：Claude Code 2.1.335 以降、Codex（`codex exec --output-schema` のある版）、OpenRouter のAPIキー、またはローカルLLMのサーバー（Ollama か LM Studio）。
+- 接続先を1つ以上：Claude Code 2.1.335 以降、Codex（`codex exec --output-schema` のある版）、OpenRouter かほかの APIゲートウェイのAPIキー（自前のゲートウェイなら不要）、またはローカルLLMのサーバー（Ollama か LM Studio）。
 - 任意：ffmpeg（長い音声・動画）、yt-dlp（サイトの動画）、whisper.cpp（オフラインの音声入力）。
 
 ## 説明書
@@ -150,6 +156,7 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 - **Codex** は `codex app-server` を使用します。あらかじめ `codex` でログインを済ませてください。モデル欄を選ぶと、CLIから利用可能なモデル一覧を取得します。モデルIDの直接入力もできます。
 - 設定の「Codex の認証」で「APIキー」を選ぶと、登録したOpenAI APIキーで動作します。`codex app-server` は環境変数 `OPENAI_API_KEY` を読まないため、プラグインがキーをCodexに登録します。ChatGPTのログイン情報を上書きしないよう、この場合は専用のフォルダ `~/.claude-note-cli/codex` を使い、`~/.codex/config.toml` の設定をコピーして使います。認証方式を切り替えると、Codexの会話は新しく始まります。
 - **OpenRouter** は設定にAPIキーを登録します。Obsidianのシークレットストレージを使用します。環境変数 `OPENROUTER_API_KEY` も使用できます。モデル一覧を取得するにはネット接続が必要です。
+- **ほかの APIゲートウェイ**：設定 → 接続 →「**APIゲートウェイ**」で Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Volcano Engine Ark、OfoxAI、Yomi API、Router One、「**その他（OpenAI 互換）**」から選びます。サービスごとに URL（入力済み。別リージョンや自前のサーバーでは変更し、Cloudflare はアカウントとゲートウェイ、Kong はルートを補います）、APIキー、追加ヘッダー（1行に1つ `名前: 値`。例：認証付き Cloudflare ゲートウェイの `cf-aig-authorization`）を、Obsidianのシークレットストレージに保存します。接続先の名前はサービス名になり、モデル欄にはそのサービスのモデルが並びます。提供型のサービスではモデルを選ぶ必要があり、自前のもの（LiteLLM、Bifrost、Kong、その他）は最初のモデルを使います。AIアクションの Web 検索とチャットへの PDF 添付は OpenRouter 固有の機能で、ほかのゲートウェイでは使えません。OpenRouter のAPIキー欄は、Claude Code の OpenRouter 経由と画像生成で使うため残ります。
 - **Local LLM** は、自分のコンピュータで動くサーバーの OpenAI 互換 API を使います。Ollama（`http://localhost:11434/v1`、既定）か LM Studio（`http://localhost:1234/v1`）で、設定の「ローカルLLMのURL」で指定します。モデル欄を選ぶとサーバーのモデル一覧を取得し、選んでいなければ最初のモデルを使います。APIキーは、サーバーが求める場合だけ必要です。小さいモデルは考える処理に何分もかかることがあるため、AIアクションでは思考量を選ばない限り、考えないよう指示します。常に考えるモデル（`qwen3:4b` など）は、考えないモデル（`gemma3` など）よりチャットの返答が遅くなります。PDF、Web 検索、画像の作成は使えません。
 - CLIが見つからない場合は、Neurodian の設定で実行ファイルの絶対パスを指定してください。Macではターミナルで `command -v claude` または `command -v codex` を実行すると確認できます。
 - モデルと思考量は接続先ごとに記憶します。「自動」は接続先の既定値を使用します。個別のモデルが受け付ける思考量は異なります。
@@ -234,6 +241,7 @@ Memory/
 - **Claude Code**（既定）：手元の `claude` を非対話モードで呼び出します。Claude のサブスクリプションのログインをそのまま使い、APIキーは要りません。
 - **Codex**：手元の `codex exec` を非対話モードで呼び出します。設定の「Codex の認証」（ChatGPT ログインか APIキー）を使います。
 - **OpenRouter**：設定に保存した OpenRouter APIキーで、1回ごとにリクエストを送ります。
+- **ほかの APIゲートウェイ**：選んだサービスに、そのキーとヘッダーで1回ごとにリクエストを送ります。サービスが受け付けない指定（構造化出力、思考量）は外して送り直します。思考量は選んだときだけ送ります。
 
 アクションごとのモデルは接続先ごとに別々に持ちます。空欄なら、Claude Code は正確さがもっとも求められる「コードを書く…」「コードをデバッグする」「説明する › 詳しく」「出典を付ける」「関連する出典を表示する」「内容を確かめる」（4つとも）「アイディアを出す」（3つとも）「書き直しを提案…」「画像を作る…」「最新情報を集める…」「資料を作る…」「指示を入力して実行…」「選択した指示を実行」「図解・表にする…」「文字を読み取る・書き起こす」（画像・スキャンしたPDFのページ・動画の画面の文字の読み取り。と翻訳の再試行）に **Opus**、地名や銘柄を抜き出すだけの「地図を埋め込む」「株価チャート」に **Haiku**、ほかのアクション（確認画面なしで本文を置き換える「誤字脱字・文法をチェック」「表記をそろえる」や、公式のページかどうかを見分ける埋め込みを含む）に **Sonnet** を使います。
 
@@ -344,6 +352,7 @@ Codex では、プラグインは Codex のモデル名を決めていません�
 | ホスト | 用途 |
 | --- | --- |
 | `openrouter.ai` | 接続先に OpenRouter を選んだときのチャットとAIアクション、モデルの一覧。OpenRouter を選んで API キーを保存しない限り接続しません |
+| 「APIゲートウェイ」で選んだサービス（例：`ai-gateway.vercel.sh`、`api.together.xyz`、自前のサーバー） | そのサービスを選んだときのチャットとAIアクション、モデルの一覧。選ばない限り接続しません |
 | `api.openai.com`、`api.groq.com`、`api.deepgram.com`、`generativelanguage.googleapis.com`、`api.aquavoice.com`、`platform-api.wisprflow.ai`、`acp-api.amivoice.com`、`apis.daglo.ai`、`api.sarvam.ai`、`openspeech.bytedance.com`、`iat-api.xfyun.cn`、CLOVA Speech の Invoke URL、`api.amberscript.com`、`www.happyscribe.com`（とそのアップロード先）、`api.deepl.com` | 音声入力（選んでキーを設定した音声認識サービスだけ） |
 | `api.crossref.org`、`openlibrary.org`、`ndlsearch.ndl.go.jp` | 「出典を付ける」「関連する出典を表示する」：論文（DOI）と書籍の実在の確認 |
 | `www.youtube.com` | 「動画を埋め込む」：YouTube の動画の実在の確認（oEmbed） |
@@ -487,6 +496,7 @@ MathLive（MIT）を `main.js` に、その KaTeX フォントを `styles.css` �
 - **Claude Code**：画像（PNG・JPEG・GIF・WebP、5 MBまで）は画像として送ります。そのほかのファイルは保管庫内のパスを伝え、Claude Code が読み込みます。
 - **Codex**：画像は画像として送り、そのほかのファイルはパスを伝えます。
 - **OpenRouter**：画像とPDFはそのまま送ります。テキストファイル（300 KBまで）は本文に含めます。それ以外の形式は送れません。
+- **ほかの APIゲートウェイ**：画像はそのまま送り、テキストファイル（300 KBまで）は本文に含めます。PDF は送れません。
 
 ## コマンドと権限
 

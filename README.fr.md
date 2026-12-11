@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Vos notes, retravaillées d’un clic droit. Vos conversations avec l’IA, gardées en mémoire dans vos notes.<br>Avec Claude Code, Codex, OpenRouter ou un LLM local.</p>
+<p align="center">Vos notes, retravaillées d’un clic droit. Vos conversations avec l’IA, gardées en mémoire dans vos notes.<br>Avec Claude Code, Codex, OpenRouter et d’autres passerelles d’API, ou un LLM local.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Installer dans Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -47,6 +47,10 @@ Avec **Mémoire** (Paramètres → Neurodian → Mémoire ; activée par défaut
 
 Une proposition n’est gardée que si chacune de ses citations figure mot pour mot dans la conversation qu’elle nomme. Ce qui ressemble à un secret est écarté ; ce qui changerait le fonctionnement de l’IA ou se lit comme une instruction est signalé et laissé décoché. C’est le plugin, et non l’IA, qui écrit les notes, et seulement dans le dossier de la mémoire (`Memory`). Les versions précédentes vont dans l’archive et chaque changement dans le journal ; les notes de mémoire sont des notes ordinaires que vous pouvez lire, modifier ou supprimer. Avec **Ajouter à CLAUDE.md**, Claude Code dans le terminal connaît aussi la mémoire. Si vous le souhaitez, les changements sûrs s’appliquent automatiquement (**Appliquer automatiquement les changements sûrs**, désactivé par défaut ; ou **Appliquer la sélection, puis les changements sûrs automatiquement** dans la fenêtre d’examen) : seulement ce qui passe toutes les vérifications, avec une confiance élevée, sans signalement et avec des citations de vos propres messages. **Annuler le dernier changement de la mémoire**, **Gérer les souvenirs** (épingler ou oublier), **Oublier ce souvenir** et **Supprimer tous les souvenirs** (vers la corbeille, après confirmation) gardent la mémoire entre vos mains. Plus de détails dans [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (en anglais).
 
+### N’importe quel modèle, par la passerelle d’API que vous utilisez
+
+Choisissez le fournisseur **OpenRouter**, puis votre service dans Réglages → Connexion → **Passerelle d’API** : OpenRouter lui-même ou l’un de 15 autres, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API et Router One, ou toute autre API compatible OpenAI. Le chat et les actions IA passent alors par lui avec votre propre clé, et le fournisseur prend son nom. Chaque service garde son URL, sa clé et ses en-têtes ; les passerelles que vous hébergez, comme LiteLLM, Bifrost et Kong, n’ont pas besoin de clé.
+
 ### Ou tout sur votre ordinateur
 
 Choisissez **Local LLM** comme fournisseur : la conversation et la plupart des actions IA tournent alors sur un modèle de votre propre ordinateur, avec [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai). Ni compte, ni clé API, ni frais d’utilisation, et le texte envoyé ne va qu’à ce serveur. Installez l’un des deux, téléchargez un modèle (par exemple `ollama pull qwen3:4b`) et choisissez-le dans le panneau. Les actions qui cherchent sur le web et la création d’images demandent toujours un autre fournisseur.
@@ -65,7 +69,7 @@ Choisissez **Local LLM** comme fournisseur : la conversation et la plupart des a
 2. Configurez au moins un fournisseur :
    - **Claude Code** : installez-le, lancez `claude` une fois dans un terminal et connectez-vous.
    - **Codex** : installez-le et lancez `codex` une fois pour vous connecter.
-   - **OpenRouter** : collez une clé API dans les paramètres de Neurodian.
+   - **OpenRouter ou une autre passerelle d’API** : choisissez le service dans les paramètres de Neurodian (Connexion → Passerelle d’API) et collez sa clé API.
    - **Local LLM** : lancez [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai) avec un modèle (par exemple `ollama pull qwen3:4b`).
 3. Sélectionnez un texte, faites un clic droit et choisissez **✨ Actions IA**. Pour discuter, cliquez sur **Neurodian** dans la barre d’état.
 
@@ -88,6 +92,7 @@ Aussi : un aperçu vertical pour l’écriture japonaise, chinoise et mongole.
 
 ## Nouveautés
 
+- **🌐 Passerelles d’API** (2.36.0) : le fournisseur OpenRouter se connecte désormais aussi à 15 autres passerelles d’API et hébergeurs de modèles (Vercel AI Gateway, Cloudflare AI Gateway, Portkey, LiteLLM, Together AI, Alibaba Cloud Model Studio et d’autres) ou à toute API compatible OpenAI, chacun avec son URL, sa clé API et ses en-têtes. Vos réglages OpenRouter restent tels quels.
 - **🖥️ Local LLM** (2.34.0) : un quatrième fournisseur, pour un modèle qui tourne sur votre ordinateur avec Ollama ou LM Studio. La conversation et la plupart des actions IA fonctionnent alors sans compte ni connexion internet, et le texte envoyé ne va qu’à ce serveur ; les actions qui cherchent sur le web et la création d’images demandent toujours un autre fournisseur.
 - **Approbation automatique de la mémoire** (2.14.0) : les changements sûrs peuvent être écrits sans demander ; Annuler, Gérer les souvenirs, Oublier et Supprimer tous les souvenirs gardent la mémoire entre vos mains.
 - **Mémoire** (2.13.0) : une mémoire à long terme pour le chat, conservée sous forme de notes dans le coffre. Une fois par jour, ce que les conversations de vos notes ont montré est proposé avec des citations pour preuve, écrit seulement après votre accord, et rappelé quand un message ultérieur le touche. Claude Code dans le terminal peut aussi la lire.
@@ -109,13 +114,14 @@ Toutes les versions figurent dans le [journal des modifications](https://github.
 - Les [Dossiers interdits à l’IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) tiennent les dossiers choisis à l’écart de Claude Code, de Codex et des actions IA.
 - La [Mémoire](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) est activée par défaut, et rien n’est retenu avant votre accord. La consolidation envoie les conversations écrites dans des notes (pas celles des dossiers interdits à l’IA) au fournisseur des actions IA ; désactivez la Mémoire dans les paramètres pour l’arrêter.
 - Avec **Local LLM**, le texte que la conversation et les actions IA envoient à l’IA ne va qu’au serveur LLM local réglé dans les paramètres (par défaut Ollama sur votre propre ordinateur).
+- Avec une autre **passerelle d’API**, le texte qu’envoient le chat et les actions IA va, avec votre propre clé, au service choisi dans les réglages (et de là au fournisseur du modèle).
 
-> **Sans lien avec Anthropic, OpenAI, OpenRouter, Ollama ou LM Studio.** Ce plugin est indépendant. Il lance les programmes Claude Code et Codex que vous installez vous-même, sans inclure ni redistribuer leur logiciel. Voir [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+> **Sans lien avec Anthropic, OpenAI, OpenRouter, Ollama, LM Studio ni les autres passerelles d’API citées ici.** Ce plugin est indépendant. Il lance les programmes Claude Code et Codex que vous installez vous-même, sans inclure ni redistribuer leur logiciel. Voir [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
 ## Configuration requise
 
 - Obsidian pour ordinateur 1.11.4 ou ultérieur. Vérifié sous macOS ; Windows et Linux sont prévus mais pas encore vérifiés.
-- Au moins un fournisseur : Claude Code 2.1.335 ou ultérieur, Codex (une version avec `codex exec --output-schema`), une clé API OpenRouter ou un serveur LLM local (Ollama ou LM Studio).
+- Au moins un fournisseur : Claude Code 2.1.335 ou ultérieur, Codex (une version avec `codex exec --output-schema`), une clé API pour OpenRouter ou une autre passerelle d’API (aucune pour une passerelle que vous hébergez) ou un serveur LLM local (Ollama ou LM Studio).
 - Facultatif : ffmpeg (audio et vidéo longs), yt-dlp (vidéos de sites web), whisper.cpp (saisie vocale hors ligne).
 
 ## Installation et mise à jour
