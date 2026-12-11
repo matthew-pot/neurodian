@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.45.0
+
+- **Add what is not in the lists** (Settings → Connection and Microphone), so that a new model, a new size or version of one, or a new service can be used without waiting for Neurodian:
+  - **Add a local model**: any model by its name on Ollama (`gemma4:31b`) or Hugging Face (`hf.co/…`). It is kept in the model lists, and Ollama downloads it, after asking, if the server does not have it. A model typed in the panel’s model box is offered for download in the same way, and kept once downloaded.
+  - **Add an API gateway**: a service with an OpenAI-compatible API, by its name and URL. It is listed before Other (OpenAI-compatible) and chosen at once; its key, URL and headers are set as for the others, and the key is not required.
+  - **Add a speech recognition service**: a service with an OpenAI-compatible transcription API (POST …/audio/transcriptions), by its name, URL and model. It is chosen at once and works for the microphone and for Transcribe; the key is not required.
+  - Each one added has a × to remove it.
+
 ## 2.44.0
 
 - **Models for the local server**: the model lists of the panel and of the AI actions offer, next to the models the local server has, Qwen3.5, Gemma 4, GPT-OSS, Qwen3, Ministral 3, Phi-4, DeepSeek-R1, Nemotron 3 Nano, GLM-4.7-Flash, Gemma 3, PLaMo 2 Translate, Nemotron Nano 9B v2 Japanese, Llama 3 ELYZA JP 8B, Qwen3-Coder, Devstral Small 2, Qwen2.5-Coder, Qwen3 Coder Next, Llama 3.3 and Llama 4, in the order most useful for notes: general models a personal computer runs, those for Japanese and translation, those for code, then those that need a large memory. One the server does not have is marked “to download”; when it is chosen with Ollama, Neurodian asks, then has Ollama download it, its progress and size in a notice (a click stops it). The list names the models without sizes or versions: Ollama downloads the default of each; another size is chosen by typing its name (`qwen3:14b`). Other servers (LM Studio, llama.cpp) add models in their own app.

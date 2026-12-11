@@ -44,3 +44,45 @@ test('Wired: the panel, the windows and the settings ask Ollama for a missing mo
   assert.match(SRC, /x\.inputEl\.addEventListener\('change',\(\)=>localEnsure\(p,models\[a\.id\]\)\)/);
   assert.match(SRC, /ollamaRoot\(api\.base\)\+'\/api\/pull'/);
 });
+
+test('2.45.0: models added by name: in the lists after the server’s, before the catalog’s; kept when downloaded', () => {
+  const p = { s: { localAdded: ['gemma4:31b', 'hf.co/x/y-GGUF', 3, ''] }, t: k => ({ localGet: 'to download' })[k] || k, modelChoices: { local: ['qwen3:4b'] } };
+  assert.deepEqual(ai.localAdded(p), ['gemma4:31b', 'hf.co/x/y-GGUF']);
+  const c = ai.localChoices(['qwen3:4b'], ai.localAdded(p));
+  assert.deepEqual(c.slice(0, 3), ['qwen3:4b', 'gemma4:31b', 'hf.co/x/y-GGUF']);
+  assert.equal(ai.localShown(p, 'gemma4:31b'), 'gemma4:31b (to download)');
+  assert.equal(ai.localShown(p, 'qwen3:4b'), 'qwen3:4b');
+  // Any name is offered for download, not only the catalog's; a downloaded one is kept.
+  assert.match(SRC, /const m=LOCAL_BY\.get\(id\)\|\|\(id && !AI_TIER_EFFORT\[id\]\?\{name:id,id\}:null\);/);
+  assert.match(SRC, /if\(!LOCAL_BY\.has\(m\.id\) && !localAdded\(p\)\.includes\(m\.id\)\)\{p\.s\.localAdded=\[\.\.\.localAdded\(p\),m\.id\];/);
+  assert.match(SRC, /setName\(t\('localAdd'\)\)\.setDesc\(t\('localAddDesc'\)\)/);
+});
+
+test('2.45.0: API gateways added by name and URL: found, listed before Custom API, no key required', () => {
+  const s = { gwService: 'add-k1', gwUrls: {}, gwAdded: [{ id: 'add-k1', name: 'My GW', url: 'https://gw.example.com/v1/' }, { id: 'bad', name: 'x', url: 'y' }] };
+  assert.deepEqual(ai.gwAdded(s).map(g => g.id), ['add-k1']);
+  const g = ai.gwInfo(s);
+  assert.deepEqual([g.id, g.name, g.self, g.added], ['add-k1', 'My GW', true, true]);
+  assert.equal(ai.gwBase(s), 'https://gw.example.com/v1');
+  s.gwUrls['add-k1'] = 'https://other.example.com/v1';
+  assert.equal(ai.gwBase(s), 'https://other.example.com/v1', 'its URL can be changed like the others');
+  // A removed one: OpenRouter.
+  assert.equal(ai.gwInfo({ gwService: 'add-gone', gwAdded: [] }).id, 'openrouter');
+  assert.match(SRC, /all\.splice\(all\.findIndex\(g=>g\.id==='custom'\),0,\.\.\.gwAdded\(s\)\);/);
+});
+
+test('2.45.0: speech recognition services added: in cloudVoice and the methods of Transcribe, no key required', () => {
+  const s = { voiceAdded: [{ id: 'vadd-a1', name: 'My STT', url: 'http://localhost:8000/v1', model: 'whisper-1' }, { id: 'vadd-b2', name: 'No URL', url: '' }] };
+  ai.voiceSync(s);
+  assert.deepEqual(ai.cloudVoice['vadd-a1'], { label: 'My STT', secret: 'voice-vadd-a1', model: 'whisper-1', url: 'http://localhost:8000/v1', added: true });
+  assert.ok(!ai.cloudVoice['vadd-b2']);
+  assert.ok(ai.ND_ENGINES.includes('vadd-a1'));
+  assert.equal(ai.voiceNoKey({}, 'vadd-a1'), false);
+  // Removed: gone from both, and synced twice it is there once.
+  ai.voiceSync(s);
+  assert.equal(ai.ND_ENGINES.filter(e => e === 'vadd-a1').length, 1);
+  ai.voiceSync({});
+  assert.ok(!ai.cloudVoice['vadd-a1'] && !ai.ND_ENGINES.includes('vadd-a1'));
+  assert.ok(ai.cloudVoice.openai && ai.ND_ENGINES.includes('openai'), 'the others stay');
+  assert.match(SRC, /const url=\/\\\/audio\\\/transcriptions\$\/\.test\(spec\.url\)\?spec\.url:spec\.url\+'\/audio\/transcriptions';/);
+});
