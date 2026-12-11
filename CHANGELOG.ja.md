@@ -2,6 +2,13 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.37.0
+
+- **Codex を APIゲートウェイ経由で**: 設定 → 接続 →「**Codex の認証**」に3つ目の方式「**APIゲートウェイ（OpenRouter）**」（括弧内は選んだサービス名）を加えました。Codex は、パネルでもAIアクションでも、「**APIゲートウェイ**」で選んだサービスに、その URL・APIキー・ヘッダーでリクエストを送ります。ChatGPT のログインと `~/.codex` はそのままです。Codex が使うのは OpenAI の Responses API だけなので、サービスがそれに対応している必要があります（OpenRouter、Vercel AI Gateway、LiteLLM、Fireworks AI などは対応、Together AI と DeepInfra は非対応）。
+- モデルは、パネルで選んだ Codex のモデル（サービスが示す名前、例：`openai/gpt-5.1-codex`）、なければ APIゲートウェイのモデルです。各アクションの思考量はそのまま使います。サービスの指定はその回の起動だけの設定として渡し、`config.toml` には書きません。キーとヘッダーはコマンドラインではなく環境変数で渡し、Codex が実行するコマンドからは見えません。
+- これまでは `~/.codex/config.toml` に手で書いた送信先はパネルにしか効きませんでした（AIアクションは利用者の設定を読まずに Codex を起動するため）。
+- 日本語の画面で「APIゲートウェイ」を「APIキー」と同じく詰めて書くよう統一しました。
+
 ## 2.36.0
 
 - **🌐 APIゲートウェイ**: 接続先「OpenRouter」を、APIゲートウェイ全般の接続先に広げました。設定 → 接続 →「**APIゲートウェイ**」でサービスを選びます。**OpenRouter**（既定。これまでどおり）、**Vercel AI Gateway**、**Cloudflare AI Gateway**、**Portkey**、**Kong AI Gateway**、**Together AI**、**Fireworks AI**、**DeepInfra**、**LiteLLM**、**Bifrost**、**SiliconFlow**、**Alibaba Cloud Model Studio**、**Volcano Engine Ark**、**OfoxAI**、**Yomi API**、**Router One**、「**その他（OpenAI 互換）**」から選べます。パネルとAIアクションの接続先の名前は選んだサービス名になり、モデル欄にはそのサービスのモデル一覧が出ます。

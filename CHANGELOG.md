@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.37.0
+
+- **Codex through an API gateway**: Settings → Connection → **Codex authentication** has a third way, **API gateway (OpenRouter)** (named after the service chosen). Codex then sends its requests to the service chosen in **API gateway**, with its URL, API key and headers, in the panel and in AI actions; your ChatGPT sign-in and `~/.codex` are left as they are. The service must offer OpenAI’s Responses API, the only one Codex uses: OpenRouter, Vercel AI Gateway, LiteLLM, Fireworks AI and others do; Together AI and DeepInfra do not.
+- The model is Codex’s model chosen in the panel, as the service names it (for example `openai/gpt-5.1-codex`), or else the API gateway’s model; each action keeps its thinking effort. The service is given to Codex as settings of this run only, never written in a `config.toml`. The key and the headers go in environment variables rather than in the command line, and the commands Codex runs do not see them.
+- Before, a route written by hand in `~/.codex/config.toml` reached the panel only, as AI actions run Codex without your configuration.
+- The Japanese interface writes 「APIゲートウェイ」 as 「APIキー」 is written.
+
 ## 2.36.0
 
 - **🌐 API gateways**: the provider OpenRouter becomes the provider of API gateways. Settings → Connection → **API gateway** chooses its service: **OpenRouter** (the default, unchanged), **Vercel AI Gateway**, **Cloudflare AI Gateway**, **Portkey**, **Kong AI Gateway**, **Together AI**, **Fireworks AI**, **DeepInfra**, **LiteLLM**, **Bifrost**, **SiliconFlow**, **Alibaba Cloud Model Studio**, **Volcano Engine Ark**, **OfoxAI**, **Yomi API**, **Router One**, or **Other (OpenAI-compatible)**. The provider in the panel and in the AI actions is then named after it, and the model field lists the service’s models.
