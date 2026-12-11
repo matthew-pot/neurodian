@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Suas notas, reescritas com um clique direito. Suas conversas com IA, guardadas como registro nas suas notas.<br>Com Claude Code, Codex ou OpenRouter.</p>
+<p align="center">Suas notas, reescritas com um clique direito. Suas conversas com IA, guardadas como registro nas suas notas.<br>Com Claude Code, Codex, OpenRouter ou um LLM local.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Instalar no Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -47,6 +47,10 @@ Com **Memória** (Configurações → Neurodian → Memória; ativada por padrã
 
 Uma proposta só é mantida se cada uma das suas citações estiver, palavra por palavra, na conversa que ela indica. O que parece um segredo é descartado; o que mudaria o modo de trabalhar da IA ou parece uma instrução é marcado e fica desmarcado. Quem escreve as notas é o plugin, não a IA, e só na pasta da memória (`Memory`). As versões anteriores vão para o arquivo e cada mudança para o registro; as notas de memória são notas comuns que você pode ler, editar ou apagar. Com **Adicionar ao CLAUDE.md**, o Claude Code no terminal também conhece a memória. Se quiser, as mudanças seguras são aplicadas automaticamente (**Aplicar automaticamente as mudanças seguras**, desativado por padrão; ou **Aplicar as selecionadas, e as seguras automaticamente daqui em diante** na janela de revisão): só o que passa em todas as verificações, com confiança alta, sem marca e com citações das suas próprias mensagens. **Desfazer a última mudança na memória**, **Gerenciar as lembranças** (fixar ou esquecer), **Esquecer esta lembrança** e **Apagar todas as lembranças** (para a lixeira, após confirmar) mantêm a memória nas suas mãos. Mais em [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (em inglês).
 
+### Ou tudo no seu computador
+
+Escolha **Local LLM** como provedor e o chat e a maioria das ações de IA rodam com um modelo no seu próprio computador, com [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai): sem conta, sem chave de API, sem custo de uso, e o texto enviado vai só para esse servidor. Instale um deles, baixe um modelo (por exemplo, `ollama pull qwen3:4b`) e escolha-o no painel. As ações que pesquisam na web e a criação de imagens ainda precisam de outro provedor.
+
 ### E também
 
 - **A IA que você já tem.** O Neurodian executa os programas Claude Code e Codex que você instalou e nos quais entrou, então sua assinatura do Claude ou do ChatGPT é usada sem chave de API; ou qualquer modelo do OpenRouter com a sua própria chave. Sem conta Neurodian, sem servidor, sem telemetria.
@@ -62,6 +66,7 @@ Uma proposta só é mantida se cada uma das suas citações estiver, palavra por
    - **Claude Code**: instale, execute `claude` uma vez num terminal e entre na sua conta.
    - **Codex**: instale e execute `codex` uma vez para entrar.
    - **OpenRouter**: cole uma chave de API nas configurações do Neurodian.
+   - **Local LLM**: inicie o [Ollama](https://ollama.com) ou o [LM Studio](https://lmstudio.ai) com um modelo (por exemplo, `ollama pull qwen3:4b`).
 3. Selecione qualquer texto, clique com o botão direito e escolha **✨ Ações de IA**. Para conversar, clique em **Neurodian** na barra de status.
 
 No Mac, a entrada de voz no próprio aparelho também precisa do `NoteSpeech.app` (veja [Instalar e atualizar](#instalar-e-atualizar)).
@@ -83,6 +88,7 @@ Também: uma pré-visualização vertical para a escrita japonesa, chinesa e mon
 
 ## Novidades
 
+- **🖥️ Local LLM** (2.34.0): um quarto provedor, para um modelo que roda no seu computador com Ollama ou LM Studio. O chat e a maioria das ações de IA funcionam sem conta e sem conexão com a internet, e o texto enviado vai só para esse servidor; as ações que pesquisam na web e a criação de imagens ainda precisam de outro provedor.
 - **Aprovação automática da memória** (2.14.0): mudanças seguras podem ser escritas sem perguntar; Desfazer, Gerenciar as lembranças, Esquecer e Apagar todas as lembranças mantêm a memória nas suas mãos.
 - **Memória** (2.13.0): uma memória de longo prazo para o chat, guardada como notas no cofre. Uma vez por dia, o que as conversas das suas notas mostraram é proposto com citações como evidência, escrito só depois da sua aprovação e lembrado quando uma mensagem posterior toca nele. O Claude Code no terminal também pode lê-la.
 - **Conversas duradouras** (2.12.18): **Continuar a conversa desta nota** (ou `/continue`) retoma uma conversa a partir da nota: com a mesma sessão do Claude Code ou do Codex enquanto ela existir, com uma sessão do Claude Code guardada criptografada no cofre (opcional; também depois dos 30 dias do Claude Code e em outro computador) ou, senão, com as trocas escritas na nota.
@@ -102,13 +108,14 @@ Todas as versões estão no [registro de alterações](https://github.com/matthe
 - O chat escreve só na nota que você escolher (ou numa nota nova por conversa), e nada quando **Escrever na nota atual** e **Escrever em uma nota nova** estão ambos desligados.
 - As [Pastas sem acesso para a IA](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) mantêm as pastas escolhidas longe do Claude Code, do Codex e das ações de IA.
 - A [Memória](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) vem ativada, e nada é lembrado antes da sua aprovação. A consolidação envia as conversas escritas em notas (não as de pastas sem acesso para a IA) ao provedor das ações de IA; para interrompê-la, desative a Memória nas configurações.
+- Com **Local LLM**, o texto que o chat e as ações de IA enviam à IA vai só para o servidor de LLM local definido nas configurações (por padrão, o Ollama no seu próprio computador).
 
-> **Sem vínculo com Anthropic, OpenAI ou OpenRouter.** Este é um plugin independente. Ele executa os programas Claude Code e Codex que você mesmo instala e não inclui nem redistribui o software deles. Veja [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+> **Sem vínculo com Anthropic, OpenAI, OpenRouter, Ollama ou LM Studio.** Este é um plugin independente. Ele executa os programas Claude Code e Codex que você mesmo instala e não inclui nem redistribui o software deles. Veja [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
 ## Requisitos
 
 - Obsidian para desktop 1.11.4 ou posterior. Verificado no macOS; Windows e Linux são suportados no projeto, mas ainda não foram verificados.
-- Pelo menos um provedor: Claude Code 2.1.335 ou posterior, Codex (uma versão com `codex exec --output-schema`) ou uma chave de API do OpenRouter.
+- Pelo menos um provedor: Claude Code 2.1.335 ou posterior, Codex (uma versão com `codex exec --output-schema`), uma chave de API do OpenRouter ou um servidor de LLM local (Ollama ou LM Studio).
 - Opcional: ffmpeg (áudio e vídeo longos), yt-dlp (vídeos de sites), whisper.cpp (entrada de voz offline).
 
 ## Instalar e atualizar

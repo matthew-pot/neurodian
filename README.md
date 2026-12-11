@@ -43,6 +43,10 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 With **Memory** (on by default), the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
 
+### Or keep it all on your computer
+
+Choose **Local LLM** as the provider, and the chat and most AI actions run on a model on your own computer with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai): no account, no API key, no usage fees, and the text they send goes only to that server. Install one, download a model (for example `ollama pull qwen3:4b`) and choose it in the panel. Actions that search the web, and making images, still need another provider.
+
 ### And also
 
 - **The AI you already have.** Runs the Claude Code and Codex programs you installed and signed in to, so your Claude or ChatGPT plan is used without an API key, or any model on OpenRouter with your own key. No Neurodian account, server or telemetry.
@@ -115,8 +119,9 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - Japanese Wikipedia is never used as a source when AI searches the web, because the quality of its information has serious problems.
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
 - [Memory](#memory) is on by default, and nothing is remembered until you approve it. Consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions; turn Memory off in the settings to stop it.
+- With **Local LLM**, the text the chat and AI actions send to the AI goes only to the local LLM server set in the settings (by default Ollama on your own computer).
 
-> **Not affiliated with Anthropic, OpenAI or OpenRouter.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
+> **Not affiliated with Anthropic, OpenAI, OpenRouter, Ollama or LM Studio.** This is an independent plugin. It starts the Claude Code and Codex programs that you install yourself and does not include or redistribute their software. See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE).
 
 ## Requirements
 

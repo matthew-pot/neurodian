@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">右键一点，即可改写你的笔记。与 AI 的对话，作为记录留在笔记里。<br>支持 Claude Code、Codex 和 OpenRouter。</p>
+<p align="center">右键一点，即可改写你的笔记。与 AI 的对话，作为记录留在笔记里。<br>支持 Claude Code、Codex、OpenRouter 和本地 LLM。</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="在 Obsidian 中安装" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -47,6 +47,10 @@
 
 只有当提议给出的每段引文都逐字出现在它所指明的对话中时，提议才会保留。看起来像机密的内容会被排除；会改变 AI 工作方式或读起来像指令的内容会被标出，并且默认不勾选。写入笔记的是插件而不是 AI，而且只写入记忆文件夹（`Memory`）。旧版本保存在归档中，每次更改都记入日志；记忆笔记是普通笔记，你可以阅读、修改或删除。使用 **加入 CLAUDE.md** 后，终端中的 Claude Code 也能知道这些记忆。如果愿意，也可以自动应用安全的更改（**自动应用安全的更改**，默认关闭；或在查看窗口中选择 **应用所选，今后自动批准安全的更改**）：只应用通过所有检查、置信度高、没有标记、且引文来自你自己消息的更改。**撤销记忆的上一次更改**、**管理记忆**（固定或忘记）、**忘记这条记忆** 和 **删除所有记忆**（确认后移入回收站）让记忆始终由你掌控。详见 [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory)（英文）。
 
+### 或者全部在你的电脑上完成
+
+将服务商选为 **Local LLM**，聊天和大多数 AI 操作就会使用你自己电脑上通过 [Ollama](https://ollama.com) 或 [LM Studio](https://lmstudio.ai) 运行的模型：无需账号、无需 API 密钥、没有使用费，发送的文本只会到达该服务器。安装其中之一，下载一个模型（例如 `ollama pull qwen3:4b`），然后在面板中选择即可。需要网页搜索的操作和生成图片仍需其他服务商。
+
 ### 此外
 
 - **用你已有的 AI。** Neurodian 启动你自己安装并登录的 Claude Code 和 Codex 程序，因此无需 API 密钥即可使用你的 Claude 或 ChatGPT 订阅；也可以用自己的密钥调用 OpenRouter 上的任意模型。没有 Neurodian 账号，没有服务器，也不收集遥测数据。
@@ -62,6 +66,7 @@
    - **Claude Code**：安装后，在终端运行一次 `claude` 并登录。
    - **Codex**：安装后，运行一次 `codex` 并登录。
    - **OpenRouter**：在 Neurodian 的设置中粘贴 API 密钥。
+   - **Local LLM**：启动 [Ollama](https://ollama.com) 或 [LM Studio](https://lmstudio.ai) 并准备一个模型（例如 `ollama pull qwen3:4b`）。
 3. 选中任意文字，点击右键，选择 **✨ AI 操作**。要聊天，请点击状态栏中的 **Neurodian**。
 
 在 Mac 上使用本机语音输入，还需要 `NoteSpeech.app`（见[安装与更新](#安装与更新)）。
@@ -83,6 +88,7 @@
 
 ## 新功能
 
+- **🖥️ Local LLM**（2.34.0）：第四个服务商，使用通过 Ollama 或 LM Studio 在你电脑上运行的模型。聊天和大多数 AI 操作无需账号、无需联网即可使用，发送的文本只会到达该服务器；需要网页搜索的操作和生成图片仍需其他服务商。
 - **记忆的自动批准**（2.14.0）：安全的更改可以不经询问直接写入；撤销、管理记忆、忘记和删除所有记忆让记忆始终由你掌控。
 - **记忆**（2.13.0）：以仓库中的笔记保存聊天的长期记忆。每天一次，把笔记中的对话所显示的内容连同引文依据一起提议，经你批准后才写入，并在之后的消息触及时想起。终端中的 Claude Code 也能读取。
 - **持久对话**（2.12.18）：**继续此笔记中的对话**（或 `/continue`）从笔记中重新接续对话：会话还在时沿用同一个 Claude Code 或 Codex 会话；其次使用加密保存在仓库中的 Claude Code 会话（可选；超过 Claude Code 的 30 天或在另一台电脑上也可以）；否则使用笔记中写下的对话轮次。
@@ -102,13 +108,14 @@
 - 聊天只写入你选择的笔记（或每个会话一篇新笔记）；**写入当前笔记** 和 **写入新笔记** 都关闭时，什么也不写入。
 - [AI 无法访问的文件夹](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) 让指定的文件夹远离 Claude Code、Codex 和 AI 操作。
 - [记忆](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) 默认开启，但在你批准之前不会记住任何内容。整理时会把写入笔记的对话（AI 无法访问的文件夹中的除外）发送给 AI 操作的提供方；若要停止，请在设置中关闭记忆。
+- 使用 **Local LLM** 时，聊天和 AI 操作发给 AI 的文本只会到达设置中指定的本地 LLM 服务器（默认是你自己电脑上的 Ollama）。
 
-> **与 Anthropic、OpenAI 或 OpenRouter 无关。** 这是一个独立插件。它启动你自己安装的 Claude Code 和 Codex 程序，既不包含也不再分发它们的软件。见 [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)。
+> **与 Anthropic、OpenAI、OpenRouter、Ollama 或 LM Studio 无关。** 这是一个独立插件。它启动你自己安装的 Claude Code 和 Codex 程序，既不包含也不再分发它们的软件。见 [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE)。
 
 ## 系统要求
 
 - Obsidian 桌面版 1.11.4 或更高版本。已在 macOS 上验证；Windows 和 Linux 在设计上受支持，但尚未验证。
-- 至少一个服务商：Claude Code 2.1.335 或更高版本、Codex（支持 `codex exec --output-schema` 的版本），或一个 OpenRouter API 密钥。
+- 至少一个服务商：Claude Code 2.1.335 或更高版本、Codex（支持 `codex exec --output-schema` 的版本）、一个 OpenRouter API 密钥，或一个本地 LLM 服务器（Ollama 或 LM Studio）。
 - 可选：ffmpeg（长音频和视频）、yt-dlp（网站上的视频）、whisper.cpp（离线语音输入）。
 
 ## 安装与更新
