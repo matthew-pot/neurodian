@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.40.1
+
+- The ✨ AI actions on a block that Live Preview shows rendered: a callout (as the AI writes its answers, summaries and sources in), a quote, a code or math block, a diagram, a table. Obsidian gives no editor menu there, so the actions could be chosen only once the block was opened for editing. A right-click on it now selects in the editor the text selected in the block (found in the source, with its Markdown), or the whole block when nothing is selected in it, and shows the ✨ AI actions. Where Obsidian shows a menu of its own, it is left as it is.
+
 ## 2.40.0
 
 - AI actions can now run on the provider of the chat panel: Settings → AI actions → Provider has **Same as the panel (Local LLM)** (named after the panel’s provider). Switch the panel to Local LLM, Codex or an API gateway and Translate, Let AI improve the note and every other action follow it. It is the default of a new install. A vault set up before keeps the provider it has (Claude Code unless you chose another), so that no action moves to another model or another bill by itself; choose Same as the panel to have it follow. An action that needs web search still says so when the panel’s provider has none (Local LLM).

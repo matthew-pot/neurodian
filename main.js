@@ -11518,6 +11518,57 @@ function aiCardClasses(box){
     c.toggleClass('cnc-card-desc',!img && !(i===ps.length-1 && ps.length>1));
   });
 }
+/* 2.40.1: a block that Live Preview shows rendered (a callout, as the AI writes its answers and sources in, a quote, a
+   code or math block) gets no editor menu from Obsidian, so the ✨ AI actions could be chosen there only once the block
+   was opened for editing. A right-click on such a block now selects in the editor the text selected in it (found in
+   the source as for reading view), or the whole block when nothing is selected there, and shows the ✨ AI actions.
+   Only when no other menu came: not when Obsidian showed its editor menu (which has the ✨ AI actions) or a menu of its
+   own (a table's), and not on an embed (ndSelSetup). */
+// The lines of the block that starts at line n: a quote or callout, a fenced code or math block, or a paragraph.
+function ndBlockLines(doc,n){
+  const L=k=>doc.line(k).text,last=doc.lines,t=L(n);
+  let e=n;
+  if(/^\s*>/.test(t)){while(e<last && /^\s*>/.test(L(e+1)))e++;}
+  else if(/^\s*(```|~~~|\$\$)/.test(t)){
+    const f=/^\s*(```+|~~~+|\$\$)/.exec(t)[1];
+    while(e<last){e++;if(L(e).trim().startsWith(f) && (e>n))break;}
+  }
+  else{while(e<last && L(e+1).trim())e++;}
+  return [n,e];
+}
+// The source range the menu works on: [from, to] in the editor, or null.
+function ndBlockRange(cm,block,selText){
+  let pos;try{pos=cm.posAtDOM(block);}catch{return null;}
+  const doc=cm.state.doc,line=doc.lineAt(pos),[a,b]=ndBlockLines(doc,line.number);
+  const from=doc.line(a).from,to=doc.line(b).to,src=doc.sliceString(from,to);
+  if(selText && selText.trim()){
+    const r=ndReadFind(src,selText);
+    if(r)return [from+r[0],from+r[1]];
+  }
+  return [from,to];
+}
+function ndBlockMenu(p,e){
+  if(e.defaultPrevented||e.button>0||Date.now()-(p.ndEditorMenuAt||0)<500)return;
+  const t=e.target?.nodeType===1?e.target:e.target?.parentElement;
+  const block=t?.closest?.('.cm-embed-block');
+  if(!block||t.closest('.internal-embed'))return;
+  const leaf=p.app.workspace.getLeavesOfType('markdown').find(l=>l.view?.containerEl?.contains(block));
+  const view=leaf?.view,editor=view?.editor,cm=editor?.cm;
+  if(!cm||!cm.dom?.contains(block)||view.getMode?.()!=='source')return;
+  const ds=block.ownerDocument.getSelection?.(),inside=ds && !ds.isCollapsed && block.contains(ds.anchorNode) && block.contains(ds.focusNode);
+  const range=ndBlockRange(cm,block,inside?ds.toString():'');
+  if(!range)return;
+  e.preventDefault();
+  editor.setSelection(editor.offsetToPos(range[0]),editor.offsetToPos(range[1]));
+  const menu=new Menu();
+  aiMenu(p,menu,editor,view);
+  menu.showAtMouseEvent(e);
+}
+function ndBlockMenuSetup(p){
+  const on=doc=>p.registerDomEvent(doc,'contextmenu',e=>{try{ndBlockMenu(p,e);}catch(err){console.error('[Neurodian]',err);}});
+  on(document);
+  p.registerEvent(p.app.workspace.on('window-open',w=>on(w.doc)));
+}
 function aiSetup(p){
   const ai=p.s.ai||{};
   // 2.40.0: a vault set up before keeps the provider it had (Claude Code, the default then); a new one follows the panel.
@@ -11587,7 +11638,8 @@ function aiSetup(p){
   p.app.workspace.onLayoutReady(()=>{const t=window.setTimeout(()=>aiFeedTick(p),60000);p.register(()=>window.clearTimeout(t));});
   // The panel is not part of a view: it goes when the plugin is disabled or reloaded.
   p.register(()=>p.mathPanel?.close());
-  p.registerEvent(p.app.workspace.on('editor-menu',(menu,editor,info)=>aiMenu(p,menu,editor,info)));
+  p.registerEvent(p.app.workspace.on('editor-menu',(menu,editor,info)=>{p.ndEditorMenuAt=Date.now();aiMenu(p,menu,editor,info);}));
+  ndBlockMenuSetup(p);
   p.registerDomEvent(window,'beforeunload',()=>aiKill(p));
   A.bar=p.addStatusBarItem();A.bar.addClass('cnc-ai-bar','cnc-hidden');
   // Link cards: the paragraphs of a "link-card" callout are marked as description, image and site for styles.css.
@@ -28643,7 +28695,7 @@ Object.assign(ClaudeNoteCli.aiInternals,{ND_MEDIA_KINDS,ndMediaTarget,ndMediaMen
 Object.assign(ClaudeNoteCli.aiInternals,{mNaturalCompounds,mNaturalCands,mChemSuggest,fnMenu,fnFits,fnFolders,fnMovePrompt,fnMoveTarget,fnMove,fnMoveTo,FN_FOLDER_ACTIONS});
 Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeaderLines,gwProblem,gwRefused,directHeaders,directPost,names,options,AI_PROVIDER_NAMES});
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
-Object.assign(ClaudeNoteCli.aiInternals,{aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
+Object.assign(ClaudeNoteCli.aiInternals,{ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;
