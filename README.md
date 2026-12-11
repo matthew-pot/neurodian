@@ -19,9 +19,9 @@ Select text, right-click and choose a ✨ AI action, each one built for its job:
 
 Not sure which one to choose? **🪄 Let AI improve the note** reads the note and suggests the actions that would help it, each with what it would do there; the ones you keep run one after another without asking anything more: the AI makes their choices (where to embed from, the format, the language …). Switch on **Make it rich** in its window and it also suggests decorating the text and embedding images, videos and maps.
 
-The actions don’t need the chat: use them on their own, or next to the chat you already use.
-
 ![A plain note about tea reworked by Let AI improve the note: headings, a table, a chart, colored text and an image with its source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+The actions don’t need the chat: use them on their own, or next to the chat you already use.
 
 For a whole folder, right-click it in the file explorer: retitle the notes, add tags and links from your vault, or sort the notes into subfolders. You check the proposals before anything is written, and one undo reverts the whole run.
 

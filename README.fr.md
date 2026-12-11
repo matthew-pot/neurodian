@@ -17,9 +17,9 @@
 
 Sélectionnez du texte, faites un clic droit et choisissez une ✨ action IA, chacune conçue pour sa tâche : traduire (189 langues), corriger, résumer, expliquer, chercher dans le dictionnaire IA, ajouter des sources vérifiées, ajouter des tags et des liens, structurer la note, créer un diagramme, un tableau, un graphique ou du code, ou rédiger un document parmi 147 types. Les résultats sont vérifiés avant d’être écrits (les liens répondent, les sources existent, les diagrammes se dessinent) et vont directement dans la note, là où se trouve le texte ; une seule annulation rétablit tout.
 
-Les actions n’ont pas besoin du chat : utilisez-les seules, ou à côté du chat que vous utilisez déjà.
-
 ![Une simple note sur le thé retravaillée par « Confier l’amélioration de la note à l’IA » : titres, tableau, graphique, texte en couleur et image avec sa source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+Les actions n’ont pas besoin du chat : utilisez-les seules, ou à côté du chat que vous utilisez déjà.
 
 Pour un dossier entier, faites un clic droit dessus dans l’explorateur de fichiers : renommer les notes, ajouter des tags et des liens tirés de votre coffre, ou ranger les notes dans des sous-dossiers. Vous vérifiez les propositions avant que rien ne soit écrit, et une seule annulation défait toute l’opération.
 

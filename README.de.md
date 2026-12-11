@@ -17,9 +17,9 @@
 
 Markieren Sie Text, klicken Sie mit der rechten Maustaste und wählen Sie eine ✨ KI-Aktion, jede für ihre Aufgabe gebaut: übersetzen (189 Sprachen), Korrektur lesen, zusammenfassen, erklären, im KI-Wörterbuch nachschlagen, geprüfte Quellen angeben, Tags und Links hinzufügen, die Notiz strukturieren, ein Diagramm, eine Tabelle, eine Grafik oder Code erstellen oder ein Dokument in einer von 147 Arten entwerfen. Die Ergebnisse werden geprüft, bevor sie geschrieben werden (Links sind erreichbar, Quellen existieren, Diagramme lassen sich zeichnen), und landen direkt in der Notiz, dort, wo der Text steht; ein einziges Rückgängig stellt alles wieder her.
 
-Die Aktionen brauchen den Chat nicht: Nutzen Sie sie für sich allein oder neben dem Chat, den Sie schon verwenden.
-
 ![Eine schlichte Notiz über Tee, überarbeitet mit „Notiz von der KI verbessern lassen“: Überschriften, eine Tabelle, ein Diagramm, farbiger Text und ein Bild mit Quelle](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+Die Aktionen brauchen den Chat nicht: Nutzen Sie sie für sich allein oder neben dem Chat, den Sie schon verwenden.
 
 Für einen ganzen Ordner klicken Sie ihn im Dateiexplorer mit der rechten Maustaste an: Notizen neu benennen, Tags und Links aus Ihrem Tresor hinzufügen oder die Notizen in Unterordner sortieren. Sie prüfen die Vorschläge, bevor etwas geschrieben wird, und ein Rückgängig nimmt den ganzen Lauf zurück.
 
