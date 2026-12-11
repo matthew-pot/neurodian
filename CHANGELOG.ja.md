@@ -2,6 +2,10 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.33.0
+
+- **Claude Code を OpenRouter 経由で使えるようにしました**。設定 → 接続 →「Claude Code の認証」に **OpenRouter** を加えました。これを選ぶと、Claude Code はその下で設定した OpenRouter APIキー（なければ `OPENROUTER_API_KEY`）を使って、OpenRouter 経由で Anthropic のモデルを使います。料金は OpenRouter に支払います。Claude Code 自体の設定を変える必要はなく、ターミナルで使う Claude Code にも影響しません。接続先の URL（`https://openrouter.ai/api`）とキーは、プラグインが起動する Claude Code にだけ渡します。Claude Code が実行するコマンドからは、このキーは見えません。Fable・Opus・Sonnet・Haiku（パネルのモデルと、AIアクションのモデル）は、それぞれ OpenRouter の最新モデルになります。別のモデルにするには、Claude Code の設定で `ANTHROPIC_DEFAULT_OPUS_MODEL` などを指定します。claude.ai へのログインはそのままでかまいませんが、このモードでは claude.ai のコネクタは読み込まれません。パネルの接続先「OpenRouter」は今までどおりです。
+
 ## 2.32.0
 
 - **🌱 詳しくする**と**🧹 整理する**の2つのAIアクションを加えました。メニューでは「ノートを構造化する」のすぐ下にあります（並びを変えている場合も同じ位置に入ります）。どちらもノート全体か選んだ部分に使え、変更前と変更後を示し、1回の取り消しで元に戻せます。**AIにノートの改善をまかせる**もこの2つを提案します。同じことの繰り返しや意味のない言い回しがあれば「整理する」を、説明が短すぎて分かりにくければ「詳しくする」を、そのノートで何をするのかとともに提案します。実行の順は、校正のあと、「ノートを構造化する」の前です。

@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.33.0
+
+- **Claude Code through OpenRouter**: Settings → Connection → Claude Code sign-in has a new choice, **OpenRouter**. Claude Code then uses Anthropic’s models through OpenRouter, with the OpenRouter API key set below it (or `OPENROUTER_API_KEY`), and OpenRouter bills the usage; nothing in Claude Code’s own settings needs to change, and Claude Code in a terminal is not affected. The plugin sets the base URL (`https://openrouter.ai/api`) and the key only for the Claude Code it starts, and has Claude Code keep the key out of the commands it runs. Fable, Opus, Sonnet and Haiku (in the panel, and the models of the AI actions) become OpenRouter’s latest model of each; to choose others, set `ANTHROPIC_DEFAULT_OPUS_MODEL` and the like in Claude Code’s settings. A claude.ai sign-in can stay, but claude.ai connectors are not loaded in this mode. The OpenRouter provider of the panel is unchanged.
+
 ## 2.32.0
 
 - **🌱 Add detail** and **🧹 Tidy up**, two new AI actions, right after Structure the note in the menu (also in a saved order). Both work on the whole note, or on the selection, show the text before and after, and are undone at once. **Let AI improve the note** suggests them too: Tidy up when the note repeats itself or has words that add nothing, Add detail when it is too brief to understand or use, each with what it would do there. They run after proofreading and before Structure the note.
