@@ -1,7 +1,5 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">노트는 오른쪽 클릭 한 번으로 다듬고, AI와 나눈 대화는 노트에 기록으로 남깁니다.<br>Claude Code, Codex, OpenRouter 등의 API 게이트웨이, 로컬 LLM과 함께 사용합니다.</p>
-
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Obsidian에서 설치" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
   <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="버전" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>

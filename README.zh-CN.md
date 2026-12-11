@@ -1,7 +1,5 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">右键一点，即可改写你的笔记。与 AI 的对话，作为记录留在笔记里。<br>支持 Claude Code、Codex、OpenRouter 等 API 网关和本地 LLM。</p>
-
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="在 Obsidian 中安装" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
   <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="版本" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>

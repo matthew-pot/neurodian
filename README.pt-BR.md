@@ -1,7 +1,5 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Suas notas, reescritas com um clique direito. Suas conversas com IA, guardadas como registro nas suas notas.<br>Com Claude Code, Codex, OpenRouter e outros gateways de API, ou um LLM local.</p>
-
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Instalar no Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
   <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="Versão" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>

@@ -1,7 +1,5 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">ノートは、右クリックで手直しできる。AIとの会話は、ノートに記録として残る。<br>Claude Code、Codex、OpenRouter などの APIゲートウェイ、ローカルLLM で動きます。</p>
-
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Obsidian でインストール" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
   <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.ja.md"><img alt="バージョン" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>

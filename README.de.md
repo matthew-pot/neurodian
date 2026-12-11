@@ -1,7 +1,5 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Ihre Notizen – mit einem Rechtsklick überarbeitet. Ihre KI-Chats – als Protokoll in Ihren Notizen.<br>Mit Claude Code, Codex, OpenRouter und anderen API-Gateways oder einem lokalen LLM.</p>
-
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="In Obsidian installieren" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
   <a href="https://github.com/matthew-pot/neurodian/blob/main/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/manifest-json/v/matthew-pot/neurodian?label=version"></a>
