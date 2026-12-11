@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.39.1
+
+- The model in the windows and submenus of AI actions (Run with instruction, Translate, Let AI improve the note, Debug code, Write a score, the AI dictionary …) now names the provider the action runs on: “Model (Claude Code)”, “Model (Local LLM)”. The panel and AI actions each have their provider (AI actions: Settings → AI actions), so with the panel on Local LLM and AI actions on Claude Code, the windows showed Opus or Sonnet with nothing to say that Claude Code would run them.
+- The same for API gateways: the windows say **Claude Code → OpenRouter** when Claude Code is signed in through OpenRouter, and **Codex → Vercel AI Gateway** (the service chosen) when Codex goes through an API gateway. For Codex through a gateway, the default shown is now the model that runs (Codex’s model, else the API gateway’s) and the models to choose from are the gateway’s, where the window showed Codex’s own models before. With a gateway other than OpenRouter and no model chosen, the default reads “not set: choose a model”, not Auto, which only OpenRouter has.
+- Fixed: with Codex through an API gateway, a model chosen for one action (in its window or in the settings) was ignored, and every action ran on the same model.
+
 ## 2.39.0
 
 - **Structure the note** now gives a long note a **table of contents**: a Contents callout before the first section, with links to the sections and their subsections. It is made from the headings rather than by the AI, so every link leads to its heading; a note is long with at least 5 sections and 3,000 characters, or 10 sections. Structuring again makes it anew from the new headings (the AI does not read the old one), and removes it from a note that is no longer long. Only when the whole note is structured, from the editor, a note’s menu or a folder’s.
