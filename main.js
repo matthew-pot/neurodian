@@ -2544,13 +2544,13 @@ class ClaudeNoteCli extends Plugin{
     this.addCommand({id:'toggle-terminal',name:this.t('panel'),callback:()=>this.toggle(true)});
     this.app.workspace.onLayoutReady(()=>{
       if(this.dead)return;
-      {const f=this.app.workspace.getActiveFile();ndTabsRestore(this,f?.extension==='md'?f:null);}
+      {const f=this.app.workspace.getActiveFile();if(f?.extension==='md')this.lastNote=f;ndTabsRestore(this,f?.extension==='md'?f:null);}
       const tab=this.tab=this.addStatusBarItem();tab.addClass('mod-clickable','cnc-tab');
       glyph(tab,'square-terminal');el(tab,'span',APP);
       tab.setAttribute('role','button');tab.tabIndex=0;tab.setAttribute('aria-label',APP);tab.setAttribute('aria-expanded','false');
       tab.onclick=()=>this.toggle(false);tab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.toggle(false);}};
       // The note of the tab in front follows the note opened while its conversation is empty (rev. J 3.7.1).
-      this.registerEvent(this.app.workspace.on('file-open',f=>{if(f instanceof TFile && f.extension==='md' && ndTabFollows(this.S)){this.S.target=f;this.paint();this.paintTabs();}}));
+      this.registerEvent(this.app.workspace.on('file-open',f=>{if(f instanceof TFile && f.extension==='md')this.lastNote=f;if(f instanceof TFile && f.extension==='md' && ndTabFollows(this.S)){this.S.target=f;this.paint();this.paintTabs();}}));
       this.registerEvent(this.app.vault.on('rename',()=>{this.repaintAll();this.save();}));
       this.registerEvent(this.app.vault.on('delete',f=>{let hit=false;for(const S of this.tabs)if(S.target===f){S.target=null;hit=true;}if(hit)this.repaintAll();}));
       // Edits by the user in the note an answer goes to: then the answer is only announced, not scrolled to.
@@ -3453,6 +3453,8 @@ class ClaudeNoteCli extends Plugin{
       const preamble=psBeforeSend(c,ctx);
       // 2.13.0: the memory notes the message concerns (and the index at the start of a conversation).
       const memory=await mmBeforeSend(this,c,ctx,text,target).catch(e=>{console.error('Neurodian: memory',e);return null;});
+      // 2.45.3: the note open in Obsidian goes with each message to Claude Code and Codex, written to a note or not.
+      if(!isDirect(provider) && !/^\//.test(text))ctx.prompt=ndNoteLine(ndOpenNote(this),log?target:null)+ctx.prompt;
       ctx.onTool=name=>{if(S.controller===ctrl && !ctrl.signal.aborted)this.setPhase('tool',name,S);};
       ctx.onModel=id=>{
         const name=answerModel(this,provider,id);
@@ -22368,6 +22370,21 @@ function ndNewSession(P,from,target){
 }
 // An empty, idle tab follows the note opened in the editor; once it has a conversation it keeps its note.
 const ndTabFollows=S=>!!S && !S.controller && ![...S.chats.values()].some(c=>c.rows.length||c.id);
+// 2.45.3: the note the user has open: the note of the editor in front, else the last note opened that is still open
+// in a tab (the chat in front in the editor area, say), else a note open in a tab; null when none is.
+function ndOpenNote(P){
+  const ws=P.app.workspace,v=ws.getActiveViewOfType?.(MarkdownView);
+  if(v?.file?.extension==='md')return v.file;
+  const shown=(ws.getLeavesOfType?.('markdown')||[]).map(l=>l.view?.file).filter(f=>f?.extension==='md');
+  return shown.includes(P.lastNote)?P.lastNote:shown[0]||null;
+}
+// What Claude Code and Codex are told of it (and of the note the conversation is written to), before the message.
+function ndNoteLine(open,logged){
+  const q=f=>JSON.stringify(f.path),out=[];
+  if(open)out.push('The note the user has open in Obsidian: '+q(open)+' (relative to the vault, the working directory). "This note", "the note" and the like mean it unless the user names another.');
+  if(logged)out.push(logged===open?'Neurodian writes this conversation into it.':'Neurodian writes this conversation into '+q(logged)+'.');
+  return out.length?'[Neurodian] '+out.join(' ')+'\n\n':'';
+}
 function ndTabsSetup(P){
   P.P=P;
   P.s.tabParallel=clamp(Math.round(Number(P.s.tabParallel)||3),1,ND_TAB_MAX);
@@ -29008,5 +29025,5 @@ Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeade
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
 Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
-Object.assign(ClaudeNoteCli.aiInternals,{claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
+Object.assign(ClaudeNoteCli.aiInternals,{ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;

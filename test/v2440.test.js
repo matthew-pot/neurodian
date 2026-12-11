@@ -114,3 +114,24 @@ test('2.45.2: Write code offers VBA, next to Visual Basic', () => {
   assert.ok(!ai.AI_CODE_LANGS.find(x => x.id === 'vbnet').alias.includes('vba'), 'VBA is no longer an alias of Visual Basic');
   assert.match(ai.aiAction('ai-code').buildPrompt('x', {}, 'vba').system, /^Write VBA \(Visual Basic for Applications; for Excel unless/);
 });
+
+test('2.45.3: the note open in Obsidian: the editor in front, else the last opened still in a tab, else one in a tab', () => {
+  const a = { path: 'A.md', extension: 'md' }, b = { path: 'dir/B.md', extension: 'md' }, pdf = { path: 'x.pdf', extension: 'pdf' };
+  const P = (front, tabs, last) => ({ lastNote: last, app: { workspace: { getActiveViewOfType: () => front ? { file: front } : null, getLeavesOfType: () => tabs.map(file => ({ view: { file } })) } } });
+  assert.equal(ai.ndOpenNote(P(b, [a, b], a)), b, 'the editor in front');
+  assert.equal(ai.ndOpenNote(P(null, [a, b], b)), b, 'the chat in front: the last note opened');
+  assert.equal(ai.ndOpenNote(P(null, [a], b)), a, 'the last one was closed: a note in a tab');
+  assert.equal(ai.ndOpenNote(P(null, [pdf], null)), null, 'no note open');
+});
+
+test('2.45.3: Claude Code and Codex are told the open note, written to a note or not', () => {
+  const a = { path: 'dir/A "1".md' }, b = { path: 'B.md' };
+  assert.equal(ai.ndNoteLine(null, null), '');
+  const off = ai.ndNoteLine(a, null);
+  assert.match(off, /^\[Neurodian\] The note the user has open in Obsidian: "dir\/A \\"1\\"\.md" \(relative to the vault/);
+  assert.ok(off.endsWith('\n\n') && !/writes this conversation/.test(off));
+  assert.match(ai.ndNoteLine(a, a), / Neurodian writes this conversation into it\.\n\n$/);
+  assert.match(ai.ndNoteLine(a, b), / Neurodian writes this conversation into "B\.md"\.\n\n$/);
+  assert.match(SRC, /if\(!isDirect\(provider\) && !\/\^\\\/\/\.test\(text\)\)ctx\.prompt=ndNoteLine\(ndOpenNote\(this\),log\?target:null\)\+ctx\.prompt;/);
+  assert.match(SRC, /on\('file-open',f=>\{if\(f instanceof TFile && f\.extension==='md'\)this\.lastNote=f;/);
+});

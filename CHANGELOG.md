@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.45.3
+
+- Claude Code and Codex are told, with each message, the path of the note open in Obsidian, so they know which note “this note” is and can read or change it also with **Write to current note** off. Before, with it off, they lost track of the note. It is the note of the editor in front, or, with the chat in front in the editor area, the last note opened that is still open in a tab; with the conversation written to a note, that note is named too. The path is not written into the note. It does not go with a slash command, nor to an API gateway such as OpenRouter or a local LLM, which cannot read files.
+
 ## 2.45.2
 
 - **302.AI** is among the API gateways (Settings → Connection → API gateway, under Mainland China, after SiliconFlow), through its OpenAI-compatible API (`https://api.302.ai/v1`) with its API key.
