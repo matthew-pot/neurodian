@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.38.0
+
+- **Automatic sign-in** for Claude Code and Codex (Settings → Connection). Automatic now finds what to use instead of leaving it to the program: your **subscription** when you are signed in (Claude.ai, ChatGPT: no charge per use), otherwise an **API key** saved in Neurodian, then one set in the environment (charged per use), otherwise the program’s own sign-in. An **API gateway** is never chosen by itself: it is used only when you choose it, since your notes would then go through another service.
+- With Automatic, a subscription now comes first even when `ANTHROPIC_API_KEY` is set in the app environment, so Claude Code no longer charges that key while you are signed in. The settings say what is in use now (for example “In use now: ChatGPT account.”), and the API key fields stay visible as the fallback.
+- Codex has Automatic too, now its default: a ChatGPT sign-in is still used first, and the setting **ChatGPT account** of earlier versions becomes Automatic once. Claude Code and Codex are asked how you are signed in (`claude auth status`, `codex login status`) when Obsidian starts, when the settings open, and after a sign-in fails.
+
 ## 2.37.0
 
 - **Codex through an API gateway**: Settings → Connection → **Codex authentication** has a third way, **API gateway (OpenRouter)** (named after the service chosen). Codex then sends its requests to the service chosen in **API gateway**, with its URL, API key and headers, in the panel and in AI actions; your ChatGPT sign-in and `~/.codex` are left as they are. The service must offer OpenAI’s Responses API, the only one Codex uses: OpenRouter, Vercel AI Gateway, LiteLLM, Fireworks AI and others do; Together AI and DeepInfra do not.

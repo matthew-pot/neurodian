@@ -2,6 +2,12 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.38.0
+
+- Claude Code と Codex の **認証を自動で判断**するようにしました（設定 → 接続）。「自動」は、プログラム任せにせず使う方式を選びます。ログインしていれば **サブスクリプション**（Claude.ai、ChatGPT。従量課金なし）、していなければ Neurodian に保存した **APIキー**、次に環境変数のAPIキー（従量課金）、それもなければプログラム自身のログインを使います。**APIゲートウェイ**は自動では選ばず、選んだときだけ使います（ノートが別のサービスを経由するため）。
+- 「自動」では、アプリの環境に `ANTHROPIC_API_KEY` があってもサブスクリプションを優先するので、ログイン中に Claude Code がそのキーで課金することはなくなりました。設定には現在使用中の方式（例：「現在使用中：ChatGPT アカウント。」）を表示し、APIキーの入力欄は予備として表示したままにします。
+- Codex にも「自動」を加え、既定にしました。ChatGPT のログインがあれば従来どおりそれを使い、以前の「ChatGPT アカウント」の設定は一度だけ「自動」に切り替わります。ログイン状態は Obsidian の起動時、設定を開いたとき、ログインに失敗したときに確認します（`claude auth status`、`codex login status`）。
+
 ## 2.37.0
 
 - **Codex を APIゲートウェイ経由で**: 設定 → 接続 →「**Codex の認証**」に3つ目の方式「**APIゲートウェイ（OpenRouter）**」（括弧内は選んだサービス名）を加えました。Codex は、パネルでもAIアクションでも、「**APIゲートウェイ**」で選んだサービスに、その URL・APIキー・ヘッダーでリクエストを送ります。ChatGPT のログインと `~/.codex` はそのままです。Codex が使うのは OpenAI の Responses API だけなので、サービスがそれに対応している必要があります（OpenRouter、Vercel AI Gateway、LiteLLM、Fireworks AI などは対応、Together AI と DeepInfra は非対応）。
