@@ -990,3 +990,10 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-confirm .cnc-actions .nd-im-again { margin-right: auto; }
 /* 2.26.0: Embed a link from words to a note of the vault: no web site to choose. */
 .cnc-tr-row.nd-hidden { display: none; }
+
+/* 2.39.0: the table of contents of Structure the note: a list icon and the theme's quiet color. */
+.callout[data-callout="toc"] {
+  --callout-color: var(--callout-summary, 0, 184, 212);
+  --callout-icon: lucide-list;
+}
+.callout[data-callout="toc"] > .callout-content ul { margin-block: 0.25em; }

@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.39.0
+
+- **Structure the note** now gives a long note a **table of contents**: a Contents callout before the first section, with links to the sections and their subsections. It is made from the headings rather than by the AI, so every link leads to its heading; a note is long with at least 5 sections and 3,000 characters, or 10 sections. Structuring again makes it anew from the new headings (the AI does not read the old one), and removes it from a note that is no longer long. Only when the whole note is structured, from the editor, a note’s menu or a folder’s.
+- New AI action **🗺️ Make a contents page**: a map of content (MOC), a new note that leads to other notes, grouped into sections by what they are about, each with a line on what is in it. Right-click a folder in the file explorer to make it of the notes of the folder (and of its subfolders if you like); right-click a note, or use the editor’s ✨ AI actions or the command palette, to make it of the notes related to that note (those it links to, those that link to it, those with its tags) or of the notes of its folder. The AI is sent the name, tags and beginning of each note, as for Organize the folder, and names the page. Links follow your vault’s link settings, a note the AI left out goes under Other notes, and one undo moves the page to the trash.
+- README: no tagline at the top, which the Obsidian plugin page already shows as the description; the first demo GIF comes right under the language links, so the plugin page shows it whole.
+
 ## 2.38.0
 
 - **Automatic sign-in** for Claude Code and Codex (Settings → Connection). Automatic now finds what to use instead of leaving it to the program: your **subscription** when you are signed in (Claude.ai, ChatGPT: no charge per use), otherwise an **API key** saved in Neurodian, then one set in the environment (charged per use), otherwise the program’s own sign-in. An **API gateway** is never chosen by itself: it is used only when you choose it, since your notes would then go through another service.
