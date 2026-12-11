@@ -2,6 +2,10 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.33.1
+
+- **APIキー**（設定 → 接続 →「Claude Code の認証」）でも、2.33.0 の OpenRouter と同じように、Claude Code が実行するコマンドから Anthropic APIキーが見えないようにしました。Claude Code 自体はこれまでどおりキーを使いますが、実行するコマンドからは `ANTHROPIC_API_KEY`（と `ANTHROPIC_AUTH_TOKEN`、`OPENROUTER_API_KEY`）が読めません。Claude Code に実行させるスクリプトでこの変数を使って Anthropic API を呼んでいた場合は、キーを別の方法で渡す必要があります。
+
 ## 2.33.0
 
 - **Claude Code を OpenRouter 経由で使えるようにしました**。設定 → 接続 →「Claude Code の認証」に **OpenRouter** を加えました。これを選ぶと、Claude Code はその下で設定した OpenRouter APIキー（なければ `OPENROUTER_API_KEY`）を使って、OpenRouter 経由で Anthropic のモデルを使います。料金は OpenRouter に支払います。Claude Code 自体の設定を変える必要はなく、ターミナルで使う Claude Code にも影響しません。接続先の URL（`https://openrouter.ai/api`）とキーは、プラグインが起動する Claude Code にだけ渡します。Claude Code が実行するコマンドからは、このキーは見えません。Fable・Opus・Sonnet・Haiku（パネルのモデルと、AIアクションのモデル）は、それぞれ OpenRouter の最新モデルになります。別のモデルにするには、Claude Code の設定で `ANTHROPIC_DEFAULT_OPUS_MODEL` などを指定します。claude.ai へのログインはそのままでかまいませんが、このモードでは claude.ai のコネクタは読み込まれません。パネルの接続先「OpenRouter」は今までどおりです。

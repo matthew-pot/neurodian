@@ -63,3 +63,10 @@ test('The description of OpenRouter mode is in every language', () => {
     assert.match(d, /ANTHROPIC_DEFAULT_OPUS_MODEL/, lang);
   }
 });
+
+test('2.33.1: API key mode also keeps the key out of the commands Claude Code runs', () => withEnv({}, () => {
+  const e = ai.claudeEnv(plugin('apikey', { 'claude-note-cli-anthropic': 'sk-ant-abc' }));
+  assert.equal(e.ANTHROPIC_API_KEY, 'sk-ant-abc');
+  assert.equal(e.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB, '1');
+  assert.equal(e.ANTHROPIC_BASE_URL, undefined);
+}));

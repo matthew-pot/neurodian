@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.33.1
+
+- **API key** (Settings → Connection → Claude Code sign-in) now keeps the Anthropic API key out of the commands Claude Code runs, as OpenRouter does since 2.33.0: Claude Code still uses the key, but a command it runs no longer sees `ANTHROPIC_API_KEY` (nor `ANTHROPIC_AUTH_TOKEN` or `OPENROUTER_API_KEY`). A script run by Claude Code that called the Anthropic API with this variable needs the key from elsewhere.
+
 ## 2.33.0
 
 - **Claude Code through OpenRouter**: Settings → Connection → Claude Code sign-in has a new choice, **OpenRouter**. Claude Code then uses Anthropic’s models through OpenRouter, with the OpenRouter API key set below it (or `OPENROUTER_API_KEY`), and OpenRouter bills the usage; nothing in Claude Code’s own settings needs to change, and Claude Code in a terminal is not affected. The plugin sets the base URL (`https://openrouter.ai/api`) and the key only for the Claude Code it starts, and has Claude Code keep the key out of the commands it runs. Fable, Opus, Sonnet and Haiku (in the panel, and the models of the AI actions) become OpenRouter’s latest model of each; to choose others, set `ANTHROPIC_DEFAULT_OPUS_MODEL` and the like in Claude Code’s settings. A claude.ai sign-in can stay, but claude.ai connectors are not loaded in this mode. The OpenRouter provider of the panel is unchanged.

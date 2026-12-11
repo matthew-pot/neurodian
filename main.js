@@ -420,6 +420,8 @@ function claudeEnv(p){
     const key=secret(p.app,'anthropic')||e.ANTHROPIC_API_KEY;
     if(!key)throw Error(p.t('anthropicKey'));
     e.ANTHROPIC_API_KEY=key;
+    // 2.33.1: as in OpenRouter mode, the commands Claude Code runs do not see the key.
+    e.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB='1';
   }
   if(mode==='openrouter')Object.assign(e,claudeRouterEnv(secret(p.app,'openrouter')||e.OPENROUTER_API_KEY,e,p.t));
   return e;
