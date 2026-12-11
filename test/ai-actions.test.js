@@ -1500,7 +1500,7 @@ test('Panel and settings strings: every entry in all 14 interface languages', ()
   const split = v => Array.isArray(v) ? v : String(v).split('|');
   const holes = v => (v.match(/\{\w+\}/g) || []).sort().join();
   // Names and words that read the same in several languages.
-  const same = /^(OpenRouter.*|Terminal|Model|Modell|Modelo|Modello|Auto|Nota|Note|Notes|Connexion|Automatico|Status|Token|API.*|CLI.*|OK|Whisper.*)$/i;
+  const same = /^(OpenRouter.*|Terminal|Model|Modell|Modelo|Modello|Auto|Nota|Note|Notes|Connexion|Automatico|Status|Token|API.*|CLI.*|OK|Whisper.*|China)$/i;
   for (const [name, table] of Object.entries(ai.i18n)) {
     assert.deepEqual(Object.keys(table).sort(), [...langs].sort(), name + ': languages');
     const en = split(table.en);

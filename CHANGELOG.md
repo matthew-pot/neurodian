@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.40.2
+
+- Settings → API gateway lists the services by region, each group with the most used first (as estimated from public signs): North America (OpenRouter, Cloudflare AI Gateway, Vercel AI Gateway, Together AI, Fireworks AI, DeepInfra, Portkey), China (Volcano Engine Ark, Alibaba Cloud Model Studio, SiliconFlow), Asia outside China (OfoxAI), Region unknown (Yomi API, Router One), and Self-hosted, run on your own server (LiteLLM, Kong AI Gateway, Bifrost); Other (OpenAI-compatible) comes last. The service already chosen stays chosen.
+
 ## 2.40.1
 
 - The ✨ AI actions on a block that Live Preview shows rendered: a callout (as the AI writes its answers, summaries and sources in), a quote, a code or math block, a diagram, a table. Obsidian gives no editor menu there, so the actions could be chosen only once the block was opened for editing. A right-click on it now selects in the editor the text selected in the block (found in the source, with its Markdown), or the whole block when nothing is selected in it, and shows the ✨ AI actions. Where Obsidian shows a menu of its own, it is left as it is.

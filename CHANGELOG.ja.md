@@ -2,6 +2,10 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.40.2
+
+- 設定 →「APIゲートウェイ」の一覧を地域別に分け、それぞれ推定利用者の多い順に並べました。北米（OpenRouter、Cloudflare AI Gateway、Vercel AI Gateway、Together AI、Fireworks AI、DeepInfra、Portkey）、中国（Volcano Engine Ark、Alibaba Cloud Model Studio、SiliconFlow）、アジア（中国以外）（OfoxAI）、地域不明（Yomi API、Router One）、セルフホスト（自分のサーバーで運用：LiteLLM、Kong AI Gateway、Bifrost）の順で、「その他（OpenAI 互換）」は最後です。選んであるサービスはそのままです。
+
 ## 2.40.1
 
 - Live Preview で描画されたブロックの上でも ✨ AIアクションを使えるようにしました。対象は、コールアウト（AIの回答・要約・出典などが入るもの）、引用、コードや数式のブロック、図、表などです。これらの上では Obsidian がエディタのメニューを出さないため、ブロックを編集状態にしないとアクションを選べませんでした。今後は右クリックすると、ブロック内で選んだ文字をソース上で（Markdown の記号ごと）選択し、何も選んでいなければブロック全体を選択して、✨ AIアクションのメニューを出します。Obsidian が独自のメニューを出す場所では、そのメニューをそのまま使います。
