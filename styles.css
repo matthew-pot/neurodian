@@ -16,6 +16,7 @@ body, .theme-dark { --nd-accent: #7EC7D8; --nd-on-accent: #0E3A45; --nd-accent-r
 [data-provider="claude"] { --cnc-hue: var(--color-orange); }
 [data-provider="codex"] { --cnc-hue: var(--color-blue); }
 [data-provider="openrouter"] { --cnc-hue: var(--color-purple); }
+[data-provider="local"] { --cnc-hue: var(--color-green); }
 .cnc-dock[hidden] { display: none; }
 .cnc-glyph { display: inline-flex; align-items: center; }
 .cnc-glyph svg { width: 14px; height: 14px; }
@@ -111,7 +112,7 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
   padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--background-modifier-border);
 }
 .cnc-providers {
-  display: inline-flex; padding: 2px; gap: 2px;
+  display: inline-flex; flex-wrap: wrap; padding: 2px; gap: 2px;
   background: var(--background-secondary); border-radius: var(--radius-m);
 }
 .cnc-providers button {

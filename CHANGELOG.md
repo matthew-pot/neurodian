@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.34.0
+
+- **🖥️ Local LLM**, a fourth provider: a model that runs on your computer with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), through their OpenAI-compatible API. Choose it in the panel (next to OpenRouter) or as the provider of the AI actions. Settings → Connection → **Local LLM URL** is Ollama’s `http://localhost:11434/v1` unless set (LM Studio: `http://localhost:1234/v1`); **Local LLM API key** is needed only when the server asks for one. The model field lists the server’s models; with none chosen, its first model is used.
+- The AI actions keep their JSON form on a local model, as the server is given the schema. They ask the model not to think (thinking effort **None**, new) unless an effort is chosen for the action, since a small model can otherwise think for minutes. In the panel, **Automatic** keeps the model’s own default; a model that always thinks, such as `qwen3:4b`, answers more slowly there than one that does not, such as `gemma3`.
+- Not available with Local LLM: actions that search the web (they say so and name the setting to change), making images, and PDFs in the chat. When the server is not running, the message names its URL.
+
 ## 2.33.1
 
 - **API key** (Settings → Connection → Claude Code sign-in) now keeps the Anthropic API key out of the commands Claude Code runs, as OpenRouter does since 2.33.0: Claude Code still uses the key, but a command it runs no longer sees `ANTHROPIC_API_KEY` (nor `ANTHROPIC_AUTH_TOKEN` or `OPENROUTER_API_KEY`). A script run by Claude Code that called the Anthropic API with this variable needs the key from elsewhere.

@@ -2,6 +2,12 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.34.0
+
+- **🖥️ Local LLM** を4つ目の接続先として加えました。[Ollama](https://ollama.com) や [LM Studio](https://lmstudio.ai) で自分のコンピュータ上に動かすモデルを、OpenAI 互換 API で使います。パネルの接続先（OpenRouter の隣）か、AIアクションの接続先で選びます。設定 → 接続 →「**ローカルLLMのURL**」は、空欄なら Ollama の `http://localhost:11434/v1` です（LM Studio は `http://localhost:1234/v1`）。「**ローカルLLMのAPIキー**」は、サーバーが求める場合だけ必要です。モデル欄にはサーバーのモデル一覧が出て、選んでいなければ最初のモデルを使います。
+- AIアクションは、サーバーに JSON の形を渡すため、ローカルのモデルでも結果の形が崩れません。小さいモデルは考える処理に何分もかかることがあるため、アクションに思考量を選んでいない限り、考えないよう指示します（思考量「**なし**」を新しく加えました）。パネルの「自動」はモデルの既定どおりです。常に考えるモデル（`qwen3:4b` など）は、考えないモデル（`gemma3` など）より返答が遅くなります。
+- Local LLM では使えないもの：Web 検索を使うアクション（使えない旨と、変えるべき設定を表示します）、画像の作成、チャットでの PDF。サーバーが起動していないときは、その URL を示して知らせます。
+
 ## 2.33.1
 
 - **APIキー**（設定 → 接続 →「Claude Code の認証」）でも、2.33.0 の OpenRouter と同じように、Claude Code が実行するコマンドから Anthropic APIキーが見えないようにしました。Claude Code 自体はこれまでどおりキーを使いますが、実行するコマンドからは `ANTHROPIC_API_KEY`（と `ANTHROPIC_AUTH_TOKEN`、`OPENROUTER_API_KEY`）が読めません。Claude Code に実行させるスクリプトでこの変数を使って Anthropic API を呼んでいた場合は、キーを別の方法で渡す必要があります。

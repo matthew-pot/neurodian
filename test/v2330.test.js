@@ -58,9 +58,9 @@ test('Other modes do not touch the base URL or scrub', () => withEnv({}, () => {
 test('The description of OpenRouter mode is in every language', () => {
   const { extra } = ai.i18n;
   for (const [lang, s] of Object.entries(extra)) {
-    const d = s.split('|').at(-1);
+    const d = s.split('|').find(x => /ANTHROPIC_DEFAULT_OPUS_MODEL/.test(x));
+    assert.ok(d, lang);
     assert.match(d, /OpenRouter/, lang);
-    assert.match(d, /ANTHROPIC_DEFAULT_OPUS_MODEL/, lang);
   }
 });
 

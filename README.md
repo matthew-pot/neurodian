@@ -1,6 +1,6 @@
 <h1 align="center">Neurodian</h1>
 
-<p align="center">Your notes, reworked with a right-click. Your AI chats, kept as a log in your notes.<br>With Claude Code, Codex or OpenRouter.</p>
+<p align="center">Your notes, reworked with a right-click. Your AI chats, kept as a log in your notes.<br>With Claude Code, Codex, OpenRouter or a local LLM.</p>
 
 <p align="center">
   <a href="https://obsidian.md/plugins?id=note-cli"><img alt="Install in Obsidian" src="https://img.shields.io/badge/Obsidian-Install-7C3AED?logo=obsidian&logoColor=white"></a>
@@ -58,6 +58,7 @@ With **Memory** (on by default), the chat remembers what matters, the way a brai
    - **Claude Code**: install it, run `claude` once in a terminal and sign in.
    - **Codex**: install it and run `codex` once to sign in.
    - **OpenRouter**: paste an API key in Neurodian’s settings.
+   - **Local LLM**: start [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai) with a model (for example `ollama pull qwen3:4b`).
 3. Select any text, right-click and choose **✨ AI actions**. To chat, click **Neurodian** in the status bar.
 
 On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and update](#install-and-update)).
@@ -79,6 +80,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🖥️ Local LLM** (2.34.0): a fourth provider, for a model that runs on your computer with Ollama or LM Studio. The chat and most AI actions then work without an account or an internet connection, and the text they send goes only to that server; actions that search the web, and making images, still need another provider.
 - **🌱 Add detail and 🧹 Tidy up** (2.32.0): two new AI actions, right after Structure the note, that Let AI improve the note also suggests. Add detail writes in what the note leaves out (steps, reasons, conditions, what a term means, an example); a fact it adds comes with a source checked by the plugin, as a footnote, and an added sentence whose source cannot be checked is left out. Tidy up removes what is not needed: a point made twice, filler, asides. Both show the text before and after, and one undo reverts them.
 - **🔗 Embed a link from words and 🎙️ podcasts** (2.25.0): Embed a link from words is an item of its own in the AI menu, and makes a link card or a plain link, as you choose. Embed content from words also embeds podcasts (from 17 services by country, such as Apple Podcasts, Spotify and NetEase Cloud Music). With nothing selected, both ask for the words in a window. After an embed, the cursor is at its end. Make a document… gains Simulation.
 - **🪄 Make it rich** (2.24.0): in the window of Let AI improve the note, this switch (off by default) adds the ways to make the note richer: decorating the text (size, color, bold, underline, highlight) and embedding images, videos, maps and pages where they help.
@@ -119,7 +121,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 ## Requirements
 
 - Obsidian desktop 1.11.4 or later. Verified on macOS; Windows and Linux are supported by design but not yet verified.
-- At least one provider: Claude Code 2.1.335 or later, Codex (a version with `codex exec --output-schema`), or an OpenRouter API key.
+- At least one provider: Claude Code 2.1.335 or later, Codex (a version with `codex exec --output-schema`), an OpenRouter API key, or a local LLM server (Ollama or LM Studio).
 - Optional: ffmpeg (long audio and video), yt-dlp (videos from sites), whisper.cpp (offline voice input).
 
 ## Documentation
@@ -143,9 +145,10 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - **Codex** uses `codex app-server`. Sign in with `codex` first. Selecting the model field fetches the list of models the CLI can use; you can also type a model ID.
 - Choosing **API key** under **Codex sign-in** runs Codex with the OpenAI API key saved in the settings. `codex app-server` does not read the environment variable `OPENAI_API_KEY`, so the plugin registers the key with Codex. To avoid overwriting your ChatGPT sign-in, it then uses a separate folder, `~/.claude-note-cli/codex`, with a copy of the settings in `~/.codex/config.toml`. Switching the sign-in method starts a new Codex conversation.
 - **OpenRouter** needs an API key saved in the settings, which is kept in Obsidian's secret storage. The environment variable `OPENROUTER_API_KEY` also works. Fetching the model list needs an internet connection.
+- **Local LLM** uses the OpenAI-compatible API of a server on your computer: Ollama (`http://localhost:11434/v1`, the default) or LM Studio (`http://localhost:1234/v1`), set in **Local LLM URL**. Selecting the model field lists the server’s models; with none chosen, the first one is used. An API key is needed only if the server asks for one. AI actions ask the model not to think unless you choose a thinking effort, as a small model may otherwise think for minutes; a model that always thinks (such as `qwen3:4b`) is slower in the chat than one that does not (such as `gemma3`). PDFs, web search and making images are not available with it.
 - If a CLI can't be found, enter the full path of its executable in Neurodian's settings. On a Mac, `command -v claude` or `command -v codex` in a terminal shows it.
 - The model and thinking effort are remembered per provider. **Automatic** uses the provider's default. Which effort levels a model accepts depends on the model.
-- Claude Code and Codex work in the current vault. What is sent to OpenRouter is the questions and answers of the same conversation. Choosing a note only sets where the conversation is written.
+- Claude Code and Codex work in the current vault. What is sent to OpenRouter or to the local LLM server is the questions and answers of the same conversation. Choosing a note only sets where the conversation is written.
 
 ## Where the chat is shown
 
