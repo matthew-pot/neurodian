@@ -45,7 +45,7 @@ Ein Vorschlag bleibt nur, wenn jedes seiner Zitate wörtlich in der genannten Un
 
 ## Jedes Modell, über das API-Gateway, das Sie nutzen
 
-Wählen Sie den Anbieter **OpenRouter** und dann unter Einstellungen → Verbindung → **API-Gateway** Ihren Dienst: OpenRouter selbst oder einen von 16 weiteren, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, OfoxAI, Yomi API und Router One, oder eine andere OpenAI-kompatible API. Der Chat und die KI-Aktionen laufen dann mit Ihrem eigenen Schlüssel darüber, und der Anbieter trägt seinen Namen. Jeder Dienst behält seine eigene URL, seinen Schlüssel und seine Header; selbst betriebene Gateways wie LiteLLM, Bifrost und Kong brauchen keinen Schlüssel.
+Wählen Sie den Anbieter **OpenRouter** und dann unter Einstellungen → Verbindung → **API-Gateway** Ihren Dienst: OpenRouter selbst oder einen von 16 weiteren, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, 302.AI, OfoxAI, Yomi API und Router One, oder eine andere OpenAI-kompatible API. Der Chat und die KI-Aktionen laufen dann mit Ihrem eigenen Schlüssel darüber, und der Anbieter trägt seinen Namen. Jeder Dienst behält seine eigene URL, seinen Schlüssel und seine Header; selbst betriebene Gateways wie LiteLLM, Bifrost und Kong brauchen keinen Schlüssel.
 
 ## Oder alles auf Ihrem Computer
 

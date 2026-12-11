@@ -48,7 +48,7 @@ test('The services: OpenRouter first and the default, each with its OpenAI-compa
   const ids = ai.GATEWAYS.map(g => g.id);
   assert.equal(ids[0], 'openrouter');
   for (const name of ['Vercel AI Gateway', 'Cloudflare AI Gateway', 'Portkey', 'Kong AI Gateway', 'Together AI', 'Fireworks AI', 'DeepInfra', 'LiteLLM', 'Bifrost',
-    'SiliconFlow', 'Alibaba Cloud Model Studio', 'Volcano Engine Ark', 'OfoxAI', 'Yomi API', 'Router One'])
+    'SiliconFlow', 'Alibaba Cloud Model Studio', 'Volcano Engine Ark', '302.AI', 'OfoxAI', 'Yomi API', 'Router One'])
     assert.ok(ai.GATEWAYS.some(g => g.name === name), name);
   for (const g of ai.GATEWAYS) if (g.id !== 'custom') assert.match(g.url, /^https?:\/\/[^\s]+$/, g.id);
   assert.equal(ai.gwInfo({}).id, 'openrouter');

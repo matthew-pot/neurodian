@@ -2,6 +2,11 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.45.2
+
+- **302.AI** を APIゲートウェイに加えました（設定 →「接続」→「APIゲートウェイ」の中国大陸、SiliconFlow の次）。OpenAI 互換 API（`https://api.302.ai/v1`）を、その APIキーで使います。
+- 「コードを書く」の言語に **VBA** を加えました（Visual Basic の次）。資料が別の Office アプリを挙げていなければ Excel 用に書きます。これまで「vba」で検索すると Visual Basic（VB.NET）が出ていました。
+
 ## 2.45.1
 
 - 設定 →「接続」の「**OpenRouter APIキー**」を、使う場合にだけ表示するようにしました。APIゲートウェイが OpenRouter のとき、Claude Code を OpenRouter 経由で使うとき、AIアクションの接続先が APIゲートウェイのとき（「画像を作る」は画像を OpenRouter に送ります）、キーが保存されているときです。ほかの APIゲートウェイを選んでいるときは、この欄が何に使われるかを説明します。選んだゲートウェイの APIキーは、その下の欄に入力します。

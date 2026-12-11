@@ -45,7 +45,7 @@ Una propuesta solo se conserva si cada una de sus citas está, palabra por palab
 
 ## Cualquier modelo, a través de la pasarela de API que ya usas
 
-Elige el proveedor **OpenRouter** y luego tu servicio en Configuración → Conexión → **Pasarela de API**: el propio OpenRouter o uno de otros 16, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, OfoxAI, Yomi API y Router One, o cualquier otra API compatible con OpenAI. El chat y las acciones de IA pasan entonces por él con tu propia clave, y el proveedor toma su nombre. Cada servicio guarda su URL, su clave y sus encabezados; las pasarelas que ejecutas tú, como LiteLLM, Bifrost y Kong, no necesitan clave.
+Elige el proveedor **OpenRouter** y luego tu servicio en Configuración → Conexión → **Pasarela de API**: el propio OpenRouter o uno de otros 16, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, 302.AI, OfoxAI, Yomi API y Router One, o cualquier otra API compatible con OpenAI. El chat y las acciones de IA pasan entonces por él con tu propia clave, y el proveedor toma su nombre. Cada servicio guarda su URL, su clave y sus encabezados; las pasarelas que ejecutas tú, como LiteLLM, Bifrost y Kong, no necesitan clave.
 
 ## O todo en tu computadora
 

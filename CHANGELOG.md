@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.45.2
+
+- **302.AI** is among the API gateways (Settings → Connection → API gateway, under Mainland China, after SiliconFlow), through its OpenAI-compatible API (`https://api.302.ai/v1`) with its API key.
+- Write code offers **VBA** (after Visual Basic), for Excel unless the material names another Office application. Before, searching “vba” found Visual Basic (VB.NET).
+
 ## 2.45.1
 
 - Settings → Connection: **OpenRouter API key** is shown only where it is used: with OpenRouter as the API gateway, with Claude Code through OpenRouter, or with the AI actions on the API gateway (Make an image sends its images to OpenRouter), and when a key is saved. With another API gateway it says what it is for; that gateway’s own key is in the field below.

@@ -45,7 +45,7 @@ Une proposition n’est gardée que si chacune de ses citations figure mot pour 
 
 ## N’importe quel modèle, par la passerelle d’API que vous utilisez
 
-Choisissez le fournisseur **OpenRouter**, puis votre service dans Réglages → Connexion → **Passerelle d’API** : OpenRouter lui-même ou l’un de 16 autres, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, OfoxAI, Yomi API et Router One, ou toute autre API compatible OpenAI. Le chat et les actions IA passent alors par lui avec votre propre clé, et le fournisseur prend son nom. Chaque service garde son URL, sa clé et ses en-têtes ; les passerelles que vous hébergez, comme LiteLLM, Bifrost et Kong, n’ont pas besoin de clé.
+Choisissez le fournisseur **OpenRouter**, puis votre service dans Réglages → Connexion → **Passerelle d’API** : OpenRouter lui-même ou l’un de 16 autres, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, 302.AI, OfoxAI, Yomi API et Router One, ou toute autre API compatible OpenAI. Le chat et les actions IA passent alors par lui avec votre propre clé, et le fournisseur prend son nom. Chaque service garde son URL, sa clé et ses en-têtes ; les passerelles que vous hébergez, comme LiteLLM, Bifrost et Kong, n’ont pas besoin de clé.
 
 ## Ou tout sur votre ordinateur
 

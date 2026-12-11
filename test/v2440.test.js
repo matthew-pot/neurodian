@@ -96,3 +96,21 @@ test('2.45.1: the OpenRouter key is shown only where it is used, or when saved',
   assert.equal(ai.routerKeyShown(p({ gwService: 'vercel' }, 'sk-or-x')), true, 'a saved key can be seen and cleared');
   assert.match(SRC, /if\(routerKeyShown\(p\)\)\{const k=keyField\(t\('key'\),'openrouter'\);if\(!gw\.router\)k\.setDesc\(t\('routerKeyDesc'\)\);\}/);
 });
+
+test('2.45.2: 302.AI among the API gateways of mainland China, after SiliconFlow', () => {
+  const g = ai.GATEWAYS.find(x => x.id === '302ai');
+  assert.deepEqual(g, { region: 'cn', id: '302ai', name: '302.AI', url: 'https://api.302.ai/v1' });
+  assert.deepEqual(ai.GATEWAYS.filter(x => x.region === 'cn').map(x => x.id), ['volcengine', 'alibaba', 'qianfan', 'siliconflow', '302ai']);
+  assert.equal(ai.gwInfo({ gwService: '302ai' }).name, '302.AI');
+  assert.equal(ai.gwBase({ gwService: '302ai' }), 'https://api.302.ai/v1');
+});
+
+test('2.45.2: Write code offers VBA, next to Visual Basic', () => {
+  const ids = ai.AI_CODE_LANGS.map(v => v.id);
+  assert.equal(ids.indexOf('vba'), ids.indexOf('vbnet') + 1);
+  const v = ai.AI_CODE_LANGS.find(x => x.id === 'vba');
+  assert.equal(v.cat, 'enterprise');
+  assert.equal(v.name, 'VBA');
+  assert.ok(!ai.AI_CODE_LANGS.find(x => x.id === 'vbnet').alias.includes('vba'), 'VBA is no longer an alias of Visual Basic');
+  assert.match(ai.aiAction('ai-code').buildPrompt('x', {}, 'vba').system, /^Write VBA \(Visual Basic for Applications; for Excel unless/);
+});

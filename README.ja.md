@@ -41,7 +41,7 @@ AIアクションはチャットがなくても使えます。単独でも、い
 
 ## 使い慣れた APIゲートウェイから、好きなモデルを
 
-接続先に **OpenRouter** を選び、設定 → 接続 →「**APIゲートウェイ**」で使うサービスを選びます。OpenRouter のほか、Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、OfoxAI、Yomi API、Router One の15サービスと、その他の OpenAI 互換 API に対応します。チャットとAIアクションは自分のキーでそのサービスを通り、接続先の名前もそのサービス名になります。URL・キー・ヘッダーはサービスごとに保存し、LiteLLM、Bifrost、Kong のような自前のゲートウェイはキー不要です。
+接続先に **OpenRouter** を選び、設定 → 接続 →「**APIゲートウェイ**」で使うサービスを選びます。OpenRouter のほか、Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、302.AI、OfoxAI、Yomi API、Router One の15サービスと、その他の OpenAI 互換 API に対応します。チャットとAIアクションは自分のキーでそのサービスを通り、接続先の名前もそのサービス名になります。URL・キー・ヘッダーはサービスごとに保存し、LiteLLM、Bifrost、Kong のような自前のゲートウェイはキー不要です。
 
 ## すべてを自分のコンピュータの中で
 
@@ -152,7 +152,7 @@ Macで端末内の音声入力を使うには、`NoteSpeech.app` も必要です
 - **Codex** は `codex app-server` を使用します。あらかじめ `codex` でログインを済ませてください。モデル欄を選ぶと、CLIから利用可能なモデル一覧を取得します。モデルIDの直接入力もできます。
 - 設定の「Codex の認証」で「APIキー」を選ぶと、登録したOpenAI APIキーで動作します。`codex app-server` は環境変数 `OPENAI_API_KEY` を読まないため、プラグインがキーをCodexに登録します。ChatGPTのログイン情報を上書きしないよう、この場合は専用のフォルダ `~/.claude-note-cli/codex` を使い、`~/.codex/config.toml` の設定をコピーして使います。認証方式を切り替えると、Codexの会話は新しく始まります。
 - **OpenRouter** は設定にAPIキーを登録します。Obsidianのシークレットストレージを使用します。環境変数 `OPENROUTER_API_KEY` も使用できます。モデル一覧を取得するにはネット接続が必要です。
-- **ほかの APIゲートウェイ**：設定 → 接続 →「**APIゲートウェイ**」で Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、OfoxAI、Yomi API、Router One、「**その他（OpenAI 互換）**」から選びます。サービスごとに URL（入力済み。別リージョンや自前のサーバーでは変更し、Cloudflare はアカウントとゲートウェイ、Kong はルートを補います）、APIキー、追加ヘッダー（1行に1つ `名前: 値`。例：認証付き Cloudflare ゲートウェイの `cf-aig-authorization`）を、Obsidianのシークレットストレージに保存します。接続先の名前はサービス名になり、モデル欄にはそのサービスのモデルが並びます。提供型のサービスではモデルを選ぶ必要があり、自前のもの（LiteLLM、Bifrost、Kong、その他）は最初のモデルを使います。AIアクションの Web 検索とチャットへの PDF 添付は OpenRouter 固有の機能で、ほかのゲートウェイでは使えません。OpenRouter のAPIキー欄は、Claude Code の OpenRouter 経由と画像生成で使うため残ります。
+- **ほかの APIゲートウェイ**：設定 → 接続 →「**APIゲートウェイ**」で Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、302.AI、OfoxAI、Yomi API、Router One、「**その他（OpenAI 互換）**」から選びます。サービスごとに URL（入力済み。別リージョンや自前のサーバーでは変更し、Cloudflare はアカウントとゲートウェイ、Kong はルートを補います）、APIキー、追加ヘッダー（1行に1つ `名前: 値`。例：認証付き Cloudflare ゲートウェイの `cf-aig-authorization`）を、Obsidianのシークレットストレージに保存します。接続先の名前はサービス名になり、モデル欄にはそのサービスのモデルが並びます。提供型のサービスではモデルを選ぶ必要があり、自前のもの（LiteLLM、Bifrost、Kong、その他）は最初のモデルを使います。AIアクションの Web 検索とチャットへの PDF 添付は OpenRouter 固有の機能で、ほかのゲートウェイでは使えません。OpenRouter のAPIキー欄は、Claude Code の OpenRouter 経由と画像生成で使うため残ります。
 - **Local LLM** は、自分のコンピュータで動くサーバーの OpenAI 互換 API を使います。Ollama（`http://localhost:11434/v1`、既定）か LM Studio（`http://localhost:1234/v1`）で、設定の「ローカルLLMのURL」で指定します。モデル欄を選ぶとサーバーのモデル一覧を取得し、選んでいなければ最初のモデルを使います。APIキーは、サーバーが求める場合だけ必要です。小さいモデルは考える処理に何分もかかることがあるため、AIアクションでは思考量を選ばない限り、考えないよう指示します。常に考えるモデル（`qwen3:4b` など）は、考えないモデル（`gemma3` など）よりチャットの返答が遅くなります。PDF、Web 検索、画像の作成は使えません。
 - CLIが見つからない場合は、Neurodian の設定で実行ファイルの絶対パスを指定してください。Macではターミナルで `command -v claude` または `command -v codex` を実行すると確認できます。
 - モデルと思考量は接続先ごとに記憶します。「自動」は接続先の既定値を使用します。個別のモデルが受け付ける思考量は異なります。

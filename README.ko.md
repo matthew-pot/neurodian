@@ -45,7 +45,7 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 
 ## 쓰던 API 게이트웨이로 어떤 모델이든
 
-접속처로 **OpenRouter**를 고른 뒤 설정 → 연결 → **API 게이트웨이**에서 사용하는 서비스를 고릅니다. OpenRouter 외에 Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, OfoxAI, Yomi API, Router One의 15개 서비스와 그 밖의 OpenAI 호환 API를 지원합니다. 채팅과 AI 작업은 내 키로 그 서비스를 거치며, 접속처 이름도 그 서비스 이름이 됩니다. URL·키·헤더는 서비스마다 저장하며, LiteLLM, Bifrost, Kong처럼 직접 운영하는 게이트웨이는 키가 필요 없습니다.
+접속처로 **OpenRouter**를 고른 뒤 설정 → 연결 → **API 게이트웨이**에서 사용하는 서비스를 고릅니다. OpenRouter 외에 Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, 302.AI, OfoxAI, Yomi API, Router One의 15개 서비스와 그 밖의 OpenAI 호환 API를 지원합니다. 채팅과 AI 작업은 내 키로 그 서비스를 거치며, 접속처 이름도 그 서비스 이름이 됩니다. URL·키·헤더는 서비스마다 저장하며, LiteLLM, Bifrost, Kong처럼 직접 운영하는 게이트웨이는 키가 필요 없습니다.
 
 ## 또는 모두 내 컴퓨터 안에서
 

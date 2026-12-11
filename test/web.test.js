@@ -398,7 +398,7 @@ test('Settings: no limit on AI actions at the same time by default; the feed fol
 
 test('Write code: languages and data formats in ten groups, chosen from a list like video sites', () => {
   const ids = ai.AI_CODE_LANGS.map(v => v.id);
-  for (const id of ['verilog', 'vhdl', 'cpp', 'c', 'go', 'rust', 'asm', 'java', 'csharp', 'vbnet', 'groovy', 'cobol', 'delphi', 'smalltalk', 'javascript', 'python', 'typescript', 'bash', 'php', 'ruby', 'lua', 'perl', 'kotlin', 'dart', 'swift', 'objectivec', 'r', 'matlab', 'julia', 'fortran', 'sql', 'prolog', 'datalog', 'json', 'csv', 'xml', 'yaml', 'toml', 'tsv', 'ndjson', 'protobuf', 'parquet', 'scala', 'elixir', 'haskell', 'lisp', 'erlang', 'ocaml', 'lean', 'rocq', 'agda'])
+  for (const id of ['verilog', 'vhdl', 'cpp', 'c', 'go', 'rust', 'asm', 'java', 'csharp', 'vbnet', 'vba', 'groovy', 'cobol', 'delphi', 'smalltalk', 'javascript', 'python', 'typescript', 'bash', 'php', 'ruby', 'lua', 'perl', 'kotlin', 'dart', 'swift', 'objectivec', 'r', 'matlab', 'julia', 'fortran', 'sql', 'prolog', 'datalog', 'json', 'csv', 'xml', 'yaml', 'toml', 'tsv', 'ndjson', 'protobuf', 'parquet', 'scala', 'elixir', 'haskell', 'lisp', 'erlang', 'ocaml', 'lean', 'rocq', 'agda'])
     assert.ok(ids.includes(id), id);
   assert.equal(new Set(ids).size, ids.length);
   const cats = [...new Set(ai.AI_CODE_LANGS.map(v => v.cat))];
