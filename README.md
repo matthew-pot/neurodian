@@ -11,6 +11,8 @@
 
 <p align="center">English · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
+![A plain note about tea reworked by Let AI improve the note: headings, a table, a chart, colored text and an image with its source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## Main features
 
 ### Dozens of ready-made AI actions, a right-click away
@@ -18,8 +20,6 @@
 Select text, right-click and choose a ✨ AI action, each one built for its job: translate (189 languages), proofread, summarize, explain, look up in the AI dictionary, add checked sources, add tags and links, structure the note, make a diagram, table, chart or code, or draft one of 149 kinds of document. Results are checked before they are written (links respond, sources exist, diagrams draw) and go straight into the note, where the text is; one undo restores it.
 
 Not sure which one to choose? **🪄 Let AI improve the note** reads the note and suggests the actions that would help it, each with what it would do there; the ones you keep run one after another without asking anything more: the AI makes their choices (where to embed from, the format, the language …). Switch on **Make it rich** in its window and it also suggests decorating the text and embedding images, videos and maps.
-
-![A plain note about tea reworked by Let AI improve the note: headings, a table, a chart, colored text and an image with its source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 The actions don’t need the chat: use them on their own, or next to the chat you already use.
 

@@ -11,13 +11,13 @@
 
 <p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · Français · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
+![Une simple note sur le thé retravaillée par « Confier l’amélioration de la note à l’IA » : titres, tableau, graphique, texte en couleur et image avec sa source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## Fonctionnalités principales
 
 ### Des dizaines d’actions IA prêtes à l’emploi, à un clic droit
 
 Sélectionnez du texte, faites un clic droit et choisissez une ✨ action IA, chacune conçue pour sa tâche : traduire (189 langues), corriger, résumer, expliquer, chercher dans le dictionnaire IA, ajouter des sources vérifiées, ajouter des tags et des liens, structurer la note, créer un diagramme, un tableau, un graphique ou du code, ou rédiger un document parmi 147 types. Les résultats sont vérifiés avant d’être écrits (les liens répondent, les sources existent, les diagrammes se dessinent) et vont directement dans la note, là où se trouve le texte ; une seule annulation rétablit tout.
-
-![Une simple note sur le thé retravaillée par « Confier l’amélioration de la note à l’IA » : titres, tableau, graphique, texte en couleur et image avec sa source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 Les actions n’ont pas besoin du chat : utilisez-les seules, ou à côté du chat que vous utilisez déjà.
 

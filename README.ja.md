@@ -11,6 +11,8 @@
 
 <p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · 日本語 · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
+![お茶についての素のメモを「AIにノートの改善をまかせる」で整える様子。見出し、表、グラフ、文字の色、出典付きの画像が入る](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## 主な機能
 
 ### 用途ごとに作り込んだ数十のAIアクションを、右クリックひとつで
@@ -18,8 +20,6 @@
 文を選んで右クリックし、✨ AIアクションを選びます。どれもその用途のために作り込んであります。翻訳（189言語）、校正、要約、説明、AI辞書、確かめた出典の付与、タグとリンクの付与、ノートの構造化、図解・表・グラフ・コードの作成、160種類の資料の下書き。結果は書き込む前に確かめ（リンクがつながるか、出典が実在するか、図が描けるか）、その文の位置に直接入ります。1回の取り消しで元に戻せます。
 
 どれを選べばよいか迷ったら、**「🪄 AIにノートの改善をまかせる」** を。AIがノートを読み、役立つアクションを、そのノートで何をするのかとともに提案します。残したものを、途中で何も尋ねずに順に実行します。埋め込み先・形式・言語などの選択もAIが行います。画面の **「リッチにする」** をオンにすれば、文字の装飾や、画像・動画・地図の埋め込みも提案します。
-
-![お茶についての素のメモを「AIにノートの改善をまかせる」で整える様子。見出し、表、グラフ、文字の色、出典付きの画像が入る](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 AIアクションはチャットがなくても使えます。単独でも、いま使っているチャットと並べても使えます。
 

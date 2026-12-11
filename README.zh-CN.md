@@ -11,13 +11,13 @@
 
 <p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · 简体中文</p>
 
+![用“让 AI 改进笔记”整理一篇关于茶的普通笔记：加入标题、表格、图表、彩色文字和注明出处的图片](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## 主要功能
 
 ### 数十种现成的 AI 操作，右键即用
 
 选中文字，点击右键，选择一项 ✨ AI 操作。每项操作都为各自的用途专门打造：翻译（189 种语言）、校对、总结、说明、查 AI 词典、添加经过核实的出处、添加标签和链接、整理笔记结构、生成图解、表格、图表或代码，或者起草 147 种资料中的一种。结果在写入之前会先经过检查（链接能否打开、出处是否真实存在、图解能否绘制），然后直接写入笔记中原文所在的位置；撤销一次即可恢复原状。
-
-![用“让 AI 改进笔记”整理一篇关于茶的普通笔记：加入标题、表格、图表、彩色文字和注明出处的图片](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 这些操作不依赖聊天：可以单独使用，也可以与你正在用的聊天工具并用。
 

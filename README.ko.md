@@ -11,13 +11,13 @@
 
 <p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.de.md">Deutsch</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · 한국어 · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
+![차에 관한 평범한 메모를 「AI에게 노트 개선 맡기기」로 다듬는 모습. 제목, 표, 그래프, 글자 색, 출처가 붙은 이미지가 들어갑니다](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## 주요 기능
 
 ### 바로 쓸 수 있는 수십 가지 AI 작업, 오른쪽 클릭 한 번으로
 
 텍스트를 선택하고 오른쪽 클릭한 뒤 ✨ AI 작업을 고르세요. 각 작업은 저마다의 용도에 맞게 만들어져 있습니다. 번역(189개 언어), 교정, 요약, 설명, AI 사전 찾기, 확인된 출처 달기, 태그와 링크 추가, 노트 구조화, 도해·표·그래프·코드 만들기, 147종의 자료 초안 작성 등이 있습니다. 결과는 쓰기 전에 확인하며(링크가 열리는지, 출처가 실제로 있는지, 도해가 그려지는지) 텍스트가 있던 바로 그 자리에 들어갑니다. 실행 취소 한 번으로 되돌릴 수 있습니다.
-
-![차에 관한 평범한 메모를 「AI에게 노트 개선 맡기기」로 다듬는 모습. 제목, 표, 그래프, 글자 색, 출처가 붙은 이미지가 들어갑니다](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 이미 쓰고 있는 채팅과 나란히 써도 됩니다.
 

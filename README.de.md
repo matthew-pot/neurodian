@@ -11,13 +11,13 @@
 
 <p align="center"><a href="https://github.com/matthew-pot/neurodian/blob/main/README.md">English</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ja.md">日本語</a> · Deutsch · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.fr.md">Français</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.es-419.md">Español (Latinoamérica)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.pt-BR.md">Português (Brasil)</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/matthew-pot/neurodian/blob/main/README.zh-CN.md">简体中文</a></p>
 
+![Eine schlichte Notiz über Tee, überarbeitet mit „Notiz von der KI verbessern lassen“: Überschriften, eine Tabelle, ein Diagramm, farbiger Text und ein Bild mit Quelle](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
 ## Hauptfunktionen
 
 ### Dutzende fertige KI-Aktionen, nur einen Rechtsklick entfernt
 
 Markieren Sie Text, klicken Sie mit der rechten Maustaste und wählen Sie eine ✨ KI-Aktion, jede für ihre Aufgabe gebaut: übersetzen (189 Sprachen), Korrektur lesen, zusammenfassen, erklären, im KI-Wörterbuch nachschlagen, geprüfte Quellen angeben, Tags und Links hinzufügen, die Notiz strukturieren, ein Diagramm, eine Tabelle, eine Grafik oder Code erstellen oder ein Dokument in einer von 147 Arten entwerfen. Die Ergebnisse werden geprüft, bevor sie geschrieben werden (Links sind erreichbar, Quellen existieren, Diagramme lassen sich zeichnen), und landen direkt in der Notiz, dort, wo der Text steht; ein einziges Rückgängig stellt alles wieder her.
-
-![Eine schlichte Notiz über Tee, überarbeitet mit „Notiz von der KI verbessern lassen“: Überschriften, eine Tabelle, ein Diagramm, farbiger Text und ein Bild mit Quelle](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
 Die Aktionen brauchen den Chat nicht: Nutzen Sie sie für sich allein oder neben dem Chat, den Sie schon verwenden.
 
