@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.36.0
+
+- **🌐 API gateways**: the provider OpenRouter becomes the provider of API gateways. Settings → Connection → **API gateway** chooses its service: **OpenRouter** (the default, unchanged), **Vercel AI Gateway**, **Cloudflare AI Gateway**, **Portkey**, **Kong AI Gateway**, **Together AI**, **Fireworks AI**, **DeepInfra**, **LiteLLM**, **Bifrost**, **SiliconFlow**, **Alibaba Cloud Model Studio**, **Volcano Engine Ark**, **OfoxAI**, **Yomi API**, **Router One**, or **Other (OpenAI-compatible)**. The provider in the panel and in the AI actions is then named after it, and the model field lists the service’s models.
+- Each service keeps its own **URL** (filled in; change it for another region or your own server, and complete Cloudflare’s account and gateway, or Kong’s route), **API key** and **extra headers** (for example `cf-aig-authorization` for an authenticated Cloudflare gateway; Portkey’s key is also sent in its own header). The key and the headers are kept in the secret storage. LiteLLM, Bifrost, Kong and Other need no key, and use the server’s first model when none is chosen; a hosted service asks for a model to be chosen. The model chosen in the panel is remembered for each service.
+- When a service refuses structured output or a thinking effort (`response_format`, `reasoning_effort`), the request is sent again without it; the JSON schema stays in the instructions. Thinking effort is sent only when one is chosen.
+- With a service other than OpenRouter, actions that search the web, and PDFs in the chat, say they are not available there. The OpenRouter API key stays in the settings for Claude Code through OpenRouter and for making images. Your OpenRouter settings, conversations and per-action models are kept as they are.
+
 ## 2.35.0
 
 - **✨ AI actions for a note in the file explorer**: right-click a note in a folder. **Run with instruction…**, your **Saved instructions**, **Instruct by voice** and **Let AI improve the note** open the note and run on all of its text; **Add tags and links**, **Retitle the note**, **Structure the note**, **Add a summary** and **Highlight the key points** run as on a folder, on this note alone, and show their proposal before anything changes; **More AI actions** lists every other action that works on a whole note.

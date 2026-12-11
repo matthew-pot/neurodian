@@ -109,7 +109,7 @@ test('The new strings are in every language', () => {
   const { extra } = ai.i18n;
   for (const [lang, s] of Object.entries(extra)) {
     const a = s.split('|');
-    assert.equal(a.filter(x => /\{url\}/.test(x)).length, 1, lang);
+    assert.equal(a.filter(x => /\{url\}/.test(x) && /Ollama/.test(x)).length, 1, lang);
     assert.equal(a.filter(x => /11434\/v1/.test(x)).length, 1, lang);
     assert.ok(a.some(x => /qwen3:4b/.test(x) && /ollama pull/.test(x)), lang);
   }
