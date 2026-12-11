@@ -19,7 +19,11 @@
 
 这些操作不依赖聊天：可以单独使用，也可以与你正在用的聊天工具并用。
 
-![在同一篇笔记中依次执行翻译成法语、校对、总结和查询含义](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![用“让 AI 改进笔记”整理一篇关于茶的普通笔记：加入标题、表格、图表、彩色文字和注明出处的图片](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+要处理整个文件夹，就在文件列表中右键点击该文件夹：为笔记重新命名、根据仓库中的标签和笔记添加标签和链接，或把笔记归入子文件夹。写入之前先由你确认提议，撤销一次即可还原整次操作。
+
+![对一个杂乱的文件夹重新命名、添加标签和链接并归入子文件夹，每一步都在写入前确认](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 也可以用自己的话说出想要的结果：**输入指令后执行…** 会把结果写在文字下方。
 
@@ -31,7 +35,7 @@
 
 ![在聊天中提出的问题和回答写入笔记，可以直接编辑](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*录屏中 AI 的部分等待时间做了加速处理。录屏来自 1.x 版本，当时聊天是窗口底部的面板；从 2.0 起默认是浮动输入栏，部分菜单项也已改名。录屏中的界面为英文。*
+*前两段录屏和 PDF 的录屏（2.31 版）剪掉了 AI 的等待时间，并在画面上显示实际用时；每次运行的结果都会不同。另外两段来自 1.x 版本，当时聊天是窗口底部的面板，其中部分等待时间做了加速处理；从 2.0 起聊天默认是浮动输入栏，部分菜单项也已改名。录屏中的界面为英文。*
 
 ### 在对话中成长的记忆
 
@@ -48,6 +52,8 @@
 - **用你已有的 AI。** Neurodian 启动你自己安装并登录的 Claude Code 和 Codex 程序，因此无需 API 密钥即可使用你的 Claude 或 ChatGPT 订阅；也可以用自己的密钥调用 OpenRouter 上的任意模型。没有 Neurodian 账号，没有服务器，也不收集遥测数据。
 - **语音与文件。** 语音输入（在 Mac 上可在本机识别，也可使用 whisper.cpp 或你选择的语音识别服务），附加图片和 PDF，转写音频和视频，把 PDF 转为 Markdown，然后像处理其他文字一样对结果进行总结或翻译。
 - **仓库始终属于你。** AI 操作在一个无法访问你仓库的空文件夹中运行；出处的书目信息来自 Crossref、Open Library 或 NDL Search，而不是由模型生成。你指定的文件夹，AI 一律无法访问。
+
+![把一份 9 页的 PDF 转为保留标题和表格的 Markdown 笔记](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## 快速开始
 

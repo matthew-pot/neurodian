@@ -21,7 +21,11 @@
 
 AIアクションはチャットがなくても使えます。単独でも、いま使っているチャットと並べても使えます。
 
-![1つのノートで、フランス語への翻訳、校正、要約、意味を調べるを順に実行する様子](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![お茶についての素のメモを「AIにノートの改善をまかせる」で整える様子。見出し、表、グラフ、文字の色、出典付きの画像が入る](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+フォルダ全体なら、ファイル一覧でフォルダを右クリックします。ノートのタイトルの付け直し、Vaultのタグとノートからのタグとリンクの追加、小フォルダへの整理ができます。提案は書き込む前に確かめられ、実行した分は1回の取り消しでまとめて元に戻ります。
+
+![未整理のフォルダで、タイトルの付け直し、タグとリンクの追加、小フォルダへの整理を、書き込む前に確かめながら行う様子](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 自分の言葉で頼むこともできます。「指示を入力して実行…」は、結果を文の直下に書きます。
 
@@ -33,7 +37,7 @@ AIアクションはチャットがなくても使えます。単独でも、い
 
 ![チャットで送った質問と回答がノートに書き込まれ、そのまま編集できる様子](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*録画では、AIの待ち時間を一部早送りしています。画面は英語版で、チャットが画面下端のパネルだった 1.x のものです。2.0 以降の既定はフロートの入力バーで、メニューの項目名にも変わったものがあります。*
+*最初の2本とPDFの録画（2.31）では、AIの待ち時間をカットし、実際にかかった時間を画面に示しています。結果は実行のたびに変わります。ほかの2本は、チャットが画面下端のパネルだった 1.x のもので、待ち時間を一部早送りしています。2.0 以降の既定はフロートの入力バーで、メニューの項目名にも変わったものがあります。画面はどれも英語版です。*
 
 ### 会話から育つ記憶
 
@@ -44,6 +48,8 @@ AIアクションはチャットがなくても使えます。単独でも、い
 - **手元のAIをそのまま使えます。** インストールしてログイン済みの Claude Code と Codex を動かすので、APIキーなしで Claude や ChatGPT のプランを使えます。自分のキーで OpenRouter の任意のモデルも使えます。Neurodian のアカウント、サーバー、利用状況の送信はありません。
 - **音声とファイル。** 音声入力（Macでは端末内で、または whisper.cpp や選んだ音声認識サービスで）、画像やPDFの添付、音声・動画の書き起こし、PDFのMarkdown化ができ、その結果もほかの文と同じように要約や翻訳ができます。
 - **Vaultはあなたのもの。** AIアクションはVaultに触れられない空のフォルダで動き、出典の書誌は AI ではなく Crossref、Open Library、NDLサーチから取ります。指定したフォルダには AI を近づけません。
+
+![9ページのPDFを、見出しと表を保ったままMarkdownのノートにする様子](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## はじめかた
 

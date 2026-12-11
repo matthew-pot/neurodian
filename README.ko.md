@@ -19,7 +19,11 @@
 
 AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 이미 쓰고 있는 채팅과 나란히 써도 됩니다.
 
-![한 노트에서 프랑스어로 번역, 교정, 요약, 뜻 찾기를 차례로 실행하는 모습](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![차에 관한 평범한 메모를 「AI에게 노트 개선 맡기기」로 다듬는 모습. 제목, 표, 그래프, 글자 색, 출처가 붙은 이미지가 들어갑니다](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+폴더 전체라면 파일 탐색기에서 폴더를 오른쪽 클릭합니다. 노트 제목 다시 붙이기, 보관소의 태그와 노트를 바탕으로 한 태그·링크 추가, 하위 폴더로 정리하기를 할 수 있습니다. 제안은 쓰기 전에 확인하며, 실행한 내용은 실행 취소 한 번으로 한꺼번에 되돌릴 수 있습니다.
+
+![정리되지 않은 폴더에서 제목 다시 붙이기, 태그와 링크 추가, 하위 폴더 정리를 쓰기 전에 확인하며 진행하는 모습](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 원하는 것을 직접 말로 지시할 수도 있습니다. **지시를 입력해 실행…** 은 결과를 텍스트 아래에 씁니다.
 
@@ -31,7 +35,7 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 
 ![채팅에서 한 질문과 답변이 노트에 기록되어 바로 편집할 수 있는 모습](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*녹화에서는 AI를 기다리는 시간 일부를 빠르게 처리했습니다. 이 녹화는 채팅이 창 아래쪽 패널이던 1.x 버전으로 만들었으며, 2.0부터는 떠 있는 입력 바가 기본이고 일부 메뉴 이름도 바뀌었습니다. 녹화 속 화면은 영어입니다.*
+*처음 두 녹화와 PDF 녹화(2.31)에서는 AI를 기다리는 시간을 잘라 내고 실제 걸린 시간을 화면에 표시했습니다. 결과는 실행할 때마다 달라집니다. 나머지 두 녹화는 채팅이 창 아래쪽 패널이던 1.x 버전으로 만들었으며, 기다리는 시간 일부를 빠르게 처리했습니다. 2.0부터는 떠 있는 입력 바가 기본이고 일부 메뉴 이름도 바뀌었습니다. 녹화 속 화면은 영어입니다.*
 
 ### 대화에서 자라는 기억
 
@@ -48,6 +52,8 @@ AI 작업은 채팅 없이도 쓸 수 있습니다. 단독으로 써도 되고, 
 - **이미 쓰고 있는 AI 그대로.** 직접 설치하고 로그인한 Claude Code와 Codex 프로그램을 실행하므로 API 키 없이 Claude 또는 ChatGPT 요금제를 그대로 쓸 수 있습니다. 자신의 키로 OpenRouter의 어떤 모델이든 쓸 수도 있습니다. Neurodian 계정도, 서버도, 원격 측정도 없습니다.
 - **음성과 파일.** 음성 입력(Mac에서는 기기 안에서, 또는 whisper.cpp나 선택한 음성 인식 서비스로), 이미지와 PDF 첨부, 오디오·동영상 받아쓰기, PDF를 Markdown으로 바꾸기를 할 수 있고, 그 결과도 다른 텍스트처럼 요약하거나 번역할 수 있습니다.
 - **보관소는 온전히 당신의 것.** AI 작업은 보관소에 접근할 수 없는 빈 폴더에서 실행되고, 출처의 서지 정보는 모델이 아니라 Crossref, Open Library, NDL Search에서 가져옵니다. 지정한 폴더에는 AI가 접근하지 못합니다.
+
+![9쪽짜리 PDF를 제목과 표를 살린 Markdown 노트로 바꾸는 모습](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## 빠른 시작
 

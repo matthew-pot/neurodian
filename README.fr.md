@@ -19,7 +19,11 @@ Sélectionnez du texte, faites un clic droit et choisissez une ✨ action IA, ch
 
 Les actions n’ont pas besoin du chat : utilisez-les seules, ou à côté du chat que vous utilisez déjà.
 
-![Traduire en français, corriger, résumer et chercher le sens, l’un après l’autre dans une même note](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![Une simple note sur le thé retravaillée par « Confier l’amélioration de la note à l’IA » : titres, tableau, graphique, texte en couleur et image avec sa source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+Pour un dossier entier, faites un clic droit dessus dans l’explorateur de fichiers : renommer les notes, ajouter des tags et des liens tirés de votre coffre, ou ranger les notes dans des sous-dossiers. Vous vérifiez les propositions avant que rien ne soit écrit, et une seule annulation défait toute l’opération.
+
+![Un dossier en désordre : titres refaits, tags et liens ajoutés, rangement en sous-dossiers, chaque étape vérifiée avant d’être écrite](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 Ou dites ce que vous voulez avec vos propres mots : **Exécuter avec une instruction…** écrit le résultat sous le texte.
 
@@ -31,7 +35,7 @@ Chaque question et chaque réponse s’écrivent dans une note au fil du chat : 
 
 ![Une question posée dans le chat et la réponse écrite dans la note, prête à être modifiée](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*Une partie de l’attente de l’IA est accélérée dans ces enregistrements. Ils ont été faits avec la version 1.x, où le chat était un panneau en bas de la fenêtre ; depuis la 2.0, c’est par défaut une barre de saisie flottante, et certains éléments de menu ont changé de nom. L’interface y est en anglais.*
+*Dans les deux premiers enregistrements et celui du PDF (version 2.31), l’attente de l’IA est coupée et la durée réelle est affichée à l’écran ; les résultats changent d’une fois à l’autre. Les deux autres ont été faits avec la version 1.x, où le chat était un panneau en bas de la fenêtre, et une partie de l’attente y est accélérée ; depuis la 2.0, le chat est par défaut une barre de saisie flottante, et certains éléments de menu ont changé de nom. L’interface y est en anglais.*
 
 ### Une mémoire qui grandit avec vos conversations
 
@@ -48,6 +52,8 @@ Une proposition n’est gardée que si chacune de ses citations figure mot pour 
 - **L’IA que vous avez déjà.** Neurodian lance les programmes Claude Code et Codex que vous avez installés et auxquels vous êtes connecté : votre abonnement Claude ou ChatGPT est utilisé sans clé API, ou n’importe quel modèle sur OpenRouter avec votre propre clé. Ni compte Neurodian, ni serveur, ni télémétrie.
 - **Voix et fichiers.** Dictez (sur l’appareil sur Mac, avec whisper.cpp ou le service de reconnaissance vocale de votre choix), joignez des images et des PDF, transcrivez de l’audio et de la vidéo, convertissez un PDF en Markdown, puis résumez ou traduisez le résultat comme n’importe quel texte.
 - **Votre coffre reste le vôtre.** Les actions IA s’exécutent dans un dossier vide, sans accès à votre coffre, et les références des sources viennent de Crossref, Open Library ou NDL Search, pas du modèle. Les dossiers que vous désignez restent hors de portée de l’IA.
+
+![Un PDF de neuf pages transformé en note Markdown, avec ses titres et ses tableaux](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## Démarrage rapide
 

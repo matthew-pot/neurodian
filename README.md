@@ -21,7 +21,11 @@ Not sure which one to choose? **🪄 Let AI improve the note** reads the note an
 
 The actions don’t need the chat: use them on their own, or next to the chat you already use.
 
-![Translate into French, Proofread, Summarize and Look up meaning run in turn on one note](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![A plain note about tea reworked by Let AI improve the note: headings, a table, a chart, colored text and an image with its source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+For a whole folder, right-click it in the file explorer: retitle the notes, add tags and links from your vault, or sort the notes into subfolders. You check the proposals before anything is written, and one undo reverts the whole run.
+
+![An untidy folder retitled, given tags and links, and sorted into subfolders, each step checked before anything is written](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 Or say what you want in your own words: **Run with instruction…** writes the result below the text.
 
@@ -33,7 +37,7 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 ![A question asked in the chat and the answer written into the note, ready to edit](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*Some waiting time for the AI is sped up in these recordings. They were made with version 1.x, where the chat was a panel at the bottom of the window; from 2.0 it is a floating input bar by default, and some menu items have new names.*
+*In the first two recordings and the one of a PDF (version 2.31), the wait for the AI is cut and the actual time is shown on screen; results differ from run to run. The other two were made with version 1.x, where the chat was a panel at the bottom of the window, and some waiting time is sped up in them; from 2.0 the chat is a floating input bar by default, and some menu items have new names.*
 
 ### A memory that grows from your conversations
 
@@ -44,6 +48,8 @@ With **Memory** (on by default), the chat remembers what matters, the way a brai
 - **The AI you already have.** Runs the Claude Code and Codex programs you installed and signed in to, so your Claude or ChatGPT plan is used without an API key, or any model on OpenRouter with your own key. No Neurodian account, server or telemetry.
 - **Voice and files.** Dictate (on-device on a Mac, with whisper.cpp or a speech service you choose), attach images and PDFs, transcribe audio and video, turn a PDF into Markdown, then summarize or translate the result like any other text.
 - **Your vault stays yours.** AI actions run in an empty folder with no access to your vault, and the details of sources come from Crossref, Open Library or NDL Search, not from the model. Folders you mark stay off-limits to the AI.
+
+![A nine-page PDF turned into a Markdown note, with its headings and tables](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## Quick start
 

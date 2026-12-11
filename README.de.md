@@ -19,7 +19,11 @@ Markieren Sie Text, klicken Sie mit der rechten Maustaste und wählen Sie eine �
 
 Die Aktionen brauchen den Chat nicht: Nutzen Sie sie für sich allein oder neben dem Chat, den Sie schon verwenden.
 
-![Ins Französische übersetzen, Korrektur lesen, zusammenfassen und die Bedeutung nachschlagen, nacheinander in einer Notiz](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-3-ai-actions.gif)
+![Eine schlichte Notiz über Tee, überarbeitet mit „Notiz von der KI verbessern lassen“: Überschriften, eine Tabelle, ein Diagramm, farbiger Text und ein Bild mit Quelle](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
+
+Für einen ganzen Ordner klicken Sie ihn im Dateiexplorer mit der rechten Maustaste an: Notizen neu benennen, Tags und Links aus Ihrem Tresor hinzufügen oder die Notizen in Unterordner sortieren. Sie prüfen die Vorschläge, bevor etwas geschrieben wird, und ein Rückgängig nimmt den ganzen Lauf zurück.
+
+![Ein unaufgeräumter Ordner: neue Titel, Tags und Links, Unterordner, jeder Schritt vor dem Schreiben geprüft](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-whole-folder.gif)
 
 Oder sagen Sie mit eigenen Worten, was Sie möchten: **Mit Anweisung ausführen…** schreibt das Ergebnis unter den Text.
 
@@ -31,7 +35,7 @@ Jede Frage und jede Antwort wird während des Chats in eine Notiz geschrieben: i
 
 ![Eine im Chat gestellte Frage und die Antwort, in die Notiz geschrieben und bereit zum Bearbeiten](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-chat-to-note.gif)
 
-*In diesen Aufnahmen ist ein Teil der Wartezeit auf die KI beschleunigt. Sie stammen aus Version 1.x, in der der Chat ein Bedienfeld am unteren Fensterrand war; seit 2.0 ist er standardmäßig eine schwebende Eingabeleiste, und einige Menüpunkte heißen anders. Die Oberfläche in den Aufnahmen ist englisch.*
+*In den ersten beiden Aufnahmen und der mit dem PDF (Version 2.31) ist die Wartezeit auf die KI herausgeschnitten, und die tatsächliche Dauer steht im Bild; die Ergebnisse fallen bei jedem Lauf anders aus. Die beiden anderen stammen aus Version 1.x, in der der Chat ein Bedienfeld am unteren Fensterrand war, und ein Teil der Wartezeit ist darin beschleunigt; seit 2.0 ist der Chat standardmäßig eine schwebende Eingabeleiste, und einige Menüpunkte heißen anders. Die Oberfläche in den Aufnahmen ist englisch.*
 
 ### Ein Gedächtnis, das aus Ihren Unterhaltungen wächst
 
@@ -48,6 +52,8 @@ Ein Vorschlag bleibt nur, wenn jedes seiner Zitate wörtlich in der genannten Un
 - **Die KI, die Sie schon haben.** Neurodian startet die Programme Claude Code und Codex, die Sie installiert und bei denen Sie sich angemeldet haben. So wird Ihr Claude- oder ChatGPT-Abo ohne API-Schlüssel genutzt, oder ein beliebiges Modell bei OpenRouter mit Ihrem eigenen Schlüssel. Kein Neurodian-Konto, kein Server, keine Telemetrie.
 - **Sprache und Dateien.** Diktieren (auf dem Mac direkt auf dem Gerät, mit whisper.cpp oder einem Spracherkennungsdienst Ihrer Wahl), Bilder und PDFs anhängen, Audio und Video transkribieren, ein PDF in Markdown umwandeln und das Ergebnis dann wie jeden anderen Text zusammenfassen oder übersetzen.
 - **Ihr Tresor bleibt Ihrer.** KI-Aktionen laufen in einem leeren Ordner ohne Zugriff auf Ihren Tresor, und die Angaben zu Quellen stammen von Crossref, Open Library oder NDL Search, nicht vom Modell. Ordner, die Sie festlegen, bleiben für die KI gesperrt.
+
+![Ein neunseitiges PDF wird zu einer Markdown-Notiz, mit Überschriften und Tabellen](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-4-files-too.gif)
 
 ## Schnellstart
 
