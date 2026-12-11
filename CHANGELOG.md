@@ -2,9 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.41.0
+
+- **Baidu Qianfan** is among the API gateways (Settings → Connection → API gateway, under Mainland China), through its OpenAI-compatible API (`https://qianfan.baidubce.com/v2`) with its API key.
+- The list of API gateways starts with North America, then mainland China; in Simplified Chinese, with mainland China, then North America.
+- The API gateway of a new install depends on Obsidian’s language: **SiliconFlow** in Simplified Chinese, **OpenRouter** otherwise. A service chosen or saved before stays.
+
 ## 2.40.2
 
-- Settings → API gateway lists the services by region, each group with the most used first (as estimated from public signs): North America (OpenRouter, Cloudflare AI Gateway, Vercel AI Gateway, Together AI, Fireworks AI, DeepInfra, Portkey), China (Volcano Engine Ark, Alibaba Cloud Model Studio, SiliconFlow), Asia outside China (OfoxAI), Region unknown (Yomi API, Router One), and Self-hosted, run on your own server (LiteLLM, Kong AI Gateway, Bifrost); Other (OpenAI-compatible) comes last. The service already chosen stays chosen.
+- Settings → API gateway lists the services by region, each group with the most used first (as estimated from public signs): North America (OpenRouter, Cloudflare AI Gateway, Vercel AI Gateway, Together AI, Fireworks AI, DeepInfra, Portkey), Mainland China (Volcano Engine Ark, Alibaba Cloud Model Studio, SiliconFlow), Asia outside mainland China (OfoxAI), Region unknown (Yomi API, Router One), and Self-hosted, run on your own server (LiteLLM, Kong AI Gateway, Bifrost); Other (OpenAI-compatible) comes last. The service already chosen stays chosen.
 
 ## 2.40.1
 

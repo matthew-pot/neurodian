@@ -45,7 +45,7 @@
 
 ## 通过你常用的 API 网关，使用任意模型
 
-选择服务商 **OpenRouter**，然后在 设置 → 连接 → **API 网关** 中选择你使用的服务：OpenRouter 本身，或另外 15 个服务之一——Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Volcano Engine Ark、OfoxAI、Yomi API、Router One——以及任何其他 OpenAI 兼容 API。聊天和 AI 操作随后用你自己的密钥经由该服务，服务商也以它命名。每个服务各自保存 URL、密钥和请求头；LiteLLM、Bifrost、Kong 等自建网关无需密钥。
+选择服务商 **OpenRouter**，然后在 设置 → 连接 → **API 网关** 中选择你使用的服务：OpenRouter 本身，或另外 16 个服务之一——Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、OfoxAI、Yomi API、Router One——以及任何其他 OpenAI 兼容 API。聊天和 AI 操作随后用你自己的密钥经由该服务，服务商也以它命名。每个服务各自保存 URL、密钥和请求头；LiteLLM、Bifrost、Kong 等自建网关无需密钥。
 
 ## 或者全部在你的电脑上完成
 

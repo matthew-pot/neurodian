@@ -59,7 +59,7 @@ test('A table or any other block with no menu of its own gets the ✨ AI actions
 
 test('2.40.2: the API gateways by region, the most used first, Custom API at the end', () => {
   const ids = ai.GATEWAYS.map(g => g.id);
-  assert.deepEqual(ids, ['openrouter', 'cloudflare', 'vercel', 'together', 'fireworks', 'deepinfra', 'portkey', 'volcengine', 'alibaba', 'siliconflow', 'ofox', 'yomi', 'routerone', 'litellm', 'kong', 'bifrost', 'custom']);
+  assert.deepEqual(ids, ['openrouter', 'cloudflare', 'vercel', 'together', 'fireworks', 'deepinfra', 'portkey', 'volcengine', 'alibaba', 'qianfan', 'siliconflow', 'ofox', 'yomi', 'routerone', 'litellm', 'kong', 'bifrost', 'custom']);
   // Each region in one run, each with its name in every language.
   const runs = ai.GATEWAYS.map(g => g.region || '').filter((r, i, a) => r !== a[i - 1]);
   assert.deepEqual(runs, ['na', 'cn', 'asia', 'other', 'self', '']);

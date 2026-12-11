@@ -2,9 +2,15 @@
 
 Neurodian（旧称 Claude Note CLI）の主な変更点です。プラグインIDは `note-cli` です。現在の説明は [README](README.ja.md) を参照してください。
 
+## 2.41.0
+
+- APIゲートウェイに **Baidu Qianfan**（百度千帆）を加えました（設定 → 接続 →「APIゲートウェイ」の「中国大陸」）。OpenAI 互換 API（`https://qianfan.baidubce.com/v2`）に、千帆の APIキーで接続します。
+- 「APIゲートウェイ」の一覧を、北米 → 中国大陸の順に並べ、簡体字中国語では中国大陸 → 北米の順にしました。
+- 新しくインストールしたときの「APIゲートウェイ」の既定を、Obsidian の言語で決めるようにしました。簡体字中国語なら **SiliconFlow**、それ以外は **OpenRouter** です。すでに選んである、または保存されているサービスは変わりません。
+
 ## 2.40.2
 
-- 設定 →「APIゲートウェイ」の一覧を地域別に分け、それぞれ推定利用者の多い順に並べました。北米（OpenRouter、Cloudflare AI Gateway、Vercel AI Gateway、Together AI、Fireworks AI、DeepInfra、Portkey）、中国（Volcano Engine Ark、Alibaba Cloud Model Studio、SiliconFlow）、アジア（中国以外）（OfoxAI）、地域不明（Yomi API、Router One）、セルフホスト（自分のサーバーで運用：LiteLLM、Kong AI Gateway、Bifrost）の順で、「その他（OpenAI 互換）」は最後です。選んであるサービスはそのままです。
+- 設定 →「APIゲートウェイ」の一覧を地域別に分け、それぞれ推定利用者の多い順に並べました。北米（OpenRouter、Cloudflare AI Gateway、Vercel AI Gateway、Together AI、Fireworks AI、DeepInfra、Portkey）、中国大陸（Volcano Engine Ark、Alibaba Cloud Model Studio、SiliconFlow）、アジア（中国大陸以外）（OfoxAI）、地域不明（Yomi API、Router One）、セルフホスト（自分のサーバーで運用：LiteLLM、Kong AI Gateway、Bifrost）の順で、「その他（OpenAI 互換）」は最後です。選んであるサービスはそのままです。
 
 ## 2.40.1
 
