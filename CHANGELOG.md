@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.42.0
+
+- The AI actions follow the panel’s provider (Settings → AI actions → Provider: Same as the panel) also in vaults set up before 2.40.0: the Claude Code saved for them then, the default of that time, becomes Same as the panel once. Before, with the panel on a local LLM, Codex or an API gateway, the AI actions still used Claude Code and showed “Model (Claude Code)”. To use Claude Code for them anyway, choose it again; it then stays.
+- A right-click where the note has nothing (a blank line, below the last line, the margins beside the text) works on the whole note: its text after the properties is selected, and the ✨ AI actions, such as Translate and Proofread, work on all of it, as with a right-click on the note in the file list. Selected text is still what the actions work on, and a blank line in a code block counts as part of the block.
+
 ## 2.41.1
 
 - Settings → Connection → API gateway: the group of OfoxAI is now named **Hong Kong**. The list starts with North America, then Hong Kong, region unknown and mainland China; in Simplified Chinese, with mainland China, then Hong Kong, region unknown and North America. The self-hosted services and Other (OpenAI-compatible) come last, as before.

@@ -11569,9 +11569,65 @@ function ndBlockRange(cm,block,selText){
   }
   return [from,to];
 }
+/* 2.42.0: a right-click where the note has nothing (a blank line, below the last line, the margins beside the text)
+   works on the whole note, as a right-click on the note in the file list does: its text after the properties is
+   selected, and the ✨ AI actions follow. Not when text is selected, on a blank line of a code block, or in an empty note. */
+// Whether the right-click e in the editor view cm is on a place with nothing.
+function ndEmptySpot(cm,e){
+  const t=e.target?.nodeType===1?e.target:e.target?.parentElement;
+  if(!t||!cm?.dom?.contains(t))return false;
+  const doc=cm.state.doc,blank=n=>!doc.line(n).text.trim();
+  const line=t.closest('.cm-line');
+  if(line){
+    if(line.classList.contains('HyperMD-codeblock'))return false;
+    let pos;try{pos=cm.posAtDOM(line);}catch{return false;}
+    return blank(doc.lineAt(pos).number);
+  }
+  if(t===cm.contentDOM){
+    // Between or below the lines: the line at the height of the click, or nothing below the last.
+    const y=e.clientY-cm.documentTop,b=cm.lineBlockAtHeight(y);
+    if(y>b.bottom)return true;
+    return blank(doc.lineAt(b.from).number);
+  }
+  // Outside the text: only the editor's own boxes (its margins and the space below), not the title, properties,
+  // gutters or a widget.
+  return t===cm.dom||t===cm.scrollDOM||t.matches('.cm-sizer,.cm-contentContainer');
+}
+// Selects the text of the note after its properties when the right-click was on a place with nothing and no text is
+// selected; true when it did.
+function ndEmptySelect(editor){
+  const doc=editor.getValue(),from=aiFrontmatterEnd(doc);
+  if(!doc.slice(from).trim())return false;
+  const s=editor.listSelections()[0];
+  if(s){const a=editor.posToOffset(s.anchor),b=editor.posToOffset(s.head);if(a!==b && doc.slice(Math.min(a,b),Math.max(a,b)).trim())return false;}
+  editor.setSelection(editor.offsetToPos(from),editor.offsetToPos(doc.length));
+  return true;
+}
+// Called first for each right-click (capture): remembers the editor when it was on a place with nothing.
+function ndEmptyNote(p,e){
+  p.ndEmptyAt=null;
+  if(e.button>0)return;
+  const t=e.target?.nodeType===1?e.target:e.target?.parentElement;
+  const leaf=t && p.app.workspace.getLeavesOfType('markdown').find(l=>l.view?.containerEl?.contains(t));
+  const view=leaf?.view,cm=view?.editor?.cm;
+  if(!cm||view.getMode?.()!=='source'||!ndEmptySpot(cm,e))return;
+  p.ndEmptyAt={time:Date.now(),cm,view};
+}
+const ndEmptyFor=(p,editor)=>{const x=p.ndEmptyAt;return !!(x && Date.now()-x.time<500 && editor?.cm===x.cm);};
 function ndBlockMenu(p,e){
   if(e.defaultPrevented||e.button>0||Date.now()-(p.ndEditorMenuAt||0)<500)return;
   const t=e.target?.nodeType===1?e.target:e.target?.parentElement;
+  // 2.42.0: no menu from Obsidian on a place with nothing (beside the text, for one): the whole note.
+  const ev=p.ndEmptyAt;
+  if(ev && Date.now()-ev.time<500 && ev.cm.dom.contains(t)){
+    const editor=ev.view.editor;
+    if(!ndEmptySelect(editor))return;
+    e.preventDefault();
+    const menu=new Menu();
+    aiMenu(p,menu,editor,ev.view);
+    menu.showAtMouseEvent(e);
+    return;
+  }
   const block=t?.closest?.('.cm-embed-block');
   if(!block||t.closest('.internal-embed'))return;
   const leaf=p.app.workspace.getLeavesOfType('markdown').find(l=>l.view?.containerEl?.contains(block));
@@ -11587,14 +11643,18 @@ function ndBlockMenu(p,e){
   menu.showAtMouseEvent(e);
 }
 function ndBlockMenuSetup(p){
-  const on=doc=>p.registerDomEvent(doc,'contextmenu',e=>{try{ndBlockMenu(p,e);}catch(err){console.error('[Neurodian]',err);}});
+  const on=doc=>{
+    p.registerDomEvent(doc,'contextmenu',e=>{try{ndEmptyNote(p,e);}catch(err){p.ndEmptyAt=null;console.error('[Neurodian]',err);}},{capture:true});
+    p.registerDomEvent(doc,'contextmenu',e=>{try{ndBlockMenu(p,e);}catch(err){console.error('[Neurodian]',err);}});
+  };
   on(document);
   p.registerEvent(p.app.workspace.on('window-open',w=>on(w.doc)));
 }
 function aiSetup(p){
   const ai=p.s.ai||{};
-  // 2.40.0: a vault set up before keeps the provider it had (Claude Code, the default then); a new one follows the panel.
-  if(Object.keys(ai).length && !('provider' in ai))ai.provider='claude';
+  // 2.42.0: Claude Code, saved for the AI actions before “Same as the panel” (2.40.0) as the default then and kept by
+  // 2.40.0–2.41.x, becomes “Same as the panel” once: the AI actions then use what the panel uses, as was meant.
+  if(!ai.panel242){ai.panel242=true;if(!ai.provider||ai.provider==='claude')ai.provider='panel';}
   p.s.ai={...aiDefaults,...ai,applyModes:{...ai.applyModes},models:{...ai.models},codexModels:{...ai.codexModels},routerModels:{...ai.routerModels},localModels:{...ai.localModels},codexTiers:{...ai.codexTiers}};
   aiMigrate(p.s.ai);
   const A=p.ai={jobs:new Map(),views:new Set(),procs:new Set(),notices:new Set(),trackers:new Set(),feedRuns:new Set(),feedBusy:false,probe:null,field:null,dir:path.join(os.tmpdir(),'note-cli-ai-'+process.pid)};
@@ -11660,7 +11720,12 @@ function aiSetup(p){
   p.app.workspace.onLayoutReady(()=>{const t=window.setTimeout(()=>aiFeedTick(p),60000);p.register(()=>window.clearTimeout(t));});
   // The panel is not part of a view: it goes when the plugin is disabled or reloaded.
   p.register(()=>p.mathPanel?.close());
-  p.registerEvent(p.app.workspace.on('editor-menu',(menu,editor,info)=>{p.ndEditorMenuAt=Date.now();aiMenu(p,menu,editor,info);}));
+  p.registerEvent(p.app.workspace.on('editor-menu',(menu,editor,info)=>{
+    p.ndEditorMenuAt=Date.now();
+    // 2.42.0: a right-click on a place with nothing works on the whole note.
+    if(ndEmptyFor(p,editor)){p.ndEmptyAt=null;ndEmptySelect(editor);}
+    aiMenu(p,menu,editor,info);
+  }));
   ndBlockMenuSetup(p);
   p.registerDomEvent(window,'beforeunload',()=>aiKill(p));
   A.bar=p.addStatusBarItem();A.bar.addClass('cnc-ai-bar','cnc-hidden');
@@ -28717,7 +28782,7 @@ Object.assign(ClaudeNoteCli.aiInternals,{ND_MEDIA_KINDS,ndMediaTarget,ndMediaMen
 Object.assign(ClaudeNoteCli.aiInternals,{mNaturalCompounds,mNaturalCands,mChemSuggest,fnMenu,fnFits,fnFolders,fnMovePrompt,fnMoveTarget,fnMove,fnMoveTo,FN_FOLDER_ACTIONS});
 Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeaderLines,gwProblem,gwRefused,directHeaders,directPost,names,options,AI_PROVIDER_NAMES});
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
-Object.assign(ClaudeNoteCli.aiInternals,{gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
+Object.assign(ClaudeNoteCli.aiInternals,{ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;

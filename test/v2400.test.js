@@ -25,9 +25,9 @@ test('Same as the panel: the actions run on the panel’s provider, and follow i
   assert.equal(ai.aiProvider({ s: { provider: 'local', ai: { provider: 'claude' } } }), 'claude');
 });
 
-test('A new install follows the panel; a vault set up before keeps Claude Code', () => {
+test('A new install follows the panel; Claude Code saved before 2.42.0 becomes Same as the panel once', () => {
   assert.equal(ai.aiDefaults.provider, 'panel');
-  assert.match(SRC, /if\(Object\.keys\(ai\)\.length && !\('provider' in ai\)\)ai\.provider='claude';/);
+  assert.match(SRC, /if\(!ai\.panel242\)\{ai\.panel242=true;if\(!ai\.provider\|\|ai\.provider==='claude'\)ai\.provider='panel';\}/);
 });
 
 test('The choice is in the settings, named after the panel’s provider, in every language', () => {
