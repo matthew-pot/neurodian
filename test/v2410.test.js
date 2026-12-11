@@ -30,12 +30,12 @@ test('A new install: SiliconFlow in Simplified Chinese, OpenRouter otherwise; sa
   assert.match(SRC, /this\.s=\{\.\.\.defaults,\.\.\.this\.raw\.terminalV1\};\n\s*if\(!existing\)this\.s\.gwService=gwDefault\(getLanguage\(\)\);/);
 });
 
-test('The order of the list: North America then China, China first in Simplified Chinese', () => {
+test('The order of the list: North America first; in Simplified Chinese mainland China, Hong Kong, region unknown, then North America', () => {
   const regions = lang => ai.gwOrdered(lang).map(g => g.region || '').filter((r, i, a) => r !== a[i - 1]);
-  assert.deepEqual(regions('en'), ['na', 'cn', 'asia', 'other', 'self', '']);
-  assert.deepEqual(regions('ja'), ['na', 'cn', 'asia', 'other', 'self', '']);
-  assert.deepEqual(regions('zh-TW'), ['na', 'cn', 'asia', 'other', 'self', '']);
-  assert.deepEqual(regions('zh-CN'), ['cn', 'na', 'asia', 'other', 'self', '']);
+  assert.deepEqual(regions('en'), ['na', 'hk', 'other', 'cn', 'self', '']);
+  assert.deepEqual(regions('ja'), ['na', 'hk', 'other', 'cn', 'self', '']);
+  assert.deepEqual(regions('zh-TW'), ['na', 'hk', 'other', 'cn', 'self', '']);
+  assert.deepEqual(regions('zh-CN'), ['cn', 'hk', 'other', 'na', 'self', '']);
   assert.deepEqual(ai.gwOrdered('zh-CN').slice(0, 4).map(g => g.id), ['volcengine', 'alibaba', 'qianfan', 'siliconflow']);
   // Every service once, whatever the language.
   for (const l of ['en', 'zh-CN']) assert.equal(new Set(ai.gwOrdered(l).map(g => g.id)).size, ai.GATEWAYS.length);

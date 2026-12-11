@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.41.1
+
+- Settings → Connection → API gateway: the group of OfoxAI is now named **Hong Kong**. The list starts with North America, then Hong Kong, region unknown and mainland China; in Simplified Chinese, with mainland China, then Hong Kong, region unknown and North America. The self-hosted services and Other (OpenAI-compatible) come last, as before.
+
 ## 2.41.0
 
 - **Baidu Qianfan** is among the API gateways (Settings → Connection → API gateway, under Mainland China), through its OpenAI-compatible API (`https://qianfan.baidubce.com/v2`) with its API key.

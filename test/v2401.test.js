@@ -62,7 +62,7 @@ test('2.40.2: the API gateways by region, the most used first, Custom API at the
   assert.deepEqual(ids, ['openrouter', 'cloudflare', 'vercel', 'together', 'fireworks', 'deepinfra', 'portkey', 'volcengine', 'alibaba', 'qianfan', 'siliconflow', 'ofox', 'yomi', 'routerone', 'litellm', 'kong', 'bifrost', 'custom']);
   // Each region in one run, each with its name in every language.
   const runs = ai.GATEWAYS.map(g => g.region || '').filter((r, i, a) => r !== a[i - 1]);
-  assert.deepEqual(runs, ['na', 'cn', 'asia', 'other', 'self', '']);
+  assert.deepEqual(runs, ['na', 'cn', 'hk', 'other', 'self', '']);
   for (const g of ai.GATEWAYS) if (g.self && g.id !== 'custom') assert.equal(g.region, 'self', g.id);
   const extra = ai.i18n.extra;
   const ids2 = Object.values(ai.GW_REGIONS);
