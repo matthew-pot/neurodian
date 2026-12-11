@@ -11,9 +11,7 @@
 
 ![Une simple note sur le thé retravaillée par « Confier l’amélioration de la note à l’IA » : titres, tableau, graphique, texte en couleur et image avec sa source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
-## Fonctionnalités principales
-
-### Des dizaines d’actions IA prêtes à l’emploi, à un clic droit
+## Des dizaines d’actions IA prêtes à l’emploi, à un clic droit
 
 Sélectionnez du texte, faites un clic droit et choisissez une ✨ action IA, chacune conçue pour sa tâche : traduire (189 langues), corriger, résumer, expliquer, chercher dans le dictionnaire IA, ajouter des sources vérifiées, ajouter des tags et des liens, structurer la note, créer un diagramme, un tableau, un graphique ou du code, ou rédiger un document parmi 147 types. Les résultats sont vérifiés avant d’être écrits (les liens répondent, les sources existent, les diagrammes se dessinent) et vont directement dans la note, là où se trouve le texte ; une seule annulation rétablit tout.
 
@@ -27,7 +25,7 @@ Ou dites ce que vous voulez avec vos propres mots : **Exécuter avec une instruc
 
 ![Une liste d’étapes transformée en tableau avec des horaires suggérés par « Exécuter avec une instruction »](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
 
-### Vos conversations restent dans vos notes
+## Vos conversations restent dans vos notes
 
 Chaque question et chaque réponse s’écrivent dans une note au fil du chat : dans la note de votre choix, ou chaque fil de discussion dans une nouvelle note à lui, en Markdown simple, avec la date, l’heure et le modèle qui a répondu. Au fil des semaines, vos conversations deviennent un journal que vous pouvez rechercher, lier et modifier, et non un historique oublié dans un panneau. Un clic coupe l’écriture quand vous voulez seulement poser une question.
 
@@ -35,7 +33,7 @@ Chaque question et chaque réponse s’écrivent dans une note au fil du chat : 
 
 *Dans les deux premiers enregistrements et celui du PDF (version 2.31), l’attente de l’IA est coupée et la durée réelle est affichée à l’écran ; les résultats changent d’une fois à l’autre. Les deux autres ont été faits avec la version 1.x, où le chat était un panneau en bas de la fenêtre, et une partie de l’attente y est accélérée ; depuis la 2.0, le chat est par défaut une barre de saisie flottante, et certains éléments de menu ont changé de nom. L’interface y est en anglais.*
 
-### Une mémoire qui grandit avec vos conversations
+## Une mémoire qui grandit avec vos conversations
 
 Avec **Mémoire** (Paramètres → Neurodian → Mémoire ; activée par défaut), le chat retient ce qui compte, comme le fait un cerveau : la conversation est écrite au moment où elle a lieu, une consolidation discrète choisit ce qui mérite d’être gardé, et un souvenir revient quand un message ultérieur le touche.
 
@@ -45,15 +43,15 @@ Avec **Mémoire** (Paramètres → Neurodian → Mémoire ; activée par défaut
 
 Une proposition n’est gardée que si chacune de ses citations figure mot pour mot dans la conversation qu’elle nomme. Ce qui ressemble à un secret est écarté ; ce qui changerait le fonctionnement de l’IA ou se lit comme une instruction est signalé et laissé décoché. C’est le plugin, et non l’IA, qui écrit les notes, et seulement dans le dossier de la mémoire (`Memory`). Les versions précédentes vont dans l’archive et chaque changement dans le journal ; les notes de mémoire sont des notes ordinaires que vous pouvez lire, modifier ou supprimer. Avec **Ajouter à CLAUDE.md**, Claude Code dans le terminal connaît aussi la mémoire. Si vous le souhaitez, les changements sûrs s’appliquent automatiquement (**Appliquer automatiquement les changements sûrs**, désactivé par défaut ; ou **Appliquer la sélection, puis les changements sûrs automatiquement** dans la fenêtre d’examen) : seulement ce qui passe toutes les vérifications, avec une confiance élevée, sans signalement et avec des citations de vos propres messages. **Annuler le dernier changement de la mémoire**, **Gérer les souvenirs** (épingler ou oublier), **Oublier ce souvenir** et **Supprimer tous les souvenirs** (vers la corbeille, après confirmation) gardent la mémoire entre vos mains. Plus de détails dans [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (en anglais).
 
-### N’importe quel modèle, par la passerelle d’API que vous utilisez
+## N’importe quel modèle, par la passerelle d’API que vous utilisez
 
 Choisissez le fournisseur **OpenRouter**, puis votre service dans Réglages → Connexion → **Passerelle d’API** : OpenRouter lui-même ou l’un de 15 autres, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API et Router One, ou toute autre API compatible OpenAI. Le chat et les actions IA passent alors par lui avec votre propre clé, et le fournisseur prend son nom. Chaque service garde son URL, sa clé et ses en-têtes ; les passerelles que vous hébergez, comme LiteLLM, Bifrost et Kong, n’ont pas besoin de clé.
 
-### Ou tout sur votre ordinateur
+## Ou tout sur votre ordinateur
 
 Choisissez **Local LLM** comme fournisseur : la conversation et la plupart des actions IA tournent alors sur un modèle de votre propre ordinateur, avec [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai). Ni compte, ni clé API, ni frais d’utilisation, et le texte envoyé ne va qu’à ce serveur. Installez l’un des deux, téléchargez un modèle (par exemple `ollama pull qwen3:4b`) et choisissez-le dans le panneau. Les actions qui cherchent sur le web et la création d’images demandent toujours un autre fournisseur.
 
-### Et aussi
+## Et aussi
 
 - **L’IA que vous avez déjà.** Neurodian lance les programmes Claude Code et Codex que vous avez installés et auxquels vous êtes connecté : votre abonnement Claude ou ChatGPT est utilisé sans clé API, ou n’importe quel modèle sur OpenRouter avec votre propre clé. Ni compte Neurodian, ni serveur, ni télémétrie.
 - **Voix et fichiers.** Dictez (sur l’appareil sur Mac, avec whisper.cpp ou le service de reconnaissance vocale de votre choix), joignez des images et des PDF, transcrivez de l’audio et de la vidéo, convertissez un PDF en Markdown, puis résumez ou traduisez le résultat comme n’importe quel texte.

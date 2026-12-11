@@ -11,9 +11,7 @@
 
 ![Uma nota simples sobre chá melhorada com “Deixar a IA melhorar a nota”: títulos, uma tabela, um gráfico, texto colorido e uma imagem com a fonte](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
-## Principais recursos
-
-### Dezenas de ações de IA prontas, a um clique direito
+## Dezenas de ações de IA prontas, a um clique direito
 
 Selecione um texto, clique com o botão direito e escolha uma ✨ ação de IA, cada uma feita para a sua tarefa: traduzir (189 idiomas), revisar, resumir, explicar, consultar o dicionário IA, adicionar fontes verificadas, adicionar tags e links, estruturar a nota, criar um diagrama, uma tabela, um gráfico ou código, ou redigir um documento entre 147 tipos. Os resultados são conferidos antes de serem escritos (os links respondem, as fontes existem, os diagramas podem ser desenhados) e vão direto para a nota, no lugar do texto; um único desfazer volta tudo ao que era.
 
@@ -27,7 +25,7 @@ Ou diga o que quer com as suas próprias palavras: **Executar com uma instruçã
 
 ![Uma lista de paradas transformada em tabela com horários sugeridos por “Executar com uma instrução”](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
 
-### Suas conversas ficam nas suas notas
+## Suas conversas ficam nas suas notas
 
 Cada pergunta e cada resposta são escritas numa nota à medida que o chat avança: na nota que você escolher, ou cada conversa numa nota nova só dela, em Markdown simples, com data, hora e o modelo que respondeu. Com o tempo, seus chats viram um registro que você pode pesquisar, vincular e editar, e não um histórico esquecido num painel. Um clique desliga a escrita quando você só quer perguntar.
 
@@ -35,7 +33,7 @@ Cada pergunta e cada resposta são escritas numa nota à medida que o chat avan�
 
 *Nas duas primeiras gravações e na do PDF (versão 2.31), a espera pela IA foi cortada e o tempo real aparece na tela; os resultados mudam a cada execução. As outras duas foram feitas com a versão 1.x, em que o chat era um painel na parte de baixo da janela, e parte da espera foi acelerada nelas; desde a 2.0, o chat é por padrão uma barra de entrada flutuante, e alguns itens de menu mudaram de nome. A interface nas gravações está em inglês.*
 
-### Uma memória que cresce com as suas conversas
+## Uma memória que cresce com as suas conversas
 
 Com **Memória** (Configurações → Neurodian → Memória; ativada por padrão), o chat guarda o que importa, como faz um cérebro: a conversa fica escrita enquanto acontece, uma consolidação tranquila escolhe o que vale a pena guardar e uma lembrança volta quando uma mensagem posterior toca nela.
 
@@ -45,15 +43,15 @@ Com **Memória** (Configurações → Neurodian → Memória; ativada por padrã
 
 Uma proposta só é mantida se cada uma das suas citações estiver, palavra por palavra, na conversa que ela indica. O que parece um segredo é descartado; o que mudaria o modo de trabalhar da IA ou parece uma instrução é marcado e fica desmarcado. Quem escreve as notas é o plugin, não a IA, e só na pasta da memória (`Memory`). As versões anteriores vão para o arquivo e cada mudança para o registro; as notas de memória são notas comuns que você pode ler, editar ou apagar. Com **Adicionar ao CLAUDE.md**, o Claude Code no terminal também conhece a memória. Se quiser, as mudanças seguras são aplicadas automaticamente (**Aplicar automaticamente as mudanças seguras**, desativado por padrão; ou **Aplicar as selecionadas, e as seguras automaticamente daqui em diante** na janela de revisão): só o que passa em todas as verificações, com confiança alta, sem marca e com citações das suas próprias mensagens. **Desfazer a última mudança na memória**, **Gerenciar as lembranças** (fixar ou esquecer), **Esquecer esta lembrança** e **Apagar todas as lembranças** (para a lixeira, após confirmar) mantêm a memória nas suas mãos. Mais em [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (em inglês).
 
-### Qualquer modelo, pelo gateway de API que você já usa
+## Qualquer modelo, pelo gateway de API que você já usa
 
 Escolha o provedor **OpenRouter** e depois o seu serviço em Configurações → Conexão → **Gateway de API**: o próprio OpenRouter ou um de outros 15, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API e Router One, ou qualquer outra API compatível com OpenAI. O chat e as ações de IA passam então por ele com a sua própria chave, e o provedor ganha o nome dele. Cada serviço guarda sua URL, sua chave e seus cabeçalhos; gateways que você mesmo roda, como LiteLLM, Bifrost e Kong, não precisam de chave.
 
-### Ou tudo no seu computador
+## Ou tudo no seu computador
 
 Escolha **Local LLM** como provedor e o chat e a maioria das ações de IA rodam com um modelo no seu próprio computador, com [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai): sem conta, sem chave de API, sem custo de uso, e o texto enviado vai só para esse servidor. Instale um deles, baixe um modelo (por exemplo, `ollama pull qwen3:4b`) e escolha-o no painel. As ações que pesquisam na web e a criação de imagens ainda precisam de outro provedor.
 
-### E também
+## E também
 
 - **A IA que você já tem.** O Neurodian executa os programas Claude Code e Codex que você instalou e nos quais entrou, então sua assinatura do Claude ou do ChatGPT é usada sem chave de API; ou qualquer modelo do OpenRouter com a sua própria chave. Sem conta Neurodian, sem servidor, sem telemetria.
 - **Voz e arquivos.** Dite (no próprio Mac, com o whisper.cpp ou com o serviço de reconhecimento de voz que você escolher), anexe imagens e PDFs, transcreva áudio e vídeo, converta um PDF em Markdown e depois resuma ou traduza o resultado como qualquer outro texto.

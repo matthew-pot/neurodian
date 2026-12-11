@@ -11,9 +11,7 @@
 
 ![Eine schlichte Notiz über Tee, überarbeitet mit „Notiz von der KI verbessern lassen“: Überschriften, eine Tabelle, ein Diagramm, farbiger Text und ein Bild mit Quelle](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
-## Hauptfunktionen
-
-### Dutzende fertige KI-Aktionen, nur einen Rechtsklick entfernt
+## Dutzende fertige KI-Aktionen, nur einen Rechtsklick entfernt
 
 Markieren Sie Text, klicken Sie mit der rechten Maustaste und wählen Sie eine ✨ KI-Aktion, jede für ihre Aufgabe gebaut: übersetzen (189 Sprachen), Korrektur lesen, zusammenfassen, erklären, im KI-Wörterbuch nachschlagen, geprüfte Quellen angeben, Tags und Links hinzufügen, die Notiz strukturieren, ein Diagramm, eine Tabelle, eine Grafik oder Code erstellen oder ein Dokument in einer von 147 Arten entwerfen. Die Ergebnisse werden geprüft, bevor sie geschrieben werden (Links sind erreichbar, Quellen existieren, Diagramme lassen sich zeichnen), und landen direkt in der Notiz, dort, wo der Text steht; ein einziges Rückgängig stellt alles wieder her.
 
@@ -27,7 +25,7 @@ Oder sagen Sie mit eigenen Worten, was Sie möchten: **Mit Anweisung ausführen�
 
 ![Eine Liste von Stationen wird mit „Mit Anweisung ausführen“ zu einer Tabelle mit vorgeschlagenen Uhrzeiten](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
 
-### Ihre Unterhaltungen bleiben in Ihren Notizen
+## Ihre Unterhaltungen bleiben in Ihren Notizen
 
 Jede Frage und jede Antwort wird während des Chats in eine Notiz geschrieben: in die Notiz Ihrer Wahl oder jeder Chat-Verlauf in eine eigene neue Notiz, als einfaches Markdown mit Datum, Uhrzeit und dem Modell, das geantwortet hat. So werden Ihre Chats zu einem Protokoll, das Sie durchsuchen, verlinken und bearbeiten können, statt zu einem Verlauf, der in einem Bedienfeld zurückbleibt. Wenn Sie nur etwas fragen möchten, schaltet ein Klick das Schreiben aus.
 
@@ -35,7 +33,7 @@ Jede Frage und jede Antwort wird während des Chats in eine Notiz geschrieben: i
 
 *In den ersten beiden Aufnahmen und der mit dem PDF (Version 2.31) ist die Wartezeit auf die KI herausgeschnitten, und die tatsächliche Dauer steht im Bild; die Ergebnisse fallen bei jedem Lauf anders aus. Die beiden anderen stammen aus Version 1.x, in der der Chat ein Bedienfeld am unteren Fensterrand war, und ein Teil der Wartezeit ist darin beschleunigt; seit 2.0 ist der Chat standardmäßig eine schwebende Eingabeleiste, und einige Menüpunkte heißen anders. Die Oberfläche in den Aufnahmen ist englisch.*
 
-### Ein Gedächtnis, das aus Ihren Unterhaltungen wächst
+## Ein Gedächtnis, das aus Ihren Unterhaltungen wächst
 
 Mit **Gedächtnis** (Einstellungen → Neurodian → Gedächtnis; standardmäßig an) behält der Chat, was zählt, so wie ein Gehirn: Die Unterhaltung wird festgehalten, während sie geschieht, eine ruhige Festigung wählt aus, was es wert ist, und eine Erinnerung kehrt zurück, wenn eine spätere Nachricht sie berührt.
 
@@ -45,15 +43,15 @@ Mit **Gedächtnis** (Einstellungen → Neurodian → Gedächtnis; standardmäßi
 
 Ein Vorschlag bleibt nur, wenn jedes seiner Zitate wörtlich in der genannten Unterhaltung steht. Was wie ein Geheimnis aussieht, fällt weg; was ändern würde, wie die KI arbeitet, oder wie eine Anweisung klingt, wird markiert und nicht vorausgewählt. Die Notizen schreibt das Plugin, nicht die KI, und nur in den Gedächtnisordner (`Memory`). Frühere Fassungen kommen ins Archiv und jede Änderung ins Protokoll; die Gedächtnisnotizen sind gewöhnliche Notizen, die Sie lesen, bearbeiten oder löschen können. Mit **Zu CLAUDE.md hinzufügen** kennt auch Claude Code im Terminal das Gedächtnis. Wer möchte, lässt sichere Änderungen automatisch übernehmen (**Sichere Änderungen automatisch übernehmen**, standardmäßig aus; oder **Auswahl übernehmen, künftig sichere automatisch** im Prüffenster): nur was jede Prüfung besteht, mit hoher Sicherheit, ohne Markierung und mit Zitaten aus Ihren eigenen Nachrichten. **Letzte Änderung am Gedächtnis rückgängig machen**, **Erinnerungen verwalten** (anheften oder vergessen), **Diese Erinnerung vergessen** und **Alle Erinnerungen löschen** (in den Papierkorb, nach Rückfrage) behalten das Gedächtnis in Ihrer Hand. Mehr unter [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) (auf Englisch).
 
-### Jedes Modell, über das API-Gateway, das Sie nutzen
+## Jedes Modell, über das API-Gateway, das Sie nutzen
 
 Wählen Sie den Anbieter **OpenRouter** und dann unter Einstellungen → Verbindung → **API-Gateway** Ihren Dienst: OpenRouter selbst oder einen von 15 weiteren, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API und Router One, oder eine andere OpenAI-kompatible API. Der Chat und die KI-Aktionen laufen dann mit Ihrem eigenen Schlüssel darüber, und der Anbieter trägt seinen Namen. Jeder Dienst behält seine eigene URL, seinen Schlüssel und seine Header; selbst betriebene Gateways wie LiteLLM, Bifrost und Kong brauchen keinen Schlüssel.
 
-### Oder alles auf Ihrem Computer
+## Oder alles auf Ihrem Computer
 
 Wählen Sie **Local LLM** als Anbieter, dann laufen der Chat und die meisten KI-Aktionen mit einem Modell auf Ihrem eigenen Computer, über [Ollama](https://ollama.com) oder [LM Studio](https://lmstudio.ai): kein Konto, kein API-Schlüssel, keine Nutzungsgebühren, und der gesendete Text geht nur an diesen Server. Installieren Sie eines davon, laden Sie ein Modell herunter (zum Beispiel `ollama pull qwen3:4b`) und wählen Sie es im Chatbereich. Aktionen mit Websuche und das Erstellen von Bildern brauchen weiterhin einen anderen Anbieter.
 
-### Außerdem
+## Außerdem
 
 - **Die KI, die Sie schon haben.** Neurodian startet die Programme Claude Code und Codex, die Sie installiert und bei denen Sie sich angemeldet haben. So wird Ihr Claude- oder ChatGPT-Abo ohne API-Schlüssel genutzt, oder ein beliebiges Modell bei OpenRouter mit Ihrem eigenen Schlüssel. Kein Neurodian-Konto, kein Server, keine Telemetrie.
 - **Sprache und Dateien.** Diktieren (auf dem Mac direkt auf dem Gerät, mit whisper.cpp oder einem Spracherkennungsdienst Ihrer Wahl), Bilder und PDFs anhängen, Audio und Video transkribieren, ein PDF in Markdown umwandeln und das Ergebnis dann wie jeden anderen Text zusammenfassen oder übersetzen.

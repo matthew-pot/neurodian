@@ -11,9 +11,7 @@
 
 ![A plain note about tea reworked by Let AI improve the note: headings, a table, a chart, colored text and an image with its source](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-1-one-note.gif)
 
-## Main features
-
-### Dozens of ready-made AI actions, a right-click away
+## Dozens of ready-made AI actions, a right-click away
 
 Select text, right-click and choose a ✨ AI action, each one built for its job: translate (189 languages), proofread, summarize, explain, look up in the AI dictionary, add checked sources, add tags and links, structure the note, make a diagram, table, chart or code, or draft one of 149 kinds of document. Results are checked before they are written (links respond, sources exist, diagrams draw) and go straight into the note, where the text is; one undo restores it.
 
@@ -29,7 +27,7 @@ Or say what you want in your own words: **Run with instruction…** writes the r
 
 ![A list of stops turned into a table with suggested times by Run with instruction](https://raw.githubusercontent.com/matthew-pot/neurodian/main/assets/neurodian-2-run-with-instruction.gif)
 
-### Your conversations stay in your notes
+## Your conversations stay in your notes
 
 Every question and answer is written into a note as the chat goes on: into the note you choose, or each chat thread into a new note of its own, in plain Markdown with the date and time and the model that answered. Over the weeks, your chats become a log you can search, link and edit, not a history left behind in a panel. One click turns writing off when you only want to ask.
 
@@ -37,19 +35,19 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 *In the first two recordings and the one of a PDF (version 2.31), the wait for the AI is cut and the actual time is shown on screen; results differ from run to run. The other two were made with version 1.x, where the chat was a panel at the bottom of the window, and some waiting time is sped up in them; from 2.0 the chat is a floating input bar by default, and some menu items have new names.*
 
-### A memory that grows from your conversations
+## A memory that grows from your conversations
 
 With **Memory** (on by default), the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
 
-### Any model, through the API gateway you use
+## Any model, through the API gateway you use
 
 Choose the provider **OpenRouter**, then pick the service you use in Settings → Connection → **API gateway**: OpenRouter itself or one of 15 others, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Volcano Engine Ark, OfoxAI, Yomi API and Router One, or any other OpenAI-compatible API. The chat and the AI actions then go through it with your own key, and the provider is named after it. Each service keeps its own URL, key and headers; self-hosted gateways such as LiteLLM, Bifrost and Kong need no key.
 
-### Or keep it all on your computer
+## Or keep it all on your computer
 
 Choose **Local LLM** as the provider, and the chat and most AI actions run on a model on your own computer with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai): no account, no API key, no usage fees, and the text they send goes only to that server. Install one, download a model (for example `ollama pull qwen3:4b`) and choose it in the panel. Actions that search the web, and making images, still need another provider.
 
-### And also
+## And also
 
 - **The AI you already have.** Runs the Claude Code and Codex programs you installed and signed in to, so your Claude or ChatGPT plan is used without an API key, or any model on OpenRouter with your own key. No Neurodian account, server or telemetry.
 - **Voice and files.** Dictate (on-device on a Mac, with whisper.cpp or a speech service you choose), attach images and PDFs, transcribe audio and video, turn a PDF into Markdown, then summarize or translate the result like any other text.
