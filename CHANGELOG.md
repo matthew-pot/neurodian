@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.35.0
+
+- **✨ AI actions for a note in the file explorer**: right-click a note in a folder. **Run with instruction…**, your **Saved instructions**, **Instruct by voice** and **Let AI improve the note** open the note and run on all of its text; **Add tags and links**, **Retitle the note**, **Structure the note**, **Add a summary** and **Highlight the key points** run as on a folder, on this note alone, and show their proposal before anything changes; **More AI actions** lists every other action that works on a whole note.
+- **📂 Move to a suitable folder** (new, in that menu and as a command): AI reads the note’s name, tags and beginning, and proposes up to three folders of the vault, each with its reason (a new folder only when none fits). The note moves once you choose one, links are updated, and **Undo** moves it back (and removes a folder it made, once empty). Folders AI cannot access, hidden folders and the memory folder are never offered.
+- **Let AI improve the note** now looks at the layout of the whole note too: a part far longer than the others, a long block without paragraphs, uneven headings, related points scattered, the main point buried. It then suggests **Structure the note** with what it would change, even when that action is hidden in the menu. **Structure the note** also gives the note a balanced layout (related points together, the main point first, sections of comparable weight, consistent heading levels), still keeping every fact and the wording.
+- The chat bar shows the **conversation** at first. **Show/Hide conversation** is remembered: hidden last time, it stays hidden next time.
+- **Enter a formula** finds substances and elements in a sentence, in the formula field and in the chemistry field: 「食塩の化学式」 → NaCl, 「鉄と酸素が反応する」 → Fe, O₂ (and Fe + O₂ together), *burning methane in oxygen* → CH₄, O₂. The longest name wins (二酸化炭素 is CO₂, not carbon too), names in Latin letters are whole words (*ironic* is not iron), and a one-character name such as 金 counts only on its own (not in 金曜日 or お金).
+
 ## 2.34.0
 
 - **🖥️ Local LLM**, a fourth provider: a model that runs on your computer with [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), through their OpenAI-compatible API. Choose it in the panel (next to OpenRouter) or as the provider of the AI actions. Settings → Connection → **Local LLM URL** is Ollama’s `http://localhost:11434/v1` unless set (LM Studio: `http://localhost:1234/v1`); **Local LLM API key** is needed only when the server asks for one. The model field lists the server’s models; with none chosen, its first model is used.
