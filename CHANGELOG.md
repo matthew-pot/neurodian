@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.40.0
+
+- AI actions can now run on the provider of the chat panel: Settings → AI actions → Provider has **Same as the panel (Local LLM)** (named after the panel’s provider). Switch the panel to Local LLM, Codex or an API gateway and Translate, Let AI improve the note and every other action follow it. It is the default of a new install. A vault set up before keeps the provider it has (Claude Code unless you chose another), so that no action moves to another model or another bill by itself; choose Same as the panel to have it follow. An action that needs web search still says so when the panel’s provider has none (Local LLM).
+
 ## 2.39.1
 
 - The model in the windows and submenus of AI actions (Run with instruction, Translate, Let AI improve the note, Debug code, Write a score, the AI dictionary …) now names the provider the action runs on: “Model (Claude Code)”, “Model (Local LLM)”. The panel and AI actions each have their provider (AI actions: Settings → AI actions), so with the panel on Local LLM and AI actions on Claude Code, the windows showed Opus or Sonnet with nothing to say that Claude Code would run them.
