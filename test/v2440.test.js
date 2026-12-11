@@ -86,3 +86,13 @@ test('2.45.0: speech recognition services added: in cloudVoice and the methods o
   assert.ok(ai.cloudVoice.openai && ai.ND_ENGINES.includes('openai'), 'the others stay');
   assert.match(SRC, /const url=\/\\\/audio\\\/transcriptions\$\/\.test\(spec\.url\)\?spec\.url:spec\.url\+'\/audio\/transcriptions';/);
 });
+
+test('2.45.1: the OpenRouter key is shown only where it is used, or when saved', () => {
+  const p = (s, saved = '') => ({ s: { gwService: 'openrouter', ai: { provider: 'claude' }, provider: 'claude', ...s }, app: { secretStorage: { getSecret: n => /openrouter$/.test(n) ? saved : '' } } });
+  assert.equal(ai.routerKeyShown(p({})), true, 'OpenRouter is the API gateway');
+  assert.equal(ai.routerKeyShown(p({ gwService: 'vercel' })), false);
+  assert.equal(ai.routerKeyShown(p({ gwService: 'vercel', claudeAuth: 'openrouter' })), true, 'Claude Code through OpenRouter');
+  assert.equal(ai.routerKeyShown(p({ gwService: 'vercel', ai: { provider: 'openrouter' } })), true, 'images go to OpenRouter');
+  assert.equal(ai.routerKeyShown(p({ gwService: 'vercel' }, 'sk-or-x')), true, 'a saved key can be seen and cleared');
+  assert.match(SRC, /if\(routerKeyShown\(p\)\)\{const k=keyField\(t\('key'\),'openrouter'\);if\(!gw\.router\)k\.setDesc\(t\('routerKeyDesc'\)\);\}/);
+});

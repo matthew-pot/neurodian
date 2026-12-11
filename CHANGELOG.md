@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.45.1
+
+- Settings → Connection: **OpenRouter API key** is shown only where it is used: with OpenRouter as the API gateway, with Claude Code through OpenRouter, or with the AI actions on the API gateway (Make an image sends its images to OpenRouter), and when a key is saved. With another API gateway it says what it is for; that gateway’s own key is in the field below.
+
 ## 2.45.0
 
 - **Add what is not in the lists** (Settings → Connection and Microphone), so that a new model, a new size or version of one, or a new service can be used without waiting for Neurodian:
