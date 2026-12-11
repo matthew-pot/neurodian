@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.32.0
+
+- **🌱 Add detail** and **🧹 Tidy up**, two new AI actions, right after Structure the note in the menu (also in a saved order). Both work on the whole note, or on the selection, show the text before and after, and are undone at once. **Let AI improve the note** suggests them too: Tidy up when the note repeats itself or has words that add nothing, Add detail when it is too brief to understand or use, each with what it would do there. They run after proofreading and before Structure the note.
+- **Add detail** writes in what the note leaves out: steps, reasons, conditions and exceptions, what a term means, a short example, at most about as much as is there. The note's own sentences stay. A fact it adds that the note does not give needs a source found with web search: the plugin checks it as for Add sources (a DOI with Crossref, a book in a catalogue, a page by fetching it) and writes it as a footnote built from what it found, never from the model; an added sentence whose source cannot be checked is left out, and the window says how many.
+- **Tidy up** removes what is not needed: a point made twice, filler, sentences that add nothing, asides. It adds nothing and keeps every distinct fact, number, link, tag and piece of code; the window names any link, URL, tag, footnote or number of the note that is no longer in the result.
+
 ## 2.31.3
 
 - **Retitle the note** (on a note and on a folder) now proposes names that start with a capital letter in languages that capitalize them, even when the note and its current name are all in lowercase (daily water drinking habits → Daily water drinking habits). Words written that way on purpose, such as iPhone or a command, stay as they are. Before, about one name in three for such a note started in lowercase.

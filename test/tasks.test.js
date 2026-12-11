@@ -55,12 +55,13 @@ test('Menu: right after Structure the note, in the default and in a saved order'
   const p = plugin();
   p.s.ai.menu = undefined;
   const list = ai.aiMenuLayout(p);
-  assert.equal(list[list.indexOf('ai-structure') + 1], 'ai-tasks');
+  // 2.32.0: Add detail and Tidy up come first, right after Structure the note.
+  assert.deepEqual(list.slice(list.indexOf('ai-structure'), list.indexOf('ai-structure') + 4), ['ai-structure', 'ai-elaborate', 'ai-tidy', 'ai-tasks']);
   // A saved order where Structure the note was moved: it follows it there.
   const q = plugin(); q.s.ai.menuMoves = 9;
   q.s.ai.menu = ['ai-structure', 'ai-prompt', '|', 'ai-translate', 'ai-tags-links'];
   const l2 = ai.aiMenuLayout(q);
-  assert.equal(l2[l2.indexOf('ai-structure') + 1], 'ai-tasks');
+  assert.deepEqual(l2.slice(l2.indexOf('ai-structure'), l2.indexOf('ai-structure') + 4), ['ai-structure', 'ai-elaborate', 'ai-tidy', 'ai-tasks']);
   const J = main.revjInternals;
   assert.ok(!J.ND_SEL_ACTIONS.includes('ai-tasks'));
   for (const k of Object.keys(J.ND_EMBED_MENU)) assert.ok(!J.ND_EMBED_MENU[k].includes('ai-tasks'), k);
