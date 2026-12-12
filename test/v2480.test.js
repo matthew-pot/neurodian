@@ -54,10 +54,10 @@ test('2.48.0: the folder that holds them all, and Organize only for notes of one
 
 test('2.48.0: the menu of the selection, with the emoji and names of the folder menu', () => {
   const titles = [];
-  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; } };
+  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; }, addSeparator: () => menu };
   ai.fsMenu(p, menu, [F['Notes/a.md'], F['Notes/b.md']]);
   assert.match(titles[0], /^✨ /);
-  assert.deepEqual(titles.slice(1).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
+  assert.deepEqual(titles.slice(-ai.FD_ACTIONS.length).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
   assert.ok(titles.includes('🧹 フォルダをクリーンアップする'));
   // No note selected: no menu.
   const none = [];

@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.49.0
+
+- **AI actions on a whole note from the menu of a note, a tab, a folder and several notes selected**: right-click → ✨ AI actions now has Run with instruction, the saved instructions, Instruct by voice, Let AI improve the note, Translate, Add furigana, Proofread, Summarize text or PDF, Elaborate and Add or show sources (the folder actions follow, after a line).
+  - One note (file explorer, tab): the note is opened and its text selected, then the action runs as from the editor menu. Its choices (the language, the length, the kind, the citation style…) are asked in a window.
+  - A folder or several notes: the choices are made once. Each note is sent to AI, a few at a time, and nothing is written until one window shows the notes changed (+/− lines); those ticked are written, unless they were edited since, and one undo reverts them all. Confirmations of an action (the corrections of Proofread…) come one at a time. Notes with no text are left out.
+  - Let AI improve the note on several notes opens them one after another: each, as on one note, with its proposals to choose from, the next when the one before is done.
+
 ## 2.48.1
 
 - **Drag to select in the file explorer**: a left drag that starts on a note or folder not selected selects every item from there to the pointer, and the list scrolls when the pointer is near its top or bottom. The selection stays when the button is released; right-click it for the ✨ AI actions of 2.48.0. A drag that starts on a selected item moves it, as before (to move one item, Option-click it first, Alt-click on Windows). Settings → menu items → **Drag to select in the file explorer** (on) turns it off, and every drag moves again.

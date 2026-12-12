@@ -50,11 +50,11 @@ test('Folder (2.16.0): each item of the folder menu has the emoji of the same ac
   for (const [k, id] of Object.entries(same)) assert.equal(ai.FD_EMOJI[k], ai.AI_MENU_EMOJI[id], k);
   // The menu: one ✨ item, its submenu with every action, each name after its emoji.
   const titles = [];
-  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; } };
+  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; }, addSeparator: () => menu };
   ai.fdMenu({ app: {}, s: { ai: {} }, lang: 'ja' }, menu, new TFolder('Notes'));
-  assert.equal(titles.length, 9);
   assert.match(titles[0], /^✨ /);
-  assert.deepEqual(titles.slice(1).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
+  // 2.49.0: the actions on each note come first; the actions of a folder are last.
+  assert.deepEqual(titles.slice(-ai.FD_ACTIONS.length).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
   assert.ok(titles.includes('✒️ タイトルを付け直す') && titles.includes('📂 フォルダを構造化する'));
   assert.ok(titles.every(t => !/…$/.test(t)), 'no ellipsis');
 });

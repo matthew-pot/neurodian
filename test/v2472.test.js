@@ -25,8 +25,8 @@ test('2.47.2: the menu of a tab, in the editor area and in a sidebar', () => {
   assert.match(SRC, /on\('file-menu',\(menu,file,source,leaf\)=>\{if\(file instanceof TFolder\)fdMenu\(p,menu,file\);else if\(source==='file-explorer-context-menu'\)fnMenu\(p,menu,file\);else if\(FN_TAB_MENUS\.includes\(source\)\)fnMenu\(p,menu,file,leaf\);\}\)\);/);
   // Every action of the menu goes to the tab right-clicked.
   const menu = SRC.slice(SRC.indexOf('function fnMenu(p,menu,file,tab){'), SRC.indexOf('function fnMenu(p,menu,file,tab){') + 3000);
-  assert.equal((menu.match(/fnRun\(p,file,/g) || []).length, 5);
-  assert.equal((menu.match(/fnRun\(p,file,[^\]]*,tab\)\]/g) || []).length, 5);
+  assert.equal((menu.match(/fnRun\(p,file,/g) || []).length, 6);
+  assert.equal((menu.match(/fnRun\(p,file,[^\n]*?,tab\)/g) || []).length, 6, 'with 2.49.0’s actions');
 });
 
 test('2.47.2: the action runs in the tab right-clicked, even when the note is open in another tab too', async () => {

@@ -50,7 +50,7 @@ test('2.47.0: the request to AI and what is taken from its answer', () => {
 });
 
 test('2.47.0: safety of the run, in the source', () => {
-  const run = SRC.slice(SRC.indexOf('async function cuRun('), SRC.indexOf('// The menu of a folder in the file explorer.'));
+  const run = SRC.slice(SRC.indexOf('async function cuRun('), SRC.indexOf('/* 2.48.0: several notes selected'));
   // Only what the user ticks, only when unchanged since it was read, and only into a trash.
   assert.match(run, /await aiChoose\(p,/);
   assert.match(run, /await p\.app\.vault\.read\(f\)!==c\.r\.doc\)\{edited\+\+;continue;\}/);
