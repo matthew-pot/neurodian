@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.47.1
+
+- **Decorate the text** (in Make it rich) colors text with four calm colors instead of the eight bright ones of the theme: red for warnings, blue for key terms, green for conclusions and results, purple for names, dates and numbers. Each has its own shade in light and in dark mode, with a contrast of 4.6:1 or more with the page (also on a background of the same color), and the four and the text of the note stay apart for protanopia, deuteranopia and tritanopia too. Color is never the only sign: a warning in red is also bold, and color goes on a few words only.
+  - The colors are written as `var(--nd-deco-red, var(--color-red))`: without Neurodian (Publish, another app), the theme's color is shown.
+  - Notes decorated before keep their text but are shown in the four colors (orange and yellow as red, cyan as blue, pink as purple). This also applies to text you colored yourself in the same way (`style="color: var(--color-red)"`).
+
 ## 2.47.0
 
 - **Clean up the folder** (🧹, in the ✨ AI actions of a folder's menu) finds the notes of the folder that are not needed and moves the ones you tick to the trash.

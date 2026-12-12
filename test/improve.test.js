@@ -250,7 +250,7 @@ test('an embed goes on a line after the paragraph it belongs to', () => {
 test('Decorate: only decoration is kept, and a change of words is warned about', async () => {
   const input = 'Meet on <b>14 March</b> at Gion.\n\n```js\nx<y>z\n```\n';
   const md = 'Meet on <b>14 March</b> at <span style="color: var(--color-red); position: fixed" onclick="x()">Gion</span>.<script>alert(1)</script>\n\n```js\nx<y>z\n```';
-  assert.equal(ai.imDecoClean(md, input), 'Meet on <b>14 March</b> at <span style="color: var(--color-red)">Gion</span>.alert(1)\n\n```js\nx<y>z\n```');
+  assert.equal(ai.imDecoClean(md, input), 'Meet on <b>14 March</b> at <span style="color: var(--nd-deco-red, var(--color-red))">Gion</span>.alert(1)\n\n```js\nx<y>z\n```');
   assert.equal(ai.imDecoWords('**Meet** on <u>14</u> ==March=='), ai.imDecoWords('Meet on 14 March'));
   const diffs = [];
   onModal = m => { diffs.push(m); m.answer = true; };
