@@ -1022,3 +1022,25 @@ span[style^="color: var(--color-cyan)"],span[style*="; color: var(--color-cyan)"
 span[style^="color: var(--color-blue)"],span[style*="; color: var(--color-blue)"],span[style^="color:var(--color-blue)"],span[style*="; color:var(--color-blue)"]{--color-blue:var(--nd-deco-blue)}
 span[style^="color: var(--color-purple)"],span[style*="; color: var(--color-purple)"],span[style^="color:var(--color-purple)"],span[style*="; color:var(--color-purple)"]{--color-purple:var(--nd-deco-purple)}
 span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"],span[style^="color:var(--color-pink)"],span[style*="; color:var(--color-pink)"]{--color-pink:var(--nd-deco-purple)}
+
+/* 2.51.0: Atlas of notes: the side panel, the cards under an answer of the chat, the status bar. */
+.nd-at-view { padding: var(--size-4-3); display: flex; flex-direction: column; gap: var(--size-4-2); font-size: var(--font-ui-small); }
+.nd-at-view h4, .nd-at-view h5 { margin: var(--size-4-2) 0 0; }
+.nd-at-status, .nd-at-muted { color: var(--text-muted); font-size: var(--font-ui-small); margin: 0; }
+.nd-at-warn { color: var(--color-orange); font-size: var(--font-ui-small); margin: 0; }
+.nd-at-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.nd-at-kind { font-weight: var(--font-semibold); }
+.nd-at-stale { color: var(--color-orange); }
+.nd-at-view textarea.nd-at-summary { width: 100%; resize: vertical; font-family: var(--font-text); font-size: var(--font-ui-small); }
+.nd-at-chips { display: flex; flex-wrap: wrap; gap: var(--size-4-1); }
+.nd-at-chip { padding: 0 var(--size-4-2); border-radius: var(--radius-l); background: var(--background-modifier-hover); color: var(--text-muted); }
+.nd-at-claims ul { margin: var(--size-4-1) 0; padding-left: var(--size-4-4); }
+.nd-at-claims summary, .nd-at-links summary, .nd-at-used summary { cursor: pointer; color: var(--text-muted); }
+.nd-at-row { display: flex; align-items: baseline; gap: var(--size-4-2); min-width: 0; }
+.nd-at-type { flex: none; color: var(--text-muted); min-width: 7em; }
+.nd-at-link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nd-at-remove { margin-left: auto; flex: none; padding: 0 var(--size-4-1); height: auto; }
+.nd-at-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); margin-top: var(--size-4-2); }
+.nd-at-used { margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
+.nd-at-used .nd-at-row { padding-left: var(--size-4-3); }
+.nd-at-bar[hidden] { display: none; }

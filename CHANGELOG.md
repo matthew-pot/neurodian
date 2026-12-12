@@ -2,6 +2,20 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.51.0
+
+- **Atlas of notes** (Settings → Neurodian → Atlas of notes; off by default): a map of the vault for the chat.
+  - **Cards**: AI reads each note once, up to 20 in one request with the lightest model, no tools and no access to the vault, and writes a card: a summary (200 characters at most), its kind, the people, projects, things and terms it names, its dates, and its main points with the words of the note they rest on. Only the notes changed are read again; a note changed only a little (MinHash similarity 0.9 or more) keeps its relations. A note of fewer than 40 characters gets a card without AI.
+  - **Relations**: for each card, up to 8 notes sharing names, words or a link are candidates, and AI judges up to 10 pairs in one request: same topic, contradicts, elaborates, example of, updates, depends on, or none. A relation is kept only with a quote from each note, word for word.
+  - **With each message of the chat**, the cards it concerns (8 by default, 0 to 12, 2,000 characters at most), found without AI in a few milliseconds: BM25F over the title, the summary and the names (Japanese and Chinese by pairs of characters), personalized PageRank over the links and relations from the notes found and the note open, reciprocal rank fusion, then maximal marginal relevance so that like cards are not sent twice. The note open, cards that read like instructions, and, when a note and the note it updates both come, the older one are not sent. They go above the memory, marked as data and not as instructions. Under each answer, **Atlas: n notes** opens to list them with why each came (the words found, or the note it is related to).
+  - **Side panel** (command **Atlas of notes**, or the status bar): the card of the note open, with its summary to edit (an edited summary is kept when the note is read again), names, main points, related notes by relation (× removes one, and it is not proposed again), links, and the cards sent with the last message.
+  - **Before it starts**, an estimate: notes and characters, input tokens, AI requests and days at the daily limit (200 notes a day by default; 50, 100, 200, 500 or 1,000). It runs every 10 minutes, waits while a chat or an AI action is running, leaves a note alone for 10 minutes after it was changed, and backs off for an hour after an error.
+  - Never read: folders AI cannot access, the memory folder, notes with `source: neurodian-web`, the atlas folder and the folders left out in the settings (their cards are deleted). Cards with anything that looks like a secret are not kept.
+  - Kept in `.neurodian/atlas/cards.jsonl` and `edges.jsonl` (the folder can be changed; Obsidian Sync does not sync dot folders). Renames, moves and deletions of notes and folders are followed.
+  - Commands: Atlas of notes, Update the atlas now, Pause or resume making the atlas, Make the atlas again, Delete the atlas (deletes the folder and turns the atlas off; notes are never changed).
+- **main.js is 600 KB smaller (5.14 MB → 4.54 MB)**: MathLive, the formula field of Enter a formula…, is kept compressed with Brotli and unpacked the first time the panel opens (about 2 ms). Before it runs, its SHA-256 is checked against that of `mathlive.min.js` 0.111.4 on npm, and it is not run when it differs; it is the only code main.js runs from a string.
+  - MathLive is again unmodified: the Russian strings of its keyboard and menu (2.7.0), written into the library until now, are given through `MathfieldElement.strings`. The message “Can't use relative paths to specify assets location” no longer appears in the console.
+
 ## 2.50.0
 
 - **Make a document…: two new kinds in Creative writing, 162 kinds instead of 160.**

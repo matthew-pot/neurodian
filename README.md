@@ -39,6 +39,8 @@ Every question and answer is written into a note as the chat goes on: into the n
 
 With **Memory** (on by default), the chat remembers what matters, the way a brain does. Once a day, the AI reads the conversations written into your notes, with no tools and no access to your vault, and proposes what is worth keeping: facts, preferences, decisions, projects. Each proposal shows the words of the conversation it rests on, and nothing is remembered until you approve it. The memory is kept as plain notes in a `Memory` folder that you can read and edit, and each new message brings back the notes it concerns. Claude Code in the terminal can read it too. [More about Memory](#memory)
 
+The **Atlas of notes** (off by default) adds a map of the whole vault: a card for each note and the relations between notes, made by AI a few at a time. Each message then takes the cards it concerns, found without AI, so that the AI knows which notes to open. [More about the atlas](#atlas-of-notes)
+
 ## Any model, through the API gateway you use
 
 Choose the provider **OpenRouter**, then pick the service you use in Settings → Connection → **API gateway**: OpenRouter itself or one of 16 others, Vercel AI Gateway, Cloudflare AI Gateway, Portkey, Kong AI Gateway, Together AI, Fireworks AI, DeepInfra, LiteLLM, Bifrost, SiliconFlow, Alibaba Cloud Model Studio, Baidu Qianfan, Volcano Engine Ark, 302.AI, OfoxAI, Yomi API and Router One, or any other OpenAI-compatible API. The chat and the AI actions then go through it with your own key, and the provider is named after it. Each service keeps its own URL, key and headers; self-hosted gateways such as LiteLLM, Bifrost and Kong need no key.
@@ -77,13 +79,14 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 | **Create** | Diagram or table (64 formats) · Make a chart from a table or data · Make an image (infographic) · Make a document… (162 kinds, with web research and checked sources) · Come up with ideas (proposals, other angles, questions) · Write code and Debug code |
 | **Bring in** | Collect the latest… news and videos, and subscribe · Make a web app and embed it (a page with data, or an app that keeps what you enter) · Embed a website, video, podcast, map, image or stock chart from words · Embed a link from words (to the web or a note of the vault; a link card or a plain link) · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
 | **Math and music** | Enter a formula (exact computing, graphs, balancing chemical equations, about 1,480 named formulas) · Write a score (ABC notation, drawn in the note) |
-| **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
+| **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Atlas of notes (a card for each note and the relations between notes, sent with each message) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
 | **Chat** | Floating bar, sidebar, bottom pane or full page · voice · attachments · Claude Code and Codex slash commands · approvals · folders AI cannot access |
 
 Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🗺️ Atlas of notes** (2.51.0): a card for each note (summary, kind, names, dates, main points with their quotes) and the relations between notes (same topic, contradicts, elaborates, example of, updates, depends on), made by AI a few at a time. Each message of the chat takes the cards it concerns, found without AI, and a side panel shows the card of the note open. Off by default; turning it on shows an estimate first.
 - **🌐 API gateways** (2.36.0): the provider OpenRouter now also connects to 15 other API gateways and model hosts (Vercel AI Gateway, Cloudflare AI Gateway, Portkey, LiteLLM, Together AI, Alibaba Cloud Model Studio and more) or any OpenAI-compatible API, each with its own URL, API key and headers. Your OpenRouter settings stay as they are.
 - **🖥️ Local LLM** (2.34.0): a fourth provider, for a model that runs on your computer with Ollama or LM Studio. The chat and most AI actions then work without an account or an internet connection, and the text they send goes only to that server; actions that search the web, and making images, still need another provider.
 - **🌱 Add detail and 🧹 Tidy up** (2.32.0): two new AI actions, right after Structure the note, that Let AI improve the note also suggests. Add detail writes in what the note leaves out (steps, reasons, conditions, what a term means, an example); a fact it adds comes with a source checked by the plugin, as a footnote, and an added sentence whose source cannot be checked is left out. Tidy up removes what is not needed: a point made twice, filler, asides. Both show the text before and after, and one undo reverts them.
@@ -119,6 +122,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - The chat writes only to the note you pick (or a new note per thread), and nothing at all with both **Write to current note** and **Write to a new note** off.
 - Japanese Wikipedia is never used as a source when AI searches the web, because the quality of its information has serious problems.
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
+- The [Atlas of notes](#atlas-of-notes) is off by default. When on, it sends the notes (not those in folders AI cannot access) to the provider of AI actions, a few each day, as the estimate shown before it starts says.
 - [Memory](#memory) is on by default, and nothing is remembered until you approve it. Consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions; turn Memory off in the settings to stop it.
 - With **Local LLM**, the text the chat and AI actions send to the AI goes only to the local LLM server set in the settings (by default Ollama on your own computer).
 - With another **API gateway**, the text the chat and AI actions send goes to the service chosen in the settings (and from there to the model’s provider), with your own key.
@@ -133,7 +137,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 
 ## Documentation
 
-[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [Continue a conversation](#continue-a-conversation) · [Memory](#memory) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
+[Install and update](#install-and-update) · [Providers](#providers) · [Where the chat is shown](#where-the-chat-is-shown) · [Conversation and notes](#conversation-and-notes) · [Continue a conversation](#continue-a-conversation) · [Memory](#memory) · [Atlas of notes](#atlas-of-notes) · [AI actions](#ai-actions) · [Vertical preview](#vertical-preview) · [Enter a formula](#enter-a-formula) · [Manage tasks](#manage-tasks) · [Make a chart](#make-a-chart-from-a-table-or-data) · [Write a score](#write-a-score) · [Attaching files](#attaching-files) · [Commands and permissions](#commands-and-permissions) · [Run in Terminal](#run-in-terminal-macos) · [Folders AI cannot access](#folders-ai-cannot-access) · [Voice input](#voice-input) · [License](#license)
 
 ## Install and update
 
@@ -229,6 +233,18 @@ Memory/
 - **Remember the selection** (editor command) proposes the selected text as a memory, without AI.
 - **Claude Code in the terminal.** **Add to CLAUDE.md** adds a marked block to `CLAUDE.md` at the root of the vault that imports the index (`@Memory/MEMORY.md`) with short rules, so that Claude Code started in the vault knows the memory too. **Remove from CLAUDE.md** takes the block out and leaves the rest of the file as it was (a file that held only the block goes to the trash).
 - The folder (`Memory` by default) can be changed. In a folder AI cannot access, the memory is not used.
+
+## Atlas of notes
+
+A map of the vault for the chat (Settings → Neurodian → Atlas of notes; **off by default**). Little by little, AI reads each note once and writes a card for it: a summary, its kind (meeting, idea, journal, reference, record, project, person, how-to, chat or other), the people, projects, things and terms it names, its dates, and its main points, each with the words of the note it rests on. It then judges pairs of notes that look related and keeps the relations it finds: same topic, contradicts, elaborates, example of, updates, depends on. Each message of the chat takes the cards it concerns (8 by default), found without AI, so that the AI knows which notes to open.
+
+- **Turning it on** shows an estimate first: the notes and characters to read, the input tokens and AI requests in all, and the days it takes at the daily limit (200 notes a day by default; 50 to 1,000). Afterwards only the notes changed are read again; a note changed only a little keeps its card's relations.
+- **What is read.** The provider of AI actions, with its lightest model, no tools and no access to the vault, reads up to 20 notes in one request (a long note as its beginning and its end) and, for relations, the cards and a few paragraphs of each pair. It waits while a chat or an AI action is running, and leaves a note alone for 10 minutes after it was changed. Notes in [Folders AI cannot access](#folders-ai-cannot-access), the memory folder, notes with `source: neurodian-web` and folders you leave out in the settings are never read.
+- **Checks.** A main point or a relation is kept only when its quote is in the note, word for word. A card with anything that looks like a secret is not kept; a card that reads like an instruction to the AI is kept but never sent. The cards go with a message marked as data and not as instructions.
+- **Finding the cards for a message.** Words of the message are looked up in the cards (titles count most, Japanese and Chinese by pairs of characters), then spread over the links and relations of the notes found and of the note open (a note linked to everything counts less), and the two lists are merged. Cards much like one already chosen are left out, and when a note updates another, only the newer is sent. It takes a few milliseconds for 10,000 notes. Under each answer, **Atlas: n notes** opens to list them, each with why it came.
+- **The side panel** (**Atlas of notes** in the command palette, or click **Atlas** in the status bar) shows the card of the note open: its summary, which you can edit (an edited summary is kept when the note is read again), its names, main points, related notes by relation (× removes a relation, and it is not proposed again), its links, and the cards sent with the last message.
+- **Commands.** Atlas of notes · Update the atlas now · Pause or resume making the atlas · Make the atlas again · Delete the atlas. The status bar shows the cards made, ⏸ when paused and ⚠ after an error.
+- **Where it is kept.** `cards.jsonl` and `edges.jsonl` in `.neurodian/atlas` (can be changed). Obsidian Sync does not sync folders whose names start with a dot: choose another folder to sync the atlas. Renaming, moving and deleting notes are followed. **Delete the atlas** deletes the folder and turns the atlas off; notes are never changed.
 
 ## AI actions
 

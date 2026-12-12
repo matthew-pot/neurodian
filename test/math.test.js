@@ -378,14 +378,39 @@ test('palettes and "How to type" (5.6.2, 5.6.5): 20 chemistry buttons, charges w
 test('MathLive is bundled, started only when the panel opens, and fetches nothing (7.5, 10.4)', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
   const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'styles.css'), 'utf8');
-  assert.match(src, /\/\/ <mathlive> MathLive 0\.111\.4 \(MIT/);
-  assert.match(src, /function mMathLiveModule\(\)\{const module=\{exports:\{\}\},exports=module\.exports;/);
+  assert.match(src, /\/\/ <mathlive> MathLive 0\.111\.4 \(MIT, [^\n]*mathlive\.min\.js unmodified, compressed with Brotli/);
+  assert.match(src, /function mMathLiveModule\(\)\{\n  const js=require\('zlib'\)\.brotliDecompressSync\(Buffer\.from\(M_MATHLIVE_PACKED,'base64'\)\);/);
   assert.match(src, /E\.fontsDirectory=null;E\.soundsDirectory=null;/);
   // Loading main.js (above) defined no custom element: MathLive's code did not run.
   assert.equal(typeof globalThis.customElements, 'undefined');
   for (const f of ['KaTeX_Main', 'KaTeX_Math', 'KaTeX_AMS', 'KaTeX_Size1']) assert.ok(css.includes('font-family:' + f), f);
   assert.ok(!/url\(fonts\//.test(css), 'fonts are data: URIs');
   assert.match(css, /--ML__static-fonts:true/);
+});
+
+test('MathLive is kept compressed, and unpacks to mathlive.min.js of the package byte for byte (2.51.0)', () => {
+  const fs = require('fs'), zlib = require('zlib'), crypto = require('crypto');
+  const src = fs.readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  const sha = /^const M_MATHLIVE_SHA256='([0-9a-f]{64})';$/m.exec(src)[1];
+  const js = zlib.brotliDecompressSync(Buffer.from(M.M_MATHLIVE_PACKED, 'base64'));
+  assert.equal(crypto.createHash('sha256').update(js).digest('hex'), sha);
+  // The SHA-256 of mathlive.min.js of mathlive@0.111.4 on npm, without its last line (//# sourceMappingURL=…).
+  assert.equal(sha, '9967efce1bf98421748a8f3541739d700bf1c0beb6eb7f4c0765bd512ba65388');
+  const text = js.toString('utf8');
+  assert.match(text, /^\/\*\* MathLive 0\.111\.4 \*\//);
+  assert.ok(!text.includes('Символы'), 'no string of the plugin is written into MathLive');
+  // Russian is given to MathLive through MathfieldElement.strings, in the keys MathLive has for its other languages.
+  const keys = Object.keys(M.M_MATHLIVE_RU);
+  assert.equal(keys.length, 91);
+  for (const k of ['keyboard.tooltip.symbols', 'tooltip.copy to clipboard', 'color.white']) assert.ok(keys.includes(k), k);
+  for (const k of keys) assert.ok(text.includes('"' + k + '"'), k);
+  assert.match(src, /try\{E\.strings=\{ru:M_MATHLIVE_RU\};\}catch\{\}\n  try\{E\.locale=/);
+  // Code other than that file is not run: mMathLiveModule with other packed code throws before running it.
+  const fn = src.slice(src.indexOf('function mMathLiveModule(){'), src.indexOf('// </mathlive>'));
+  const other = zlib.brotliCompressSync(Buffer.from('globalThis.__ndRan=1;')).toString('base64');
+  const run = new Function('require', "const M_MATHLIVE_SHA256='" + sha + "',M_MATHLIVE_PACKED='" + other + "';" + fn + 'return mMathLiveModule();');
+  assert.throws(() => run(require), /not mathlive\.min\.js 0\.111\.4: not run/);
+  assert.equal(globalThis.__ndRan, undefined);
 });
 
 // ---- Graph (2.5.7) ----

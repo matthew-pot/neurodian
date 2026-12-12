@@ -53,9 +53,14 @@ copyright (c) 2017 - present Arno Gourdol, licensed under the MIT License: see
 
 How it is included: [tools/embed-mathlive.js](tools/embed-mathlive.js) writes
 the unmodified `mathlive.min.js` of the package into main.js, between the
-`<mathlive>` markers, inside a function that runs only when the panel first
-opens, and its KaTeX fonts (woff2, base64) into styles.css, between the
-`<mathlive-fonts>` markers. MathLive is configured to fetch no fonts and no
+`<mathlive>` markers, compressed with Brotli and written in base64, with its
+SHA-256 (since 2.51.0; unpacking gives the file of the package byte for byte).
+A function unpacks it only when the panel first opens, checks its SHA-256,
+and runs it only when it is that of the package; this is the only code
+main.js runs from a string. The plugin
+gives MathLive its Russian strings through `MathfieldElement.strings`; they are
+not written into the library. The tool also writes its KaTeX fonts (woff2,
+base64) into styles.css, between the `<mathlive-fonts>` markers. MathLive is configured to fetch no fonts and no
 sounds (`fontsDirectory` and `soundsDirectory` are null).
 
 MathLive's package contains the KaTeX fonts (KaTeX, https://github.com/KaTeX/KaTeX,

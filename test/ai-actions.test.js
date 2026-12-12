@@ -1545,9 +1545,11 @@ test('Look up meaning searches the web by default; saved settings from before 1.
 // ---------- 2.0 ----------
 test('Braille tables: in main.js, nothing downloaded at run time (specification rev. D, 7.5 and 10.2)', async () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
-  // No download of dependencies, and nothing run as code from a string.
+  // No download of dependencies, and nothing run as code from a string, except the bundled MathLive (2.51.0): one
+  // new Function, run only after the SHA-256 of the code is checked (test/math.test.js checks it is that of npm).
   assert.equal(/raw\.githubusercontent\.com|github\.com\/[^'"]*\/releases\/download/.test(src.replace(/\/\/[^\n]*/g, '')), false);
-  assert.equal(/new Function\(|\beval\(/.test(src), false);
+  assert.equal(src.match(/new Function\(|\beval\(/g).length, 1);
+  assert.match(src, /\n  if\(require\('crypto'\)\.createHash\('sha256'\)\.update\(js\)\.digest\('hex'\)!==M_MATHLIVE_SHA256\)throw new Error\([^\n]*\n  const module=\{exports:\{\}\};\n  new Function\('module','exports',/);
   assert.ok(ai.aiLouisTablesSize() > 500000);
   assert.equal(fs.existsSync(path.join(__dirname, '..', 'braille-tables.json')), false);
   assert.equal((await ai.aiEncode('braille', 'en-US', 'Hello, world!')).text, '⠠⠓⠑⠇⠇⠕⠂⠀⠸⠺⠖');
