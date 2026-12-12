@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 160);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 160);
+  assert.equal(ai.AI_DOC_KINDS.length, 162);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 162);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -214,8 +214,8 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究', '15. 技術・製造', '16. 医療', '17. 創作']);
   // 2.30.1: the questionnaire, FAQ, checklist and summary are general formats too.
   assert.deepEqual(ids(rows).slice(0, 9), ['research-report', 'handout', 'slides', 'table', 'survey', 'faq', 'checklist', 'summary', 'business-plan']);
-  assert.equal(ids(rows).length, 174);
-  assert.equal(new Set(ids(rows)).size, 160);
+  assert.equal(ids(rows).length, 176);
+  assert.equal(new Set(ids(rows)).size, 162);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -235,7 +235,7 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   // The filter: Japanese, English, id, and the group's name.
   assert.equal(ai.aiDocSearch(p, '議事')[0], 'minutes');
   assert.equal(ai.aiDocSearch(p, 'press')[0], 'press-release');
-  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'character-sheet', 'synopsis', 'treatment', 'screenplay', 'essay', 'novel']);
+  assert.deepEqual(ai.aiDocSearch(p, '創作'), ['plot', 'character-sheet', 'synopsis', 'treatment', 'screenplay', 'ttrpg-scenario', 'essay', 'journal', 'novel']);
   assert.deepEqual(ids(ai.aiDocRows(p, 'zzzz')), []);
   // Saved settings are cleaned on load; the kinds of 2.4 are kept.
   const S = { docKind: 'gone', docPinned: ['faq', 'x', 'faq'], docRecent: ['script', 5, 'table'] };
@@ -564,7 +564,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
-    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 160, lang);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 162, lang);
   }
   // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
   const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);

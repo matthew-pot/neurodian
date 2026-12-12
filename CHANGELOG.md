@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.50.0
+
+- **Make a document…: two new kinds in Creative writing, 162 kinds instead of 160.**
+  - **TTRPG scenario (adventure)**: a scenario for a tabletop role-playing game, written for the game master: the system, players, play time and content warnings, the truth behind the events, the hooks, then each scene with the text to read aloud (as a quote), clues, checks in the terms of the system named (system-neutral when none is), and NPCs, then a clue chart so that no essential clue can be missed, the endings and the handouts. Text, maps and statistics of published rulebooks and adventures are never copied. The filter also finds it as TRPG, D&D, Call of Cthulhu, クトゥルフ神話TRPG, one-shot, 跑团 and other names.
+  - **Journal (account of an experience)**: an experience told in the first person and in time order (a trip, an illness, studying abroad, an exam, a change of career…): what happened, what was felt, the difficulties, and what was learned, with advice for readers. Unlike the personal essay it tells the whole experience; no event, person, place, date or number is invented. Also found as 闘病記, 合格体験記, 旅行記, memoir, travelogue and other names.
+
 ## 2.49.2
 
 - **AI actions on many notes (a folder, several notes selected) run on all of them**: before, only the first 100 were run. Now every note is run, unless they are more than 100 and half the notes of the vault or more; then the start window says so and the action does not run. Up to 100 notes always run, as before.
