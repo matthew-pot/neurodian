@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.48.0
+
+- **Several notes at once**: select notes in the file explorer (Shift-click for a range, Cmd/Ctrl-click one by one) and right-click them: the menu has the ✨ AI actions of a folder, run on the notes selected alone. As on a folder, one action runs at a time, its proposals are checked in one window, only those ticked are written, and one undo reverts them.
+  - Organize the folder is offered when the notes are all in the same folder. A map of content and Clean up the folder use the folder that holds all the notes selected.
+  - Items that are not notes, notes in folders AI cannot access and the memory folder are left out; at most 100 notes are run at a time.
+
 ## 2.47.3
 
 - styles.css has no `!important` (Obsidian's guidelines). The rows hidden by the settings search are hidden by a more specific selector, and the colors of notes decorated before 2.47.1 are given by the theme's variable they name (`--color-red` …), set to the new color on those elements. Nothing looks different.
