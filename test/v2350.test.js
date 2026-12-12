@@ -162,8 +162,8 @@ test('More AI actions offers the actions on a whole note, not those for an embed
     assert.ok(!ai.fnFits(ai.aiAction(id)), id);
 });
 
-test('The menu is added only in the file explorer', () => {
-  assert.match(SRC, /else if\(source==='file-explorer-context-menu'\)fnMenu\(p,menu,file\)/);
+test('The menu is added in the file explorer and (2.47.2) in the menu of a tab', () => {
+  assert.match(SRC, /else if\(source==='file-explorer-context-menu'\)fnMenu\(p,menu,file\);else if\(FN_TAB_MENUS\.includes\(source\)\)fnMenu\(p,menu,file,leaf\)/);
 });
 
 test('Move to a suitable folder is translated in every language', () => {

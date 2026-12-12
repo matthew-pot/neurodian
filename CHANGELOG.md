@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.47.2
+
+- The menu of a note's tab (right-click on the tab, in the editor area or in a sidebar) has the ✨ AI actions of the note, as in the file explorer. They run in that tab, also when the note is open in another tab too.
+
 ## 2.47.1
 
 - **Decorate the text** (in Make it rich) colors text with four calm colors instead of the eight bright ones of the theme: red for warnings, blue for key terms, green for conclusions and results, purple for names, dates and numbers. Each has its own shade in light and in dark mode, with a contrast of 4.6:1 or more with the page (also on a background of the same color), and the four and the text of the note stay apart for protanopia, deuteranopia and tritanopia too. Color is never the only sign: a warning in red is also bold, and color goes on a few words only.

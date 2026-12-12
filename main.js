@@ -26785,10 +26785,11 @@ const FN_FOLDER_ACTIONS=['tags','retitle','structure','summary','highlight'];
 // up, or an instruction selected in the note.
 const FN_SKIP=new Set(['ai-moc','ai-run-instruction','ai-voice-write','ai-summarize-media','ai-define','ai-math-input','ai-score','ai-latest']);
 const fnFits=a=>!!a && !FN_SKIP.has(a.id) && !a.pdfPicker && !a.mediaPicker && a.category!=='embed';
-// Opens the note in editing view (in its tab when it is open already) and selects its text without the properties.
-async function fnOpen(p,file){
+// Opens the note in editing view (in its tab when it is open already: the tab whose menu it was, 2.47.2) and selects
+// its text without the properties.
+async function fnOpen(p,file,tab){
   const ws=p.app.workspace;
-  let leaf=ws.getLeavesOfType('markdown').find(l=>l.view?.file===file);
+  let leaf=tab?.view?.file===file && tab.view.getViewType?.()==='markdown'?tab:ws.getLeavesOfType('markdown').find(l=>l.view?.file===file);
   if(!leaf){leaf=ws.getLeaf(false);await leaf.openFile(file,{active:true,state:{mode:'source'}});}
   ws.setActiveLeaf(leaf,{focus:true});
   const view=leaf.view;
@@ -26801,8 +26802,8 @@ async function fnOpen(p,file){
   editor.focus();
   return {editor,view,tg:aiTarget(editor)};
 }
-function fnRun(p,file,run){
-  fnOpen(p,file).then(o=>{if(o && !p.dead)run(o.editor,o.view,o.tg);}).catch(e=>aiNotice(p,e?.message||String(e)));
+function fnRun(p,file,run,tab){
+  fnOpen(p,file,tab).then(o=>{if(o && !p.dead)run(o.editor,o.view,o.tg);}).catch(e=>aiNotice(p,e?.message||String(e)));
 }
 // More AI actions: every action of the menu that works on the whole note, in the menu's order.
 function fnPick(p,editor,view,tg){
@@ -26969,8 +26970,10 @@ function mocStart(p,file){
     else mocMake(p,{folder,hub:file,notes:mocRelated(p,file)}).catch(e=>aiNotice(p,e?.message||String(e)));
   }).open();
 }
-// The menu of a note in the file explorer.
-function fnMenu(p,menu,file){
+// 2.47.2: the menu of a tab, in the editor area or in a sidebar (Obsidian names the source of each).
+const FN_TAB_MENUS=['tab-header','sidebar-context-menu'];
+// The menu of a note in the file explorer, and (2.47.2) of its tab.
+function fnMenu(p,menu,file,tab){
   if(!(file instanceof TFile) || file.extension!=='md')return;
   menu.addItem(item=>{
     item.setTitle(ND_SPARK+aiT(p,'menu')).setIcon('sparkles');
@@ -26978,16 +26981,16 @@ function fnMenu(p,menu,file){
     const blocked=aiBlockedFolder(p,file),ids=aiMenuIds(p),saved=aiSavedPrompts(p);
     // [label, icon, run] or '|'; a submenu: [label, icon, null, [items…]].
     const list=[];
-    if(ids.has('ai-prompt'))list.push([aiEmo('ai-prompt')+aiT(p,'prompt'),'message-square',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-prompt'),e,v,tg))]);
-    if(saved.length)list.push([aiEmo('ai-run-instruction')+aiT(p,'savedMenu'),'bookmark',null,saved.map(t=>[aiSavedName(t),'bookmark',()=>fnRun(p,file,(e,v,tg)=>aiSavedRun(p,t,e,v,tg))])]);
-    if(ids.has('ai-voice'))list.push([aiEmo('ai-voice')+aiT(p,'vcInstruct'),'audio-lines',()=>fnRun(p,file,(e,v)=>vcStart(p,'instruct',e,v))]);
-    if(ids.has('ai-improve'))list.push([aiEmo('ai-improve')+aiT(p,'improve'),'wand-2',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-improve'),e,v,tg))]);
+    if(ids.has('ai-prompt'))list.push([aiEmo('ai-prompt')+aiT(p,'prompt'),'message-square',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-prompt'),e,v,tg),tab)]);
+    if(saved.length)list.push([aiEmo('ai-run-instruction')+aiT(p,'savedMenu'),'bookmark',null,saved.map(t=>[aiSavedName(t),'bookmark',()=>fnRun(p,file,(e,v,tg)=>aiSavedRun(p,t,e,v,tg),tab)])]);
+    if(ids.has('ai-voice'))list.push([aiEmo('ai-voice')+aiT(p,'vcInstruct'),'audio-lines',()=>fnRun(p,file,(e,v)=>vcStart(p,'instruct',e,v),tab)]);
+    if(ids.has('ai-improve'))list.push([aiEmo('ai-improve')+aiT(p,'improve'),'wand-2',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-improve'),e,v,tg),tab)]);
     list.push('|');
     for(const k of FN_FOLDER_ACTIONS)list.push([FD_EMOJI[k]+' '+fdLabel(p,k),null,()=>fdRun(p,k,file.parent,[file])]);
     list.push([FD_EMOJI.organize+' '+aiT(p,'fmMove'),'folder-input',()=>fnMove(p,file)]);
     list.push([FD_EMOJI.moc+' '+fdLabel(p,'moc'),'map',()=>mocStart(p,file)]);
     list.push('|');
-    list.push([aiEmo('more')+aiT(p,'moreActions'),'more-horizontal',()=>fnRun(p,file,(e,v,tg)=>fnPick(p,e,v,tg))]);
+    list.push([aiEmo('more')+aiT(p,'moreActions'),'more-horizontal',()=>fnRun(p,file,(e,v,tg)=>fnPick(p,e,v,tg),tab)]);
     const flat=list.filter(x=>x!=='|').flatMap(x=>x[3]?x[3]:[x]);
     if(blocked){
       const why=p.t('aiBlocked').replace('{folder}',blocked);
@@ -27226,7 +27229,7 @@ function fdSetup(p){
     if(!v?.file){aiNotice(p,aiT(p,'noTarget'));return;}
     rtStart(p,v.getMode?.()==='source'?v.editor:null,v);
   }});
-  p.registerEvent(p.app.workspace.on('file-menu',(menu,file,source)=>{if(file instanceof TFolder)fdMenu(p,menu,file);else if(source==='file-explorer-context-menu')fnMenu(p,menu,file);}));
+  p.registerEvent(p.app.workspace.on('file-menu',(menu,file,source,leaf)=>{if(file instanceof TFolder)fdMenu(p,menu,file);else if(source==='file-explorer-context-menu')fnMenu(p,menu,file);else if(FN_TAB_MENUS.includes(source))fnMenu(p,menu,file,leaf);}));
   // 2.39.0: Make a contents page, from the note open in the editor.
   p.addCommand({id:'ai-moc',name:aiT(p,'moc'),icon:'map',checkCallback:c=>{const f=p.app.workspace.getActiveFile();if(!(f instanceof TFile) || f.extension!=='md')return false;if(!c)mocStart(p,f);return true;}});
   // 2.35.0: Move to a suitable folder, for the note open in the editor.
@@ -29293,7 +29296,7 @@ Object.assign(ClaudeNoteCli.aiInternals,{ND_MEDIA_KINDS,ndMediaTarget,ndMediaMen
 Object.assign(ClaudeNoteCli.aiInternals,{mNaturalCompounds,mNaturalCands,mChemSuggest,fnMenu,fnFits,fnFolders,fnMovePrompt,fnMoveTarget,fnMove,fnMoveTo,FN_FOLDER_ACTIONS});
 Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeaderLines,gwProblem,gwRefused,directHeaders,directPost,names,options,AI_PROVIDER_NAMES});
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
-Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu,cuEmpty,cuIncoming,cuPrompt,cuJunk,cuRun,CU_BATCH,CU_HEAD});
+Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu,fnOpen,FN_TAB_MENUS,cuEmpty,cuIncoming,cuPrompt,cuJunk,cuRun,CU_BATCH,CU_HEAD});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
 Object.assign(ClaudeNoteCli.aiInternals,{ndFold,ndSearchTokens,ndSearchHit,ndSearchAlts,ndSearchMatch,ndSearchDict,ndMakeT,ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;
