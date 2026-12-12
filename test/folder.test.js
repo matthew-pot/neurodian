@@ -44,7 +44,7 @@ function vault(files) {
 }
 
 test('Folder (2.16.0): each item of the folder menu has the emoji of the same action in the editor menu', () => {
-  assert.deepEqual(ai.FD_ACTIONS, ['tags', 'retitle', 'structure', 'summary', 'highlight', 'moc', 'organize']);
+  assert.deepEqual(ai.FD_ACTIONS, ['tags', 'retitle', 'structure', 'summary', 'highlight', 'moc', 'organize', 'cleanup']);
   const same = { tags: 'ai-tags-links', retitle: 'ai-retitle', structure: 'ai-structure', summary: 'ai-summarize', highlight: 'ai-highlight', moc: 'ai-moc' };
   for (const k of ai.FD_ACTIONS) assert.ok(ai.FD_EMOJI[k], k + ' has an emoji');
   for (const [k, id] of Object.entries(same)) assert.equal(ai.FD_EMOJI[k], ai.AI_MENU_EMOJI[id], k);
@@ -52,7 +52,7 @@ test('Folder (2.16.0): each item of the folder menu has the emoji of the same ac
   const titles = [];
   const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; } };
   ai.fdMenu({ app: {}, s: { ai: {} }, lang: 'ja' }, menu, new TFolder('Notes'));
-  assert.equal(titles.length, 8);
+  assert.equal(titles.length, 9);
   assert.match(titles[0], /^✨ /);
   assert.deepEqual(titles.slice(1).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
   assert.ok(titles.includes('✒️ タイトルを付け直す') && titles.includes('📂 フォルダを構造化する'));

@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.47.0
+
+- **Clean up the folder** (🧹, in the ✨ AI actions of a folder's menu) finds the notes of the folder that are not needed and moves the ones you tick to the trash.
+  - Notes with nothing written in them are found without AI. AI reads the name and the first 600 characters of each other note (20 notes a request) and names those that are broken or meaningless, such as keys hit by accident, garbled text, a leftover test or a template never filled in, with the reason. It is told to leave a note out when in doubt; a short note with a word to remember, a link, a task or a quote is kept.
+  - Each note is shown with its reason, and only those you tick go to the trash. Only empty notes are ticked at first. Notes AI names, notes with only headings or only properties, notes other notes link to and notes open in a tab are not ticked.
+  - Notes go to Obsidian's trash (.trash), or to the system trash when Obsidian is set to it. They are never deleted for good. A note edited after it was read is kept. Notes in folders AI cannot access and the memory folder are not read.
+
 ## 2.46.0
 
 - **Search settings**: a search box at the top of the settings shows only the settings with the words typed, under their headings, and how many there are; a word that matches a heading shows its whole section. It searches the names and descriptions of the settings, their choices, buttons and placeholders. The box stays at the top while the settings scroll; Esc empties it.
