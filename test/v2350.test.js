@@ -137,7 +137,7 @@ test('A note in the file explorer has AI actions: the actions on a note, the fol
     assert.ok(titles.some(x => x.includes(t)), t + ' in ' + titles.join(' / '));
   // The saved instructions are a submenu of their own.
   const saved = top.sub.items.find(x => x !== '|' && x.sub);
-  assert.deepEqual(saved.sub.items.map(x => x.title), ['Make it shorter']);
+  assert.deepEqual(saved.sub.items.map(x => x.title), ['Make it shorter', 'Manage saved instructions'], 'and Manage (2.49.1)');
   // Every item has something to do.
   assert.ok(top.sub.items.filter(x => x !== '|' && !x.sub).every(x => typeof x.click === 'function'));
 });

@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.49.1
+
+- **Saved instructions is always in the ✨ AI actions of a note, a tab, a folder and several notes selected**, as in the editor menu: with no instruction saved it was left out. Its submenu has the instructions (or None saved, dimmed), then Manage saved instructions.
+
 ## 2.49.0
 
 - **AI actions on a whole note from the menu of a note, a tab, a folder and several notes selected**: right-click → ✨ AI actions now has Run with instruction, the saved instructions, Instruct by voice, Let AI improve the note, Translate, Add furigana, Proofread, Summarize text or PDF, Elaborate and Add or show sources (the folder actions follow, after a line).

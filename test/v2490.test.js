@@ -85,13 +85,21 @@ test('2.49.0: the menus: a note, a folder, several notes', () => {
   const p = { lang: 'ja', s: { ai: {} } };
   const list = ai.nbItems(p, () => {});
   const names = list.map(x => x[0]);
-  assert.deepEqual(names, ['💬 指示を入力して実行', '📢 音声で指示する', '🪄 AIにノートの改善をまかせる', '🌐 翻訳する', '🔤 ふりがなを振る', '✏️ 校正する', '📝 文章・PDFを要約する', '🌱 詳しくする', '📚 出典を付ける・表示する']);
+  assert.deepEqual(names, ['💬 指示を入力して実行', '🔖 保存した指示', '📢 音声で指示する', '🪄 AIにノートの改善をまかせる', '🌐 翻訳する', '🔤 ふりがなを振る', '✏️ 校正する', '📝 文章・PDFを要約する', '🌱 詳しくする', '📚 出典を付ける・表示する']);
   assert.deepEqual(list.at(-1)[3].map(x => x[0]), ['出典を付ける', '関連する出典を表示する']);
   assert.ok(names.every(t => !/…$/.test(t)), 'no ellipsis');
   // The saved instructions, in a submenu after Run with instruction.
   const withSaved = ai.nbItems({ lang: 'ja', s: { ai: { savedPrompts: ['Make it shorter', 'Add a title'] } } }, () => {});
   assert.equal(withSaved[1][0], '🔖 保存した指示');
-  assert.deepEqual(withSaved[1][3].map(x => x[0]), ['Make it shorter', 'Add a title']);
+  assert.deepEqual(withSaved[1][3].map(x => x[0]), ['Make it shorter', 'Add a title', '保存した指示を管理']);
+  // 2.49.1: none saved: still there, as in the editor menu, with None saved (dimmed) and Manage saved instructions.
+  const none = list[1][3];
+  assert.deepEqual(none.map(x => x[0]), ['保存した指示はありません', '保存した指示を管理']);
+  assert.equal(none[0][2], null);
+  const dim = [];
+  ai.nbAdd({ addItem: f => { const i = { setTitle: () => i, setIcon: () => i, onClick: () => i, setDisabled: v => (dim.push(v), i) }; f(i); } }, none);
+  assert.deepEqual(dim, [true]);
+  assert.match(SRC, /if\(ids\.has\('ai-run-instruction'\)\)list\.push\(nbSaved\(p,t=>fnRun\(/);
   assert.deepEqual(ai.nbItems(p, () => {}, ai.NB_MORE).map(x => x[0].split(' ')[0]), ['🌐', '🔤', '✏️', '📝', '🌱', '📚']);
   assert.match(SRC, /list\.push\(\.\.\.nbItems\(p,\(a,inGroup\)=>fnRun\(p,file,\(e,v,tg\)=>nbClick\(p,a,e,v,tg,inGroup\),tab\),NB_MORE\)\);/);
   assert.match(SRC, /function fdMenu\(p,menu,folder\)\{\n  if\(!\(folder instanceof TFolder\)\)return;\n  fdMenuOf\(p,menu,folder,null,FD_ACTIONS\);/);

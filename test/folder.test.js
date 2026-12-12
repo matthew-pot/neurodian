@@ -50,7 +50,7 @@ test('Folder (2.16.0): each item of the folder menu has the emoji of the same ac
   for (const [k, id] of Object.entries(same)) assert.equal(ai.FD_EMOJI[k], ai.AI_MENU_EMOJI[id], k);
   // The menu: one ✨ item, its submenu with every action, each name after its emoji.
   const titles = [];
-  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setSubmenu: () => menu }; fn(item); return menu; }, addSeparator: () => menu };
+  const menu = { addItem: fn => { const item = { setTitle: t => (titles.push(t), item), setIcon: () => item, onClick: () => item, setDisabled: () => item, setSubmenu: () => menu }; fn(item); return menu; }, addSeparator: () => menu };
   ai.fdMenu({ app: {}, s: { ai: {} }, lang: 'ja' }, menu, new TFolder('Notes'));
   assert.match(titles[0], /^✨ /);
   // 2.49.0: the actions on each note come first; the actions of a folder are last.

@@ -27032,13 +27032,20 @@ function nbItems(p,one,which=['ai-prompt','ai-run-instruction','ai-voice','ai-im
       continue;
     }
     if(id==='ai-run-instruction'){
-      if(saved.length)out.push([aiEmo(id)+aiT(p,'savedMenu'),'bookmark',null,saved.map(t=>[aiSavedName(t),'bookmark',()=>one(aiAction('ai-prompt'),false,t)])]);
+      if(ids.has(id))out.push(nbSaved(p,t=>one(aiAction('ai-prompt'),false,t)));
       continue;
     }
     const a=aiAction(id);
     if(a && ids.has(id) && !a.disabled)out.push(item(a,false));
   }
   return out;
+}
+// 2.49.1: Saved instructions, always in the menu as in the editor menu: the instructions (or None saved, dimmed),
+// then Manage saved instructions. run: the run of one of them.
+function nbSaved(p,run){
+  const saved=aiSavedPrompts(p);
+  const items=saved.length?saved.map(t=>[aiSavedName(t),'bookmark',()=>run(t)]):[[aiT(p,'savedNone'),'bookmark',null]];
+  return [aiEmo('ai-run-instruction')+aiT(p,'savedMenu'),'bookmark',null,[...items,[aiT(p,'savedManage'),'settings-2',()=>new AISavedModal(p).open()]]];
 }
 // The run of one item on several notes: a saved instruction, or the action as the editor menu would run it.
 function nbBegin(p,a,inGroup,saved){
@@ -27052,7 +27059,7 @@ function nbAdd(m,list){
     if(x==='|'){m.addSeparator();continue;}
     m.addItem(i=>{
       i.setTitle(x[0]);if(x[1])i.setIcon(x[1]);
-      if(!x[3]){i.onClick(()=>x[2]());return;}
+      if(!x[3]){if(x[2])i.onClick(()=>x[2]());else i.setDisabled(true);return;}
       const s=typeof i.setSubmenu==='function'?i.setSubmenu():null;
       if(s)nbAdd(s,x[3]);
     });
@@ -27076,7 +27083,7 @@ function fdMenuOf(p,menu,folder,chosen,acts){
     item.setTitle(ND_SPARK+aiT(p,'menu')).setIcon('sparkles');
     const sub=typeof item.setSubmenu==='function'?item.setSubmenu():null;
     if(sub){nbAdd(sub,list);return;}
-    const flat=list.filter(x=>x!=='|').flatMap(x=>x[3]?x[3].map(y=>[x[0]+' › '+y[0],y[1],y[2]]):[x]);
+    const flat=list.filter(x=>x!=='|').flatMap(x=>x[3]?x[3].map(y=>[x[0]+' › '+y[0],y[1],y[2]]):[x]).filter(x=>x[2]);
     item.onClick(()=>new AIOptionModal(p,flat.map((x,i)=>({id:String(i),label:x[0]})),aiT(p,'menu'),o=>flat[Number(o.id)][2]()).open());
   });
 }
@@ -27287,7 +27294,7 @@ function fnMenu(p,menu,file,tab){
     // [label, icon, run] or '|'; a submenu: [label, icon, null, [items…]].
     const list=[];
     if(ids.has('ai-prompt'))list.push([aiEmo('ai-prompt')+aiT(p,'prompt'),'message-square',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-prompt'),e,v,tg),tab)]);
-    if(saved.length)list.push([aiEmo('ai-run-instruction')+aiT(p,'savedMenu'),'bookmark',null,saved.map(t=>[aiSavedName(t),'bookmark',()=>fnRun(p,file,(e,v,tg)=>aiSavedRun(p,t,e,v,tg),tab)])]);
+    if(ids.has('ai-run-instruction'))list.push(nbSaved(p,t=>fnRun(p,file,(e,v,tg)=>aiSavedRun(p,t,e,v,tg),tab)));
     if(ids.has('ai-voice'))list.push([aiEmo('ai-voice')+aiT(p,'vcInstruct'),'audio-lines',()=>fnRun(p,file,(e,v)=>vcStart(p,'instruct',e,v),tab)]);
     if(ids.has('ai-improve'))list.push([aiEmo('ai-improve')+aiT(p,'improve'),'wand-2',()=>fnRun(p,file,(e,v,tg)=>aiStart(p,aiAction('ai-improve'),e,v,tg),tab)]);
     // 2.49.0: Translate, Add furigana, Proofread, Summarize, Elaborate, Add or show sources.
@@ -27298,7 +27305,7 @@ function fnMenu(p,menu,file,tab){
     list.push([FD_EMOJI.moc+' '+fdLabel(p,'moc'),'map',()=>mocStart(p,file)]);
     list.push('|');
     list.push([aiEmo('more')+aiT(p,'moreActions'),'more-horizontal',()=>fnRun(p,file,(e,v,tg)=>fnPick(p,e,v,tg),tab)]);
-    const flat=list.filter(x=>x!=='|').flatMap(x=>x[3]?x[3]:[x]);
+    const flat=list.filter(x=>x!=='|').flatMap(x=>x[3]?x[3]:[x]).filter(x=>x[2]);
     if(blocked){
       const why=p.t('aiBlocked').replace('{folder}',blocked);
       if(sub)sub.addItem(i=>i.setTitle(why).setIcon('lock').setDisabled(true));else item.setDisabled(true);
@@ -27310,10 +27317,10 @@ function fnMenu(p,menu,file,tab){
       if(x==='|'){m.addSeparator();return;}
       m.addItem(i=>{
         i.setTitle(x[0]);if(x[1])i.setIcon(x[1]);
-        if(!x[3]){i.onClick(()=>x[2]());return;}
+        if(!x[3]){if(x[2])i.onClick(()=>x[2]());else i.setDisabled(true);return;}
         const s2=typeof i.setSubmenu==='function'?i.setSubmenu():null;
         if(s2)for(const y of x[3])add(s2,y);
-        else i.onClick(()=>new AIOptionModal(p,x[3].map((y,k)=>({id:String(k),label:y[0]})),x[0],o=>x[3][Number(o.id)][2]()).open());
+        else{const ys=x[3].filter(y=>y[2]);i.onClick(()=>new AIOptionModal(p,ys.map((y,k)=>({id:String(k),label:y[0]})),x[0],o=>ys[Number(o.id)][2]()).open());}
       });
     };
     for(const x of list)add(sub,x);
@@ -29608,7 +29615,7 @@ Object.assign(ClaudeNoteCli.aiInternals,{ND_MEDIA_KINDS,ndMediaTarget,ndMediaMen
 Object.assign(ClaudeNoteCli.aiInternals,{mNaturalCompounds,mNaturalCands,mChemSuggest,fnMenu,fnFits,fnFolders,fnMovePrompt,fnMoveTarget,fnMove,fnMoveTo,FN_FOLDER_ACTIONS});
 Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeaderLines,gwProblem,gwRefused,directHeaders,directPost,names,options,AI_PROVIDER_NAMES});
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
-Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu,fnOpen,FN_TAB_MENUS,fdChosen,fdCommon,fdActionsFor,fsMenu,FDStartModal,feAttach,feItemAt,fePoint,feScroll,feOn,ndFileEditor,ndOneShot,nbClick,nbTarget,nbBatch,nbChoose,nbRun,nbImprove,nbIdle,nbItems,nbBegin,nbAdd,nbStart,fdMenuOf,NB_MORE,cuEmpty,cuIncoming,cuPrompt,cuJunk,cuRun,CU_BATCH,CU_HEAD});
+Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu,fnOpen,FN_TAB_MENUS,fdChosen,fdCommon,fdActionsFor,fsMenu,FDStartModal,feAttach,feItemAt,fePoint,feScroll,feOn,ndFileEditor,ndOneShot,nbClick,nbTarget,nbBatch,nbChoose,nbRun,nbImprove,nbIdle,nbItems,nbSaved,nbBegin,nbAdd,nbStart,fdMenuOf,NB_MORE,cuEmpty,cuIncoming,cuPrompt,cuJunk,cuRun,CU_BATCH,CU_HEAD});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
 Object.assign(ClaudeNoteCli.aiInternals,{ndFold,ndSearchTokens,ndSearchHit,ndSearchAlts,ndSearchMatch,ndSearchDict,ndMakeT,ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;
