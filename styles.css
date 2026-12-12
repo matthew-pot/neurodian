@@ -1044,3 +1044,13 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-at-used { margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
 .nd-at-used .nd-at-row { padding-left: var(--size-4-3); }
 .nd-at-bar[hidden] { display: none; }
+
+/* 2.52.0: Atlas of notes: overview, Find related notes */
+.nd-at-tabs { display: flex; gap: var(--size-4-1); margin: var(--size-4-2) 0; }
+.nd-at-tabs button { flex: 1; }
+.nd-at-tabs button.is-active { background-color: var(--interactive-accent); color: var(--text-on-accent); }
+.nd-at-topic { display: flex; align-items: baseline; gap: var(--size-4-2); margin-bottom: var(--size-4-1); }
+.nd-at-topic .nd-at-type { min-width: 4.5em; }
+.nd-at-topic .nd-at-link { white-space: normal; }
+.nd-at-find .nd-mm-item blockquote { margin: var(--size-4-1) 0 0; padding-left: var(--size-4-2); border-left: 2px solid var(--background-modifier-border); color: var(--text-muted); }
+.nd-at-dim { opacity: 0.6; }

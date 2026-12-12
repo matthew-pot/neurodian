@@ -2,6 +2,18 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.52.0
+
+- **Atlas of notes: it learns from use** (design memo, phases 3 and 4).
+  - **Record use** (on with the atlas; Settings → Atlas of notes): each note opened, with the note open before it (within 10 minutes; a note opened again within 30 seconds is not counted), and each card an answer of the chat names (a link or its path). Cards only sent with a message are not counted as used. The record (5,000 events at most) is kept in `state.nds` in the atlas folder, encrypted with AES-256-GCM with the key of continued conversations, and never sent. Turned off, the record and what was learned are deleted.
+  - **Learn every night** (no AI; at the hour of the memory review): each pair of notes used one after the other (3 times a day at most) strengthens their relation, and every learned value fades by 2% a day (dropped under 0.02, after about 150 days unused). The learned values join the links and relations when the spreading of recall runs, in the direction used more often.
+  - **Two ways of learning**: direct reinforcement of the pair, or the adaptation of the slime mold Physarum (Tero et al. 2007): a unit of flow from one note to the other through the network near them (400 notes at most), each pipe growing toward f(|Q|) = |Q| / (1 + |Q|), so that the notes between two topics used together are strengthened too. Once a week, when the record covers 14 days and 30 notes opened, it is replayed without AI to see where recall would have ranked each note opened next (mean reciprocal rank): the slime mold is used only when it ranks at least as well as direct reinforcement, and what was learned is left out of recall when neither ranks better than nothing learned.
+  - **Recall**: a third ranked list, the activation of the candidates from the times they were used (the power law of Anderson and Schooler, from the last 8 times and the count), merged at half weight; and **A distant topic** (on by default): the last card gives way to the best one of a topic none of the others is in, marked “a distant topic”.
+  - **Topics and bridges** (Louvain, then each topic split into its connected parts; participation coefficient): the side panel has an **Overview** of the vault: the topics with their number of notes and main notes, the notes that join topics, and the notes with no relation.
+  - **Suggested links**: pairs used together often (learned value 0.3 or more) with no link and no relation you removed, 10 at most. **Review suggested links** (a notice after the night, the side panel, the settings or the command) adds, for each one approved, a link to the second note at the end of the first; the ones not approved are not suggested again.
+- **🧭 Find related notes** (AI action, shown with the atlas on): the notes of the atlas related to the selection (or to the whole note), then AI with the lightest model, no tools, judges how each relates (same topic, contradicts, elaborates, example of, updates, depends on) with a quote from it, checked word for word. For a whole note whose card is up to date, the relations already in the atlas are used without AI, and new ones are kept in it. **Insert as a list** writes the links below the selection.
+- New commands: Review suggested links; Atlas: measure learning on the record (for developers: the mean reciprocal rank of nothing learned, direct reinforcement and the slime mold, in the console).
+
 ## 2.51.0
 
 - **Atlas of notes** (Settings → Neurodian → Atlas of notes; off by default): a map of the vault for the chat.
