@@ -71,7 +71,8 @@ test('Folder: the notes of a folder, with subfolders when asked, without those A
   assert.equal(r.skipped, 2);
   const many = new TFolder('Big', Array.from({ length: 130 }, (_, i) => new TFile('Big/n' + String(i).padStart(3, '0') + '.md')));
   const m = ai.fdNotes(p, many, false);
-  assert.equal(m.notes.length, 100); assert.equal(m.over, 30); assert.equal(m.total, 130);
+  // 2.49.2: more than 100 notes and half the vault or more (here, the whole vault): none, and why.
+  assert.equal(m.notes.length, 0); assert.equal(m.over, 130); assert.equal(m.total, 130);
 });
 
 test('Retitle: names usable as file names, not the current one, none when it is kept', () => {

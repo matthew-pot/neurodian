@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.49.2
+
+- **AI actions on many notes (a folder, several notes selected) run on all of them**: before, only the first 100 were run. Now every note is run, unless they are more than 100 and half the notes of the vault or more; then the start window says so and the action does not run. Up to 100 notes always run, as before.
+  - Organize the folder and Make a map of content send the beginning of every note in one request: with more than 100 notes, each beginning is shorter (400 characters up to 100 notes, 40 at least), and the start window gives the length sent.
+
 ## 2.49.1
 
 - **Saved instructions is always in the ✨ AI actions of a note, a tab, a folder and several notes selected**, as in the editor menu: with no instruction saved it was left out. Its submenu has the instructions (or None saved, dimmed), then Manage saved instructions.
