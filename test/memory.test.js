@@ -277,3 +277,33 @@ test('Memory: a memory is forgotten into the trash; delete all empties the memor
   assert.equal(p._s.memory.pending, null);
   assert.equal(p._s.memory.lastApply, null);
 });
+
+test('Memory (2.52.1): the notice of proposals offers to approve automatically from now on; safe ones are written at once, the others wait', async () => {
+  const made = [];
+  const node = () => ({ children: [], appendChild(c) { this.children.push(c); return c; } });
+  const prev = globalThis.activeDocument;
+  globalThis.activeDocument = { createDocumentFragment: node, createElement: tag => { const e = node(); e.tag = tag; made.push(e); return e; } };
+  try {
+    const v = fakeVault({});
+    const p = plugin(v);
+    const m = p._s.memory;
+    m.pending = { at: '2026-12-13T03:00:00Z', proposals: [prop({ title: 'Safe' }), prop({ title: 'Medium', confidence: 'medium' })], rejected: [], conflicts: [], turns: 2 };
+    mm.mmNotifyReady(p);
+    const auto = made.find(e => e.tag === 'button' && e.textContent === 'Approve automatically from now on');
+    assert.ok(auto, 'the button is shown');
+    assert.equal(made.filter(e => e.tag === 'button').length, 2);
+    const n = await mm.mmAutoFromNow(p);
+    assert.equal(n, 1);
+    assert.equal(m.auto, true);
+    assert.ok(v.files.has('Memory/Facts/Safe.md'));
+    assert.deepEqual(m.pending.proposals.map(x => x.title), ['Medium']);
+    // Automatic already: only Review on the next notice.
+    made.length = 0;
+    mm.mmNotifyReady(p);
+    assert.equal(made.filter(e => e.tag === 'button').length, 1);
+    // Nothing left to review: nothing pending.
+    m.pending = { proposals: [prop({ title: 'Other' })], rejected: [], conflicts: [] };
+    await mm.mmAutoFromNow(p);
+    assert.equal(m.pending, null);
+  } finally { globalThis.activeDocument = prev; }
+});

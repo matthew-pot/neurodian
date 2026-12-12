@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.52.1
+
+- **Memory: “Approve automatically from now on” in the notice of proposals.** Next to Review memory proposals, the notice shown after the nightly consolidation offers to turn on Apply safe changes automatically without opening the review: the safe proposals waiting are written at once (with the notice and Undo as usual), and the others (marked, not sure enough, quoted from the AI’s answers, procedures, in conflict, updates of pinned memories) still wait for review. The button is not shown once it is on.
+
 ## 2.52.0
 
 - **Atlas of notes: it learns from use** (design memo, phases 3 and 4).
