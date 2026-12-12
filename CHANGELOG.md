@@ -2,9 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.48.1
+
+- **Drag to select in the file explorer**: a left drag that starts on a note or folder not selected selects every item from there to the pointer, and the list scrolls when the pointer is near its top or bottom. The selection stays when the button is released; right-click it for the ✨ AI actions of 2.48.0. A drag that starts on a selected item moves it, as before (to move one item, Option-click it first, Alt-click on Windows). Settings → menu items → **Drag to select in the file explorer** (on) turns it off, and every drag moves again.
+  - It uses Obsidian's own range of Shift-click, which knows collapsed folders and rows out of view. If a later version of Obsidian no longer has it, dragging moves as in Obsidian.
+- 2.48.0's notes said Cmd/Ctrl-click selects one item more: it is Option-click on macOS, Alt-click elsewhere.
+
 ## 2.48.0
 
-- **Several notes at once**: select notes in the file explorer (Shift-click for a range, Cmd/Ctrl-click one by one) and right-click them: the menu has the ✨ AI actions of a folder, run on the notes selected alone. As on a folder, one action runs at a time, its proposals are checked in one window, only those ticked are written, and one undo reverts them.
+- **Several notes at once**: select notes in the file explorer (Option-click on macOS, Alt-click elsewhere, one by one; then Shift-click for a range; or drag, from 2.48.1) and right-click them: the menu has the ✨ AI actions of a folder, run on the notes selected alone. As on a folder, one action runs at a time, its proposals are checked in one window, only those ticked are written, and one undo reverts them.
   - Organize the folder is offered when the notes are all in the same folder. A map of content and Clean up the folder use the folder that holds all the notes selected.
   - Items that are not notes, notes in folders AI cannot access and the memory folder are left out; at most 100 notes are run at a time.
 
