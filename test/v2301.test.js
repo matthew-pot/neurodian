@@ -22,11 +22,11 @@ const ai = Plugin.aiInternals;
 const pf = (ai2 = {}, lang = 'ja') => { const S = { ...ai.aiDefaults, ...ai2 }; ai.aiMigrate(S); return { lang, s: { ai: S }, save() {} }; };
 
 const p = { lang: 'ja', locale: 'ja', s: { ai: {} }, save() {} };
-const NEW = ['email', 'resume', 'job-cover-letter', 'privacy-policy', 'internal-rules', 'daily-report', 'agenda', 'lesson-plan', 'student-essay', 'thesis', 'screenplay', 'character-sheet'];
+const NEW = ['email', 'resume', 'job-cover-letter', 'privacy-policy', 'internal-rules', 'daily-report', 'agenda', 'lesson-plan', 'screenplay', 'character-sheet'];
 
-test('twelve new kinds, each in its group, with a name, a line and a shape of its own', () => {
+test('the new kinds (the student essay and the thesis were taken out in 2.53.0), each in its group, with a name, a line and a shape of its own', () => {
   const cat = id => ai.AI_DOC_TYPES.find(t => t.id === id).cat;
-  assert.deepEqual(NEW.map(cat), ['contact', 'apply', 'apply', 'rules', 'rules', 'record', 'record', 'edu', 'academic', 'academic', 'creative', 'creative']);
+  assert.deepEqual(NEW.map(cat), ['contact', 'apply', 'apply', 'rules', 'rules', 'record', 'record', 'edu', 'creative', 'creative']);
   for (const id of NEW) {
     assert.doesNotMatch(ai.aiDocSystem(id, false), /^Write a report: a short summary first/, id);
     for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {
@@ -42,7 +42,7 @@ test('twelve new kinds, each in its group, with a name, a line and a shape of it
   assert.match(ai.aiDocRegister('job-cover-letter'), /Japanese, write in 敬体/);
   assert.match(ai.aiDocRegister('resume'), /体言止め.*自己PR/);
   assert.match(ai.aiDocRegister('screenplay'), /stage directions in the plain form/);
-  assert.match(ai.aiDocRegister('thesis'), /常体 \(だ・である調\), never 敬体/);
+  assert.match(ai.aiDocRegister('paper'), /常体 \(だ・である調\), never 敬体/);
 });
 
 test('places and names: general formats, a quotation among the planning documents, groups named by field', () => {
@@ -52,7 +52,7 @@ test('places and names: general formats, a quotation among the planning document
   assert.ok(kinds('pr').includes('script') && kinds('apply').includes('recommendation'));
   assert.deepEqual(ai.aiDocCatsOf('quotation'), ['engineering', 'plan']);
   assert.deepEqual(ai.aiDocCatsOf('recommendation'), ['apply', 'research']);
-  assert.deepEqual(ai.aiDocCatsOf('thesis'), ['academic', 'research']);
+  assert.deepEqual(ai.aiDocCatsOf('paper'), ['academic', 'research']);
   assert.deepEqual(ai.aiDocCatsOf('spec'), ['dev', 'engineering']);
   // A quotation keeps the rules of the specialist documents; a speech and a video script still have no regional form.
   assert.match(ai.aiDocSystem('quotation', false), /never say that it has been approved, certified, signed or submitted/);
@@ -70,7 +70,7 @@ test('the names people search for', () => {
   first('メール', 'email'); first('email', 'email'); first('履歴書', 'resume'); first('CV', 'resume'); first('エントリーシート', 'entry');
   first('NDA', 'contract'); first('PRD', 'requirements'); first('Design Doc', 'adr'); first('取締役会議事録', 'minutes');
   first('決裁書', 'approval'); first('Changelog', 'release-notes'); first('先行研究', 'review-article');
-  first('卒論', 'thesis'); first('就業規則', 'internal-rules'); first('日報', 'daily-report'); first('議題', 'agenda'); first('シラバス', 'lesson-plan');
+  first('就業規則', 'internal-rules'); first('日報', 'daily-report'); first('議題', 'agenda'); first('シラバス', 'lesson-plan');
   first('請求書', 'quotation'); first('お詫び状', 'business-letter'); first('意見書', 'opinion'); first('台本', 'script'); first('戯曲', 'screenplay');
   assert.deepEqual(ai.aiDocSearch(p, 'カバーレター'), ['cover-letter', 'job-cover-letter']);
   // A pinned English disclosure is dropped when the settings load.

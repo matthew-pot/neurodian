@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.53.0
+
+- **Make a document…: the thesis, the student essay and animal experiments are no longer kinds.** A thesis and a student essay are the student’s own work, and having them written for submission goes against the rules of most schools and universities; the protocol for animal experiments and recombinant DNA work is now the **rDNA protocol**, for recombinant DNA experiments only (with the containment level and the handling of waste), and writes no plan for experiments on animals. There are now 160 kinds. If one of the removed kinds was pinned, recently used or the default, it is dropped; the old protocol becomes the rDNA protocol.
+- **Make a document…: a paper keeps to the data of the material.** Like the documents of research, engineering and healthcare, an academic paper writes data, measurements and results only as the material or a source gives them, and leaves a blank (＿＿＿) where one is needed but not given.
+
 ## 2.52.1
 
 - **Memory: “Approve automatically from now on” in the notice of proposals.** Next to Review memory proposals, the notice shown after the nightly consolidation offers to turn on Apply safe changes automatically without opening the review: the safe proposals waiting are written at once (with the notice and Undo as usual), and the others (marked, not sure enough, quoted from the AI’s answers, procedures, in conflict, updates of pinned memories) still wait for review. The button is not shown once it is on.

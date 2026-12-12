@@ -105,8 +105,8 @@ test('Make a document: the prompt, web research on and off', () => {
   assert.match(ai.aiDocSystem('faq', false), /add nothing that is not in it/);
   assert.doesNotMatch(ai.aiDocSystem('faq', false), /web search/);
   // Every kind has a shape; the register of Japanese and Korean follows the kind (2.6.7), with or without web research.
-  assert.equal(ai.AI_DOC_KINDS.length, 162);
-  assert.equal(new Set(ai.AI_DOC_KINDS).size, 162);
+  assert.equal(ai.AI_DOC_KINDS.length, 160);
+  assert.equal(new Set(ai.AI_DOC_KINDS).size, 160);
   for (const kind of ai.AI_DOC_KINDS) for (const web of [false, true]) {
     const sys = ai.aiDocSystem(kind, web);
     assert.match(sys, /^Write \S/, kind);
@@ -214,8 +214,8 @@ test('Make a document: kinds by group, filter, pins, recent and the last one use
   assert.deepEqual(heads(rows), ['1. 汎用', '2. 企画', '3. 開発', '4. 規約と手順', '5. 記録と報告', '6. 連絡', '7. 広報', '8. 法定開示・適時開示', '9. IR資料', '10. 財務諸表', '11. 申請と応募', '12. 教育', '13. 学術', '14. 研究', '15. 技術・製造', '16. 医療', '17. 創作']);
   // 2.30.1: the questionnaire, FAQ, checklist and summary are general formats too.
   assert.deepEqual(ids(rows).slice(0, 9), ['research-report', 'handout', 'slides', 'table', 'survey', 'faq', 'checklist', 'summary', 'business-plan']);
-  assert.equal(ids(rows).length, 176);
-  assert.equal(new Set(ids(rows)).size, 162);
+  assert.equal(ids(rows).length, 173);
+  assert.equal(new Set(ids(rows)).size, 160);
   // Used kinds come first, newest first, and the last one is the default.
   ai.aiDocRemember(p, 'minutes'); ai.aiDocRemember(p, 'contract'); ai.aiDocRemember(p, 'minutes');
   assert.equal(p.s.ai.docKind, 'minutes');
@@ -552,7 +552,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
   const group = head => { const i = rows.findIndex(r => r.type === 'head' && r.text === head), out = []; for (const r of rows.slice(i + 1)) { if (r.type === 'head') break; out.push(ai.aiT(p, 'docKind_' + r.id)); } return out; };
   // The rows of the table in its order, out of scope (対象外) left out; 企画書, 要件定義書, リリースノート, プレスリリース and 論文 are the kinds that were already there.
   // 2.30.1: the groups are named by field (研究, 技術・製造, 医療); academic writing and development are listed in them too.
-  assert.deepEqual(group('14. 研究'), ['研究計画書', '研究費申請書', '倫理審査申請書', '動物実験・遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', '投稿用カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '研究進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説', '学位論文（卒論・修論・博論）', '書評', 'ポジションペーパー（見解書）', '百科事典']);
+  assert.deepEqual(group('14. 研究'), ['研究計画書', '研究費申請書', '倫理審査申請書', '遺伝子組換え実験計画書', 'データマネジメントプラン', '研究ノート', '実験プロトコル', '論文', 'レビュー論文', '学会抄録', '学会ポスター', '学会発表スライド', '技術報告書', '投稿用カバーレター', '査読への回答書', '査読報告書', '推薦状', '研究成果報告書', '研究進捗報告書', '研究費会計報告書', '発明届出書', '特許明細書', 'プレスリリース', '一般向け解説', '書評', 'ポジションペーパー（見解書）', '百科事典']);
   assert.deepEqual(group('15. 技術・製造'), ['企画書', '要件定義書', '仕様書', 'フィージビリティスタディ報告書', '基本設計書', '詳細設計書', 'インターフェース仕様書', '設計判断記録', '計算書', '部品表', '施工計画書', '作業手順書', '工程表', '試験計画書', '試験仕様書', '試験成績書', '検査記録', 'FMEA', 'FTA', 'リスクアセスメント', 'トレーサビリティマトリクス', '設計レビュー記録', '取扱説明書', '保守マニュアル', '運用手順書', '障害報告書', 'ポストモーテム', '是正処置報告書', '設計変更通知', '見積書', '契約仕様書', '適合宣言書', '認証・許認可申請書', 'README', 'API仕様書', 'リリースノート', 'コードレビュー記録', '技術報告書', '特許明細書']);
   assert.deepEqual(group('16. 医療'), ['診療録（経過記録）', '入院時記録', '手術記録', '麻酔記録', '退院時サマリー', '診療情報提供書（紹介状）', '返書', '説明書・同意書', '入院診療計画書', '症状詳記', 'インシデント・アクシデントレポート', 'M&Mカンファレンス資料', '院内マニュアル', 'クリニカルパス', '臨床研究計画書', '症例報告書（CRF）の様式設計', '有害事象報告書', '症例報告論文']);
   for (const out of ['図面・回路図', '処方箋', '指示書', '訪問看護指示書', '診断書', '死亡診断書・死体検案書', '出生証明書', '主治医意見書', '保険・労災用診断書', '感染症発生届'])
@@ -564,7 +564,7 @@ test('Make a document: the documents of researchers, engineers and physicians (2
     const q = { lang, locale: lang, s: { ai: {} } };
     for (const k of proKinds) assert.notEqual(ai.aiT(q, 'docKind_' + k), 'docKind_' + k, lang + ' ' + k);
     for (const k of ['docCat_research', 'docCat_engineering', 'docCat_medical', 'docTemplateTag']) assert.notEqual(ai.aiT(q, k), k, lang + ' ' + k);
-    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 162, lang);
+    assert.equal(new Set(ai.AI_DOC_KINDS.map(k => ai.aiT(q, 'docKind_' + k))).size, 160, lang);
   }
   // The filter: the names of the table, its use (用途), and the groups that list a kind that was already there.
   const first = (q, id) => assert.equal(ai.aiDocSearch(p, q)[0], id, q);
@@ -582,7 +582,8 @@ test('Make a document: the documents of researchers, engineers and physicians (2
     if (tpl.includes(k)) { assert.match(sys, /template \(雛形\) to fill in/, k); assert.doesNotMatch(sys, /web search/, k); }
     else { assert.doesNotMatch(sys, /雛形/, k); assert.match(sys, /web search/, k); }
   }
-  for (const k of ['paper', 'plan', 'report']) assert.doesNotMatch(ai.aiDocSystem(k, false), /never invent them/, k);
+  // 2.53.0: a paper keeps to the data of the material too (test/v2530.test.js).
+  for (const k of ['plan', 'report']) assert.doesNotMatch(ai.aiDocSystem(k, false), /never invent them/, k);
   // The form (様式) the table names.
   assert.match(ai.aiDocSystem('grant-proposal', false), /usually follows the form of the funding agency \(配分機関様式\).*KAKENHI/);
   assert.match(ai.aiDocSystem('consent', false), /usually follows the form of the hospital \(院内様式\)/);
