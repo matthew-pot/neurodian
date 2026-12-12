@@ -2279,6 +2279,8 @@ class Preferences extends PluginSettingTab{
   constructor(p){super(p.app,p);this.p=p;}
   display(){
     const p=this.p,s=p.s,h=this.containerEl,t=p.t;h.empty();
+    // 2.46.0: a search over the settings shown, loose enough for a word half remembered.
+    ndSettingsSearch(this,h);
     const keyField=(title,name)=>new Setting(h).setName(title).addText(x=>{x.inputEl.type='password';x.setValue(secret(p.app,name)).onChange(v=>setSecret(p.app,name,v.trim()));});
     // 2.0: where the chat is shown, and its accent colour.
     new Setting(h).setName(t('layout')).setDesc(t('layoutDesc')).addDropdown(x=>{
@@ -2449,7 +2451,160 @@ class Preferences extends PluginSettingTab{
     mmSettingsUI(this,h);
     aiSettings(this,h);
     ndMediaSettingsUI(this,h);
+    ndSettingsFilter(this);
+    // Rows added later (a check that ends, a list filled) are filtered too.
+    this.searchWatch?.disconnect();
+    if(typeof MutationObserver==='function'){this.searchWatch=new MutationObserver(()=>{if(this.searchQuery)ndSettingsFilter(this);});this.searchWatch.observe(h,{childList:true});}
   }
+  hide(){super.hide?.();this.searchWatch?.disconnect();this.searchWatch=null;this.searchQuery='';}
+}
+// ---- Settings search (2.46.0) ----
+// Every row of the settings page is searched by what it shows (its name, description, choices, buttons and placeholders),
+// by the same text in English and Japanese, and by the heading of its section; a heading that matches shows its section.
+// The match is loose: width, case, kana, spaces and punctuation do not count; a word may be misspelled by a letter or two,
+// or carry more than the setting says (“APIキーの設定”); a few words have synonyms (鍵 → key). All words must match;
+// when no row matches them all, the rows matching the most are shown, as the closest.
+function ndFold(v){
+  return String(v||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s\p{P}\p{S}]+/gu,'');
+}
+// Words that say nothing of which setting is meant.
+const ND_SEARCH_STOP=['せってい','設定','settings','setting','options','option','したい','かえたい','変えたい','へんこう','変更','ほうほう','方法','やりかた','やり方','どこ','について','とは'].map(ndFold);
+const ND_SEARCH_SYNONYMS=[
+  ['key','apikey','token','きー','鍵','かぎ','とーくん'],
+  ['voice','mic','microphone','dictate','dictation','speech','transcribe','音声','声','おんせい','まいく','文字起こし','もじおこし','音声入力'],
+  ['color','colour','accent','色','からー','あくせんと','配色'],
+  ['layout','position','表示形式','れいあうと','配置','はいち'],
+  ['language','translate','translation','言語','げんご','翻訳','ほんやく'],
+  ['notification','notify','sound','通知','つうち','音'],
+  ['memory','remember','記憶','きおく','めもり'],
+  ['login','signin','auth','account','subscription','ろぐいん','さいんいん','認証','にんしょう','あかうんと','さぶすく','契約'],
+  ['gateway','openrouter','げーとうぇい','中継'],
+  ['connection','connect','接続','せつぞく','つなぐ'],
+  ['folder','directory','ふぉるだ','ふぉるだー'],
+  ['block','blocked','forbid','cannotaccess','禁止','きんし','ぶろっく','除外','じょがい','あくせすできない'],
+  ['local','ollama','lmstudio','ろーかる'],
+  ['image','picture','画像','がぞう','いめーじ'],
+  ['delete','remove','trash','削除','さくじょ','消す','ごみばこ'],
+  ['china','chinese','中国','ちゅうごく'],
+  ['effort','thinking','思考','しこう'],
+  ['timestamp','date','日時','にちじ','時刻','じこく'],
+  ['shortcut','hotkey','しょーとかっと','ほっときー'],
+].map(g=>g.map(ndFold));
+// The words of a query, folded, without the words that say nothing and the particles at their ends; a word of Latin
+// letters and another script written together (“codexのログイン”) are two words.
+function ndSearchTokens(q){
+  const out=[],particles=/^[のをがはにでともへや]+|[のをがはにでともへや]+$/g;
+  for(const w of String(q||'').normalize('NFKC').split(/[\s,、，]+/)){
+    let f=ndFold(w);if(!f)continue;
+    for(const x of ND_SEARCH_STOP)if(f!==x)f=f.split(x).join('');
+    for(let part of f.split(/(?<=[a-z0-9])(?=[^a-z0-9])|(?<=[^a-z0-9])(?=[a-z0-9])/)){
+      if(/^[のをがはにでともへや]+$/.test(part))continue;
+      if([...part].length>2)part=part.replace(particles,'');
+      if(part)out.push(part);
+    }
+  }
+  return out;
+}
+// Whether p is in t with at most k letters changed, added or left out.
+function ndNear(p,t,k){
+  const P=[...p],m=P.length;let prev=Array.from({length:m+1},(_,i)=>i);
+  for(const c of t){
+    const cur=[0];
+    for(let i=1;i<=m;i++)cur[i]=Math.min(prev[i]+1,cur[i-1]+1,prev[i-1]+(P[i-1]===c?0:1));
+    if(cur[m]<=k)return true;
+    prev=cur;
+  }
+  return false;
+}
+// How well a folded word is in a folded text: 1 found, 0.8 found with a letter or two off, less when most of its pairs
+// of letters are found (a word with more in it than the setting says), 0 not found.
+function ndSearchHit(tok,hay){
+  if(!tok || hay.includes(tok))return 1;
+  const n=[...tok].length,k=n<=3?0:n<=6?1:2;
+  if(k && ndNear(tok,hay,k))return 0.8;
+  // Pairs of letters for Japanese, Chinese and the like, whose words are written together; not for Latin letters,
+  // whose pairs are found in most texts.
+  if(n>=4 && /[^a-z0-9]/.test(tok)){
+    const c=[...tok],pairs=c.slice(1).map((x,i)=>c[i]+x);
+    const r=pairs.filter(x=>hay.includes(x)).length/pairs.length;
+    if(r>=0.5)return 0.5*r;
+  }
+  return 0;
+}
+// The words a word stands for: itself and, when it is one of them, its synonyms (these only as they are written).
+function ndSearchAlts(tok){
+  const g=ND_SEARCH_SYNONYMS.find(g=>g.includes(tok)||[...tok].length>=4 && g.some(x=>[...x].length>=4 && ndNear(tok,x,1) && Math.abs(x.length-tok.length)<=1));
+  return g?[tok,...g.filter(x=>x!==tok)]:[tok];
+}
+// How many words of the query a folded text has, loosely or by a synonym.
+function ndSearchMatch(tokens,hay){
+  return tokens.filter(t=>ndSearchHit(t,hay)>0 || ndSearchAlts(t).some(a=>a!==t && hay.includes(a))).length;
+}
+// Each string of the interface in the language of Obsidian, with the same string in English and in Japanese.
+function ndSearchDict(p){
+  if(p._searchDict?.lang===p.lang)return p._searchDict.map;
+  const map=new Map(),lang=p.lang||'en';
+  const add=(a,b)=>{a=String(a||'').trim();b=String(b||'').trim();if(!a||!b||a===b)return;const x=map.get(a);if(!x)map.set(a,b);else if(!x.includes(b))map.set(a,x+'\n'+b);};
+  const here=ndMakeT(lang);
+  for(const other of ['en','ja'])if(other!==lang && words[other]){
+    const there=ndMakeT(other);
+    for(const id of [...ids,...extraIds,...grantIds,...termIds,...v2Ids,...blockedIds])add(here(id),there(id));
+    const mine=aiText[lang]||aiText.en,theirs=aiText[other]||{};
+    for(const k of Object.keys(theirs))add(mine[k]??aiText.en[k],theirs[k]);
+  }
+  p._searchDict={lang,map};
+  return map;
+}
+// What a row shows, with its strings in the other languages.
+function ndSearchText(el,dict){
+  const out=[];
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const v=n.nodeValue.trim();if(!v)continue;out.push(v);const e=dict.get(v);if(e)out.push(e);}
+  for(const x of el.querySelectorAll('[placeholder],[aria-label],[title]'))for(const a of ['placeholder','aria-label','title']){const v=x.getAttribute(a);if(v){out.push(v);const e=dict.get(v.trim());if(e)out.push(e);}}
+  return out.join('\n');
+}
+function ndSettingsSearch(tab,h){
+  const p=tab.p,T=(k,v)=>aiT(p,k,v);
+  const box=h.createDiv({cls:'nd-settings-search'});
+  glyph(box,'search');
+  const input=box.createEl('input',{type:'search',cls:'nd-settings-search-input'});
+  input.placeholder=T('setSearch');input.setAttribute('aria-label',T('setSearch'));input.spellcheck=false;
+  input.value=tab.searchQuery||'';
+  const count=box.createSpan({cls:'nd-settings-search-count'});count.setAttribute('aria-live','polite');
+  let timer=0;
+  input.addEventListener('input',()=>{tab.searchQuery=input.value;window.clearTimeout(timer);timer=window.setTimeout(()=>ndSettingsFilter(tab),120);});
+  // Escape empties the box first; the settings close at the next one.
+  input.addEventListener('keydown',e=>{if(e.key==='Escape' && input.value){e.preventDefault();e.stopPropagation();input.value='';tab.searchQuery='';ndSettingsFilter(tab);}});
+  tab.searchBox=box;tab.searchCount=count;
+}
+function ndSettingsFilter(tab){
+  const h=tab.containerEl,box=tab.searchBox,count=tab.searchCount;
+  if(!box)return;
+  const tokens=ndSearchTokens(tab.searchQuery),raw=ndFold(tab.searchQuery);
+  const rows=[];let head=null;
+  for(const el of Array.from(h.children)){
+    if(el===box)continue;
+    if(el.classList.contains('setting-item-heading')){head=el;rows.push({el,head:el,isHead:true});}
+    else rows.push({el,head});
+  }
+  if(!raw){for(const r of rows)r.el.classList.remove('nd-search-hidden');count.setText('');return;}
+  const words=tokens.length?tokens:[raw],dict=ndSearchDict(tab.p),hays=new Map();
+  const hay=el=>{if(!hays.has(el))hays.set(el,ndFold(ndSearchText(el,dict)));return hays.get(el);};
+  const scored=rows.filter(r=>!r.isHead).map(r=>({r,n:ndSearchMatch(words,hay(r.el)+'\n'+(r.head?hay(r.head):''))}));
+  let shown=scored.filter(x=>x.n===words.length),closest=false;
+  if(!shown.length && words.length>1){
+    const best=Math.max(0,...scored.map(x=>x.n));
+    if(best>0){shown=scored.filter(x=>x.n===best);closest=true;}
+  }
+  const keep=new Set(shown.map(x=>x.r.el)),heads=new Set(shown.map(x=>x.r.head).filter(Boolean));
+  for(const r of rows)r.el.classList.toggle('nd-search-hidden',r.isHead?!heads.has(r.el):!keep.has(r.el));
+  const named=shown.filter(x=>!x.r.el.classList.contains('setting-item') || x.r.el.querySelector('.setting-item-name')?.textContent.trim()).length;
+  count.setText(shown.length?aiT(tab.p,'setSearchCount',{n:named||shown.length})+(closest?' · '+aiT(tab.p,'setSearchClosest'):''):aiT(tab.p,'setSearchNone'));
+}
+// 2.46.0: the strings of the chat in a language (Settings search also reads them in English and Japanese).
+function ndMakeT(lang){
+  const strings=words[lang].split('|'),more=(extra[lang]||'').split('|'),fallback=extra.en.split('|');
+  return id=>{const i=ids.indexOf(id);if(i>=0)return strings[i]||id;const j=extraIds.indexOf(id);if(j>=0)return more[j]||fallback[j]||id;const g=grantIds.indexOf(id);if(g>=0)return (grantText[lang]||grantText.en).split('|')[g];const m=termIds.indexOf(id);if(m>=0)return (termText[lang]||termText.en).split('|')[m]||termText.en.split('|')[m];const v=v2Ids.indexOf(id);if(v>=0)return (v2Text[lang]||v2Text.en).split('|')[v]||v2Text.en.split('|')[v];const k=blockedIds.indexOf(id);return (blockedText[lang]||blockedText.en).split('|')[k]||blockedText.en.split('|')[k]||id;}
 }
 const specs=[
   ['/help','help'],['/new','fresh'],['/model','model'],['--model','model'],['/effort','effort'],['--effort','effort'],['/note','note'],['/history','history'],['/timestamps','time'],['/provider','provider'],['/voice','voice'],['/terminal','terminal']
@@ -2515,8 +2670,7 @@ class ClaudeNoteCli extends Plugin{
     const intro=existing && !this.s.intro20,migrate20=!this.s.intro20;
     this.s.intro20=true;
     const [lang,locale]=language(getLanguage());this.locale=locale;this.lang=lang;this.labels=Object.fromEntries('model effort note history time provider native'.split(' ').map((k,i)=>[k,tips[lang].split('|')[i]]));
-    const strings=words[lang].split('|'),more=(extra[lang]||'').split('|'),fallback=extra.en.split('|');
-    this.t=id=>{const i=ids.indexOf(id);if(i>=0)return strings[i]||id;const j=extraIds.indexOf(id);if(j>=0)return more[j]||fallback[j]||id;const g=grantIds.indexOf(id);if(g>=0)return (grantText[lang]||grantText.en).split('|')[g];const m=termIds.indexOf(id);if(m>=0)return (termText[lang]||termText.en).split('|')[m]||termText.en.split('|')[m];const v=v2Ids.indexOf(id);if(v>=0)return (v2Text[lang]||v2Text.en).split('|')[v]||v2Text.en.split('|')[v];const k=blockedIds.indexOf(id);return (blockedText[lang]||blockedText.en).split('|')[k]||blockedText.en.split('|')[k]||id;};
+    this.t=ndMakeT(lang);
     this.tail=Promise.resolve();this.visible=false;
     // 2.35.0: the conversation is shown at first, then as it was last left with Show/Hide conversation.
     this.expanded=this.s.chatShown!==false;this.autoOpen=false;this.viewHost=null;
@@ -4382,6 +4536,24 @@ mapHeight:'地圖高度（px）',debug:'將 AI 動作記錄到開發者主控台
 }
 };
 // Every string is translated into all interface languages; a missing one falls back to English.
+// 2.46.0: Settings search.
+for(const [lang,t] of Object.entries({
+  "en":{setSearch:"Search settings",setSearchCount:"{n} shown",setSearchNone:"No setting matches",setSearchClosest:"the closest"},
+  "ja":{setSearch:"設定を検索",setSearchCount:"{n}件",setSearchNone:"該当する設定はありません",setSearchClosest:"近いものを表示"},
+  "de":{setSearch:"Einstellungen durchsuchen",setSearchCount:"{n} angezeigt",setSearchNone:"Keine Einstellung gefunden",setSearchClosest:"die nächsten Treffer"},
+  "es":{setSearch:"Buscar en los ajustes",setSearchCount:"{n} mostrados",setSearchNone:"Ningún ajuste coincide",setSearchClosest:"los más parecidos"},
+  "fr":{setSearch:"Rechercher dans les réglages",setSearchCount:"{n} affichés",setSearchNone:"Aucun réglage ne correspond",setSearchClosest:"les plus proches"},
+  "id":{setSearch:"Cari pengaturan",setSearchCount:"{n} ditampilkan",setSearchNone:"Tidak ada pengaturan yang cocok",setSearchClosest:"yang paling mendekati"},
+  "it":{setSearch:"Cerca nelle impostazioni",setSearchCount:"{n} mostrate",setSearchNone:"Nessuna impostazione corrisponde",setSearchClosest:"le più vicine"},
+  "ko":{setSearch:"설정 검색",setSearchCount:"{n}개 표시",setSearchNone:"일치하는 설정이 없습니다",setSearchClosest:"가장 가까운 항목"},
+  "pt-BR":{setSearch:"Pesquisar configurações",setSearchCount:"{n} exibidas",setSearchNone:"Nenhuma configuração corresponde",setSearchClosest:"as mais próximas"},
+  "tr":{setSearch:"Ayarlarda ara",setSearchCount:"{n} gösteriliyor",setSearchNone:"Eşleşen ayar yok",setSearchClosest:"en yakın olanlar"},
+  "uk":{setSearch:"Пошук у налаштуваннях",setSearchCount:"Показано: {n}",setSearchNone:"Немає відповідних налаштувань",setSearchClosest:"найближчі"},
+  "ru":{setSearch:"Поиск по настройкам",setSearchCount:"Показано: {n}",setSearchNone:"Нет подходящих настроек",setSearchClosest:"ближайшие"},
+  "vi":{setSearch:"Tìm trong cài đặt",setSearchCount:"Đang hiện {n}",setSearchNone:"Không có cài đặt nào khớp",setSearchClosest:"gần nhất"},
+  "zh-CN":{setSearch:"搜索设置",setSearchCount:"显示 {n} 项",setSearchNone:"没有匹配的设置",setSearchClosest:"最接近的结果"},
+  "zh-TW":{setSearch:"搜尋設定",setSearchCount:"顯示 {n} 項",setSearchNone:"沒有相符的設定",setSearchClosest:"最接近的結果"}
+}))if(aiText[lang])Object.assign(aiText[lang],t);
 function aiT(p,key,vars){
   const lang=p?.lang||'en';
   let s=aiText[lang]?.[key]??aiText.en[key]??key;
@@ -29025,5 +29197,5 @@ Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeade
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
 Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
-Object.assign(ClaudeNoteCli.aiInternals,{ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
+Object.assign(ClaudeNoteCli.aiInternals,{ndFold,ndSearchTokens,ndSearchHit,ndSearchAlts,ndSearchMatch,ndSearchDict,ndMakeT,ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
 module.exports=ClaudeNoteCli;

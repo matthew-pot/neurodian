@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.46.0
+
+- **Search settings**: a search box at the top of the settings shows only the settings with the words typed, under their headings, and how many there are; a word that matches a heading shows its whole section. It searches the names and descriptions of the settings, their choices, buttons and placeholders. The box stays at the top while the settings scroll; Esc empties it.
+  - Loose words are found: width, case, katakana and hiragana, spaces and punctuation do not count; a word misspelled by a letter or two (openroutr) or longer than the setting’s name (“APIキーの設定”, “アクセントカラー”) still matches, and a few words are found by a synonym (鍵 → key, voice or mic → dictation, colour → accent colour).
+  - Settings are found by their English and their Japanese names in any language of Obsidian (“api key” in Japanese).
+  - Words separated by spaces must all match; when no setting has them all, those with the most are shown as the closest.
+
 ## 2.45.3
 
 - Claude Code and Codex are told, with each message, the path of the note open in Obsidian, so they know which note “this note” is and can read or change it also with **Write to current note** off. Before, with it off, they lost track of the note. It is the note of the editor in front, or, with the chat in front in the editor area, the last note opened that is still open in a tab; with the conversation written to a note, that note is named too. The path is not written into the note. It does not go with a slash command, nor to an API gateway such as OpenRouter or a local LLM, which cannot read files.

@@ -997,3 +997,9 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
   --callout-icon: lucide-list;
 }
 .callout[data-callout="toc"] > .callout-content ul { margin-block: 0.25em; }
+
+/* 2.46.0: Settings search: a box that stays at the top while the settings scroll, and the rows it hides. */
+.nd-settings-search { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--size-4-2); padding: var(--size-4-2) 0; margin-bottom: var(--size-4-2); background: var(--background-primary); border-bottom: 1px solid var(--background-modifier-border); color: var(--text-muted); }
+.nd-settings-search .nd-settings-search-input { flex: 1; min-width: 0; }
+.nd-settings-search-count { font-size: var(--font-ui-small); white-space: nowrap; }
+.nd-search-hidden { display: none !important; }
