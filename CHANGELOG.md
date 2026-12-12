@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.47.3
+
+- styles.css has no `!important` (Obsidian's guidelines). The rows hidden by the settings search are hidden by a more specific selector, and the colors of notes decorated before 2.47.1 are given by the theme's variable they name (`--color-red` …), set to the new color on those elements. Nothing looks different.
+
 ## 2.47.2
 
 - The menu of a note's tab (right-click on the tab, in the editor area or in a sidebar) has the ✨ AI actions of the note, as in the file explorer. They run in that tab, also when the note is open in another tab too.

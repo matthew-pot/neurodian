@@ -58,7 +58,7 @@ test('2.47.1: the prompt names four colours, one for each kind of thing, and col
 
 test('2.47.1: notes decorated before show the four colours instead of the theme’s bright ones', () => {
   for (const [old, c] of Object.entries(ai.IM_DECO_NEAR)) {
-    assert.ok(new RegExp('span\\[style\\^="color: var\\(--color-' + old + '\\)"\\][^{]*\\{color:var\\(--nd-deco-' + c + '\\)').test(CSS), 'text ' + old);
-    assert.ok(new RegExp('mark\\[style\\*="background-color: var\\(--color-' + old + '\\)"\\][^{]*\\{background-color:var\\(--nd-deco-' + c + '-bg\\)').test(CSS), 'background ' + old);
+    assert.ok(new RegExp('span\\[style\\^="color: var\\(--color-' + old + '\\)"\\][^{]*\\{--color-' + old + ':var\\(--nd-deco-' + c + '\\)\\}').test(CSS), 'text ' + old);
+    assert.ok(new RegExp('mark\\[style\\*="background-color: var\\(--color-' + old + '\\)"\\][^{]*\\{--color-' + old + ':var\\(--nd-deco-' + c + '-bg\\)\\}').test(CSS), 'background ' + old);
   }
 });
