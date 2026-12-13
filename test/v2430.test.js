@@ -15,7 +15,7 @@ const SRC = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
 const plugin = (prov, models, ai0) => ({ s: { provider: prov, models, gwService: 'openrouter', gwUrls: {}, ai: { provider: 'panel', models: {}, codexModels: {}, routerModels: {}, localModels: {}, ...ai0 } }, t: k => k === 'auto' ? 'Auto' : k, lang: 'en', modelChoices: {} });
 
 test('2.43.0: an action with no model of its own runs the panel’s model; "action" its own', () => {
-  const tr = ai.aiAction('ai-translate');
+  const tr = ai.aiAction('ai-proofread');
   let p = plugin('local', { local: 'gemma3:12b' }, {});
   assert.equal(ai.aiModel(p, tr), 'gemma3:12b');
   p = plugin('openrouter', { openrouter: 'deepseek/deepseek-chat' }, {});
@@ -26,21 +26,21 @@ test('2.43.0: an action with no model of its own runs the panel’s model; "acti
   p = plugin('claude', {}, {});
   assert.equal(ai.aiModel(p, tr), '');
   // The action's own model, and a model of its own, when chosen.
-  p = plugin('claude', { claude: 'opus' }, { models: { 'ai-translate': 'action' } });
+  p = plugin('claude', { claude: 'opus' }, { models: { 'ai-proofread': 'action' } });
   assert.equal(ai.aiModel(p, tr), tr.model);
-  p = plugin('local', { local: 'gemma3:12b' }, { localModels: { 'ai-translate': 'qwen3:8b' } });
+  p = plugin('local', { local: 'gemma3:12b' }, { localModels: { 'ai-proofread': 'qwen3:8b' } });
   assert.equal(ai.aiModel(p, tr), 'qwen3:8b');
 });
 
 test('With the panel’s model, the panel’s thinking effort; a chosen one first', () => {
-  const tr = ai.aiAction('ai-translate');
+  const tr = ai.aiAction('ai-proofread');
   const p = plugin('claude', { claude: 'opus' }, { actionEfforts: {} });
   p.s.efforts = { claude: 'high' };
   assert.equal(ai.aiEffort(p, tr), 'high');
   assert.equal(ai.aiEffortChosen(p, tr), '', 'the windows show no choice');
-  p.s.ai.models['ai-translate'] = 'action';
+  p.s.ai.models['ai-proofread'] = 'action';
   assert.equal(ai.aiEffort(p, tr), '');
-  p.s.ai.actionEfforts = { claude: { 'ai-translate': 'low' } };
+  p.s.ai.actionEfforts = { claude: { 'ai-proofread': 'low' } };
   assert.equal(ai.aiEffort(p, tr), 'low');
 });
 

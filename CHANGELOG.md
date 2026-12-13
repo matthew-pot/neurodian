@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.55.0
+
+- **Translate runs fast by default: Haiku with a low effort.** Translate works well with Haiku, and speed matters more there. With Claude Code it now runs Haiku with a low thinking effort when no model is chosen for it, where it ran the model of the chat panel; with Codex, its standard class with a low effort. The panel’s model is still a choice in its window and in Settings → AI actions (“Same as the panel”), and a model or effort chosen for Translate is kept. The other actions still run the panel’s model by default.
+- **A right-click on a place with nothing works on the whole note in more places.** Beside a line, after the end of its text, is now such a place too, as a blank line or the margins are (2.42.0): the ✨ AI actions, such as Translate and Summarize, work on the whole note. In reading view, a right-click on the margins or below the last block now does the same, where it showed no menu.
+
 ## 2.54.2
 
 - **Dates day first when the interface falls back to English.** When Obsidian is set to a language Neurodian is not translated into (Dutch, Polish, Swedish, Arabic, Thai and others), the interface is in English, and dates were written as in the United States (12/03/2026, Dec 3, 2026). They are now written as international English writes them, day first: 03/12/2026, 3 Dec 2026 (the time of an answer in the chat and in the note, and the other dates of the interface). English itself, British English and the languages Neurodian is translated into are as before.

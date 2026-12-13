@@ -1315,13 +1315,13 @@ test('Models per provider: Claude aliases become reasoning effort elsewhere', ()
   assert.deepEqual(ai.aiModelFor(p, 'openrouter', 'haiku'), { model: 'vendor/chat', effort: 'low' });
   assert.deepEqual(ai.aiModelFor({ s: { ai: {} } }, 'openrouter', ''), { model: 'openrouter/auto', effort: '' });
   // Each provider keeps its own models per action; a Claude model never reaches Codex.
-  const a = ai.aiAction('ai-translate');
-  const q = { s: { ai: { provider: 'codex', models: { 'ai-translate': 'opus' }, codexModels: {} } } };
+  const a = ai.aiAction('ai-proofread');
+  const q = { s: { ai: { provider: 'codex', models: { 'ai-proofread': 'opus' }, codexModels: {} } } };
   // 2.43.0: none chosen: the panel's (Codex's default here); "action": the action's own.
   assert.equal(ai.aiModel(q, a), '');
-  q.s.ai.codexModels['ai-translate'] = 'action';
+  q.s.ai.codexModels['ai-proofread'] = 'action';
   assert.equal(ai.aiModel(q, a), '@standard:medium');
-  q.s.ai.codexModels['ai-translate'] = 'gpt-y';
+  q.s.ai.codexModels['ai-proofread'] = 'gpt-y';
   assert.equal(ai.aiModel(q, a), 'gpt-y');
   q.s.ai.provider = 'nonsense';
   assert.equal(ai.aiProvider(q), 'claude');
@@ -1716,15 +1716,16 @@ test('Default models: the strongest where accuracy matters most', () => {
   for (const id of ['ai-code', 'ai-debug', 'ai-explain', 'ai-cite', 'ai-sources', 'ai-review', 'ai-rewrite', 'ai-make-image', 'ai-latest', 'ai-document']) assert.equal(m(id), 'opus', id);
   // 2.11: the instructions and Diagram or table run Opus by default.
   for (const id of ['ai-prompt', 'ai-run-instruction', 'ai-run-instruction-replace', 'ai-diagram']) assert.equal(m(id), 'opus', id);
-  for (const id of ['ai-translate', 'ai-summarize', 'ai-define', 'ai-tags-links']) assert.equal(m(id), 'sonnet', id);
+  for (const id of ['ai-summarize', 'ai-define', 'ai-tags-links']) assert.equal(m(id), 'sonnet', id);
   // 2.6.4: Sonnet where the result replaces the text without a confirmation, or a wrong pick goes unnoticed.
   for (const id of ['ai-proofread', 'ai-notation', 'ai-math-input', 'ai-link-card', 'ai-website', 'ai-video', 'ai-structure']) assert.equal(m(id), 'sonnet', id);
-  for (const id of ['ai-map', 'ai-stock']) assert.equal(m(id), 'haiku', id);
+  // 2.55.0: Translate runs Haiku, as speed matters more there.
+  for (const id of ['ai-map', 'ai-stock', 'ai-translate']) assert.equal(m(id), 'haiku', id);
 });
 
 test('Codex: each action names a class and an effort, never a model of Codex', () => {
   const want = {
-    'ai-prompt': 'strong:high', 'ai-run-instruction': 'strong:high', 'ai-translate': 'standard:medium', 'ai-proofread': 'standard:medium',
+    'ai-prompt': 'strong:high', 'ai-run-instruction': 'strong:high', 'ai-translate': 'standard:low', 'ai-proofread': 'standard:medium',
     'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:medium',
     'ai-explain': 'strong:medium', 'ai-structure': 'standard:medium', 'ai-tags-links': 'standard:low', 'ai-cite': 'strong:high', 'ai-sources': 'strong:high',
     'ai-document': 'strong:high', 'ai-latest': 'strong:medium', 'ai-diagram': 'strong:high', 'ai-make-image': 'strong:medium', 'ai-code': 'strong:high', 'ai-debug': 'strong:high',
@@ -1802,10 +1803,10 @@ test('Summarize: the length is counted in characters or in words, after the text
 
 test('Model and thinking effort chosen for an action reach every provider', () => {
   const p = { s: { ai: { provider: 'claude', models: {}, codexModels: {}, routerModels: {}, actionEfforts: {} }, models: {} }, save() {} };
-  const a = ai.aiAction('ai-translate');
+  const a = ai.aiAction('ai-proofread');
   assert.equal(ai.aiEffort(p, a), '');
-  ai.aiTuneSet(p, 'ai-translate', 'effort', 'high');
-  ai.aiTuneSet(p, 'ai-translate', 'model', 'opus');
+  ai.aiTuneSet(p, 'ai-proofread', 'effort', 'high');
+  ai.aiTuneSet(p, 'ai-proofread', 'model', 'opus');
   assert.equal(ai.aiEffort(p, a), 'high');
   assert.equal(ai.aiModel(p, a), 'opus');
   // Claude Code gets --effort.
@@ -1814,18 +1815,18 @@ test('Model and thinking effort chosen for an action reach every provider', () =
   // Codex and OpenRouter: their own choices, kept apart; a chosen effort replaces the tier's.
   p.s.ai.provider = 'codex';
   assert.equal(ai.aiEffort(p, a), '');
-  p.s.ai.codexModels['ai-translate'] = 'action';
+  p.s.ai.codexModels['ai-proofread'] = 'action';
   assert.equal(ai.aiModel(p, a), '@standard:medium');
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet', ''), { model: '', effort: 'medium' });
-  ai.aiTuneSet(p, 'ai-translate', 'effort', 'xhigh');
+  ai.aiTuneSet(p, 'ai-proofread', 'effort', 'xhigh');
   assert.deepEqual(ai.aiModelFor(p, 'codex', 'sonnet', ai.aiEffort(p, a)), { model: '', effort: 'xhigh' });
-  ai.aiTuneSet(p, 'ai-translate', 'model', 'gpt-x');
+  ai.aiTuneSet(p, 'ai-proofread', 'model', 'gpt-x');
   assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, a), ai.aiEffort(p, a)), { model: 'gpt-x', effort: 'xhigh' });
   p.s.ai.provider = 'openrouter';
   assert.deepEqual(ai.aiModelFor(p, 'openrouter', 'opus', ''), { model: 'openrouter/auto', effort: 'high' });
   // Clearing goes back to the default; unknown efforts are dropped on load.
   p.s.ai.provider = 'claude';
-  ai.aiTuneSet(p, 'ai-translate', 'effort', '');
+  ai.aiTuneSet(p, 'ai-proofread', 'effort', '');
   assert.equal(ai.aiEffort(p, a), '');
   const S = { actionEfforts: { claude: { 'ai-prompt': 'high', 'ai-x': 'nonsense' }, codex: 'bad' } };
   ai.aiMigrate(S);
@@ -2889,4 +2890,32 @@ test('2.54.2: times are written in 24-hour form in every language', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
   // Memory: no time in the system's format any more.
   assert.doesNotMatch(src, /new Date\([^)]*\)\.toLocaleString\(\)/);
+});
+
+test('2.55.0: Translate runs Haiku with a low effort by default (Codex: a low effort); the panel’s when chosen', () => {
+  const tr = ai.aiAction('ai-translate');
+  const mk = (provider, extra = {}) => ({ s: { ai: { provider, models: {}, codexModels: {}, routerModels: {}, localModels: {}, actionEfforts: {}, ...extra }, models: { claude: 'opus', codex: 'gpt-x', local: 'gemma3:12b' }, efforts: { claude: 'high', codex: 'high' } }, save() {}, t: k => k });
+  let p = mk('claude');
+  assert.equal(ai.aiModel(p, tr), 'haiku');
+  assert.equal(ai.aiEffort(p, tr), 'low');
+  p = mk('codex');
+  assert.equal(ai.aiModel(p, tr), '@standard:low');
+  assert.deepEqual(ai.aiModelFor(p, 'codex', ai.aiModel(p, tr), ai.aiEffort(p, tr)).effort, 'low');
+  // The panel's model when chosen, with the panel's effort.
+  p = mk('claude');
+  ai.aiTuneSet(p, 'ai-translate', 'model', 'panel');
+  assert.equal(ai.aiModel(p, tr), 'opus');
+  assert.equal(ai.aiEffort(p, tr), 'high');
+  // A chosen effort comes first.
+  p = mk('claude', { actionEfforts: { claude: { 'ai-translate': 'medium' } } });
+  assert.equal(ai.aiEffort(p, tr), 'medium');
+  // Other providers: the panel's model, as before.
+  assert.equal(ai.aiModel(mk('local'), tr), 'gemma3:12b');
+  // The choices: its own first (the default), then the panel's.
+  p = mk('claude');
+  const o = ai.aiModelOptions(p, { model: 'Haiku' }, '', tr);
+  assert.deepEqual(o.slice(0, 2).map(x => x[0]), ['', 'panel']);
+  assert.equal(ai.aiTuneDefaults(p, tr).model, 'Haiku');
+  // Other actions keep the panel's model by default.
+  assert.equal(ai.aiModel(p, ai.aiAction('ai-proofread')), 'opus');
 });
