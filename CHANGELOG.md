@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.55.1
+
+- **A right-click on a place with nothing in Page Strider’s continuous view works on the whole note.** A note shown in the continuous view had no AI actions for a right-click beside it or between its blocks. Now the note goes to the normal editor of that tab, as with the view’s own “Open in editor”, its text after the properties is selected, and the ✨ AI actions follow, as in the editor (2.42.0, 2.55.0). The title keeps its file menu, and a right-click on an embed its actions (2.26.7).
+- **The right-click on an embed in the continuous view opens the note in the normal editor as the view’s own “Open in editor” does,** so that another plugin showing notes in a view of its own no longer takes the tab instead.
+- **A right-click on a place with nothing in the editor takes the right mouse button for sure.** Only the middle button is left out; before, any button but the left one was, and the right-click could be passed over.
+
 ## 2.55.0
 
 - **Translate runs fast by default: Haiku with a low effort.** Translate works well with Haiku, and speed matters more there. With Claude Code it now runs Haiku with a low thinking effort when no model is chosen for it, where it ran the model of the chat panel; with Codex, its standard class with a low effort. The panel’s model is still a choice in its window and in Settings → AI actions (“Same as the panel”), and a model or effort chosen for Translate is kept. The other actions still run the panel’s model by default.

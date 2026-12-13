@@ -66,3 +66,29 @@ test('Reading view: the whole note after its properties is the target; nothing i
   assert.match(SRC, /else if\(rv && ndReadEmpty\(rv,e\.target\)\)pending=\{read:\{view:rv,whole:true\}/);
   assert.match(SRC, /const tg=rd\.whole\?ndReadWhole\(view\):/);
 });
+
+test('2.55.1: Page Strider’s continuous view: the margins and the space between blocks are a place with nothing', () => {
+  const { TFile } = require('obsidian');
+  const file = Object.assign(new TFile(), { extension: 'md', path: 'Bread.md' });
+  const scroller = el('view-content ps-view', null), framesEl = el('ps-frames', scroller), frame = el('ps-frame', framesEl);
+  const header = el('ps-frame-header', frame), title = el('ps-frame-title inline-title', header), body = el('ps-frame-body markdown-rendered', frame);
+  const wrap = el('', body), para = el('', wrap, { tagName: 'P' });
+  para.matches = sel => sel.split(',').includes('p');
+  const all = [scroller, framesEl, frame, header, title, body, wrap, para];
+  const f = { file, el: Object.assign(frame, { contains: x => [frame, header, title, body, wrap, para].includes(x), getBoundingClientRect: () => ({ top: 100, bottom: 600, height: 500 }) }), state: 'rendered' };
+  const view = { getViewType: () => 'page-strider', containerEl: { contains: x => all.includes(x) }, frames: [f], scroller, framesEl };
+  const p = { app: { workspace: { iterateAllLeaves: cb => cb({ view }) } } };
+  assert.equal(ai.ndStriderEmptyAt(p, scroller, 300)?.frame, f, 'the margins beside the note');
+  assert.equal(ai.ndStriderEmptyAt(p, scroller, 900), null, 'beside no note');
+  assert.equal(ai.ndStriderEmptyAt(p, wrap, 300)?.frame, f, 'between the blocks');
+  assert.equal(ai.ndStriderEmptyAt(p, body, 300)?.frame, f);
+  assert.equal(ai.ndStriderEmptyAt(p, para, 300), null, 'a paragraph');
+  assert.equal(ai.ndStriderEmptyAt(p, title, 300), null, 'the title: its own file menu');
+  f.state = 'editing';
+  assert.equal(ai.ndStriderEmptyAt(p, wrap, 300), null, 'a note edited in place');
+  // The note goes to the normal editor as the view's own “Open in editor” does, and the menu follows.
+  assert.match(SRC, /if\(typeof pl\?\.openNormal===\x27function\x27\)return pl\.openNormal\(view\.leaf,note,/);
+  assert.match(SRC, /if\(sw && !ndSelClean\(doc\.getSelection\?\.\(\)\?\.toString\(\)\)\)\{e\.preventDefault\(\);e\.stopPropagation\(\);ndStriderWholeMenu\(/);
+  // A right-click is button 2: only the middle button is left out.
+  assert.match(SRC, /p\.ndEmptyAt=null;\n  \/\/ A right-click \(button 2\) or a Control-click \(0\); not the middle button\.\n  if\(e\.button===1\)return;/);
+});
