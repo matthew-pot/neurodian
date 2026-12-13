@@ -521,13 +521,15 @@ test('Projects and areas: projects with no due date, and tasks that could not be
   assert.equal(bad.items[0].cls, '');
 });
 
-test('Projects and areas: the empty table, the prompt, and “PARA” in an instruction', () => {
+test('Projects and areas: the empty table, and the prompt with no trade-marked name', () => {
   const p = plugin();
   const md = K.tkBuild(p, K.tkEmptyState(p, 'projects-areas')), t = tableOf(md);
   assert.equal(t.rows.length, 12);
   assert.deepEqual([...new Set(t.rows.map(r => r[0]))], ['Project', 'Area', 'Resource', 'Archive']);
   const pr = K.tkPrompt(p, 'projects-areas', K.tkS(p), 'x', '', TODAY);
-  assert.match(pr.system, /PARA method/);
+  // 2.57.1: no trade-marked name in what is sent to AI either, nor among the names an instruction is matched with.
+  assert.doesNotMatch(pr.system, /\bPARA\b|Forte/i);
+  assert.doesNotMatch(K.TK_ROUTE_HINT, /\bPARA\b/i);
   assert.match(pr.system, /"group"/);
   assert.deepEqual(pr.schema.properties.items.items.properties.class.enum, ['', 'project', 'area', 'resource', 'archive']);
 });

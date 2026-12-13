@@ -22172,7 +22172,7 @@ const TK_METHODS=[['brain-dump','capture','brain'],['ztd','capture','inbox'],['c
 const TK_IDS=TK_METHODS.map(m=>m.id),TK_BY=new Map(TK_METHODS.map(m=>[m.id,m]));
 const TK_CATS=['capture','priority','plan','progress'];
 // The names given to the model (prompts only; never shown).
-const TK_EN={'brain-dump':'brain dump','ztd':'Zen To Done (ZTD)','closed-list':'closed list (Mañana principle)','projects-areas':'projects, areas, resources and archives (the PARA method)','eisenhower':'Eisenhower matrix','abcde':'ABC method (ABCDE method)',
+const TK_EN={'brain-dump':'brain dump','ztd':'Zen To Done (ZTD)','closed-list':'closed list (Mañana principle)','projects-areas':'projects, areas, resources and archives','eisenhower':'Eisenhower matrix','abcde':'ABC method (ABCDE method)',
   'moscow':'MoSCoW prioritization','pareto':'Pareto principle (80/20 rule)','eat-the-frog':'eat the frog','top-tasks':'most important tasks of the day','ivy-lee':'Ivy Lee method',
   'one-three-five':'1-3-5 rule','wbs':'work breakdown structure (WBS)','gantt':'Gantt chart','kanban':'kanban board'};
 // Sorted by AI: checked in a window before they are written (5.17.6).
@@ -22743,7 +22743,7 @@ function tkExecute(input,ctx,opt){
   return tkGenerate(p,id,o.src==='note' && o.input!=null?o.input:input,o.request||'',call,ctx.file);
 }
 // "Run selected instruction" (5.17.8): an instruction that names one of the 15 methods.
-const TK_ALIAS={mit:'top-tasks',mits:'top-tasks','most-important-tasks':'top-tasks','abc':'abcde','135':'one-three-five','1-3-5':'one-three-five','frog':'eat-the-frog','ivy':'ivy-lee','mañana':'closed-list','manana':'closed-list','zen-to-done':'ztd','para':'projects-areas','para-method':'projects-areas','eisenhower-matrix':'eisenhower','80-20':'pareto'};
+const TK_ALIAS={mit:'top-tasks',mits:'top-tasks','most-important-tasks':'top-tasks','abc':'abcde','135':'one-three-five','1-3-5':'one-three-five','frog':'eat-the-frog','ivy':'ivy-lee','mañana':'closed-list','manana':'closed-list','zen-to-done':'ztd','eisenhower-matrix':'eisenhower','80-20':'pareto'};
 function tkRouteRun(input,ctx,r){
   const k=String(r.option||'').trim().toLowerCase().replace(/\s+/g,'-'),id=TK_IDS.includes(k)?k:TK_ALIAS[k];
   if(!id)return aiFail(aiT(ctx.plugin,'unknownAction'));
