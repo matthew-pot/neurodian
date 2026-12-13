@@ -12,6 +12,8 @@ const servers=[
 let status=0;const ask=(process.env.FAKE_ASK||'').split(',').filter(Boolean),pending=new Map(),done=[];
 let i=0;
 function next(){
+  if(process.env.FAKE_PARALLEL && i===0 && ask.length){for(;i<ask.length;i++){const id='perm-'+i;pending.set(id,ask[i]);out({type:'control_request',request_id:id,request:{subtype:'can_use_tool',tool_name:ask[i],input:{q:ask[i]}}});}return;}
+  if(pending.size)return;
   if(i<ask.length){const id='perm-'+i;pending.set(id,ask[i]);out({type:'control_request',request_id:id,request:{subtype:'can_use_tool',tool_name:ask[i],input:{q:ask[i]}}});i++;return;}
   out({type:'result',subtype:'success',is_error:false,result:'',structured_output:{text:done.join(' ')}});
 }

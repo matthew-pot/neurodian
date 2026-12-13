@@ -53,6 +53,16 @@
 
 详见 [Atlas of notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#atlas-of-notes)（英文）。
 
+## 用你自己的话，处理邮件和日程
+
+**外部服务（连接器）**（2.54）：Neurodian 并非只支持固定的列表，而是能与你在 Claude Code 或 Codex 中设置的所有连接器配合使用：claude.ai 账户的连接器和 ChatGPT 的应用（Gmail、Google 日历、Google 云端硬盘、Notion、Slack、GitHub 等众多服务）、MCP 服务器和插件，你自己添加的也可以。在聊天中，或在你输入、保存或用语音下达的指令中说“把今天的会议列在这个标题下”“用上面的摘要回复佐藤的邮件”，AI 就会读取你的邮件和日程并完成。
+
+- **读取立即进行；发送和删除绝不会未经询问就执行。** 在发送、回复或转发邮件，回复邀请，共享文件，或删除任何内容之前，Neurodian 会显示将要做的事（收件人、主题和正文，或要删除的内容）并等待你的决定。即使开启了“允许所有请求”，或你在 Claude Code 中用规则允许了该工具，也是如此。
+- **只在你下达指令时。** AI 只在你自己的话要求时才发送或删除，绝不会因为邮件、笔记或网页上这样写而去做。其他 AI 操作（摘要、翻译等）从不使用连接器。
+- **在指令中使用**（“输入指令后执行”“已保存的指令”“执行所选指令”“用语音下指令”），请在设置 → 外部服务（连接器）中开启“在指令中使用连接器”（默认关闭；需使用 Claude Code）。在指令中，其他任何更改也会每次确认。“检查连接”会列出已连接的服务，以及其工具中读取、发送、删除和更改各有多少；每项服务都可以关闭。
+
+详见 [Connectors](https://github.com/matthew-pot/neurodian/blob/main/README.md#connectors)（英文）。
+
 ## 通过你常用的 API 网关，使用任意模型
 
 选择服务商 **OpenRouter**，然后在 设置 → 连接 → **API 网关** 中选择你使用的服务：OpenRouter 本身，或另外 16 个服务之一——Vercel AI Gateway、Cloudflare AI Gateway、Portkey、Kong AI Gateway、Together AI、Fireworks AI、DeepInfra、LiteLLM、Bifrost、SiliconFlow、Alibaba Cloud Model Studio、Baidu Qianfan、Volcano Engine Ark、302.AI、OfoxAI、Yomi API、Router One——以及任何其他 OpenAI 兼容 API。聊天和 AI 操作随后用你自己的密钥经由该服务，服务商也以它命名。每个服务各自保存 URL、密钥和请求头；LiteLLM、Bifrost、Kong 等自建网关无需密钥。
@@ -92,12 +102,14 @@
 | **引入** | 收集最新信息…（新闻和视频，也可订阅）· 根据文字嵌入网站、视频、地图、图片、股票图表或链接卡片 · 读取文字或转写（图片、扫描 PDF、音频、视频）· 将 PDF 转为 Markdown |
 | **数学与音乐** | 输入公式…（精确计算、函数图像、配平化学方程式、约 1,480 个有名称的公式）· 写乐谱（ABC 记谱法，在笔记中绘制） |
 | **记住** | 记忆（每条消息都会想起，经你批准后每天整理一次，终端中的 Claude Code 也能读取）· 从笔记继续对话（可选：超过 Claude Code 的 30 天也可以） · 笔记地图（每篇笔记一张卡片及其关系，随每条消息附上，从使用中学习） |
+| **连接** | 在聊天和指令中使用 Claude Code 与 Codex 的连接器（Gmail、Google 日历、Google 云端硬盘、Notion、Slack、MCP 服务器等任意服务）：读取立即进行，发送和删除每次确认 |
 | **聊天** | 浮动栏、侧边栏、底部面板或整页 · 语音 · 附件 · Claude Code 与 Codex 的斜杠命令 · 审批 · AI 无法访问的文件夹 |
 
 另外还有：适用于日文、中文和传统蒙古文的竖排预览。
 
 ## 新功能
 
+- **🔌 外部服务（连接器）**（2.54.0、2.54.1）：聊天以及你输入、保存或用语音下达的指令，可以使用 Gmail、Google 日历等 Claude Code 和 Codex 的任意连接器：读取立即进行，发送和删除每次都会确认，即使开启了“允许所有请求”或在 Claude Code 中允许了该工具。
 - **🗺️ 笔记地图**（2.51.0、2.52.0）：为所有笔记及其关系制作卡片，不使用 AI 即可附在每条聊天消息上。2.52.0 新增：每晚从你的使用中学习（排名更好时也会像黏菌那样更新），显示话题概览，建议链接，并可用 **🧭 查找相关笔记** 列出相关笔记及关系类型。
 - **🌐 API 网关**（2.36.0）：服务商 OpenRouter 现在还可以连接另外 15 个 API 网关和模型服务（Vercel AI Gateway、Cloudflare AI Gateway、Portkey、LiteLLM、Together AI、Alibaba Cloud Model Studio 等）或任何 OpenAI 兼容 API，每个服务各自保存 URL、API 密钥和请求头。原有的 OpenRouter 设置保持不变。
 - **🖥️ Local LLM**（2.34.0）：第四个服务商，使用通过 Ollama 或 LM Studio 在你电脑上运行的模型。聊天和大多数 AI 操作无需账号、无需联网即可使用，发送的文本只会到达该服务器；需要网页搜索的操作和生成图片仍需其他服务商。
@@ -121,6 +133,7 @@
 - [AI 无法访问的文件夹](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) 让指定的文件夹远离 Claude Code、Codex 和 AI 操作。
 - [记忆](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) 默认开启，但在你批准之前不会记住任何内容。整理时会把写入笔记的对话（AI 无法访问的文件夹中的除外）发送给 AI 操作的提供方；若要停止，请在设置中关闭记忆。
 - [笔记地图](https://github.com/matthew-pot/neurodian/blob/main/README.md#atlas-of-notes)默认关闭。开启后，会按开始前显示的估算，把笔记（AI 无法访问的文件夹中的除外）逐步发送给 AI 操作的提供方。打开笔记的记录会加密保存在你的电脑上。
+- [外部服务（连接器）](https://github.com/matthew-pot/neurodian/blob/main/README.md#connectors)只把调用工具时传入的内容发送给该服务，并且只在聊天或你自己的指令中使用。在指令中默认关闭。发送和删除始终先由你确认。
 - 使用 **Local LLM** 时，聊天和 AI 操作发给 AI 的文本只会到达设置中指定的本地 LLM 服务器（默认是你自己电脑上的 Ollama）。
 - 使用其他 **API 网关** 时，聊天和 AI 操作发送的文本会用你自己的密钥发送到设置中选择的服务（再由它发送到模型的提供方）。
 
@@ -144,4 +157,4 @@
 
 ## 完整文档
 
-详细文档为英文：[Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [Continue a conversation](https://github.com/matthew-pot/neurodian/blob/main/README.md#continue-a-conversation) · [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) · [Atlas of notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#atlas-of-notes) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
+详细文档为英文：[Providers](https://github.com/matthew-pot/neurodian/blob/main/README.md#providers) · [Where the chat is shown](https://github.com/matthew-pot/neurodian/blob/main/README.md#where-the-chat-is-shown) · [Conversation and notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#conversation-and-notes) · [Continue a conversation](https://github.com/matthew-pot/neurodian/blob/main/README.md#continue-a-conversation) · [Memory](https://github.com/matthew-pot/neurodian/blob/main/README.md#memory) · [Atlas of notes](https://github.com/matthew-pot/neurodian/blob/main/README.md#atlas-of-notes) · [Connectors](https://github.com/matthew-pot/neurodian/blob/main/README.md#connectors) · [AI actions](https://github.com/matthew-pot/neurodian/blob/main/README.md#ai-actions) · [Vertical preview](https://github.com/matthew-pot/neurodian/blob/main/README.md#vertical-preview) · [Enter a formula](https://github.com/matthew-pot/neurodian/blob/main/README.md#enter-a-formula) · [Make a chart](https://github.com/matthew-pot/neurodian/blob/main/README.md#make-a-chart-from-a-table-or-data) · [Write a score](https://github.com/matthew-pot/neurodian/blob/main/README.md#write-a-score) · [Attaching files](https://github.com/matthew-pot/neurodian/blob/main/README.md#attaching-files) · [Commands and permissions](https://github.com/matthew-pot/neurodian/blob/main/README.md#commands-and-permissions) · [Run in Terminal](https://github.com/matthew-pot/neurodian/blob/main/README.md#run-in-terminal-macos) · [Folders AI cannot access](https://github.com/matthew-pot/neurodian/blob/main/README.md#folders-ai-cannot-access) · [Voice input](https://github.com/matthew-pot/neurodian/blob/main/README.md#voice-input) · [License](https://github.com/matthew-pot/neurodian/blob/main/README.md#license)
