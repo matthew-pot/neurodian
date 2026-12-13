@@ -2843,3 +2843,50 @@ test('2.26.1: commands and the note’s editor outside a Markdown view (Page Str
   p.app.workspace.activeEditor = { file: { path: 'c.canvas', extension: 'canvas' }, editor: { cm: { dom: { isConnected: true } } } };
   assert.equal(ai.ndActiveEditor(p), null);
 });
+
+test('2.54.2: a language without a translation: English words, dates day first', () => {
+  assert.deepEqual(ai.language('nl'), ['en', 'en-001']);
+  assert.deepEqual(ai.language('pl_PL'), ['en', 'en-001']);
+  assert.deepEqual(ai.language('ar'), ['en', 'en-001']);
+  // English, British English and the languages translated are as before.
+  assert.deepEqual(ai.language('en'), ['en', 'en']);
+  assert.deepEqual(ai.language('en-US'), ['en', 'en']);
+  assert.deepEqual(ai.language(undefined), ['en', 'en']);
+  assert.deepEqual(ai.language('en-GB'), ['en', 'en-GB']);
+  assert.deepEqual(ai.language('ja'), ['ja', 'ja']);
+  assert.deepEqual(ai.language('pt'), ['pt-BR', 'pt-BR']);
+  const d = new Date(2026, 11, 3, 15, 5);
+  assert.match(ai.dateLabel(d, 'en-001'), /^03\/12\/2026, 15:05 \(/);
+  assert.match(ai.dateLabel(d, 'en'), /^12\/03\/2026, 15:05 \(/);
+});
+
+test('2.54.2: Mongolian, an exception: English words, dates as ISO 8601', () => {
+  assert.deepEqual(ai.language('mn'), ['en', ai.ISO_LOCALE]);
+  assert.deepEqual(ai.language('mn-MN'), ['en', ai.ISO_LOCALE]);
+  const d = new Date(2026, 11, 3, 15, 5);
+  assert.equal(ai.isoDate(d), '2026-12-03');
+  assert.equal(ai.isoDate(d, true), '2026-12-03 15:05');
+  assert.match(ai.dateLabel(d, ai.ISO_LOCALE), /^2026-12-03 15:05 \(.+\)$/);
+  assert.equal(ai.aiDateText({ locale: ai.ISO_LOCALE, lang: 'en' }, d), '2026-12-03');
+  assert.equal(ai.aiDateText({ locale: ai.ISO_LOCALE, lang: 'en' }, d, true), '2026-12-03 15:05');
+  // The mark is a valid tag: names of languages and numbers stay in international English.
+  assert.equal(new Intl.DisplayNames([ai.ISO_LOCALE], { type: 'language' }).of('ja'), 'Japanese');
+  assert.equal((1234567).toLocaleString(ai.ISO_LOCALE), '1,234,567');
+  // The other languages without a translation keep day first.
+  assert.equal(ai.aiDateText({ locale: 'en-001', lang: 'en' }, d), '3 Dec 2026');
+});
+
+test('2.54.2: times are written in 24-hour form in every language', () => {
+  const d = new Date(2026, 11, 3, 15, 5), night = new Date(2026, 11, 3, 0, 7);
+  for (const l of ['en', 'en-001', 'en-GB', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru-UA', 'vi', 'zh-CN', 'zh-TW', 'hi']) {
+    for (const s of [ai.dateLabel(d, l), ai.aiDateText({ locale: l, lang: 'en' }, d, true)]) {
+      // Indonesian writes 15.05: still 24-hour.
+      assert.match(s, /15[:.]05/, l + ': ' + s);
+      assert.doesNotMatch(s, /\b(AM|PM|am|pm|a\.m\.|p\.m\.)\b|午後|오후|下午|чл/, l + ': ' + s);
+    }
+    assert.doesNotMatch(ai.aiDateText({ locale: l, lang: 'en' }, night, true), /\b12[:.]07\b/, l);
+  }
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  // Memory: no time in the system's format any more.
+  assert.doesNotMatch(src, /new Date\([^)]*\)\.toLocaleString\(\)/);
+});

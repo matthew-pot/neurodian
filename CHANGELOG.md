@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.54.2
+
+- **Dates day first when the interface falls back to English.** When Obsidian is set to a language Neurodian is not translated into (Dutch, Polish, Swedish, Arabic, Thai and others), the interface is in English, and dates were written as in the United States (12/03/2026, Dec 3, 2026). They are now written as international English writes them, day first: 03/12/2026, 3 Dec 2026 (the time of an answer in the chat and in the note, and the other dates of the interface). English itself, British English and the languages Neurodian is translated into are as before.
+- **Times in 24-hour form in every language.** The time of an answer (in the chat and in the note) and the other times of the interface are written in 24-hour form whatever the language (15:05, 00:07), where some languages wrote 3:05 PM or 午後3:05 before. The times of the memory (its log, the last consolidation, the proposals waiting and the last change) used the format of the system and now use that of the interface too.
+- **Mongolian: dates as ISO 8601.** An exception: with Obsidian set to Mongolian, the interface is in English and dates are written as ISO 8601 (2026-12-03, with the time 2026-12-03 15:05).
+
 ## 2.54.1
 
 - **Connectors: sending and deleting are confirmed also when a rule of your own in Claude Code allows the tool.** A tool you had set to always allow in Claude Code (a permission rule in its settings) ran without Neurodian’s confirmation, in the chat and in instructions. Claude Code is now told to ask Neurodian first: in instructions for every tool of the servers used (reading is then let through at once, as before), in the chat for every connector tool whose name sends or deletes.
