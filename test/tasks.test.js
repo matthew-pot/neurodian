@@ -68,11 +68,11 @@ test('Menu: right after Structure the note, in the default and in a saved order'
   assert.equal(ai.aiAction('ai-tasks').routable, true);
 });
 
-test('Menu: 14 methods in 4 groups, and no trade-marked names anywhere', () => {
-  assert.equal(K.TK_IDS.length, 14);
+test('Menu: 15 methods in 4 groups, and no trade-marked names anywhere', () => {
+  assert.equal(K.TK_IDS.length, 15);
   assert.deepEqual([...new Set(K.TK_METHODS.map(m => m.cat))], ['capture', 'priority', 'plan', 'progress']);
   // MIT is matched in capitals only: the German word “mit” is not the trade mark.
-  const bad = { test: s => /\b(GTD|Bullet Journal|BuJo|Agile Results|Kanban Tool|Kanban Method|Eat That Frog)\b/i.test(s) || /\bMITs?\b/.test(s) };
+  const bad = { test: s => /\b(GTD|Bullet Journal|BuJo|Agile Results|Kanban Tool|Kanban Method|Eat That Frog)\b/i.test(s) || /\bMITs?\b/.test(s) || /\bPARA\b/.test(s) };
   for (const lang of Object.keys(ai.aiText)) {
     const p = plugin({}, lang);
     for (const id of K.TK_IDS) {
@@ -467,4 +467,67 @@ test('Blocks: a cursor in the table gets its updates; outside it gets none', () 
   assert.ok(K.tkUpdateOps(p, new Editor(note, 5)).length > 0);
   assert.equal(K.tkUpdateOps(p, new Editor(note, 0)).length, 0);
   assert.equal(K.tkUpdateOps(p, new Editor(note, note.split('\n').length - 1)).length, 0);
+});
+
+// ---------- 2.57.0: projects, areas, resources, archives ----------
+test('Projects and areas: offered under a plain name, in Capture and sort, after the closed list', () => {
+  const ids = K.TK_IDS;
+  assert.equal(ids[ids.indexOf('closed-list') + 1], 'projects-areas');
+  assert.equal(K.TK_METHODS.find(m => m.id === 'projects-areas').cat, 'capture');
+  assert.equal(K.tkName(plugin(), 'projects-areas'), 'Projects, areas, resources, archives');
+  assert.equal(K.tkName(plugin({}, 'ja'), 'projects-areas'), 'プロジェクト・エリア・リソース・アーカイブ');
+});
+
+test('Projects and areas: one table by category, its projects and areas together, then the checklist of what is to do', () => {
+  const p = plugin({ checklist: true });
+  const material = 'Renew the website by 2026-12-20\nWrite the copy for the website\nBook the yearly health check\nRead about typography\nOld campaign report';
+  const st = made(p, 'projects-areas', material, [
+    { text: 'Renew the website', class: 'project', group: 'Website', dueText: '2026-12-20' },
+    { text: 'Book the yearly health check', class: 'area', group: 'Health' },
+    { text: 'Write the copy for the website', class: 'project', group: 'Website' },
+    { text: 'Read about typography', class: 'resource', group: 'Design' },
+    { text: 'Old campaign report', class: 'archive', group: 'Campaign' }
+  ]);
+  st.confirmed = true;
+  const md = K.tkBuild(p, st), t = tableOf(md);
+  assert.deepEqual(t.head, ['Category', 'Project or area', 'Task', 'Due', 'Done']);
+  assert.deepEqual(t.rows.map(r => [r[0], r[1], r[2]]), [
+    ['Project', 'Website', 'Renew the website'], ['Project', 'Website', 'Write the copy for the website'],
+    ['Area', 'Health', 'Book the yearly health check'], ['Resource', 'Design', 'Read about typography'], ['Archive', 'Campaign', 'Old campaign report']]);
+  assert.equal(t.rows[0][3], '2026-12-20');
+  // Resources and archives are not tasks to do: only projects and areas go to the checklist.
+  assert.match(md, /- \[ \] Renew the website/);
+  assert.match(md, /- \[ \] Book the yearly health check/);
+  assert.doesNotMatch(md, /- \[ \] Read about typography/);
+  assert.doesNotMatch(md, /- \[ \] Old campaign report/);
+  // The block is found again, and the count of what is done works from its Done column.
+  assert.equal(K.tkBlocks(md.split('\n'))[0].id, 'projects-areas');
+});
+
+test('Projects and areas: projects with no due date, and tasks that could not be sorted, are listed', () => {
+  const p = plugin({ checklist: false });
+  const material = 'Plan the move\nPack the books\nSomething vague';
+  const st = made(p, 'projects-areas', material, [
+    { text: 'Plan the move', class: 'project', group: 'Move' },
+    { text: 'Pack the books', class: 'project', group: 'Move' },
+    { text: 'Something vague', class: 'area', group: '' }
+  ], { unsure: ['t3'] });
+  st.confirmed = true;
+  const md = K.tkBuild(p, st);
+  assert.match(md, /\*\*Projects with no due date yet\*\*\n- Move\n/);
+  assert.match(md, /\*\*Could not be sorted\*\*\n- Something vague/);
+  // A class the method does not have is not kept.
+  const bad = made(p, 'projects-areas', material, [{ text: 'Plan the move', class: 'must', group: 'Move' }]);
+  assert.equal(bad.items[0].cls, '');
+});
+
+test('Projects and areas: the empty table, the prompt, and “PARA” in an instruction', () => {
+  const p = plugin();
+  const md = K.tkBuild(p, K.tkEmptyState(p, 'projects-areas')), t = tableOf(md);
+  assert.equal(t.rows.length, 12);
+  assert.deepEqual([...new Set(t.rows.map(r => r[0]))], ['Project', 'Area', 'Resource', 'Archive']);
+  const pr = K.tkPrompt(p, 'projects-areas', K.tkS(p), 'x', '', TODAY);
+  assert.match(pr.system, /PARA method/);
+  assert.match(pr.system, /"group"/);
+  assert.deepEqual(pr.schema.properties.items.items.properties.class.enum, ['', 'project', 'area', 'resource', 'archive']);
 });

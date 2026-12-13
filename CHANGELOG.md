@@ -2,6 +2,17 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.57.0
+
+- **Manage tasks has a 15th method: Projects, areas, resources, archives.** It is in Capture and sort, after the closed list. It sorts tasks into four categories, each under the name of its project or area:
+  - **Projects:** work with a goal and an end.
+  - **Areas:** ongoing responsibilities, such as health or finances.
+  - **Resources:** topics to look up or keep for later.
+  - **Archives:** finished or no longer active.
+- **What it makes:** a table of category, project or area, task, due date and Done. Under it are the projects that have no due date yet and the tasks that could not be sorted. The table is checked in a window before it is written, as for the other methods that AI sorts.
+- **The checklist** has only the projects and areas, since resources and archives are not things to do.
+- **The name.** This is the method Tiago Forte calls PARA. Its name is a registered trade mark, so it is offered under a plain name, like the other methods (rev. P 7.8). An instruction that names PARA (“Run selected instruction”) still finds it.
+
 ## 2.56.0
 
 - **Quick, routine actions run fast by default, as Translate does (2.55.0).** These actions need speed more than deep thinking, and a smaller model does them well. When no model is chosen for them, they now run a model of their own instead of the chat panel’s model:
