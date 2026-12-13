@@ -6461,7 +6461,7 @@ const AI_ACTIONS=[
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('summary','',out.text)):aiFail(aiT(ctx.plugin,'empty'))},
   // 2.12.8: Explain — meaning only (this action), briefly (ai-explain-brief) and in detail (ai-explain), one item of the menu.
   // 2.12.11: AI dictionary (aiDictOpen), in place of Explain › Meaning only; the id is kept for hotkeys and settings.
-  {id:'ai-define',key:'define',labelKey:'dictionary',icon:'book-a',category:'text',stage:2,noCommand:true,dictPanel:true,emptyOk:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_TEXT,
+  {id:'ai-define',key:'define',labelKey:'dictionary',icon:'book-a',category:'text',stage:2,noCommand:true,dictPanel:true,emptyOk:true,applyMode:'append',fixedMode:true,tools:'websearch',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,outputSchema:AI_TEXT,
     buildPrompt:(input,ctx)=>aiDictPrompt(ctx.plugin,input,{web:ctx.web}),finalize:async()=>aiFail('')},
   {id:'ai-diagram',key:'diagram',labelKey:'diagram',icon:'workflow',category:'text',stage:2,applyMode:'append',tools:'none',model:'opus',codex:'strong:high',routable:true,diagramPicker:true,
     // 64 formats in 9 groups (5.12): see AI_DG. The picker gives {format, request}; aiDgRun does the rest.
@@ -6497,7 +6497,7 @@ const AI_ACTIONS=[
       }
       return aiFail(aiT(ctx.plugin,'noVideo'));
     }},
-  {id:'ai-map',key:'map',labelKey:'map',icon:'map-pin',category:'embed',stage:2,applyMode:'replace',tools:'none',model:'haiku',codex:'light:low',routable:true,sitePicker:'map',
+  {id:'ai-map',key:'map',labelKey:'map',icon:'map-pin',category:'embed',stage:2,applyMode:'replace',tools:'none',model:'haiku',effort:'low',codex:'light:low',ownModel:true,routable:true,sitePicker:'map',
     outputSchema:option=>AI_MAP_BY_ID.get(option)?.coords?aiSchema({place:{type:'string'},lat:{type:'string'},lon:{type:'string'}}):aiSchema({place:{type:'string'}}),
     routeHint:'"map": the instruction asks for a map of a place. Put the place name or address in "query" and "" in "text".',
     buildPrompt:(input,ctx,option)=>({system:'Find the single place name or address the material refers to, so that it can be searched on a map. Put it in "place" as it should be searched, in its original language. If there is none, put "".'
@@ -7624,7 +7624,7 @@ async function aiHighlightFinalize(out,ctx){
   // 2.22.3: written at once, without a window to choose the passages (undo takes them back).
   return aiOk(aiHighlightMarks(ctx.input,found).text);
 }
-const AI_HIGHLIGHT={id:'ai-highlight',key:'highlight',labelKey:'highlight',icon:'highlighter',category:'text',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,wholeNote:true,
+const AI_HIGHLIGHT={id:'ai-highlight',key:'highlight',labelKey:'highlight',icon:'highlighter',category:'text',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,wholeNote:true,
   outputSchema:aiSchema({highlights:{type:'array',items:{type:'string'}}}),
   buildPrompt:input=>({system:'Pick the most important passages of the material, the ones a reader who only skims it must not miss: conclusions, key facts and figures, definitions, decisions and deadlines. Pick few: about one for every five to ten sentences, at most 20, in the order they appear. Each passage is a sentence or a phrase inside one line, copied exactly, character for character, from the material; do not change, shorten with an ellipsis, translate or join anything. Do not include list, quote or heading marks, and prefer a shorter phrase over one that contains Markdown (asterisks, underscores, backticks, brackets, links, footnotes, tags or math). Never pick from code, URLs or tables. Put the passages in "highlights". '+AI_RULES,stdin:aiMaterial(input)}),
   finalize:aiHighlightFinalize};
@@ -7632,7 +7632,7 @@ const AI_ACTIONS_V2=[
   // 2.2: Enter a formula… opens a panel; computing and the collection send nothing (7.1 exception), see MathPanel.
   {id:'ai-math-input',key:'math-input',labelKey:'mathInput',icon:'sigma',category:'text',stage:1,noCommand:true,panel:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_TEXT,
     buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')},
-  {id:'ai-explain-brief',key:'explain-brief',labelKey:'explainBrief',groupLabelKey:'explainLvBrief',icon:'book-open-check',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'none',model:'sonnet',codex:'standard:low',routable:false,outputSchema:AI_TEXT,searchSetting:'defineSearch',
+  {id:'ai-explain-brief',key:'explain-brief',labelKey:'explainBrief',groupLabelKey:'explainLvBrief',icon:'book-open-check',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'none',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,outputSchema:AI_TEXT,searchSetting:'defineSearch',
     buildPrompt:(input,ctx)=>({system:'Explain the material briefly and in plain words for someone who does not know it: what it is and why it matters, in one short paragraph of 2 to 4 sentences, with one short example only if it helps. No headings. '+AI_FORMULA+' Write in the same language as the material, in Markdown. If you are not sure of something, say so.'+(ctx.web?' Use web search to check what you write.':'')+' Put the explanation in "text". '+AI_RULES,stdin:aiMaterial(input)}),
     finalize:async(out,ctx)=>out.text.trim()?aiOk(aiCallout('info',aiEscTitle(Array.from(ctx.input.trim()).slice(0,60).join(''))+' — '+aiT(ctx.plugin,'aiGenerated'),out.text)):aiFail(aiT(ctx.plugin,'empty'))},
   {id:'ai-explain',key:'explain',labelKey:'explain',groupLabelKey:'explainLvDetail',icon:'book-open-text',category:'text',stage:2,noCommand:true,applyMode:'append',tools:'websearch',model:'opus',codex:'strong:medium',routable:false,outputSchema:AI_TEXT,
@@ -7642,7 +7642,7 @@ const AI_ACTIONS_V2=[
   {id:'ai-structure',key:'structure',labelKey:'structure',icon:'heading',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,wholeNote:true,outputSchema:AI_TEXT,
     buildPrompt:input=>({system:'Reorganize the material logically with Markdown headings, paragraphs and bullet points. Give the whole a balanced layout: bring together points that belong together, put the main point first, give sections of comparable weight (split one far longer than the others, merge ones too short to stand alone), use heading levels consistently without skipping one, and use lists only for items that are parallel. Keep every fact, name, number, link and piece of code; do not add new content, do not summarize, do not translate. Keep the language and the wording as far as possible: move and group sentences rather than rewrite them. Do not write a table of contents: one is added to a long note. Put only the reorganized text in "text". '+AI_RULES,stdin:aiMaterial(tocStrip(input))}),
     finalize:aiStructureFinalize},
-  {id:'ai-tags-links',key:'tags-links',labelKey:'tagsLinks',icon:'tags',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,wholeNote:true,
+  {id:'ai-tags-links',key:'tags-links',labelKey:'tagsLinks',icon:'tags',category:'organize',stage:2,noCommand:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,wholeNote:true,
     outputSchema:aiSchema({tags:{type:'array',items:aiSchema({name:{type:'string'},isNew:{type:'boolean'}})},links:{type:'array',items:aiSchema({text:{type:'string'},target:{type:'string'},isNew:{type:'boolean'}})}}),
     buildPrompt:(input,ctx)=>{
       const c=ctx.candidates=aiTagLinkCandidates(ctx.plugin,ctx.file,input),n=clamp(Math.round(Number(ctx.settings.newLimit)||2),0,20);
@@ -10105,7 +10105,7 @@ const AI_EMBED_V4=[
       if(res.status>=400 && ![401,403,429].includes(res.status))return aiFail(aiT(P,'unreachable',{url}));
       return aiOk(aiWebsiteMarkdown(res.url,ctx.option));
     }},
-  {id:'ai-stock',key:'stock',labelKey:'stock',icon:'candlestick-chart',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'none',model:'haiku',codex:'light:low',routable:false,sizePicker:'stock',sizeTitle:'stSizeTitle',
+  {id:'ai-stock',key:'stock',labelKey:'stock',icon:'candlestick-chart',category:'embed',stage:3,noCommand:true,applyMode:'replace',tools:'none',model:'haiku',effort:'low',codex:'light:low',ownModel:true,routable:false,sizePicker:'stock',sizeTitle:'stSizeTitle',
     needsCli:text=>!aiTvDirect(text),
     outputSchema:aiSchema({symbols:{type:'array',items:aiSchema({exchange:{type:'string'},ticker:{type:'string'}})}}),
     buildPrompt:input=>({system:'Name the listed company, index, fund or currency pair the material refers to, as TradingView symbols: up to 3 candidates in "symbols", best first, each with the exchange code as TradingView writes it (for example NASDAQ, NYSE, TSE, HKEX, LSE, XETR) in "exchange" and the ticker in "ticker". Prefer the primary listing. If there is none, give []. '+AI_RULES,stdin:aiMaterial(input)}),
@@ -20295,7 +20295,7 @@ function aiRubyMenu(p,a,item,editor,info,tg){
   const cur=aiRubyMode(p);
   for(const m of aiRubyModes(p))sub.addItem(i=>i.setTitle(m.label).setIcon(m.id==='kana'?'languages':'type').setChecked(m.id===cur).onClick(()=>pick(m.id)));
 }
-const AI_RUBY={id:'ai-ruby',key:'ruby',labelKey:'ruby',icon:'languages',category:'text',stage:2,noCommand:true,rubyMenu:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:medium',routable:false,outputSchema:AI_RUBY_SCHEMA,
+const AI_RUBY={id:'ai-ruby',key:'ruby',labelKey:'ruby',icon:'languages',category:'text',stage:2,noCommand:true,rubyMenu:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',effort:'medium',codex:'standard:medium',ownModel:true,routable:false,outputSchema:AI_RUBY_SCHEMA,
   buildPrompt:(input,ctx)=>({system:aiRubySystem(ctx.option?.mode),stdin:aiMaterial(input)}),
   finalize:async(out,ctx)=>{const r=aiRubyApply(ctx.input,out.ruby);return r.n?aiOk(r.text):aiFail(aiT(ctx.plugin,'rubyNone'));}};
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-translate')+1,0,AI_RUBY);
@@ -24261,7 +24261,7 @@ function fnMenu(p,menu,file,tab){
     for(const x of list)add(sub,x);
   });
 }
-const AI_RETITLE={id:'ai-retitle',key:'retitle',labelKey:'retitle',icon:'pen-line',category:'organize',stage:2,noCommand:true,retitleMenu:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,wholeNote:true,
+const AI_RETITLE={id:'ai-retitle',key:'retitle',labelKey:'retitle',icon:'pen-line',category:'organize',stage:2,noCommand:true,retitleMenu:true,applyMode:'replace',fixedMode:true,tools:'none',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,wholeNote:true,
   outputSchema:RT_SCHEMA,buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')};
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-tags-links')+1,0,AI_RETITLE);
 // Right after Add tags and links; a saved order gets it there too (aiMenuLayout).
@@ -24435,7 +24435,7 @@ class VCInstructModal extends Modal{
   }
   onClose(){this.stopExt?.();this.contentEl.empty();}
 }
-const AI_VOICE_WRITE={id:'ai-voice-write',key:'voice-write',labelKey:'vcWrite',icon:'mic',category:'general',stage:1,noCommand:true,voiceMenu:'write',emptyOk:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',codex:'standard:low',routable:false,
+const AI_VOICE_WRITE={id:'ai-voice-write',key:'voice-write',labelKey:'vcWrite',icon:'mic',category:'general',stage:1,noCommand:true,voiceMenu:'write',emptyOk:true,applyMode:'append',fixedMode:true,tools:'none',model:'sonnet',effort:'low',codex:'standard:low',ownModel:true,routable:false,
   outputSchema:AI_TEXT,buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')};
 const AI_VOICE={id:'ai-voice',key:'voice',labelKey:'vcInstruct',icon:'audio-lines',category:'general',stage:1,noCommand:true,voiceMenu:'instruct',emptyOk:true,applyMode:'append',tools:'none',model:'opus',codex:'strong:high',route:true,routable:false};
 AI_ACTIONS.splice(AI_ACTIONS.findIndex(a=>a.id==='ai-run-instruction')+1,0,AI_VOICE,AI_VOICE_WRITE);
@@ -27986,7 +27986,7 @@ class AtRelatedModal extends Modal{
 function atActList(hist,cands,now){
   return [...cands].filter(x=>hist[x]).map(x=>[x,atActivation(hist[x],now)]).filter(x=>x[1]>-Infinity).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).map(x=>x[0]);
 }
-AI_ACTIONS.push({id:'ai-related',key:'related',labelKey:'atFind',icon:'waypoints',category:'organize',stage:3,noCommand:true,relatedPanel:true,applyMode:'append',fixedMode:true,tools:'none',model:'haiku',codex:'light:low',routable:false,outputSchema:AI_TEXT,
+AI_ACTIONS.push({id:'ai-related',key:'related',labelKey:'atFind',icon:'waypoints',category:'organize',stage:3,noCommand:true,relatedPanel:true,applyMode:'append',fixedMode:true,tools:'none',model:'haiku',effort:'low',codex:'light:low',ownModel:true,routable:false,outputSchema:AI_TEXT,
   buildPrompt:()=>({system:'',stdin:''}),finalize:async()=>aiFail('')});
 for(const [lang,t] of Object.entries(ND_TEXT.aiTextAtlas))Object.assign(aiText[lang],t);
 

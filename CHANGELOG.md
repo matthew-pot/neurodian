@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.56.0
+
+- **Quick, routine actions run fast by default, as Translate does (2.55.0).** These actions need speed more than deep thinking, and a smaller model does them well. When no model is chosen for them, they now run a model of their own instead of the chat panel’s model:
+  - **Sonnet with a low effort:** Write by voice, the AI dictionary, Highlight the key points, Explain briefly, Retitle, and Add tags and links.
+  - **Sonnet with a medium effort:** Furigana. Readings need some care.
+  - **Haiku with a low effort:** Embed map, the stock chart, and Find related notes.
+  - **With Codex:** the matching class with the same effort. The AI dictionary’s effort goes from medium to low.
+- **Other actions are unchanged.** Actions that write, check, or think hard, such as Rewrite, Check the content, Summarize, and Write code, still run the panel’s model. The panel’s model is still a choice for every action (“Same as the panel”), and a model or effort already chosen for an action is kept.
+
 ## 2.55.1
 
 - **A right-click on a place with nothing in Page Strider’s continuous view works on the whole note.** A note shown in the continuous view had no AI actions for a right-click beside it or between its blocks. Now the note goes to the normal editor of that tab, as with the view’s own “Open in editor”, its text after the properties is selected, and the ✨ AI actions follow, as in the editor (2.42.0, 2.55.0). The title keeps its file menu, and a right-click on an embed its actions (2.26.7).

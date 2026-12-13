@@ -1726,7 +1726,7 @@ test('Default models: the strongest where accuracy matters most', () => {
 test('Codex: each action names a class and an effort, never a model of Codex', () => {
   const want = {
     'ai-prompt': 'strong:high', 'ai-run-instruction': 'strong:high', 'ai-translate': 'standard:low', 'ai-proofread': 'standard:medium',
-    'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:medium',
+    'ai-notation': 'standard:medium', 'ai-review': 'top:high', 'ai-rewrite': 'strong:high', 'ai-summarize': 'light:medium', 'ai-define': 'standard:low',
     'ai-explain': 'strong:medium', 'ai-structure': 'standard:medium', 'ai-tags-links': 'standard:low', 'ai-cite': 'strong:high', 'ai-sources': 'strong:high',
     'ai-document': 'strong:high', 'ai-latest': 'strong:medium', 'ai-diagram': 'strong:high', 'ai-make-image': 'strong:medium', 'ai-code': 'strong:high', 'ai-debug': 'strong:high',
     'ai-math-input': 'standard:medium', 'ai-link-card': 'standard:medium', 'ai-website': 'standard:medium', 'ai-video': 'standard:low', 'ai-map': 'light:low', 'ai-stock': 'light:low'
@@ -1757,7 +1757,7 @@ test('Codex: each action names a class and an effort, never a model of Codex', (
   assert.deepEqual(run('ai-review'), { model: 'gpt-x', effort: 'max' });
   // A model that Codex no longer lists falls back to Codex's default model.
   p.s.modelNames = { codex: { 'm-std': 'M Std' } };
-  assert.deepEqual(run('ai-define'), { model: 'm-std', effort: 'medium' });
+  assert.deepEqual(run('ai-define'), { model: 'm-std', effort: 'low' });
   assert.deepEqual(run('ai-map'), { model: '', effort: 'low' });
   assert.equal(ai.aiCodexShown(p, 'm-std'), 'M Std');
   // Claude and OpenRouter are not affected by the classes.
