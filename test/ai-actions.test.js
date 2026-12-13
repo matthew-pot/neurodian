@@ -202,7 +202,7 @@ test('Version comparison', () => {
 
 test('Flags passed to claude', () => {
   const args = ai.aiArgs({ schema: { a: 1 }, tools: 'none', model: 'haiku', system: 'SYS' });
-  assert.deepEqual(args, ['-p', '--output-format', 'json', '--json-schema', '{"a":1}', '--tools', '', '--disallowedTools', 'mcp__*', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-turns', '3', '--model', 'haiku', '--system-prompt', 'SYS']);
+  assert.deepEqual(args, ['-p', '--output-format', 'json', '--json-schema', '{"a":1}', '--tools', '', '--disallowedTools', 'mcp__*', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-turns', '3', '--settings', '{"outputStyle":"default"}', '--model', 'haiku', '--system-prompt', 'SYS']);
   const web = ai.aiArgs({ schema: {}, tools: 'websearch', system: 'S' });
   assert.deepEqual(web.slice(5, 9), ['--tools', 'WebSearch', '--allowedTools', 'WebSearch']);
   assert.ok(!web.includes('--model'));

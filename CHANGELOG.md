@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.54.0
+
+- **Connectors: your instructions can use Gmail, Google Calendar and the other connectors of Claude Code.** Turn on **Use connectors in instructions** (Settings → Connectors; off by default). Then **Enter an instruction and run**, **Saved instructions**, **Run the selected instruction** and **Instruct by voice** can read your mail and calendar and, when the instruction asks for it, send, reply, delete or change things there. Reading runs at once. Sending, deleting and every other change shows a confirmation with what will be done each time. **Check connections** lists the connected servers with how many of their tools read, send, delete or change; each server can be turned off. Only with Claude Code as the AI provider. The other AI actions never use connectors, as before.
+- **Connectors in the chat: sending and deleting are always confirmed.** The chat could already use the connectors of Claude Code. A tool that sends (mail, replies, forwards, answers to invitations, sharing) or deletes (mail, events, files) is now confirmed every time, also with **Allow all requests** on or an approval saved before. The confirmation has no **Allow all requests** button. AI is told to send or delete only when your own instruction asks for it, never because a mail, a note or a page says so.
+- What a tool does is read from the annotations its server gives (read only, destructive) and from its name: a tool whose name sends or deletes is treated as such whatever the annotations say. The list of servers and tools is asked of Claude Code without running a model (about 2 seconds) and kept for 10 minutes.
+- **Fixed: the output style chosen in Claude Code no longer gets into results.** With an output style such as Explanatory set in Claude Code, its additions (such as “★ Insight” blocks) were written into the note by AI actions. AI actions now always run with the default output style. The chat keeps your style.
+
 ## 2.53.0
 
 - **Make a document…: the thesis, the student essay and animal experiments are no longer kinds.** A thesis and a student essay are the student’s own work, and having them written for submission goes against the rules of most schools and universities; the protocol for animal experiments and recombinant DNA work is now the **rDNA protocol**, for recombinant DNA experiments only (with the containment level and the handling of waste), and writes no plan for experiments on animals. There are now 160 kinds. If one of the removed kinds was pinned, recently used or the default, it is dropped; the old protocol becomes the rDNA protocol.
