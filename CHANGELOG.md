@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.61.0
+
+- **The atlas is now called Note Atlas, in every language.** “Atlas of notes”, and in some languages “map of notes” (ノートの地図, 노트 지도, 笔记地图, 筆記地圖, Bản đồ ghi chú), could be taken for a real map, which Neurodian also embeds; settings, commands, the side panel, the status bar, the window that offers it and the READMEs now say **Note Atlas**. The folder (`.neurodian/atlas`) and the command ids are unchanged.
+- **Note Atlas is offered once the chat has been used.** Instead of the second start, the window asks at a start after 3 messages of the chat (still never the start right after installing): what it brings is easier to see then.
+- **Closing the window is not an answer any more.** **Decline** is: it is not offered again. Closed without an answer, it is offered again a day later, twice at most.
+- **The window says that the record of use stays in the vault.** Turning Note Atlas on also turns on **Record use** (the notes opened one after another); the window now says that this record is kept encrypted in the vault, never sent out, and can be turned off in the settings.
+
 ## 2.60.1
 
 - **Atlas of notes: the notice about what is sent out is exact.** It named the AI of AI actions (such as Claude Code) as the outside service the notes go to. Claude Code and Codex run on your computer; the notes go through them to the services behind them: the AI provider, and an API gateway when one is set. The notice now says so, with the AI set in parentheses, in one sentence in bold instead of a heading and a sentence that repeated it.

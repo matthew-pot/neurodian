@@ -35,45 +35,82 @@ const plugin = (atlas = {}, files = ['Notes/a.md', 'Notes/b.md'], provider = 'lo
   return p;
 };
 
-test('2.60.0 atlas: asked once at the first start, with the estimate and the notice', async () => {
+const closeIt = m => { m.contentEl = { empty() {} }; m.onClose(); };
+
+test('2.61.0 atlas: offered once the chat has been used, with the estimate and the notice', async () => {
   opened.length = 0;
-  const p = plugin();
+  const p = plugin({ chats: at.AT_ASK_CHATS });
   await at.atFirstAsk(p);
   assert.equal(opened.length, 1);
   assert.ok(opened[0] instanceof at.AtAskModal);
   assert.equal(opened[0].first, true);
   assert.equal(opened[0].c.n, 2);
-  // Marked as asked before the window opens: closing it, or quitting Obsidian, is an answer.
-  assert.equal(p.s.atlas.asked, true);
+  // Counted before the window opens: quitting Obsidian with it open still counts.
+  assert.equal(p.s.atlas.shown, 1);
   assert.equal(p.s.atlas.on, false);
   await at.atFirstAsk(p);
-  assert.equal(opened.length, 1, 'never asked twice');
+  assert.equal(opened.length, 1, 'not twice in one start');
+});
+
+test('2.61.0 atlas: the messages of the chat are counted until it is offered', async () => {
+  const p = plugin();
+  for (let i = 0; i < 5; i++) await at.atBeforeSend(p, {}, { prompt: '' }, 'A question', null);
+  await at.atBeforeSend(p, {}, { prompt: '' }, '/help', null);
+  assert.equal(p.s.atlas.chats, at.AT_ASK_CHATS, 'counted up to the threshold, slash commands not');
+  opened.length = 0;
+  const few = plugin({ chats: at.AT_ASK_CHATS - 1 });
+  await at.atFirstAsk(few);
+  assert.equal(opened.length, 0, 'not before the chat has been used');
+});
+
+test('2.61.0 atlas: Decline is the answer; closed, it is offered again a day later, twice at most', async () => {
+  opened.length = 0;
+  const p = plugin({ chats: at.AT_ASK_CHATS });
+  await at.atFirstAsk(p);
+  closeIt(opened[0]);
+  assert.notEqual(p.s.atlas.asked, true);
+  assert.ok(p.s.atlas.later > 0);
+  const t = p.s.atlas.later;
+  assert.equal(at.atAskDue({ ...p, _atAsked: false }, t + 3600e3), false, 'not within a day');
+  assert.equal(at.atAskDue({ ...p, _atAsked: false }, t + 25 * 3600e3), true, 'a day later');
+  // The next start, a day later.
+  p._atAsked = false; p.s.atlas.later = 1;
+  await at.atFirstAsk(p);
+  assert.equal(opened.length, 2);
+  assert.equal(p.s.atlas.shown, at.AT_ASK_MAX);
+  closeIt(opened[1]);
+  assert.equal(p.s.atlas.asked, true, 'closed the second time: not offered again');
+  // Answered (Decline or Start): closing does not ask for later.
+  const q = plugin({ chats: at.AT_ASK_CHATS });
+  await at.atFirstAsk(q);
+  const m = opened[2]; m.answered = true; q.s.atlas.asked = true;
+  closeIt(m);
+  assert.equal(q.s.atlas.later, 0);
 });
 
 test('2.60.0 atlas: not asked when on, already asked, with no notes, or while another window is open', async () => {
   opened.length = 0;
-  await at.atFirstAsk(plugin({ on: true }));
-  await at.atFirstAsk(plugin({ asked: true }));
-  const empty = plugin({}, []);
+  await at.atFirstAsk(plugin({ on: true, chats: 9 }));
+  await at.atFirstAsk(plugin({ asked: true, chats: 9 }));
+  const empty = plugin({ chats: 9 }, []);
   await at.atFirstAsk(empty);
   assert.equal(opened.length, 0);
   // No notes yet: asked at a later start, when there are some.
-  assert.notEqual(empty.s.atlas.asked, true);
+  assert.ok(!empty.s.atlas.shown);
   modalOpen = true;
-  const busy = plugin();
+  const busy = plugin({ chats: 9 });
   await at.atFirstAsk(busy);
   modalOpen = false;
   assert.equal(opened.length, 0);
-  assert.notEqual(busy.s.atlas.asked, true);
+  assert.ok(!busy.s.atlas.shown);
 });
 
 test('2.60.0 atlas: not asked at the first start after installing, but at the next one', async () => {
   opened.length = 0;
-  const p = plugin();
+  const p = plugin({ chats: 9 });
   p.firstStart = true;
   await at.atFirstAsk(p);
   assert.equal(opened.length, 0);
-  assert.notEqual(p.s.atlas.asked, true);
   assert.equal(p.saved.length, 1, 'the settings are saved, so the next start is not the first');
   p.firstStart = false;
   await at.atFirstAsk(p);
@@ -107,7 +144,7 @@ test('2.60.0 atlas: the notice names the outside service the notes go to, throug
 
 test('2.60.0 atlas: every language has the notice, the question and the settings path', () => {
   const t = require('../tools/text/aiTextAtlas.json');
-  const keys = ['atWhyHead', 'atWhy1', 'atWhy2', 'atWhy3', 'atSendSkip', 'atSend', 'atSendLocal', 'atSendCost', 'atAskLater', 'atAskNo', 'atOnDesc'];
+  const keys = ['atAskRecord', 'atWhyHead', 'atWhy1', 'atWhy2', 'atWhy3', 'atSendSkip', 'atSend', 'atSendLocal', 'atSendCost', 'atAskLater', 'atAskNo', 'atOnDesc'];
   assert.equal(Object.keys(t).length, 15);
   for (const [lang, v] of Object.entries(t)) {
     for (const k of keys) assert.ok(typeof v[k] === 'string' && v[k].trim(), lang + ' ' + k);
@@ -115,6 +152,7 @@ test('2.60.0 atlas: every language has the notice, the question and the settings
     assert.ok(v.atAskLater.includes('Neurodian') && v.atAskLater.includes(v.atSettings), lang);
     assert.ok(!v.atAskLater.includes('{atlas}'), lang);
     assert.ok(v.atWhy3.includes(v.atFind), lang);
+    assert.ok(v.atAskRecord.includes(v.atRecord), lang);
     // The folders AI cannot access are named as in the settings.
     assert.ok(!v.atSendSkip.includes('{blocked}'), lang);
   }

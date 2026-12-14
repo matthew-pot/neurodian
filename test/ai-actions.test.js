@@ -222,7 +222,7 @@ test('Every notice and setting is translated into all 14 interface languages', (
       // Search aliases of a diagram format (dga_) may be empty.
       assert.ok(typeof t[k] === 'string' && (t[k].trim() || k.startsWith('dga_')), lang + '.' + k + ' is empty');
       assert.equal(holes(t[k]), holes(ai.aiText.en[k]), lang + '.' + k + ': placeholders');
-      if (lang !== 'en' && !['failed', 'menu', 'settings', 'perAction', 'auto'].includes(k) && !k.startsWith('dga_') && !k.startsWith('langAbout_') && t[k].length > 25) assert.notEqual(t[k], ai.aiText.en[k], lang + '.' + k + ' is still English');
+      if (lang !== 'en' && !['failed', 'menu', 'settings', 'perAction', 'auto', 'atProgress'].includes(k) && !k.startsWith('dga_') && !k.startsWith('langAbout_') && t[k].length > 25) assert.notEqual(t[k], ai.aiText.en[k], lang + '.' + k + ' is still English');
     }
   }
   assert.equal(ai.aiT({ lang: 'ja' }, 'run'), '選択した指示を実行');

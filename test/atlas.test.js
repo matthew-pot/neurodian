@@ -367,7 +367,8 @@ test('Atlas: every text is in the 15 languages, and the kinds and relation types
   for (const l of langs) assert.deepEqual(Object.keys(table[l]).sort(), Object.keys(table.en).sort(), l);
   for (const k of at.AT_KINDS) assert.notEqual(ai.aiT({ lang: 'ja' }, 'atKind_' + k), 'atKind_' + k);
   for (const t of at.AT_EDGE_TYPES) assert.notEqual(ai.aiT({ lang: 'ko' }, 'atType_' + t), 'atType_' + t);
-  assert.equal(ai.aiT({ lang: 'ja' }, 'atPanel'), 'ノートの地図');
+  // 2.61.0: one name in every language, never a word for a map.
+  for (const l of langs) assert.equal(ai.aiT({ lang: l }, 'atPanel'), 'Note Atlas', l);
 });
 
 test('Atlas: recall over 10,000 cards and their network within 100 ms (phase 2 gate)', () => {
