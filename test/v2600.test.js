@@ -94,10 +94,10 @@ test('2.60.0 atlas: the notice names the outside service the notes go to, throug
   const names = { claude: 'Claude Code', codex: 'Codex', openrouter: 'OpenRouter' };
   for (const [prov, name] of Object.entries(names)) {
     const en = at.atSendText(plugin({}, [], prov, 'en'));
-    assert.match(en, /through AI to an outside service/);
+    assert.match(en, /goes through the AI set for AI actions \(.*\) to the outside services behind it \(the AI provider, and an API gateway/);
     assert.ok(en.includes(name), prov);
     const ja = at.atSendText(plugin({}, [], prov, 'ja'));
-    assert.match(ja, /AIを通して外部のサービス/);
+    assert.match(ja, /AIアクションに設定したAI（.*）を通して、その先の外部のサービス（AIの提供元や、設定していればAPIゲートウェイ）/);
     assert.ok(ja.includes(name), prov);
   }
   // A local LLM may still be on another computer or on the internet: the notice says so.
@@ -107,7 +107,7 @@ test('2.60.0 atlas: the notice names the outside service the notes go to, throug
 
 test('2.60.0 atlas: every language has the notice, the question and the settings path', () => {
   const t = require('../tools/text/aiTextAtlas.json');
-  const keys = ['atWhyHead', 'atWhy1', 'atWhy2', 'atWhy3', 'atSendHead', 'atSendSkip', 'atSend', 'atSendLocal', 'atSendCost', 'atAskLater', 'atAskNo', 'atOnDesc'];
+  const keys = ['atWhyHead', 'atWhy1', 'atWhy2', 'atWhy3', 'atSendSkip', 'atSend', 'atSendLocal', 'atSendCost', 'atAskLater', 'atAskNo', 'atOnDesc'];
   assert.equal(Object.keys(t).length, 15);
   for (const [lang, v] of Object.entries(t)) {
     for (const k of keys) assert.ok(typeof v[k] === 'string' && v[k].trim(), lang + ' ' + k);
@@ -116,6 +116,6 @@ test('2.60.0 atlas: every language has the notice, the question and the settings
     assert.ok(!v.atAskLater.includes('{atlas}'), lang);
     assert.ok(v.atWhy3.includes(v.atFind), lang);
     // The folders AI cannot access are named as in the settings.
-    assert.ok(!v.atSendSkip.includes('{blocked}') && !/[（(][^）)]{6,}[）)]/.test(v.atSend), lang);
+    assert.ok(!v.atSendSkip.includes('{blocked}'), lang);
   }
 });
