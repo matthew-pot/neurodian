@@ -2,6 +2,21 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.58.0
+
+- **Every window that starts an AI action now offers the model and the thinking effort,** as Translate, Write code, Debug code, Run with instruction, Write a score and Let AI improve the note already did. They are the same values as in Settings → AI actions, kept for next time. Added to:
+  - Make a diagram, Check the content, Suggest a rewrite, and the six actions of Check the content and Come up with ideas.
+  - Make a document, Collect the latest news (its subscription runs with them too), Make an image (not for an image of OpenRouter, which has its own image model), and Make a web app and embed it.
+  - The site window of the video, the map, the link card and the podcast.
+  - Manage tasks, and the window of Instruct by voice.
+  - PDF to Markdown, when AI reads the pages; Read text or transcribe, when AI reads an image or the text on the screen of a video.
+  - The start window of a folder’s actions, and of an action on several notes when the action has no window of its own. Organizing and cleaning up a folder use the model of Structure the note.
+- **Left as they are, on purpose:**
+  - **One-click actions,** such as Highlight the key points, Structure the note, Add tags and links, Retitle, Summarize, Proofread, Furigana, Explain and the quiz: a window would add a step to routine work that runs fast by default (2.55.0, 2.56.0). Their model and effort are set in Settings → AI actions.
+  - **Windows that are one list to pick from,** where the choice runs at once (the size of a website or a stock chart, the form of furigana, Embed content).
+  - **Windows that open while AI is already working or has finished,** such as Find related notes, Retitle’s names, a chart from text that is not a table, and the confirmations of what AI made.
+  - **Panels,** such as the formula panel and the AI dictionary (which has its own choices), and Write by voice, where speed matters most.
+
 ## 2.57.1
 
 - **Projects, areas, resources, archives (Manage tasks) is named only by its plain name everywhere,** in what is sent to AI too.

@@ -6186,6 +6186,8 @@ class AIDiagramModal extends Modal{
     box.checked=!!p.s.ai.dgCanvas;lab.appendText(' 🧩 '+T('cvToggle'));
     this.cvNote=cv.createDiv({cls:'nd-form-note'});
     box.addEventListener('change',()=>{p.s.ai.dgCanvas=box.checked;p.save?.();this.paint();});
+    // 2.58.0: the model and the thinking effort, as in every window that starts an AI action.
+    aiTuneRow(p,c,'ai-diagram');
     const foot=c.createDiv({cls:'modal-button-container'});
     button(foot,aiT(p,'confirmCancel'),()=>this.close());
     this.runBtn=button(foot,aiT(p,'runButton'),()=>this.run());this.runBtn.addClass('mod-cta');
@@ -6823,6 +6825,8 @@ function aiTuneSet(p,id,kind,v){
   else{s.actionEfforts??={};const m=s.actionEfforts[prov]??={};if(v)m[id]=v;else delete m[id];}
   p.save();
 }
+// 2.58.0: the actions whose own window, opened each time they start, has the model and the thinking effort.
+const aiTuneInWindow=a=>!!a && !!(a.askPrompt||a.langPicker||a.debugPicker||a.sitePicker||a.diagramPicker||a.makeImagePicker||a.proofDialog||a.think||a.docPicker||a.latestPicker||a.pagePicker||a.scorePicker||a.tasksMenu||a.pdfPicker||a.mediaPicker||a.id==='ai-improve');
 // Two drop-downs in a window.
 function aiTuneRow(p,parent,id){
   const a=aiAction(id),prov=aiProvider(p),d=aiTuneDefaults(p,a),row=parent.createDiv({cls:'nd-ai-tune'});
@@ -8002,6 +8006,7 @@ class AIPfRunModal extends Modal{
       }));
       new Setting(c).setName(T('pfSearch')).addToggle(t=>t.setValue(!!s.proofSearch).onChange(v=>{s.proofSearch=v;p.save();}));
     }
+    aiTuneRow(p,c,rw?'ai-rewrite':'ai-review');
     const foot=c.createDiv({cls:'modal-button-container'});
     foot.createEl('button',{text:T('confirmCancel')}).addEventListener('click',()=>this.close());
     this.runBtn=foot.createEl('button');this.runBtn.addEventListener('click',()=>this.run());
@@ -9250,6 +9255,7 @@ class AIDocModal extends Modal{
       const paint=()=>{b.setButtonText(aiCiteLabel(P,st.cite));citeSet?.setDesc(T('citeDocDesc')+' '+T('citeAbout_'+st.cite));};
       b.onClick(()=>new AISitePickModal(P,'cite',{current:st.cite,onChoose:v=>{st.cite=v;paint();}}).open());paint();});
     warn=el(h,'p',T('docWebCost'),'nd-confirm-warn');syncWeb();syncForm();
+    aiTuneRow(P,h,'ai-document');
     const row=el(h,'div',null,'cnc-actions');
     button(row,T('confirmCancel'),()=>this.close());
     const go=this.go=()=>{
@@ -9469,6 +9475,8 @@ class AILatestModal extends Modal{
     subBox=h.createDiv({cls:'nd-latest-sub'});
     new Setting(subBox).setName(T('ltFreq')).addDropdown(x=>{for(const f of AI_LT_FREQS)x.addOption(String(f),T('ltF_'+f));x.setValue('24').onChange(v=>{st.freq=Number(v);});});
     new Setting(subBox).setName(T('ltPerRun')).addDropdown(x=>{for(const n of [1,3,5,10])x.addOption(String(n),String(n));x.setValue('3').onChange(v=>{st.perRun=Number(v);paint();});});
+    // The same model and effort run the subscription's later runs.
+    aiTuneRow(P,h,'ai-latest');
     calls=el(h,'p','','setting-item-description nd-latest-calls');
     const row=el(h,'div',null,'cnc-actions');
     button(row,T('confirmCancel'),()=>this.close());
@@ -10302,8 +10310,9 @@ class AIMakeImageModal extends Modal{
   onOpen(){
     const p=this.p,T=k=>aiT(p,k),s=p.s.ai,prov=aiProvider(p),router=prov==='openrouter',can=prov==='codex'||router,c=this.contentEl;
     this.titleEl.setText(T('miTitle'));
-    let kind=can && s.miKind==='image'?'image':'infographic',size=aiImgSize(s.miSize||'fit'),area=null,modelRow=null;
-    const syncModel=()=>modelRow?.settingEl.toggleClass('cnc-hidden',kind!=='image');
+    let kind=can && s.miKind==='image'?'image':'infographic',size=aiImgSize(s.miSize||'fit'),area=null,modelRow=null,tune=null;
+    // 2.58.0: an image of OpenRouter is made by the image model above, not by the model of the action.
+    const syncModel=()=>{modelRow?.settingEl.toggleClass('cnc-hidden',kind!=='image');tune?.toggleClass('cnc-hidden',router && kind==='image');};
     const kindRow=new Setting(c).setName(T('miKind')).addDropdown(d=>{
       d.addOption('infographic',T('miKind_infographic')).addOption('image',T('miKind_image')).setValue(kind);
       if(!can)d.selectEl.querySelector('option[value="image"]')?.setAttribute('disabled','');
@@ -10320,6 +10329,7 @@ class AIMakeImageModal extends Modal{
     area=el(c,'textarea',null,'cnc-ai-prompt');area.rows=3;area.placeholder=T(kind==='image'?'miPhImage':'miPhInfographic');
     const run=()=>{s.miKind=kind;s.miSize=size;p.save();this.close();this.onRun({kind,size,request:area.value.trim().slice(0,1000)});};
     area.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.shiftKey && !e.isComposing){e.preventDefault();run();}});
+    tune=aiTuneRow(p,c,'ai-make-image');syncModel();
     const row=el(c,'div',null,'modal-button-container');
     button(row,T('miRun'),run).classList.add('mod-cta');
     setTimeout(()=>area.focus(),0);
@@ -11185,7 +11195,7 @@ function aiStart(p,a,editor,info,target){
   }
   if(a.quizMenu){aiRun(p,a,editor,info,tg,{kind:target?.quizKind==='cards'?'cards':'quiz'});return;}
   if(a.debugPicker){new AIDebugModal(p,o=>aiRun(p,a,editor,info,tg,o)).open();return;}
-  if(a.sitePicker && !(a.needsCli && !a.needsCli(tg.text))){new AISiteModal(p,a.sitePicker,id=>aiRun(p,a,editor,info,tg,id)).open();return;}
+  if(a.sitePicker && !(a.needsCli && !a.needsCli(tg.text))){new AISiteModal(p,a.sitePicker,id=>aiRun(p,a,editor,info,tg,id),a.id).open();return;}
   if(a.langPicker){new AITranslateModal(p,tg.input??tg.text,opt=>aiRun(p,a,editor,info,tg,opt)).open();return;}
   if(a.diagramPicker){new AIDiagramModal(p,o=>aiRun(p,a,editor,info,tg,o)).open();return;}
   if(a.makeImagePicker){new AIMakeImageModal(p,o=>aiRun(p,a,editor,info,tg,o)).open();return;}
@@ -11781,7 +11791,7 @@ class AISitePickModal extends SuggestModal{
 }
 // The Embed video and Embed map windows: the site, a drop-down list that starts at the one last used, and a button.
 class AISiteModal extends Modal{
-  constructor(p,kind,onRun){super(p.app);Object.assign(this,{p,kind,onRun,site:aiSiteOf(p,kind).id});}
+  constructor(p,kind,onRun,tune){super(p.app);Object.assign(this,{p,kind,onRun,tune,site:aiSiteOf(p,kind).id});}
   label(){const v=AI_PICKERS[this.kind].by().get(this.site);return aiSiteName(this.p,v)+(v.local?' ('+v.local+')':'');}
   onOpen(){
     const p=this.p,c=this.contentEl,K=AI_PICKERS[this.kind];
@@ -11825,8 +11835,8 @@ class AISiteModal extends Modal{
       x.value=cur;
       x.addEventListener('change',()=>{p.s.ai.linkFormat=x.value;p.save?.();});
     }
-    // 2.7.2: the model and the thinking effort, chosen each time (Write code…).
-    if(K.tune)aiTuneRow(p,c,K.tune);
+    // 2.7.2: the model and the thinking effort, chosen each time (Write code…); 2.58.0: for every action that opens it.
+    const tune=this.tune||K.tune;if(tune)aiTuneRow(p,c,tune);
     const foot=c.createDiv({cls:'modal-button-container'});
     this.runBtn=foot.createEl('button',{cls:'mod-cta',text:aiT(p,K.run)});
     this.runBtn.addEventListener('click',()=>this.run());
@@ -18758,9 +18768,11 @@ async function ndPdfMdStart(p,editor,info,menuFile,target){
     img.addEventListener('change',()=>{s.pdfImages=img.checked;p.save();});
     const folder=ndFolderFor(p,s.pdfFolder,at.host,at.file);
     el(h,'div',T('jSaveIn',{folder:folder||'/'}),'nd-form-note');
+    // 2.58.0: the model and the thinking effort, when AI reads the pages.
+    const tune=aiTuneRow(p,h,'ai-pdf-markdown');
     const info=el(h,'div',null,'nd-form-info');info.setAttribute('aria-live','polite');
     const est=()=>{
-      const n=range[1]-range[0]+1;info.empty();
+      const n=range[1]-range[0]+1;info.empty();tune.toggleClass('cnc-hidden',method!=='ai');
       if(method==='ai'){
         el(info,'div',T('jPdfMdCalls',{pages:n,calls:Math.ceil(n/ND_PDF_AI_PAGES)+'+'}));
         el(info,'div',T('jSendTo',{to:ndSendTo(p),what:T('jWhatPdfMd')}),'nd-form-note');
@@ -19215,9 +19227,11 @@ async function ndMediaStart(p,editor,info,menuFile,then,target){
     // Replacing a transcript note is a choice only when a new note is the place.
     if(existing){modeRow=ndSelectRow(p,h,T('jExisting',{name:existing.basename}),[['replace',T('jReplaceIt')],['new',T('jMakeNew')]],mode,v=>{mode=v;}).parentElement;modeRow.toggleClass('cnc-hidden',where!=='note');}
     const info=el(h,'div',null,'nd-form-info');info.setAttribute('aria-live','polite');
-    let engine=ndFileEngine(p),lang=p.s.speechLocale||navigator.language||p.locale,speech=true,screen=false,step=Math.max(2,Number(s.frameInterval)||10);
+    let engine=ndFileEngine(p),lang=p.s.speechLocale||navigator.language||p.locale,speech=true,screen=false,step=Math.max(2,Number(s.frameInterval)||10),tune=null;
     const paint=()=>{
       info.empty();
+      // 2.58.0: AI reads an image and the text on the screen of a video; speech goes to the speech recognition.
+      tune?.toggleClass('cnc-hidden',!(kind==='image'||(isVideo && screen)));
       if(kind==='image'){el(info,'div',T('jSendTo',{to:ndSendTo(p),what:T('jWhatImage',{size:ndMb(size)})}),'nd-form-note');el(info,'div',T('jAiUnchecked'),'nd-form-note');return;}
       el(info,'div',T('jMediaLength',{d:dur?ndDur(dur):'?',size:ndMb(size)}));
       if(speech){
@@ -19249,6 +19263,7 @@ async function ndMediaStart(p,editor,info,menuFile,then,target){
         c.addEventListener('change',()=>{screen=c.checked;paint();});
       }
     }
+    tune=aiTuneRow(p,h,'ai-transcribe');
     h.appendChild(info);
     const row=el(h,'div',null,'cnc-actions');
     button(row,aiT(p,'confirmCancel'),()=>m.close());
@@ -20551,6 +20566,7 @@ class AIPageModal extends Modal{
     dd('pageLook','look',AI_PAGE_LOOKS,'pageLook_');
     dd('pageRefresh','refresh',AI_PAGE_REFRESH,'pageRf_');
     new Setting(h).setName(T('pageApp')).setDesc(T('pageAppDesc')).addToggle(x=>x.setValue(st.app).onChange(v=>{st.app=v;}));
+    aiTuneRow(p,h,'ai-page');
     const row=el(h,'div',null,'cnc-actions');
     button(row,T('confirmCancel'),()=>this.close());
     const go=()=>{if(runBtn.disabled)return;this.close();this.onRun({request:st.request.trim(),source:st.source,look:st.look,refresh:st.refresh,app:st.app});};
@@ -22821,6 +22837,7 @@ class TasksModal extends Modal{
     this.optEl=c.createDiv({cls:'nd-tk-opts'});
     this.request='';
     new Setting(c).setName(T('tkRequest')).addText(x=>{x.setPlaceholder(T('tkRequestPh')).onChange(v=>{this.request=v;});x.inputEl.addClass('nd-tk-request');});
+    aiTuneRow(p,c,'ai-tasks');
     const row=new Setting(c);
     row.addButton(b=>b.setButtonText(T('tkMake')).setCta().onClick(()=>this.make()));
     this.scope?.register?.(['Mod'],'Enter',e=>{e.preventDefault?.();this.make();return false;});
@@ -23349,6 +23366,7 @@ class AIThinkModal extends Modal{
     this.req.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.isComposing){e.preventDefault();this.run();}});
     if(check)new Setting(c).setName(T('thinkSearch')).setDesc(T('thinkSearchDesc')).addToggle(t=>t.setValue(!!s.thinkSearch).onChange(v=>{s.thinkSearch=v;p.save();}));
     else new Setting(c).setName(T('ideaCount')).addDropdown(d=>{for(const n of [3,5,7,10])d.addOption(String(n),String(n));d.setValue(String(aiThinkCount({count:s.ideaCount}))).onChange(v=>{s.ideaCount=Number(v);p.save();});});
+    aiTuneRow(p,c,a.id);
     const foot=c.createDiv({cls:'modal-button-container'});
     foot.createEl('button',{text:T('confirmCancel')}).addEventListener('click',()=>this.close());
     foot.createEl('button',{cls:'mod-cta',text:T('thinkRun')}).addEventListener('click',()=>this.run());
@@ -23372,6 +23390,8 @@ class AIThinkModal extends Modal{
 const FD_MAX=100,FD_POOL=3,FD_HEAD=400;
 const FD_ACTIONS=['tags','retitle','structure','summary','highlight','moc','organize','cleanup'];
 const FD_EMOJI={tags:'🏷️',retitle:'✒️',structure:'🗄️',summary:'📝',highlight:'🖍️',moc:'🗺️',organize:'📂',cleanup:'🧹'};
+// 2.58.0: the action whose model and thinking effort each run of a folder uses (Organize and Clean up: Structure's).
+const FD_TUNE={tags:'ai-tags-links',retitle:'ai-retitle',structure:'ai-structure',summary:'ai-summarize',highlight:'ai-highlight',moc:'ai-moc',organize:'ai-structure',cleanup:'ai-structure'};
 const FD_LABEL={tags:'tagsLinks',retitle:'retitle',structure:'structure',summary:'fdSummary',highlight:'highlight',moc:'moc',organize:'fdOrganize',cleanup:'fdCleanup'};
 // Without the ellipsis some names of the editor menu have (Tags and links…): the folder menu always opens a window first.
 const fdLabel=(p,k)=>aiT(p,FD_LABEL[k]).replace(/(\s*(…|\.\.\.))+$/,'');
@@ -23515,6 +23535,8 @@ class FDStartModal extends Modal{
     // Organize sorts only the notes right in the folder; the others can include the subfolders.
     if(k!=='organize' && !this.chosen)new Setting(h).setName(T('fdSub')).addToggle(x=>x.setValue(false).onChange(v=>{sub=v;paint();}));
     paint();
+    // 2.58.0: the model and the thinking effort (several notes: when the action has no window of its own to choose them).
+    const tune=this.opt?this.opt.tune:FD_TUNE[k];if(tune)aiTuneRow(P,h,tune);
     const row=el(h,'div',null,'cnc-actions');
     button(row,T('confirmCancel'),()=>this.close());
     this.ok=button(row,T('fdRun'),()=>{const list=this.list.notes;this.close();this.onRun(list);});this.ok.className='mod-cta';
@@ -24022,7 +24044,7 @@ function nbAdd(m,list){
 // Several notes: the start window (how many, what is sent), then the run.
 function nbStart(p,folder,chosen,a,inGroup,saved){
   const improve=a.id==='ai-improve',title=(saved!=null?aiEmo('ai-run-instruction')+aiSavedName(saved):(inGroup?aiEmo(Object.keys(AI_MENU_GROUPS).find(k=>AI_MENU_GROUPS[k].members.includes(a.id))||a.id):aiEmo(a.id))+aiT(p,inGroup?a.labelKey:a.menuLabelKey||a.labelKey)).replace(/(\s*(…|\.\.\.))+$/,'');
-  new FDStartModal(p,'nb',folder,list=>nbRun(p,list,nbBegin(p,a,inGroup,saved),improve),chosen,{title,send:improve?'nbSendImprove':'nbSend'}).open();
+  new FDStartModal(p,'nb',folder,list=>nbRun(p,list,nbBegin(p,a,inGroup,saved),improve),chosen,{title,send:improve?'nbSendImprove':'nbSend',tune:saved!=null?'ai-run-instruction':aiTuneInWindow(a)?null:a.modelOf||a.id}).open();
 }
 // The menu of a folder in the file explorer: the actions on each note (2.49.0), then those of a folder.
 function fdMenu(p,menu,folder){
@@ -24439,6 +24461,7 @@ class VCInstructModal extends Modal{
     const area=el(this.contentEl,'textarea',null,'cnc-ai-prompt');area.rows=4;area.value=this.text;area.placeholder=aiT(p,'vcSpeak');
     const run=()=>{const v=area.value.trim();if(!v)return;this.close();vcInstructRun(p,this.editor,this.view,v);};
     area.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.shiftKey && !e.isComposing){e.preventDefault();run();}});
+    aiTuneRow(p,this.contentEl,'ai-voice');
     const row=el(this.contentEl,'div',null,'modal-button-container');
     if(this.external){
       // Superwhisper or VoiceInk writes into the field; with Run at once the instruction runs when it arrives.
@@ -28244,5 +28267,5 @@ Object.assign(ClaudeNoteCli.aiInternals,{GATEWAYS,gwInfo,gwBase,gwRename,gwHeade
 Object.assign(ClaudeNoteCli.aiInternals,{codexGateway,codexLaunch,aiCodexArgs,CODEX_GW_KEY});
 Object.assign(ClaudeNoteCli.aiInternals,{routerKeyShown,voiceAdded,voiceSync,voiceNoKey,cloudVoice,ND_ENGINES,gwAdded,localAdded,LOCAL_CATALOG,localChoices,localShown,localSame,ollamaRoot,aiModel,aiPanelModel,aiModelOptions,aiEffortChosen,aiTuneDefaults,ndEmptySpot,ndEmptySelect,ndEmptyFor,gwOrdered,gwDefault,GATEWAYS,GW_REGIONS,ndBlockLines,ndBlockRange,ndBlockMenu,aiProvider,aiDefaults,aiCodexGwModel,aiModelChoices,aiSpawnCodex,aiTuneRow,aiTuneMenus,aiProviderName,tocStrip,tocAdd,tocHeadings,mocPrompt,mocRelated,mocMarkdown,mocFreePath,mocMake,mocStart,MOC_SCHEMA,FD_ACTIONS,FD_EMOJI,fnMenu,fdMenu,fnOpen,FN_TAB_MENUS,fdChosen,fdCommon,fdActionsFor,fsMenu,FDStartModal,fdLimit,fdHeadFor,feAttach,feItemAt,fePoint,feScroll,feOn,ndFileEditor,ndOneShot,nbClick,nbTarget,nbBatch,nbChoose,nbRun,nbImprove,nbIdle,nbItems,nbSaved,nbBegin,nbAdd,nbStart,fdMenuOf,NB_MORE,cuEmpty,cuIncoming,cuPrompt,cuJunk,cuRun,CU_BATCH,CU_HEAD});
 Object.assign(ClaudeNoteCli.aiInternals,{claudeAuthPick,codexAuthPick,authDetect,claudeMode,codexMode});
-Object.assign(ClaudeNoteCli.aiInternals,{ndFold,ndSearchTokens,ndSearchHit,ndSearchAlts,ndSearchMatch,ndSearchDict,ndMakeT,ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter});
+Object.assign(ClaudeNoteCli.aiInternals,{ndFold,ndSearchTokens,ndSearchHit,ndSearchAlts,ndSearchMatch,ndSearchDict,ndMakeT,ndOpenNote,ndNoteLine,claudeEnv,claudeRouterEnv,CLAUDE_ROUTER_URL,CLAUDE_ROUTER_MODELS,LOCAL_URL,localBase,isDirect,directApi,localModel,aiCallRouter,aiTuneInWindow,FD_TUNE});
 module.exports=ClaudeNoteCli;
