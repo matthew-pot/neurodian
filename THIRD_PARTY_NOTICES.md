@@ -88,3 +88,26 @@ the `<elements>` markers, written by
 [tools/build-elements.js](tools/build-elements.js)) come from
 [Wikidata](https://www.wikidata.org/), available under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## date-holidays (holidays of Make a schedule)
+
+The holidays of Make a schedule are computed by **date-holidays-parser 4.0.1**
+(https://github.com/commenthol/date-holidays-parser, ISC License, copyright (c)
+2015-present commenthol) from the rules of **date-holidays 4.0.1**
+(https://github.com/commenthol/date-holidays, `data/holidays.json`, version
+2026-12-05). The holiday data is available under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as it relies
+on Wikipedia articles; its attribution is inside the data (`license`), which is
+included unmodified. The calculation uses caldate (ISC), astronomia, date-easter,
+date-chinese, jalaali-js, date-bengali-revised, @hnw/date-tibetan and deepmerge
+(MIT). Their license texts are in
+[licenses/date-holidays.txt](licenses/date-holidays.txt).
+
+How they are included: [tools/embed-holidays.js](tools/embed-holidays.js)
+bundles the unmodified packages with esbuild (minified; of astronomia, only the
+modules the calendars use) and writes the code into main.js between the
+`<holidays>` markers, as code that is not run from a string; it writes the
+rules, compressed with Brotli and in base64, beside it. The rules are only read
+as JSON. Newer rules of the same major version may be downloaded from jsDelivr
+or unpkg (every 30 days, or with Update now; never with Do not update
+automatically), and are used only when they pass the checks of the plugin.

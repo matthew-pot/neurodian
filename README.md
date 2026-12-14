@@ -95,6 +95,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **📅 Make a schedule** (2.59.0): the plans in a note become a calendar, a schedule table, a Gantt chart or a timeline. AI only reads and places the plans; the plugin computes the dates and the holidays of 207 countries (date-holidays, no AI), checks where AI put each plan, and asks again once when one breaks a rule.
 - **🔌 Connectors** (2.54.0, 2.54.1): the chat and your instructions (typed, saved or spoken) can use Gmail, Google Calendar and the other connectors of Claude Code and Codex: reading runs at once, and sending and deleting are confirmed every time, even with Allow all requests on or a rule of Claude Code that allows the tool.
 - **🗺️ The atlas learns from use** (2.52.0): the notes you open one after another strengthen their relations every night, without AI (directly, or like a slime mold when that ranks better), topics and the notes between them are shown, links are suggested, and **🧭 Find related notes** lists the notes related to a selection with how each relates.
 - **🗺️ Atlas of notes** (2.51.0): a card for each note (summary, kind, names, dates, main points with their quotes) and the relations between notes (same topic, contradicts, elaborates, example of, updates, depends on), made by AI a few at a time. Each message of the chat takes the cards it concerns, found without AI, and a side panel shows the card of the note open. Off by default; turning it on shows an estimate first.
@@ -506,6 +507,21 @@ MathLive (MIT) is bundled in `main.js`, and its KaTeX fonts in `styles.css`; it 
 - **Also write the tasks as notes (Bases)** writes each task as a note with properties (status, priority, dates, method, category, owner, the note it comes from) in one folder (Tasks by default), with a .base file with three views: Open, Board and By method. Tasks from the same note are updated the next time.
 - Every number of the methods (the limits, the 80% of Pareto, the WIP limit, the days within which a task is urgent…) can be changed in **Settings → AI actions → Manage tasks**; a changed one is written in the table’s heading.
 
+## Make a schedule
+
+**Make a schedule** (📅, in the editor menu right after **Manage tasks**) reads the plans in the selection, the whole note or only the instruction you write in its window, and writes them at the cursor or in a new note (“Schedule 2027-01-12”), as one of four formats:
+
+| Format | What it writes |
+| --- | --- |
+| Calendar | A table of seven weekdays for each month, holidays in bold; a day with more than three plans shows “3 more” and lists them under the table |
+| Schedule table | Times down (15, 30 or 60 minutes), days across; a plan longer than a step continues with ↓; a holiday's column is named and left empty |
+| Gantt chart | A Mermaid `gantt` block, forward from the start or back from the deadline; the days without work are listed in `excludes` one by one |
+| Timeline | A heading for each day and the plans with their times |
+
+- **AI places, the plugin counts.** The plugin computes every date, weekday and holiday and gives AI the days work may be put on; AI only reads the plans and answers with JSON. The plugin checks it (in the period, not on a holiday or closed day, within the working hours and not in the break, no two plans at once, dependencies that exist), asks once more with what was wrong, and lists what is still wrong under **To check**. What AI guessed is marked “(estimated)” and explained in the box at the top; plans it could not place, such as those that repeat every week, are listed under **Not placed**.
+- **Holidays of 207 countries, without AI,** with their states and regions, computed with the rules of [date-holidays](https://github.com/commenthol/date-holidays) (CC BY-SA 4.0). The rules are in the plugin; every 30 days newer ones are downloaded from jsDelivr or unpkg and used only when they pass the checks. **Settings → AI actions → Make a schedule** has Update now, Do not update automatically, the kinds of holidays to include, and a note of your own corrections, which come first: `+ 2027-12-29 Year-end closing` adds a holiday, `- 2027-03-22` removes one, `+ DE-BY 2027-08-15 name` applies to that country and region only.
+- The window shows only what the format uses: the period (up to 366 days), the first day of the week (from the language by default), the country and region, whether holidays are kept free of work or only shown, closed days, the working hours and break, the time step and the time format, and the model and thinking effort. Rokuyō is not shown.
+
 ## Make a chart from a table or data
 
 **Make a chart from a table or data** (in the editor menu, **AI actions…** and the command palette, right after **Write a score**) makes a line, bar, area, scatter or pie chart from a table or data and inserts it under the data as an SVG file.
@@ -623,4 +639,4 @@ Formerly Claude Note CLI. In 1.7.0 the display name became “Neurodian”. The 
 
 ## License
 
-[MIT](https://github.com/matthew-pot/neurodian/blob/main/LICENSE), except liblouis, whose code and braille tables are in `main.js` and which is under the [GNU LGPL 2.1 or later](https://github.com/matthew-pot/neurodian/blob/main/licenses/LGPL-2.1.txt). The formula collection uses names and symbol meanings from Wikidata (CC0), and the table of elements the standard atomic weights of IUPAC. See [THIRD_PARTY_NOTICES.md](https://github.com/matthew-pot/neurodian/blob/main/THIRD_PARTY_NOTICES.md). See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE) for trademarks and third-party services.
+[MIT](https://github.com/matthew-pot/neurodian/blob/main/LICENSE), except liblouis, whose code and braille tables are in `main.js` and which is under the [GNU LGPL 2.1 or later](https://github.com/matthew-pot/neurodian/blob/main/licenses/LGPL-2.1.txt). The formula collection uses names and symbol meanings from Wikidata (CC0), and the table of elements the standard atomic weights of IUPAC. The holidays of Make a schedule are computed with date-holidays by commenthol (code ISC, holiday data CC BY-SA 4.0), included in `main.js`. See [THIRD_PARTY_NOTICES.md](https://github.com/matthew-pot/neurodian/blob/main/THIRD_PARTY_NOTICES.md). See [NOTICE](https://github.com/matthew-pot/neurodian/blob/main/NOTICE) for trademarks and third-party services.

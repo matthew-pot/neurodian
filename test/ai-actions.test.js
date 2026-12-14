@@ -250,7 +250,9 @@ test('Editor menu: default order, Embed… instead of link card, video and map; 
   // Structure the note and Add tags and links.
   assert.ok(shown.indexOf('ai-embed') < shown.indexOf('ai-diagram') && shown.indexOf('ai-diagram') < shown.indexOf('ai-code'));
   // Manage tasks (2.12.16) after Structure the note, and since 2.32.0 after Add detail and Tidy up, which follow it.
-  assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-tasks');
+  // 2.59.0: Make a schedule right after Manage tasks.
+  assert.equal(shown[shown.indexOf('ai-tags-links') - 1], 'ai-schedule');
+  assert.equal(shown[shown.indexOf('ai-schedule') - 1], 'ai-tasks');
   assert.equal(shown[shown.indexOf('ai-tasks') - 1], 'ai-tidy');
   assert.equal(shown[shown.indexOf('ai-tidy') - 1], 'ai-elaborate');
   assert.equal(shown[shown.indexOf('ai-elaborate') - 1], 'ai-structure');
@@ -2418,7 +2420,7 @@ test('Menu (2.12.14): Make a document and OCR above Structure the note, Make a c
   p.s.ai.menu = ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart'];
   assert.deepEqual(of(ai.aiMenuLayout(p)), ['ai-translate', 'ai-math-input', 'ai-score', 'ai-data-chart']);
   // Make a document and Use OCR or speech recognition, right above Structure the note.
-  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 9), ['資料を作る…', 'アイディアを出す', 'OCR・音声認識を使う', 'ノートを構造化する', '詳しくする', '整理する', 'タスク管理', 'タグとリンクを付ける…', 'タイトルを付け直す']);
+  assert.deepEqual(l.slice(l.indexOf('資料を作る…'), l.indexOf('資料を作る…') + 9), ['資料を作る…', 'アイディアを出す', 'OCR・音声認識を使う', 'ノートを構造化する', '詳しくする', '整理する', 'タスク管理', 'スケジュールを作る', 'タグとリンクを付ける…']);
   const five = ['ai-structure', 'ai-tags-links', 'ai-cite', 'ai-document', 'ai-pdf-markdown'];
   const r = menuPlugin('ja', { menu: ['ai-prompt', '|', ...five, '|', 'ai-latest'] });
   assert.deepEqual(ai.aiMenuLayout(r).filter(x => five.includes(x)), ['ai-document', 'ai-pdf-markdown', 'ai-structure', 'ai-tags-links', 'ai-cite']);

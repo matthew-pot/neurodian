@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.59.0
+
+- **📅 Make a schedule,** a new AI action right after Manage tasks: it reads the plans in the selection, the whole note or only what you write in its window, and writes them as a **calendar** (a table of seven weekdays a month), a **schedule table** (times down, days across), a **Gantt chart** (Mermaid) or a **timeline**, at the cursor or in a new note.
+  - **AI places, the plugin counts.** The dates, weekdays, holidays and the days work may be put on are computed by the plugin and given to AI, which only reads the plans (length, deadline, fixed dates, dependencies) and answers with JSON. The plugin checks the answer (dates in the period, not on a holiday or closed day, within the working hours and not in the break, no two plans at once, dependencies that exist and make no cycle), asks once more with what was wrong, and lists what is still wrong under **To check**. What AI guessed is marked “(estimated)”, and what it could not place (such as plans that repeat every week) is listed under **Not placed**.
+  - **Holidays without AI, for every country alike,** computed with the rules of date-holidays (207 countries, with their states and regions; in the language of Obsidian, else the country's). The rules are in the plugin; newer ones are downloaded every 30 days from jsDelivr or unpkg and used only when they pass the checks (Settings → AI actions → Make a schedule, with Update now and Do not update automatically). A note of your own corrections (`+ 2027-12-29 Year-end closing`, `- 2027-03-22`, `+ DE-BY 2027-08-15 name`) comes first. Holidays can be kept free of work or only shown; bank holidays, school holidays, optional holidays and observances can be added in the settings.
+  - The window shows only what the chosen format uses: the period (day, week, month, quarter, year or custom, up to 366 days, with Today, Next week and Next month), the first day of the week (automatic from the language), the country and region, closed days (Saturday and Sunday by default), the working hours and break, the time step and the time format (24-hour by default), forward from the start or back from the deadline (Gantt chart), and the model and thinking effort. The choices except the start date are kept for next time.
+  - Rokuyō (先勝, 友引…) is not shown or offered.
+
 ## 2.58.0
 
 - **Every window that starts an AI action now offers the model and the thinking effort,** as Translate, Write code, Debug code, Run with instruction, Write a score and Let AI improve the note already did. They are the same values as in Settings → AI actions, kept for next time. Added to:

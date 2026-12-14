@@ -1054,3 +1054,10 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-at-topic .nd-at-link { white-space: normal; }
 .nd-at-find .nd-mm-item blockquote { margin: var(--size-4-1) 0 0; padding-left: var(--size-4-2); border-left: 2px solid var(--background-modifier-border); color: var(--text-muted); }
 .nd-at-dim { opacity: 0.6; }
+/* 2.59.0: Make a schedule */
+.nd-sch .nd-sch-formats { margin-bottom: var(--size-4-2); }
+.nd-sch .nd-sch-sec { font-weight: var(--font-semibold, 600); margin: var(--size-4-3) 0 var(--size-4-1); }
+.nd-sch .nd-sch-range { margin: 0 0 var(--size-4-2); }
+.nd-sch .nd-sch-ask { width: 100%; }
+.nd-sch .nd-sch-error { color: var(--text-error); margin-top: var(--size-4-2); }
+.nd-sch .setting-item-control .cnc-enc-group { flex-wrap: wrap; }
