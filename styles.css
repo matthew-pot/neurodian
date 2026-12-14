@@ -1061,3 +1061,10 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-sch .nd-sch-ask { width: 100%; }
 .nd-sch .nd-sch-error { color: var(--text-error); margin-top: var(--size-4-2); }
 .nd-sch .setting-item-control .cnc-enc-group { flex-wrap: wrap; }
+
+/* 2.60.0: Atlas of notes, asked at the first start: what is sent out stands apart from the estimate */
+.nd-at-ask .nd-at-send { border: 1px solid var(--color-orange); border-left-width: 4px; border-radius: var(--radius-s); padding: var(--size-4-2) var(--size-4-3); margin: var(--size-4-3) 0; background: rgba(var(--color-orange-rgb), 0.08); }
+.nd-at-ask .nd-at-send strong { display: block; margin-bottom: var(--size-4-1); }
+.nd-at-ask .nd-at-send p { margin: var(--size-4-1) 0 0; }
+.nd-at-ask .nd-at-why ul { margin: var(--size-4-1) 0 var(--size-4-3); padding-left: 1.4em; }
+.nd-at-ask .nd-at-why li { margin: var(--size-2-1) 0; }

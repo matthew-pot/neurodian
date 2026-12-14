@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.60.0
+
+- **Atlas of notes: asked once at the first start.** Off by default, it was hard to find. Now, 30 seconds after a start where AI works and the vault has notes to read (from the second start after installing, not right after it; for those updating, the first start after the update), a window asks whether to start it: what it does, what it brings (the chat finds the notes that concern a question by itself; notes are connected even in other words, with contradictions and updates; the side panel and Find related notes; it learns from use), the estimate (notes, characters, input tokens, AI requests and days), and, set apart, **a notice that the content of the notes is sent through AI to an outside service**, and that notes in the folders AI cannot access are never read nor sent; the service is named (Claude Code, Codex, OpenRouter; for a local LLM, its server, which may be on another computer or on the internet), that it uses the fees or usage limits of that AI, and where to turn it on or off later. **Decline**, or closing the window, is an answer: it is not asked again in that vault. It waits while another window is open.
+- What it brings and the same notice are now shown when the atlas is turned on from the settings, with the estimate.
+
 ## 2.59.0
 
 - **📅 Make a schedule,** a new AI action right after Manage tasks: it reads the plans in the selection, the whole note or only what you write in its window, and writes them as a **calendar** (a table of seven weekdays a month), a **schedule table** (times down, days across), a **Gantt chart** (Mermaid) or a **timeline**, at the cursor or in a new note.
