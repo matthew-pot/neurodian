@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.61.1
+
+- **Make a schedule: dates in the format of your region.** The period under the start date and in the note was always written 2027-01-10; it is now written as the date field of the window shows it, in the format of the system's language and region (01/10/2027 in the United States, 10/01/2027 in the United Kingdom, 2027/01/10 in Japan and China).
+- **Make a schedule: countries in your language.** The list of countries for holidays showed the names of the holiday rules, in English or in the country's own language (Deutschland, 대한민국); it now names each country in the language of Obsidian, sorted by that name, with the other name and the code after it so that any of them finds it. The note uses the same names.
+- **Make a schedule: holidays are “Kept free of plans” or “Open to plans”.** “Only shown” did not say that plans may be put on holidays.
+- **Make a schedule: personal plans by default.** Holidays are now open to plans and there are no closed days until you choose some: moving house, housework or a hobby usually go on days off. For work plans (a Gantt chart counted in working days), choose “Kept free of plans” and the closed days once; the choice is kept. Plans whose date the note gives stay on that date either way.
+- **Make a schedule: the hint under the instruction is no longer red.** “Choose the text to read or write an instruction” is what to do next, not a warning: it is now in the colour of descriptions. A wrong value (a date, an end before the start, working hours) is shown in the theme's warning colour instead of red.
+
 ## 2.61.0
 
 - **The atlas is now called Note Atlas, in every language.** “Atlas of notes”, and in some languages “map of notes” (ノートの地図, 노트 지도, 笔记地图, 筆記地圖, Bản đồ ghi chú), could be taken for a real map, which Neurodian also embeds; settings, commands, the side panel, the status bar, the window that offers it and the READMEs now say **Note Atlas**. The folder (`.neurodian/atlas`) and the command ids are unchanged.

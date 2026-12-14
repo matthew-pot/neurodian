@@ -1059,7 +1059,9 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-sch .nd-sch-sec { font-weight: var(--font-semibold, 600); margin: var(--size-4-3) 0 var(--size-4-1); }
 .nd-sch .nd-sch-range { margin: 0 0 var(--size-4-2); }
 .nd-sch .nd-sch-ask { width: 100%; }
-.nd-sch .nd-sch-error { color: var(--text-error); margin-top: var(--size-4-2); }
+.nd-sch .nd-sch-error { color: var(--text-warning); font-size: var(--font-ui-small); margin-top: var(--size-4-2); }
+/* 2.61.1: a hint (what to do next) is not a warning: the colour of descriptions */
+.nd-sch .nd-sch-error.is-hint { color: var(--text-muted); }
 .nd-sch .setting-item-control .cnc-enc-group { flex-wrap: wrap; }
 
 /* 2.60.0: Atlas of notes, asked at the first start: what is sent out stands apart from the estimate */
