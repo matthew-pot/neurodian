@@ -2,6 +2,18 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.64.0
+
+- **🧷 Context (new, off by default).** Write in the `Neurodian Context` folder of your vault what the AI should know in every conversation (who you are, how to answer, the words of your work), and it becomes a premise of every conversation of the chat. Memory recalls things when the words of a message call for them; the context is always there.
+  - **Everything in the folder is read.** Notes and text files (txt, csv, json, yaml, code…) are sent as text, in the order of their paths (`01`, `02`, `10` in number order). Properties (front matter) and `%% … %%` and `<!-- … -->` comments are not sent, so you can keep notes for yourself. PDFs, images and other files that are not text, and text beyond the limit, are read by Claude Code and Codex from the vault with their tools. With OpenRouter and a local server, images they accept (and PDFs on OpenRouter) are attached and text beyond the limit is cut. Files the AI cannot read are not sent, and the list in the settings says so.
+  - **When it is sent.** With the first message of each conversation, and again, as replacing the earlier version, when what is in the folder changes during a conversation. Unchanged, it is not sent again.
+  - **What is never sent.** Files in [folders AI cannot access](#folders-ai-cannot-access), and files that look like they hold a secret (API keys, tokens, private keys, passwords). Notes kept from the web (`source: neurodian-web`) are sent as material, not instructions.
+  - **Settings** (Settings → Neurodian → Context): on or off, the folder, the most text sent (4,000 to 100,000 characters; 20,000 by default), and what is in the folder, with each file marked sent, cut at the limit, read by the AI from the vault, attached, or not sent and why.
+  - **“Context: n”** under an answer lists the files sent in that conversation.
+  - **Commands**: “Open the context folder” and “Add the selection to the context”.
+  - **Offer.** At a start after you have sent 10 messages in the chat, a window shows what it brings, where it goes, what is never sent and the limit, and asks whether to start. Never at the same start as the Note Atlas offer. “Decline” means never again; closed without an answer, it asks once more a day or more later. Starting creates and opens a first note, with how to write it between `%%` marks.
+- Fixed the Korean sentence of the Note Atlas offer, where part of “전송하지도” had been replaced by “Note Atlas”.
+
 ## 2.63.0
 
 - **📌 Pin to the top, from the menu.** At the bottom of the AI actions menu (in the editor and from the ✨ button of the chat), **Pin to the top** lists the items in the order of the menu; a click pins one (it is checked and marked 📌) and another click unpins it. Pinned items come first, above a separator, and leave their place below. An action inside a submenu can be pinned on its own, from the submenu of its item: Explain › Explain (in detail), Proofread › Suggest a rewrite…, Embed content from words › Video, Check the content › Check the content: counterarguments and the others. Up to 12. A pin cannot be a second button on each item, as native menus (the default on macOS) take one click per item.

@@ -87,7 +87,7 @@ On a Mac, on-device voice input also needs `NoteSpeech.app` (see [Install and up
 | **Create** | Diagram or table (64 formats) · Make a chart from a table or data · Make an image (infographic) · Make a document… (160 kinds, with web research and checked sources) · Come up with ideas (proposals, other angles, questions) · Write code and Debug code |
 | **Bring in** | Collect the latest… news and videos, and subscribe · Make a web app and embed it (a page with data, or an app that keeps what you enter) · Embed a website, video, podcast, map, image or stock chart from words · Embed a link from words (to the web or a note of the vault; a link card or a plain link) · Read text or transcribe (images, scanned PDFs, audio, video) · Turn a PDF into Markdown |
 | **Math and music** | Enter a formula (exact computing, graphs, balancing chemical equations, about 1,480 named formulas) · Write a score (ABC notation, drawn in the note) |
-| **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Note Atlas (a card for each note and the relations between notes, sent with each message) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
+| **Remember** | Memory (recalled with each message, consolidated once a day with your approval, readable by Claude Code in the terminal) · Context (premises you write in a folder, in every conversation) · Note Atlas (a card for each note and the relations between notes, sent with each message) · Continue a conversation from its note (optionally also past Claude Code’s 30 days) |
 | **Connect** | Connectors of Claude Code and Codex (Gmail, Google Calendar, Google Drive, Notion, Slack, MCP servers and any other), from the chat and from your instructions: reading at once, sending and deleting confirmed every time |
 | **Chat** | Floating bar, sidebar, bottom pane or full page · voice · attachments · Claude Code and Codex slash commands · approvals · folders AI cannot access |
 
@@ -95,6 +95,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🧷 Context** (2.64.0): write in the `Neurodian Context` folder what the AI should know in every conversation (who you are, how to answer, the words of your work), and it becomes a premise of every conversation of the chat. Everything in the folder is read: notes, text files, PDFs and images. Off by default; offered once you have used the chat for a while.
 - **📌 Pin what you use, hide what you don’t** (2.63.0): pin AI actions to the top of the menu, even an action inside a submenu (Explain › Explain (in detail), Embed content from words › Video), from **📌 Pin to the top** at the bottom of the menu. **⚙️ Edit menu**, last in the menu, opens a window to pin, hide and order the items, and suggests hiding those you have not used for 60 days.
 - **📅 Make a schedule** (2.59.0): the plans in a note become a calendar, a schedule table, a Gantt chart or a timeline. AI only reads and places the plans; the plugin computes the dates and the holidays of 207 countries (date-holidays, no AI), checks where AI put each plan, and asks again once when one breaks a rule.
 - **🔌 Connectors** (2.54.0, 2.54.1): the chat and your instructions (typed, saved or spoken) can use Gmail, Google Calendar and the other connectors of Claude Code and Codex: reading runs at once, and sending and deleting are confirmed every time, even with Allow all requests on or a rule of Claude Code that allows the tool.
@@ -136,6 +137,7 @@ Every version is in the [changelog](https://github.com/matthew-pot/neurodian/blo
 - Japanese Wikipedia is never used as a source when AI searches the web, because the quality of its information has serious problems.
 - [Folders AI cannot access](#folders-ai-cannot-access) keep chosen folders away from Claude Code, Codex and AI actions.
 - [Note Atlas](#note-atlas) is off by default; once the chat has been used a few times (never at the start right after installing), a window asks whether to start it, with what it brings, the estimate and a notice that the notes are sent through AI to outside services. When on, it sends the notes (not those in folders AI cannot access) to the provider of AI actions, a few each day, as the estimate shown before it starts says. The record of the notes you open stays on your computer, encrypted.
+- The [context](#context) is off by default. On, what is in its folder (except files in folders AI cannot access and files that look like they hold a secret) is sent to the provider of the chat at the start of each conversation.
 - [Connectors](#connectors) send to the service only what a tool is called with, and only from the chat or from your own instructions. In instructions they are off by default. Sending and deleting are always confirmed by you first.
 - [Memory](#memory) is on by default, and nothing is remembered until you approve it. Consolidation sends the turns written into notes (not those in folders AI cannot access) to the provider of AI actions; turn Memory off in the settings to stop it.
 - With **Local LLM**, the text the chat and AI actions send to the AI goes only to the local LLM server set in the settings (by default Ollama on your own computer).
@@ -247,6 +249,16 @@ Memory/
 - **Remember the selection** (editor command) proposes the selected text as a memory, without AI.
 - **Claude Code in the terminal.** **Add to CLAUDE.md** adds a marked block to `CLAUDE.md` at the root of the vault that imports the index (`@Memory/MEMORY.md`) with short rules, so that Claude Code started in the vault knows the memory too. **Remove from CLAUDE.md** takes the block out and leaves the rest of the file as it was (a file that held only the block goes to the trash).
 - The folder (`Memory` by default) can be changed. In a folder AI cannot access, the memory is not used.
+
+## Context
+
+A folder where you write what the AI should know in every conversation (Settings → Neurodian → Context; **off by default**). Write in the `Neurodian Context` folder who you are, how to answer, the words of your work, and it becomes a premise of every conversation of the chat. [Memory](#memory) recalls things when the words of a message call for them; the context is always there.
+
+- **Everything in the folder is read.** Notes and text files are sent as text, in the order of their paths (`01`, `02`, `10` in number order). Properties and `%% … %%` and `<!-- … -->` comments are not sent. PDFs, images and other files, and text beyond the limit, are read by Claude Code and Codex from the vault. With OpenRouter and a local server, images they accept (and PDFs on OpenRouter) are attached, text beyond the limit is cut, and files they cannot read are not sent.
+- **When it is sent.** With the first message of each conversation, and again when what is in the folder changes during a conversation. Up to 20,000 characters of text by default (4,000 to 100,000).
+- **What is never sent.** Files in [folders AI cannot access](#folders-ai-cannot-access), and files that look like they hold a secret. Notes kept from the web are sent as material, not instructions. The list in the settings shows, file by file, whether it is sent and why.
+- “Context: n” under an answer lists the files sent in that conversation. The commands are “Open the context folder” and “Add the selection to the context”.
+- **Offer.** At a start after you have sent 10 messages in the chat, a window shows where it goes and what is never sent, and asks whether to start (never at the same start as the Note Atlas offer).
 
 ## Note Atlas
 

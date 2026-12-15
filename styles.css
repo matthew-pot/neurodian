@@ -1046,6 +1046,10 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-at-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); margin-top: var(--size-4-2); }
 .nd-at-used { margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
 .nd-at-used .nd-at-row { padding-left: var(--size-4-3); }
+/* 2.64.0: the files of the context in the settings; those not sent are dimmed. */
+.nd-cx-list { margin: 0 0 var(--size-4-4); font-size: var(--font-ui-small); }
+.nd-cx-row { padding: 2px 0 2px var(--size-4-3); }
+.nd-cx-row.is-out .nd-at-link { color: var(--text-muted); text-decoration: line-through; }
 .nd-at-bar[hidden] { display: none; }
 
 /* 2.52.0: Atlas of notes: overview, Find related notes */
