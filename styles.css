@@ -467,6 +467,9 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-diff-line.nd-diff-del,.nd-diff-legend .nd-diff-del{background:rgba(var(--color-red-rgb),.12)}
 .nd-diff-line.nd-diff-add,.nd-diff-legend .nd-diff-add{background:rgba(var(--color-green-rgb),.12)}
 .nd-menu-row .setting-item-name{font-size:var(--font-ui-small)}
+/* 2.63.0: a pinned item's pin in the accent colour; the window of Edit menu. */
+.nd-menu-row .clickable-icon.is-active{color:var(--interactive-accent)}
+.nd-menu-edit-modal{width:min(640px,92vw)}
 /* The input of the floating bar: its height follows the text (set by main.js as --nd-input-h), up to six lines. */
 .cnc-dock textarea{height:var(--nd-input-h,auto);overflow-y:hidden}
 .cnc-dock textarea.nd-input-scroll{overflow-y:auto}

@@ -1529,7 +1529,7 @@ test('Your name: one line of at most 60 characters, escaped in notes', () => {
   assert.equal(ai.noteText('*Matt* [x]'), '\\*Matt\\* \\[x\\]');
   assert.equal(ai.noteText('まっと'), 'まっと');
   const note = ai.patchTurn('', { id: 'i', user: ai.noteText('M_a'), question: 'Q' });
-  assert.match(note, /^-----\n\n\*\*M\\_a\*\*\n\nQ\n/);
+  assert.match(note, /^-------\n\n\*\*M\\_a\*\*\n\nQ\n/);
 });
 
 test('Look up meaning searches the web by default; saved settings from before 1.9.1 switch once', () => {
@@ -2275,7 +2275,8 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   assert.deepEqual(m.find('OCR・音声認識を使う').sub.titles(), ['PDFをMarkdownにする', '文字を読み取る・書き起こす']);
   assert.ok(t.includes('コンテンツを言葉から埋め込む') && t.includes('楽譜を書く') && t.includes('保存した指示'));
   assert.deepEqual(m.find('クイズ・フラッシュカードを作る').sub.titles(), ['クイズ（選択式）', 'フラッシュカード']);
-  assert.equal(t[t.length - 1], 'クイズ・フラッシュカードを作る');
+  // 2.63.0: Pin to the top and Edit menu are last, after a separator.
+  assert.deepEqual(t.slice(-4), ['クイズ・フラッシュカードを作る', '|', '最上部にピン留め', 'メニューを編集']);
   // The settings name the items as the menu does.
   assert.equal(ai.aiMenuLabel(p, ai.aiAction('ai-cite')), '出典を付ける・表示する');
   // Commands and the settings of each action keep a name that says what it does.
@@ -2447,7 +2448,7 @@ test('Menu (2.12.13): each item starts with an emoji, its own', () => {
   // One emoji per action, the actions of a group sharing theirs.
   const own = Object.entries(ai.AI_MENU_EMOJI).filter(([id]) => !['ai-explain', 'ai-sources', 'ai-transcribe', 'ai-counter', 'ai-premortem', 'ai-stance', 'ai-angles', 'ai-questions'].includes(id)).map(([, e]) => e);
   assert.equal(new Set(own).size, own.length);
-  for (const id of Object.keys(ai.AI_MENU_EMOJI)) if (id !== 'more') assert.ok(ai.aiAction(id), id);
+  for (const id of Object.keys(ai.AI_MENU_EMOJI)) if (!['more', 'menu-pin', 'menu-edit'].includes(id)) assert.ok(ai.aiAction(id), id);
   for (const lang of Object.keys(ai.aiText)) assert.match(ai.aiT({ lang }, 'importMenu'), /OCR/, lang);
 });
 

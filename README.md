@@ -95,6 +95,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **📌 Pin what you use, hide what you don’t** (2.63.0): pin AI actions to the top of the menu, even an action inside a submenu (Explain › Explain (in detail), Embed content from words › Video), from **📌 Pin to the top** at the bottom of the menu. **⚙️ Edit menu**, last in the menu, opens a window to pin, hide and order the items, and suggests hiding those you have not used for 60 days.
 - **📅 Make a schedule** (2.59.0): the plans in a note become a calendar, a schedule table, a Gantt chart or a timeline. AI only reads and places the plans; the plugin computes the dates and the holidays of 207 countries (date-holidays, no AI), checks where AI put each plan, and asks again once when one breaks a rule.
 - **🔌 Connectors** (2.54.0, 2.54.1): the chat and your instructions (typed, saved or spoken) can use Gmail, Google Calendar and the other connectors of Claude Code and Codex: reading runs at once, and sending and deleting are confirmed every time, even with Allow all requests on or a rule of Claude Code that allows the tool.
 - **🗺️ Note Atlas learns from use** (2.52.0): the notes you open one after another strengthen their relations every night, without AI (directly, or like a slime mold when that ranks better), topics and the notes between them are shown, links are suggested, and **🧭 Find related notes** lists the notes related to a selection with how each relates.
@@ -275,7 +276,7 @@ Neurodian works with every connector of the program that answers; there is no li
 
 ## AI actions
 
-Run AI on the selected text (or the line with the cursor; the whole note for Add tags and links, Structure the note, Add detail and Tidy up) from **AI actions ▸** in the editor menu (right-click), from the ✨ **AI actions** button of the chat, or from the command palette, and write the result into the note. Choose where AI actions run under **Provider** in Settings → AI actions, separately from the panel:
+Run AI on the selected text (or the line with the cursor; the whole note for Add tags and links, Structure the note, Add detail and Tidy up) from **AI actions ▸** in the editor menu (right-click), from the ✨ **AI actions** button of the chat, or from the command palette, and write the result into the note. The items you use most can be pinned to the top of the menu with **📌 Pin to the top** at its bottom, and **⚙️ Edit menu** (also in Settings → AI actions → Editor menu items) pins, hides and orders them, suggesting to hide those not used for 60 days; hidden actions stay in the command palette. Choose where AI actions run under **Provider** in Settings → AI actions, separately from the panel:
 
 - **Claude Code** (default) runs your local `claude` non-interactively, so your Claude subscription sign-in is used and no API key is needed.
 - **Codex** runs your local `codex exec` non-interactively with the Codex sign-in chosen in the settings (ChatGPT sign-in or API key).
