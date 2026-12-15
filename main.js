@@ -26015,6 +26015,71 @@ function mmTokens(text){
   }
   return out;
 }
+// ---- Whole words (2.62.0) ----
+// Pairs of characters find many candidates, but a pair can come from two other words: ファイル is ファ + ァイ + イル,
+// and ファッション and スタイル hold ファ and イル. The candidates are scored again by the whole words of the message
+// they hold, the words as Intl.Segmenter cuts them, and those that hold none are left out.
+const MM_SEG=(()=>{try{return typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):null;}catch(e){return null;}})();
+const MM_HAS_CJK=new RegExp('['+MM_CJK+']','u'),MM_KANA=/[\p{Script=Katakana}ー]/u,MM_HAN=/\p{Script=Han}/u,MM_HIRA=/\p{Script=Hiragana}/u;
+const MM_STRONG=/[\p{Script=Han}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+const MM_SPACED=new RegExp('(?:(?!['+MM_CJK+'])[\\p{L}\\p{N}])+','gu');
+// Korean particles after a word (파일을 → 파일).
+const MM_KO_TAIL=/(?:에서|에게|으로|까지|부터|처럼|보다|하고|이랑|[은는이가을를의에로와과도만])$/u;
+// A word of one character (猫, 本) says little and its rarity cannot be told from pairs: it counts this much.
+const MM_ONE_IDF=1,MM_SEG_CACHE=3000,MM_SEG_LONG=5000;
+const mmSegCache=new Map();
+// A text cut into words: where words start and end, the words, and the words in Latin and other spaced scripts.
+// A run of katakana is one word (プラグイン, not プラグ + イン).
+function mmSegment(text){
+  const s=String(text||'').normalize('NFKC').toLowerCase();
+  const hit=mmSegCache.get(s);if(hit)return hit;
+  const latin=new Set(),segs=[];
+  for(const m of s.matchAll(MM_SPACED))latin.add(m[0]);
+  if(MM_SEG && MM_HAS_CJK.test(s))for(const g of MM_SEG.segment(s)){
+    const prev=segs[segs.length-1];
+    if(prev && prev.end===g.index && MM_KANA.test(s[g.index-1]) && MM_KANA.test(s[g.index])){prev.text+=g.segment;prev.end+=g.segment.length;prev.like=prev.like||g.isWordLike;continue;}
+    segs.push({i:g.index,end:g.index+g.segment.length,text:g.segment,like:!!g.isWordLike});
+  }
+  const o={s,latin,segs,starts:new Set(segs.map(x=>x.i)),ends:new Set(segs.map(x=>x.end))};
+  if(s.length<=MM_SEG_LONG){if(mmSegCache.size>=MM_SEG_CACHE)mmSegCache.clear();mmSegCache.set(s,o);}
+  return o;
+}
+// The words of a message that are worth finding: words in spaced scripts as mmTokens takes them, and words of Chinese,
+// Japanese, Korean and Thai without the kana or particles around them (変える → 変, お茶 → 茶, 파일을 → 파일).
+// Empty when the platform cannot cut words: the pairs alone are used then.
+function mmWords(text){
+  if(!MM_SEG)return [];
+  const o=mmSegment(text),out=new Set();
+  for(const w of o.latin)if(w.length>=2 && !MM_STOP.has(w))out.add(w);
+  for(const x of o.segs){
+    if(!x.like || !MM_STRONG.test(x.text))continue;
+    let w=x.text;
+    if(MM_HAN.test(w))w=w.replace(/^\p{Script=Hiragana}+|\p{Script=Hiragana}+$/gu,'');
+    else if(/\p{Script=Hangul}/u.test(w)){const t=w.replace(MM_KO_TAIL,'');if(t.length>=2)w=t;}
+    if(!w || !MM_STRONG.test(w) || /[^\p{L}\p{N}ー]/u.test(w))continue;
+    if(w.length===1 && !MM_HAN.test(w))continue;
+    out.add(w);
+  }
+  return [...out];
+}
+// Whether a text cut into words holds the word whole: where a word of the text starts (ファイル in ファイル名, not in
+// プロファイル; 京都 not in 東京都); one character only as a word of its own or before kana (猫 in 猫が, not 日 in 日本).
+function mmHasWord(seg,w){
+  if(!MM_HAS_CJK.test(w))return seg.latin.has(w);
+  const s=seg.s;
+  for(let i=s.indexOf(w);i>=0;i=s.indexOf(w,i+1)){
+    if(!seg.starts.has(i))continue;
+    if(w.length===1 && !seg.ends.has(i+1) && !MM_HIRA.test(s[i+1]||''))continue;
+    return true;
+  }
+  return false;
+}
+// How rare a word is, from the pairs it is made of: it is in no more texts than its rarest pair.
+function mmWordIdf(w,dfOf,idf){
+  if(w.length===1)return MM_ONE_IDF;
+  const d=mmTokens(w).reduce((a,t)=>Math.min(a,dfOf(t)),Infinity);
+  return Number.isFinite(d)?idf(Math.max(1,d)):0;
+}
 function mmStrength(fm,now=Date.now()){
   if(fm?.pinned===true)return 1;
   const sal=mmClamp01(fm?.salience),at=Date.parse(fm?.last_used||fm?.updated||fm?.created||'')||now;
@@ -26030,10 +26095,17 @@ function mmRank(facts,query,k){
     for(const x of new Set([...t,...b]))df.set(x,(df.get(x)||0)+1);
     return {f,t,b};
   });
-  const N=facts.length;
+  const N=facts.length,idf=d=>Math.log(1+N/d);
+  // 2.62.0: a fact the pairs find is scored again by the whole words of the message it holds.
+  const words=mmWords(query),wi=words.map(w=>mmWordIdf(w,x=>df.get(x)||0,idf));
   return docs.map(({f,t,b})=>{
     let s=0;
-    for(const x of q){const idf=Math.log(1+N/(df.get(x)||1));if(t.has(x))s+=3*idf;else if(b.has(x))s+=idf;}
+    for(const x of q){const v=idf(df.get(x)||1);if(t.has(x))s+=3*v;else if(b.has(x))s+=v;}
+    if(s>0 && words.length){
+      const ts=mmSegment(f.title+' '+(f.aliases||[]).join(' ')),bs=mmSegment(f.summary+' '+f.body+' '+(f.tags||[]).join(' '));
+      s=0;
+      words.forEach((w,i)=>{if(mmHasWord(ts,w))s+=3*wi[i];else if(mmHasWord(bs,w))s+=wi[i];});
+    }
     return {f,score:s*(0.5+f.strength)};
   }).filter(x=>x.score>=MM_MIN_SCORE).sort((a,b)=>b.score-a.score).slice(0,k).map(x=>x.f);
 }
@@ -26619,6 +26691,8 @@ const AT_SYM=new Set(['same-topic','contradicts']);
 const AT_FW=[3,2,1],AT_K1=1.2,AT_B=0.75;
 const AT_LEX_TOP=20,AT_PPR_TOP=20,AT_SEEDS=5,AT_ALPHA=0.5,AT_EPS=1e-4,AT_PUSH_MAX=2000,AT_HUB_POW=0.5,AT_LEARN=2;
 const AT_RRF_K=60,AT_MMR=0.7,AT_CARDS=8,AT_CHARS=2000;
+// 2.62.0: the pairs of characters find up to 60 cards; scored again by words, up to AT_LEX_TOP stay.
+const AT_LEX_POOL=60,AT_WORD_FLOOR=0.25;
 // Reciprocal rank fusion sees ranks only: notes the spreading barely reached (below 1% of the best) stay out of its list.
 const AT_PPR_MIN=0.01;
 // Making: notes per request, characters per request, the part of a long note sent, pairs per request, candidates per card.
@@ -26735,6 +26809,28 @@ function atBm25(ix,tokens,k,skip){
     .filter(x=>!skip||!skip(x.path)).sort((a,b)=>b.score-a.score||(a.path<b.path?-1:1)).slice(0,k);
 }
 
+// 2.62.0: the cards the pairs of characters found, scored again by the whole words of the message they hold (title 3,
+// names 2, summary 1, rare words more), and with those words as "via". A card that holds none of them, or far fewer than
+// the best (under AT_WORD_FLOOR of its score), is left out: ranks are fused, so even a weak card found counts.
+function atWordRank(m,query,cands){
+  const words=mmWords(query),ix=m.index;
+  if(!words.length||!cands.length)return cands;
+  const df=t=>{const l=ix.post.get(t);return l?l.length/4:0;},idf=d=>Math.log(1+(ix.N-d+0.5)/(d+0.5));
+  const wi=words.map(w=>mmWordIdf(w,df,idf));
+  const out=[];
+  for(const x of cands){
+    const c=m.cards.get(x.path);if(!c)continue;
+    const f=atFields(c).map(mmSegment),hit=[];let ws=0;
+    words.forEach((w,i)=>{
+      const j=f.findIndex(seg=>mmHasWord(seg,w));
+      if(j>=0){ws+=AT_FW[j]*wi[i];hit.push([w,wi[i]]);}
+    });
+    if(ws>0)out.push({path:x.path,score:ws,bm25:x.score,terms:hit.sort((a,b)=>b[1]-a[1]).slice(0,3).map(h=>h[0])});
+  }
+  const top=Math.max(0,...out.map(x=>x.score));
+  return out.filter(x=>x.score>=AT_WORD_FLOOR*top).sort((a,b)=>b.score-a.score||b.bm25-a.bm25||(a.path<b.path?-1:1));
+}
+
 // ---- The network ----
 // For each note, the notes it leads to and how much: links (1, back 0.7), relations judged (their weight; an update
 // leads to the newer note 1.5 times, back 0.5 times) and, from phase 3, what use has learned (d).
@@ -26814,7 +26910,7 @@ function atRecall(m,query,ctx={},opt={}){
   const K=opt.cards??AT_CARDS;
   if(!(K>0)||!m?.cards?.size||!m.index)return [];
   const ok=x=>{const c=m.cards.get(x);return !!c && !c.risky && !(opt.skip&&opt.skip(x));};
-  const L1=atBm25(m.index,mmTokens(query),AT_LEX_TOP,x=>!ok(x));
+  const L1=atWordRank(m,query,atBm25(m.index,mmTokens(query),AT_LEX_POOL,x=>!ok(x))).slice(0,AT_LEX_TOP);
   const parts=[],lex=L1.slice(0,AT_SEEDS),ls=lex.reduce((a,x)=>a+x.score,0);
   if(ls>0)parts.push([0.7,lex.map(x=>[x.path,x.score/ls])]);
   if(ctx.open && ok(ctx.open))parts.push([0.2,[[ctx.open,1]]]);
@@ -28325,8 +28421,8 @@ ClaudeNoteCli.mathInternals={M_MATHLIVE_RU,M_MATHLIVE_PACKED,M_MATHLIVE_SHA256,m
 Object.defineProperties(ClaudeNoteCli.mathInternals,{M_REFS:{get:mRefs},M_COLLECTION:{get:mCollection}});
 ClaudeNoteCli.tasksInternals={TK_METHODS,TK_IDS,TK_DEFAULTS,TK_RANGE,TK_JUDGED,tkS,tkN,tkBuild,tkEmptyState,tkNormalize,tkPrompt,tkSchema,tkGenerate,tkLimit,tkGanttPlan,tkGanttCols,tkWbsRows,tkBlocks,tkCells,tkCol,tkLangOfHead,tkCarryRows,tkNewestClosed,tkUpdateOps,tkCountOf,tkKbRead,tkKbTable,tkRouteRun,tkWeekOf,tkAdd,tkMinutes,tkNumber,tkStates,tkClasses,tkTitle,tkAbout,tkName,tkLong,tkApply,tkCarry,tkReview,tkDayNext,tkClosedNext,tkZtdNext,tkKbForm,tkKbWip,tkRedraw,tkCount,tkWriteEmpty,TK_ROUTE_HINT};
 ClaudeNoteCli.patchTurn=patchTurn;
-ClaudeNoteCli.memoryInternals={mmAutoSafe,mmAutoSplit,mmAutoFromNow,mmNotifyReady,mmApply,mmUndo,mmForget,mmDeleteAll,mmIsFact,mmParseFm,mmTokens,mmStrength,mmRank,mmTitle,mmIndexText,mmIndexNote,mmFactMarkdown,mmEvidenceOf,mmMaterial,mmPrompt,mmValidate,mmDecay,mmClaudeMdWith,mmS,mmFolder,mmBeforeSend,MM_SCHEMA,MM_HEAD,MM_SECRET,MM_RISKY};
-ClaudeNoteCli.atlasInternals={atAskDue,atBeforeSend,AT_ASK_CHATS,AT_ASK_MAX,atSendText,atFirstAsk,AtAskModal,atBegin,mmNorm,AT_FOLDER,AT_KINDS,AT_ETYPES,AT_EDGE_TYPES,AT_CARD_SCHEMA,AT_EDGE_SCHEMA,AT_HEAD_TEXT,atBody,atHash,atExcerpt,atSig,atSigSim,atCardPrompt,atCardValidate,atTinyCard,atIndex,atBm25,atGraph,atPush,atRrf,atJaccard,atMmr,atOrder,atRecall,atCardText,atBlock,atViaText,atCandidates,atParas,atEdgePrompt,atEdgeValidate,atEstimate,atParseJsonl,atJsonl,atMoved,atKey,atS,atFolder,atModel,atRefresh,atScan,atEligible,atExcludeList,atBeforeSend,atRenamed,atDeleted,atMakeCards,atMakeEdges,atBuild,atNeighbours,atLoad,
+ClaudeNoteCli.memoryInternals={mmWords,mmHasWord,mmSegment,mmAutoSafe,mmAutoSplit,mmAutoFromNow,mmNotifyReady,mmApply,mmUndo,mmForget,mmDeleteAll,mmIsFact,mmParseFm,mmTokens,mmStrength,mmRank,mmTitle,mmIndexText,mmIndexNote,mmFactMarkdown,mmEvidenceOf,mmMaterial,mmPrompt,mmValidate,mmDecay,mmClaudeMdWith,mmS,mmFolder,mmBeforeSend,MM_SCHEMA,MM_HEAD,MM_SECRET,MM_RISKY};
+ClaudeNoteCli.atlasInternals={atWordRank,atAskDue,atBeforeSend,AT_ASK_CHATS,AT_ASK_MAX,atSendText,atFirstAsk,AtAskModal,atBegin,mmNorm,AT_FOLDER,AT_KINDS,AT_ETYPES,AT_EDGE_TYPES,AT_CARD_SCHEMA,AT_EDGE_SCHEMA,AT_HEAD_TEXT,atBody,atHash,atExcerpt,atSig,atSigSim,atCardPrompt,atCardValidate,atTinyCard,atIndex,atBm25,atGraph,atPush,atRrf,atJaccard,atMmr,atOrder,atRecall,atCardText,atBlock,atViaText,atCandidates,atParas,atEdgePrompt,atEdgeValidate,atEstimate,atParseJsonl,atJsonl,atMoved,atKey,atS,atFolder,atModel,atRefresh,atScan,atEligible,atExcludeList,atBeforeSend,atRenamed,atDeleted,atMakeCards,atMakeEdges,atBuild,atNeighbours,atLoad,
   atActivation,atActList,atHistAdd,atPairs,atBump,atReinforce,atDecay,atBase,atWeighted,atSolve,atPhysarum,atLouvain,atParticipation,atSuggest,atReplay,atReplaySpan,atReplayUse,
   atEmptyState,atStateFix,atRecord,atStateMove,atLoadState,atSaveState,atForgetUse,atNamed,atAfterAnswer,atOpened,atNightly,atNightlyDue,atOverview,atRelatedJudge,atTick,
   AT_H,AT_DECAY,AT_PRUNE,AT_SUGGEST,AT_PAIR_DAY,AT_EVENTS,AT_REOPEN,AT_OPEN_GAP};

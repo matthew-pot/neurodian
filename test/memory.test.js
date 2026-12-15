@@ -48,6 +48,17 @@ test('Memory: recall finds the facts a message concerns, titles first, and nothi
   assert.equal(mm.mmRank(two, 'shared topic words', 2)[0].title, 'Beta note');
 });
 
+test('Memory: a fact found only by pairs of characters from other words is not recalled (2.62.0)', () => {
+  const facts = [
+    fact('ファイルの置き場所', '作業用のファイルは共有フォルダに置く。'),
+    fact('服の好み', 'ファッションは落ち着いたスタイルが好み。'),
+  ];
+  assert.deepEqual(mm.mmRank(facts, 'ファイルはどこに置く？', 3).map(f => f.title), ['ファイルの置き場所']);
+  assert.deepEqual(mm.mmRank(facts, 'イルカの話', 3), [], 'イル of スタイル is not イルカ');
+  assert.deepEqual(mm.mmWords('猫が好き'), ['猫', '好'], 'kana around a word are left out');
+  assert.deepEqual(mm.mmWords('ファイルを開くプラグイン'), ['ファイル', '開', 'プラグイン'], 'a run of katakana is one word');
+});
+
 test('Memory: strength falls with the days since a fact was used and rises with uses; pinned facts stay', () => {
   const now = Date.parse('2026-12-08');
   const fresh = mm.mmStrength({ salience: 0.6, last_used: '2026-12-08' }, now);

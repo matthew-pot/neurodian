@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.62.0
+
+- **Memory and Note Atlas: recalled by whole words, not by pieces of them.** Japanese and Chinese are found by pairs of characters, and a pair can come from two other words: ファイル (file) is ファ + ァイ + イル, and an article on ファッション (fashion) and スタイル (style) holds ファ and イル, so such unrelated notes were sometimes sent with a message. The memories and the cards the pairs find are now scored again by the whole words of the message they hold, the words as the system cuts them (Intl.Segmenter): ファイル is found in ファイル名, not in プロファイル; 京都 not in 東京都; a run of katakana is one word, and kana and Korean particles around a word do not count. A memory or card that holds none of the words is not sent, nor a card with under a quarter of the score of the best one: ranks are fused, so even a weak card found used to count. Under each answer, **Note Atlas: n notes** now names the whole words found instead of pairs. Words in English and other languages written with spaces are found as before. Without Intl.Segmenter, the pairs are used alone, as before.
+
 ## 2.61.1
 
 - **Make a schedule: dates in the format of your region.** The period under the start date and in the note was always written 2027-01-10; it is now written as the date field of the window shows it, in the format of the system's language and region (01/10/2027 in the United States, 10/01/2027 in the United Kingdom, 2027/01/10 in Japan and China).

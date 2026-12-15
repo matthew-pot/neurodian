@@ -684,3 +684,33 @@ test('Atlas: once a day: the pairs learned, older values faded, topics found, li
   assert.equal(o.topics.length, 2);
   assert.deepEqual(o.alone, []);
 });
+
+// ---- 2.62.0: scored again by whole words ----
+test('Atlas: a card found only by pairs of characters from other words is left out (ファ + イル is not ファイル)', () => {
+  const cards = [
+    card('Notes/ファイル整理.md', 'ファイル名の付け方と、古いファイルを片付ける手順。'),
+    card('News/今季の流行.md', '今季のファッションは落ち着いたスタイルが中心になりそうだ。'),
+    card('Notes/プロファイル.md', 'ブラウザのプロファイルを切り替える方法。'),
+    card('Notes/Other.md', 'Nothing related.'),
+  ];
+  const m = model(cards);
+  const bigrams = at.atBm25(m.index, mm.mmTokens('ファイルを整理したい'), 10).map(h => h.path);
+  assert.ok(bigrams.includes('News/今季の流行.md'), 'pairs of characters alone find the article on fashion');
+  const picks = at.atRecall(m, 'ファイルを整理したい', {});
+  assert.equal(picks[0].path, 'Notes/ファイル整理.md');
+  assert.ok(!picks.some(x => x.path === 'News/今季の流行.md'), 'ファッション and スタイル are not ファイル');
+  assert.ok(!picks.some(x => x.path === 'Notes/プロファイル.md'), 'ファイル inside プロファイル is not the word');
+  assert.ok(picks[0].via.terms.includes('ファイル'), 'via names the whole word, not a pair');
+  // English is unchanged: words were already whole.
+  const en = model([card('Notes/Kyoto trip.md', 'Hotels and temples.'), card('Notes/Budget.md', 'The kyoto hotel costs more.')]);
+  assert.deepEqual(at.atRecall(en, 'kyoto', {}).map(x => x.path).sort(), ['Notes/Budget.md', 'Notes/Kyoto trip.md']);
+});
+
+test('Atlas: a card with far fewer of the words than the best is left out', () => {
+  const cards = [
+    card('Notes/音声ファイルの変換.md', '音声ファイルを変換するツールの比較と設定。'),
+    card('Notes/会議.md', '会議の設定を見直した。'),
+  ];
+  const ranked = at.atWordRank(model(cards), '音声ファイルを変換するツールの設定', at.atBm25(at.atIndex(cards), mm.mmTokens('音声ファイルを変換するツールの設定'), 10));
+  assert.deepEqual(ranked.map(x => x.path), ['Notes/音声ファイルの変換.md'], 'one common word of six is not enough');
+});
