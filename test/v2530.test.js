@@ -19,7 +19,7 @@ test('the thesis, the student essay and the animal protocol are gone', () => {
     assert.ok(!ids.includes(id), id);
     assert.ok(!ai.AI_DOC_KINDS.includes(id), id);
   }
-  assert.equal(ai.AI_DOC_KINDS.length, 160);
+  assert.equal(ai.AI_DOC_KINDS.length, 162);
   for (const q of ['卒論', '修士論文', '小論文', '期末レポート', '動物実験計画書', 'Animal Protocol'])
     assert.ok(!['thesis', 'student-essay', 'animal-protocol'].includes(ai.aiDocSearch(p, q)[0]), q);
 });

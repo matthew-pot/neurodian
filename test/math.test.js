@@ -496,9 +496,12 @@ test('the reference collection is unpacked when it is first needed, not when the
   assert.match(src, /^const ND_TEXT=JSON\.parse\(/m);
   assert.ok(M.mRefs().length > 1400 && M.mRefsUnpacked());
 });
-test('main.js stays under 5 MB, the largest file Obsidian Sync Standard syncs (2.9.1)', () => {
-  const size = require('fs').statSync(require('path').join(__dirname, '..', 'main.js')).size;
-  assert.ok(size < 5 * 1024 * 1024 - 100 * 1024, 'main.js is ' + size + ' bytes');
+// 2.67.0: what Obsidian Sync syncs is main.js of the release, packed with Brotli since 2.31.1 (tools/pack-release.js),
+// not main.js of the repository, which stays readable: the packed file is measured.
+test('main.js of the release stays under 5 MB, the largest file Obsidian Sync Standard syncs (2.9.1)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
+  const size = Buffer.byteLength(require('../tools/pack-release.js').pack(src, '0.0.0'));
+  assert.ok(size < 5 * 1024 * 1024 - 100 * 1024, 'the packed main.js is ' + size + ' bytes');
   assert.ok(M.M_REFS.length > 1400);
 });
 test('the translated texts in main.js are those of tools/text (node tools/pack-text.js) (2.9.2)', () => {

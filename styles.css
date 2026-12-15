@@ -636,6 +636,15 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .nd-doc .nd-doc-list{max-height:min(300px,34vh)}
 .nd-doc-req{margin-top:10px}
 .nd-doc-req textarea{width:100%;min-height:4.5em;resize:vertical}
+/* 2.67.0: the style menu of Make a document and Suggest a rewrite…: the preset, then Fine-tune and Protect meaning, folded */
+.nd-st{border-top:1px solid var(--background-modifier-border);margin-top:6px}
+.nd-st .nd-st-preset{border-top:none}
+.nd-st-fold{margin:2px 0 4px}
+.nd-st-fold>summary{cursor:pointer;padding:6px 0;color:var(--text-muted);font-size:var(--font-ui-small)}
+.nd-st-fold>summary:hover,.nd-st-fold[open]>summary{color:var(--text-normal)}
+.nd-st-fold>.setting-item{padding-left:12px}
+.nd-st-keep{border-bottom:none;padding-bottom:4px}
+.nd-st-keep-text{width:calc(100% - 12px);margin-left:12px;min-height:4em;resize:vertical}
 .nd-doc .nd-doc-name,.nd-latest .nd-latest-topic{width:min(320px,60vw)}
 .nd-latest-sub{margin-left:16px;border-left:2px solid var(--background-modifier-border);padding-left:12px}
 .nd-latest-calls{margin:8px 0 0}
