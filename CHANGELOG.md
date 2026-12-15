@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.65.0
+
+- **🧷 Put memories in the context.** A preference recalled on many days (3 or more, each day counted once) or pinned seems to matter in every conversation. When there are two or more, a checklist window suggests putting them in the context (at most once a week; no AI is used). The ones you choose are written, a line of summary each, into `Neurodian Context/From memory.md`, and the context is turned on if it was off. While the context is on, they are no longer recalled separately, so they are not sent twice; the memory notes stay as they are. Memories you answer “Not these” for are never suggested again, and “Don’t suggest again” stops the suggestion. It is not shown if you declined the context. The command “Put memories in the context” opens the candidates at any time.
+
 ## 2.64.0
 
 - **🧷 Context (new, off by default).** Write in the `Neurodian Context` folder of your vault what the AI should know in every conversation (who you are, how to answer, the words of your work), and it becomes a premise of every conversation of the chat. Memory recalls things when the words of a message call for them; the context is always there.

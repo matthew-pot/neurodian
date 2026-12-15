@@ -1,4 +1,5 @@
-// Tests for 2.64.0: the context, a folder whose files the AI of the chat reads in every conversation. Run: node --test test/*.test.js
+// Tests for 2.64.0 (the context: a folder whose files the AI of the chat reads in every conversation) and 2.65.0
+// (memories recalled on many days suggested for the context). Run: node --test test/*.test.js
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -139,10 +140,28 @@ test('Context: offered once after 10 messages of the chat, never at the start wh
   assert.equal(cx.cxAskDue(p, Date.now() + 25 * 3600e3), false, 'twice at most');
 });
 
+test('Context from memory: preferences recalled on 3 days or more (or pinned) are suggested, each once', () => {
+  const f = (title, type, uses, more = {}) => ({ title, type, summary: title + ' summary', body: title, file: { path: 'Memory/Facts/' + title + '.md' }, fm: { uses }, pinned: false, ...more });
+  const facts = [f('Brief answers', 'preference', 5), f('Metric units', 'preference', 3), f('Rarely', 'preference', 2), f('Release steps', 'procedure', 9), f('Pinned style', 'preference', 0, { pinned: true }), f('Old', 'preference', 7, { archived: true })];
+  assert.deepEqual(cx.cxPromoteCandidates({}, facts).map(x => x.title), ['Brief answers', 'Metric units', 'Pinned style']);
+  assert.deepEqual(cx.cxPromoteCandidates({ promoted: ['Memory/Facts/Brief answers.md'], declined: ['Memory/Facts/Metric units.md'] }, facts).map(x => x.title), ['Pinned style']);
+  assert.equal(cx.cxPromoteLines([facts[0], { summary: '', body: '\nFirst line\nsecond', title: 't' }]), '- Brief answers summary\n- First line');
+  // Not when the context was declined, nor refused for good, nor within a week.
+  const p = plugin({}, { on: false, asked: true });
+  p.s.memory = { on: true, onSet: true };
+  assert.equal(cx.cxPromoteDue(p), false);
+  p.s.context.asked = false;
+  assert.equal(cx.cxPromoteDue(p), true);
+  p.s.context.pLater = Date.now();
+  assert.equal(cx.cxPromoteDue(p), false);
+  p.s.context.pLater = 0; p.s.context.pNever = true;
+  assert.equal(cx.cxPromoteDue(p), false);
+});
+
 test('Context: every text is in the 15 languages, and the Korean notice of Note Atlas is whole again', () => {
   const langs = ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW'];
   for (const l of langs) {
-    for (const k of ['cxSettings', 'cxAskDesc', 'cxSend', 'cxStarterHint', 'cxState_read']) assert.notEqual(ai.aiT({ lang: l }, k), k, l + ' ' + k);
+    for (const k of ['cxSettings', 'cxAskDesc', 'cxSend', 'cxStarterHint', 'cxPromoteDesc', 'cxState_read']) assert.notEqual(ai.aiT({ lang: l }, k), k, l + ' ' + k);
     assert.match(ai.aiT({ lang: l }, 'cxStarterHint'), /%%/, l);
     assert.match(ai.aiT({ lang: l }, 'cxSend', { provider: 'P' }), /P/, l);
     assert.doesNotMatch(ai.aiT({ lang: l }, 'cxStart'), /…$/, l);
