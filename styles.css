@@ -1077,3 +1077,7 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-at-ask .nd-at-send p { margin: var(--size-4-1) 0 0; }
 .nd-at-ask .nd-at-why ul { margin: var(--size-4-1) 0 var(--size-4-3); padding-left: 1.4em; }
 .nd-at-ask .nd-at-why li { margin: var(--size-2-1) 0; }
+/* 2.66.0: under an answer, a line the user said, to put in the context. */
+.nd-cx-suggest { display: flex; align-items: center; gap: var(--size-4-2); flex-wrap: wrap; margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
+.nd-cx-suggest-line { color: var(--text-muted); }
+.nd-cx-suggest-text { width: 100%; resize: vertical; }

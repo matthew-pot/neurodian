@@ -145,7 +145,9 @@ test('Context from memory: preferences recalled on 3 days or more (or pinned) ar
   const facts = [f('Brief answers', 'preference', 5), f('Metric units', 'preference', 3), f('Rarely', 'preference', 2), f('Release steps', 'procedure', 9), f('Pinned style', 'preference', 0, { pinned: true }), f('Old', 'preference', 7, { archived: true })];
   assert.deepEqual(cx.cxPromoteCandidates({}, facts).map(x => x.title), ['Brief answers', 'Metric units', 'Pinned style']);
   assert.deepEqual(cx.cxPromoteCandidates({ promoted: ['Memory/Facts/Brief answers.md'], declined: ['Memory/Facts/Metric units.md'] }, facts).map(x => x.title), ['Pinned style']);
-  assert.equal(cx.cxPromoteLines([facts[0], { summary: '', body: '\nFirst line\nsecond', title: 't' }]), '- Brief answers summary\n- First line');
+  assert.equal(cx.cxPromoteLines([facts[0], { summary: '', body: '\nFirst line\nsecond', title: 't', file: { path: 'Memory/Facts/t.md' } }], '2026-12-15'),
+    '- Brief answers summary %%memory: Memory/Facts/Brief answers.md | 2026-12-15%%\n- First line %%memory: Memory/Facts/t.md | 2026-12-15%%');
+  assert.deepEqual(cx.cxPromoteCandidates({}, facts, new Set(['Memory/Facts/Brief answers.md'])).map(x => x.title), ['Metric units', 'Pinned style'], 'already in the context');
   // Not when the context was declined, nor refused for good, nor within a week.
   const p = plugin({}, { on: false, asked: true });
   p.s.memory = { on: true, onSet: true };
@@ -155,7 +157,7 @@ test('Context from memory: preferences recalled on 3 days or more (or pinned) ar
   p.s.context.pLater = Date.now();
   assert.equal(cx.cxPromoteDue(p), false);
   p.s.context.pLater = 0; p.s.context.pNever = true;
-  assert.equal(cx.cxPromoteDue(p), false);
+  assert.equal(cx.cxPromoteDue(p), true, '2.66.0: refused for good stops new memories, not bringing the context up to date');
 });
 
 test('Context: every text is in the 15 languages, and the Korean notice of Note Atlas is whole again', () => {
