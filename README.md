@@ -561,7 +561,9 @@ In Settings → AI actions, **Draw scores in notes** is *Automatic* by default: 
 
 ## Attaching files
 
-Use the **+** on the left of the input field to attach one or more files. You can also drag files onto the panel or paste them from the clipboard. Each file can be up to 20 MB. When you send, attached files are saved in the vault according to Obsidian's **Default location for new attachments** setting. When writing to a note, embed links are added below the question.
+Use the **+** on the left of the input field to attach one or more files. You can also drop files anywhere on the panel, from the Finder or from Obsidian itself (a note or file in the file list, a link), or paste them from the clipboard, also while an answer is on its way. Each file can be up to 20 MB. When you send, files from outside the vault are saved in it according to Obsidian's **Default location for new attachments** setting; notes and files of the vault are used where they are, without a copy. When writing to a note, links are added below the question (embeds for images and other files).
+
+**Long pasted text.** A text of 2,000 characters or more pasted into the input becomes an attachment, “Pasted text”, and the message stays readable. The whole text goes with the message. The button on the attachment puts the text back into the message, and pasting with Shift (Cmd+Shift+V, Ctrl+Shift+V) puts it straight there. Written to a note, the text is saved as a .txt attachment and linked below the question. Change the length, or turn this off, in Settings → Chat tabs → **Attach long pasted text**.
 
 - **Claude Code**: images (PNG, JPEG, GIF, WebP, up to 5 MB) are sent as images. For other files, the plugin passes their path in the vault and Claude Code reads them.
 - **Codex**: images are sent as images; for other files the path is passed.
@@ -600,7 +602,7 @@ Under **Folders AI cannot access** in the settings, add the vault folders that C
 - **Manage tasks** (2.12.16) makes empty tables there and updates the tables made there, which send nothing; a table filled from the note cannot be made there.
 - **Enter a formula…** (2.2) still opens there, because the fields, computing, balancing, the hints by rules and the formula collection send nothing; **Tidy with AI** and **Ask AI** are turned off in those notes.
 
-The folders are hidden from the AI, not encrypted: a note you write the conversation to, or a file you attach yourself, is still sent.
+The folders are hidden from the AI, not encrypted: a note you write the conversation to, or a file you attach yourself with **+** or from the Finder, is still sent. A note or file of such a folder dragged inside Obsidian is not attached.
 
 ## Voice input
 
@@ -628,7 +630,7 @@ The folders are hidden from the AI, not encrypted: a note you write the conversa
   - The model can be changed in the **Model** field in the settings. If it is empty, the default above is used (Wispr Flow has no model to choose).
 - **Superwhisper (app)** (macOS, Windows): the microphone button starts and stops recording in the running Superwhisper app (`superwhisper://record/start`, `/stop`). Superwhisper writes the text at the cursor in the chat input, with its own mode, model and vocabulary; Neurodian never receives the audio. Audio and video in notes are transcribed with the default method.
 - **VoiceInk (app)** (macOS): VoiceInk has no URL scheme, so make a shortcut in the Shortcuts app with VoiceInk’s **Toggle VoiceInk Recorder** action and enter its name in the settings (default `VoiceInk Toggle`). The microphone button runs that shortcut to start and stop recording, and VoiceInk writes the text at the cursor in the chat input.
-- **Dictating with the Wispr Flow app or Superwhisper’s own hotkey** needs no setting: both paste at the cursor, so they work in notes and in the chat input alike (the input handles only pasted files specially). The same goes for apps that type into the focused field, such as Typeless, Willow Voice, Dragon, iFlytek Input and Doubao Input (Typeless and Willow Voice offer no API or URL to control them, so use their own hotkeys).
+- **Dictating with the Wispr Flow app or Superwhisper’s own hotkey** needs no setting: both paste at the cursor, so they work in notes and in the chat input alike (the input treats only pasted files and texts of 2,000 characters or more specially; see [Attaching files](#attaching-files)). The same goes for apps that type into the focused field, such as Typeless, Willow Voice, Dragon, iFlytek Input and Doubao Input (Typeless and Willow Voice offer no API or URL to control them, so use their own hotkeys).
 - Not available, because they offer no public speech-to-text API to call with your own key: Otter.ai (Enterprise only, and it imports files by URL), Notta, CLOVA Note (CLOVA Speech above is NAVER’s API), Voicy (a broadcasting platform), TexTra (translation and speech synthesis only) and Maqsam. Yamli is Arabic transliteration typing, not voice input.
 
 ### Write by voice, Instruct by voice

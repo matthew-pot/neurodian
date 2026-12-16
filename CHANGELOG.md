@@ -2,6 +2,20 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.68.0
+
+- **📎 Notes and files dragged inside Obsidian can be dropped on the chat.** Until now only files from outside (the Finder) were taken; a note dragged from the file list was ignored or left its address in the input.
+  - Drop one or more notes or files, or a link to a note, anywhere on the panel. They are attached where they are, without a copy in the vault, and linked below the question when the conversation is written to a note. A file of the vault dropped from the Finder or chosen with + is no longer copied either.
+  - Folders are not attached, and neither are notes and files of the folders AI cannot access: a notice says so.
+  - Files can also be attached while an answer is on its way, for the next message.
+- **📋 A long text pasted into the chat input becomes an attachment.** From 2,000 characters on, the text is shown as “Pasted text” with its length, and the message stays readable.
+  - The whole text goes with the message, to every provider. For Claude Code and Codex, a text over 200,000 characters is saved as a file they read.
+  - A button on the attachment puts the text back into the message at the cursor. Pasting with Shift puts it straight into the message, and so does a dictation started from Neurodian.
+  - Written to a note, the text is saved as a .txt attachment and linked below the question. Otherwise no file is made.
+  - Settings → Chat tabs → “Attach long pasted text”: off, or from 1,000, 2,000 (the default), 5,000 or 10,000 characters.
+- **Fixed:** after a failed answer, Retry sent the message without its attachments. They are now kept, and not saved a second time.
+- **Fixed:** cells copied from a spreadsheet, or text from a word processor, could be attached as a picture. They are now pasted as text.
+
 ## 2.67.0
 
 - **🧠 What Claude Code writes to its own memory can be kept in Neurodian’s memory too.** Claude Code has an automatic memory of its own, for each folder, outside the vault (`~/.claude/projects/…/memory/`). Told in the chat to remember something, Claude Code could write it there and leave nothing in Neurodian’s memory or context. Claude Code’s memory is left on; Neurodian can now keep the same things.
