@@ -2,6 +2,15 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.69.0
+
+- **💬 The chat goes with the note you open: a new chat, or the conversation you had.** A chat with a conversation kept its note, so after opening another note the panel still showed, and wrote to, the earlier one. The chat in front is now always the one for the note open, in the main area or a sidebar.
+  - The earlier conversation is not lost: it stays in its own chat tab, and an answer on its way goes on there and is written to its note. A chat still empty follows the note, without a new tab. The same happens when Obsidian starts with another note open than the one of the last chat.
+  - Back on a note with a conversation in a chat tab, that conversation comes back (the one you last sent to, when there are several). This also holds for a conversation started from the note and written to a new note.
+  - The focus stays in the note. Nothing changes while you have an unsent message, attached files or a recording in the chat, or when you come back to the same note from another pane.
+  - At eight tabs, the conversation sent to longest ago closes to make room, only if all of it is written in its note (**Continue the conversation in this note** opens it again). Tabs you named, and conversations not written to a note, are never closed; if no tab can be closed, a notice says so.
+- A chat that shows only the text of `/help` or the details of a command counts as empty.
+
 ## 2.68.0
 
 - **📎 Notes and files dragged inside Obsidian can be dropped on the chat.** Until now only files from outside (the Finder) were taken; a note dragged from the file list was ignored or left its address in the input.

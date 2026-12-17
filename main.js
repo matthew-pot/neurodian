@@ -2789,8 +2789,8 @@ class ClaudeNoteCli extends Plugin{
       glyph(tab,'square-terminal');el(tab,'span',APP);
       tab.setAttribute('role','button');tab.tabIndex=0;tab.setAttribute('aria-label',APP);tab.setAttribute('aria-expanded','false');
       tab.onclick=()=>this.toggle(false);tab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.toggle(false);}};
-      // The note of the tab in front follows the note opened while its conversation is empty (rev. J 3.7.1).
-      this.registerEvent(this.app.workspace.on('file-open',f=>{if(f instanceof TFile && f.extension==='md')this.lastNote=f;if(f instanceof TFile && f.extension==='md' && ndTabFollows(this.S)){this.S.target=f;this.paint();this.paintTabs();}}));
+      // The chat in front is always the one for the note opened: its conversation, or a new chat (2.69.0).
+      this.registerEvent(this.app.workspace.on('file-open',f=>{if(f instanceof TFile && f.extension==='md')this.lastNote=f;if(f instanceof TFile && f.extension==='md' && ndChatOpened(this,f)){this.paint();this.paintTabs();this.syncTab();}}));
       this.registerEvent(this.app.vault.on('rename',()=>{this.repaintAll();this.save();}));
       this.registerEvent(this.app.vault.on('delete',f=>{let hit=false;for(const S of this.tabs)if(S.target===f){S.target=null;hit=true;}if(hit)this.repaintAll();}));
       // Edits by the user in the note an answer goes to: then the answer is only announced, not scrolled to.
@@ -2890,7 +2890,7 @@ class ClaudeNoteCli extends Plugin{
   // Starts a new chat with the current provider for this note (same as /new).
   reset(){
     if(this.controller)return;
-    const c=this.conversation();c.id=null;c.messages=[];c.rows=[];this.S.firstQ='';this.S.own=null;this.P.save();
+    const c=this.conversation();c.id=null;c.messages=[];c.rows=[];this.S.firstQ='';this.S.own=null;this.S.from=null;this.S.unlogged=false;this.P.save();
     this.menu?.replaceChildren();this.paint();this.input?.focus();
   }
   // rev. J 3.7.1: a conversation for each tab (and, within it, for each provider), not for each note.
@@ -2955,7 +2955,7 @@ class ClaudeNoteCli extends Plugin{
     const first=String(text||S.files?.find(f=>f.paste!=null)?.paste||'').split('\n').map(x=>x.trim()).find(Boolean)||'';
     const name=first?first.slice(0,60):aiT(this,'chatNewNoteName')+' '+new Date().toISOString().slice(0,16).replace('T',' ').replace(':','');
     const f=await this.app.vault.create(ndFreePath(this.app,parent==='/'?'':parent,name),'');
-    S.own=f;S.target=f;this.P.save();
+    S.from=S.target;S.own=f;S.target=f;this.P.save();
     try{await this.app.workspace.getLeaf('tab').openFile(f,{active:false});}catch{}
     return f;
   }
@@ -3726,6 +3726,8 @@ class ClaudeNoteCli extends Plugin{
     // rev. J 3.7.5: another running tab writes into the same note: said, not stopped.
     const same=log?this.P.tabs.find(x=>x!==S && x.controller && x.history && x.target===target):null;
     if(same)new Notice(aiT(this,'tabSameNote',{tab:this.P.tabName(same),note:target.basename}),8000);
+    // 2.69.0: a conversation not wholly in a note is never closed to make room for a new chat.
+    if(!log && text!=='/compact')S.unlogged=true;
     const me=userName(s.userName)||this.t('user');
     c.rows.push({kind:'user',who:me,text,files:pendingFiles.map(f=>f.label||f.name)});
     const row={kind:'reply',provider,who:names[provider],text:'',pending:true};c.rows.push(row);
@@ -19919,12 +19921,53 @@ function ndNewSession(P,from,target){
   const s=P._s,src=from||s;
   const S={id:crypto.randomUUID(),name:'',provider:src.provider||s.provider,models:{...(src.models||s.models)},efforts:{...(src.efforts||s.efforts)},history:from?from.history:!!s.history,newNote:from?!!from.newNote:!!s.newNote,own:null,
     target:target===undefined?(from?from.target:null):target,draft:'',files:[],chats:new Map(),firstQ:'',controller:null,phase:null,toolName:'',sentAt:0,lastFailed:null,
-    approvalTail:null,dialog:null,watch:null,doneTimer:null,unread:false,failed:false,queued:false,turnPaths:null,panel:null};
+    approvalTail:null,dialog:null,watch:null,doneTimer:null,unread:false,failed:false,queued:false,turnPaths:null,panel:null,unlogged:false,from:null};
   S.cfg=ndCfg(P,S);
   return S;
 }
-// An empty, idle tab follows the note opened in the editor; once it has a conversation it keeps its note.
-const ndTabFollows=S=>!!S && !S.controller && ![...S.chats.values()].some(c=>c.rows.length||c.id);
+// An empty, idle tab follows the note opened in the editor; once it has a conversation it keeps its note, and
+// another note opened gets a tab of its own (ndChatOpened).
+// What the panel itself says (/help, the details of a command) is not a conversation.
+const ndTabFollows=S=>!!S && !S.controller && ![...S.chats.values()].some(c=>c.id||c.preamble||c.messages?.length||c.rows.some(r=>r.kind!=='system'));
+// 2.69.0: a note was opened (or is open at the start), in the main area or a sidebar: the chat in front becomes the one
+// for it. Its conversation comes back when a tab has one (the one sent to last); else an empty tab follows the note, and
+// a tab with a conversation on another note stays as it is, with its running answer, while a new tab starts in front.
+// The focus stays where it is, in the editor. Nothing happens when the same note comes to the front again, nor while a
+// message is being written, files are attached or speech is recorded: those belong to the chat in front.
+// Returns whether the panel has to be painted again.
+function ndChatOpened(P,f){
+  const S=P.S,same=P.chatNote===f,held=!!(S.draft||S.files.length||P.voiceTab===S),empty=ndTabFollows(S);
+  P.chatNote=f;
+  if(!same && !held && (empty||!ndTabOf(S,f))){
+    const back=P.tabs.filter(x=>x!==S && !x.panel && !ndTabFollows(x) && ndTabOf(x,f)).sort((a,b)=>(b.sentAt||0)-(a.sentAt||0))[0];
+    if(back){
+      if(empty && !S.name)P.tabs.splice(P.tabs.indexOf(S),1);
+      P.menu?.replaceChildren();P.S=back;back.unread=false;if(back.phase!=='failed')back.failed=false;
+      P.save();return true;
+    }
+  }
+  if(empty){S.target=f;return true;}
+  if(same||held||ndTabOf(S,f))return false;
+  // An empty tab left behind is replaced, so that empty tabs do not pile up.
+  const idle=x=>x!==S && !x.panel && !x.controller && !x.draft && !x.files.length && !x.name && P.voiceTab!==x;
+  let old=P.tabs.find(x=>idle(x) && ndTabFollows(x));
+  // No room: the conversation sent to longest ago closes, if it is wholly in its note, where it can be continued.
+  if(!old && P.tabs.length>=ND_TAB_MAX)
+    old=P.tabs.filter(x=>idle(x) && ndTabInNote(x)).sort((a,b)=>(a.sentAt||0)-(b.sentAt||0))[0];
+  if(old)P.tabs.splice(P.tabs.indexOf(old),1);
+  else if(P.tabs.length>=ND_TAB_MAX){
+    if(!P.tabFullSaid){P.tabFullSaid=true;new Notice(aiT(P,'tabMax',{n:ND_TAB_MAX}));}
+    return false;
+  }
+  const n=ndNewSession(P,S,f);
+  P.tabs.splice(P.tabs.indexOf(S)+1,0,n);
+  P.menu?.replaceChildren();P.S=n;P.save();
+  return true;
+}
+// The conversation of the tab is for the note: written to it, or started from it and written to a note of its own.
+const ndTabOf=(S,f)=>S.target===f||S.from===f;
+// The whole conversation of the tab is in its note, read and without a failure: closing the tab loses nothing.
+const ndTabInNote=S=>!!S.target && !S.unlogged && !S.unread && !S.failed && (S.history||S.newNote) && ![...S.chats.values()].some(c=>c.rows.some(r=>r.retry||r.error));
 // 2.45.3: the note the user has open: the note of the editor in front, else the last note opened that is still open
 // in a tab (the chat in front in the editor area, say), else a note open in a tab; null when none is.
 function ndOpenNote(P){
@@ -19967,23 +20010,25 @@ function ndTabsRestore(P,active){
       if(x.efforts && typeof x.efforts==='object')S.efforts={...S.efforts,...x.efforts};
       if(typeof x.history==='boolean')S.history=x.history;
       if(typeof x.newNote==='boolean')S.newNote=x.newNote;
-      S.own=file(x.own);
+      S.own=file(x.own);S.from=file(x.from);S.sentAt=Number(x.sentAt)||0;
       for(const [k,v] of Object.entries(x.ids||{}))if(names[k] && v && typeof v.id==='string')S.chats.set(k,{rows:[],messages:[],id:v.id,home:v.home});
+      // Tabs saved before 2.69.0 do not say whether all of it is in the note.
+      S.unlogged=S.chats.size>0 && x.unlogged!==false;
       return S;
     });
     P.S=P.tabs[clamp(Number(P._s.tabFront)||0,0,P.tabs.length-1)];
   }
-  if(ndTabFollows(P.S) && active)P.S.target=active;
   // A tab opened in the editor area before the restart comes back with Obsidian's layout (ChatTabView).
   P.tabsRestored=true;
   for(const l of P.app.workspace.getLeavesOfType(VIEW_TYPE_TAB))if(l.view instanceof ChatTabView && l.view.sid)l.view.mount();
+  if(active)ndChatOpened(P,active);
   P.paint();P.paintTabs();
 }
 function ndTabsStore(P){
   if(!P.tabs||!P._s)return;
   const F=P.S;
   if(F)Object.assign(P._s,{provider:F.provider,models:{...F.models},efforts:{...F.efforts},history:F.history,newNote:!!F.newNote});
-  P._s.tabs=P.tabs.map(S=>({id:S.id,name:S.name,firstQ:String(S.firstQ||'').slice(0,80),provider:S.provider,models:S.models,efforts:S.efforts,history:S.history,newNote:!!S.newNote,own:S.own?.path||'',target:S.target?.path||'',
+  P._s.tabs=P.tabs.map(S=>({id:S.id,name:S.name,firstQ:String(S.firstQ||'').slice(0,80),provider:S.provider,models:S.models,efforts:S.efforts,history:S.history,newNote:!!S.newNote,own:S.own?.path||'',target:S.target?.path||'',unlogged:!!S.unlogged,from:S.from?.path||'',sentAt:S.sentAt||0,
     ids:Object.fromEntries([...S.chats.entries()].filter(([k,c])=>c.id && !isDirect(k)).map(([k,c])=>[k,{id:c.id,home:c.home}]))}));
   P._s.tabFront=Math.max(0,P.tabs.indexOf(F));
 }
@@ -29568,7 +29613,7 @@ function cnSettingsUI(tab,h){
 for(const [lang,t] of Object.entries(ND_TEXT.aiTextConn))Object.assign(aiText[lang],t);
 ClaudeNoteCli.connInternals={codexChat:codex,CN_CODEX_CONFIG,cnCodexAsk,CN_ASK,cnWords,cnS,cnPrefix,cnKind,cnServers,cnCatalog,cnUsable,cnArgs,cnContent,cnCall,cnFor,cnGuard,CnAskModal,CN_RULE};
 
-ClaudeNoteCli.revjInternals={aiRubyMode,AI_RUBY_MODES,ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
+ClaudeNoteCli.revjInternals={ndChatOpened,ndTabsStore,ndTabsRestore,aiRubyMode,AI_RUBY_MODES,ndPcmCommand,ndFindBin,ndWavData,ndQuietest,ndNextCut,ndPcmMemory,ndPcmFromFile,ndYtdlp,ndWebVideoUrl,ndWebVideoOf,ndWebFile,ndYtdlpError,ndNoteMedia,ndAbortable,aiRubyApply,aiRubyKeep,aiRubySystem,AI_RUBY,ndSelView,ndSelNow,ndEmbedNode,ndEmbedLineOf,ND_EMBED_MENU,ndEmbedAt,ndHeldNote,ndEmbedHosts,ndMediaDests,ndCalloutTranscript,ndMediaMarkdown,ndTranscriptText,ND_IMAGE_INPUT,ND_SEL_ACTIONS,ndSelActions,ndNotify,ndNotifyContent,ndNotifySettings,ndEmbedOf,ndExtKind,ndEmbedSlice,ndDiffTrim,ndPdfLines,ndPdfLayout,ndPdfPageMd,ndPdfChunks,ndNewNumbers,ndPdfSplitPages,ndPdfMdCompose,ndStamp,ndSplitPoints,ndSrtSegments,ndSegmentsText,ndRequestPaths,ndTabState,ndTabFollows,ndNewSession,ndCfg,aiApplyData,aiRetention,ND_PDF_RETENTION,AIQueue,AI_ACTIONS,AI_MENU_DEFAULT,aiAction};
 ClaudeNoteCli.scoreInternals={scRenderBlock,scRegisterRender,scDraw,scLabel,scHintOnce,scLayout,scSvg,scBaseOf,scBeamGroups,scTextW,scTempoText,SC_GLYPHS,ScErr,scQ,scParse,scWrite,scCheck,scPack,scGenerate,scLocalCreate,scEditRead,scApplyOps,scApplyOp,scChangedMeasures,scMeasureTexts,scChordParse,scChordText,scChordTones,scVoice,scNumeralParse,scNumeralChord,scScalePitches,scNotesRead,scChordListRead,scSyllables,scSetLyrics,scWordsRead,scKeyParse,scKeyAbc,scKeyName,scInterpText,scInterval,scFromAi,scAiMelody,scAiProgression,scAiSystem,scAiStdin,scErrMsg,scLooksAbc,scNamedFind,scMidi,scPitchParse,scPitchName,scTidyKey,scKeyBySemis,scKeyInterval,aiScoreExecute,aiScoreCreateAi,aiScoreEditAi,aiFootnoteFill,AI_SCORE,AI_SCORE_SCHEMA,AI_SCORE_EDIT_SCHEMA,SC_NAMED,SC_SCALES,SC_SCALE_IDS,SC_QUALITIES,SC_AI_LINE,SC_KEY_CHOICES};
 ClaudeNoteCli.aiInternals={AIMenuEditModal,aiPanelMenu,aiTurnStart,aiMenuPins,aiMenuSetPin,aiMenuSetHidden,aiNoteUse,aiMenuItemOf,aiMenuUnused,aiMenuSubs,aiMenuSubLabel,aiMenuActions,AI_UNUSED_DAYS,AI_MENU_PIN_MAX,ndStriderEmptyAt,ndStriderWholeMenu,ndEmptySpot,ndPastText,ndReadEmpty,ndReadWhole,aiOwnModel,aiOwnDefault,aiModel,aiEffort,aiTuneDefaults,aiModelOptions,language,dateLabel,aiDateText,isoDate,ISO_LOCALE,aiPfSchema,aiPfJudged,AI_PF_TEXT_GENRE,AI_PAGE,aiPageDataPath,aiPageLoadData,aiPageSaveData,AI_PAGE_STORE,aiPfGenre,aiPfPrompt,AI_PF_AUTO,AIPageModal,aiPageClean,aiPageDoc,aiPageMeta,aiPageBlock,aiPageBlockText,aiPageSrcdoc,aiPageSystem,aiPageExecute,aiPageMake,aiPageRefresh,aiPageTick,aiRenderPage,aiPageMaterial,AIPfGenreModal,aiPfMenu,AILatestModal,aiLatestExecute,aiSubscribe,ndDeletion,ndDeleteScope,ndDeleteGuard,ndTrashCopy,aiEditEmpties,aiApplyEdits,aiMenuLayout,AI_MENU_MOVES,aiEditPlan,aiEditsResult,aiRouteSystem,aiExecute,vcJoin,vcStart,vcStop,vcInstructRun,vcNotReady,VCInstructModal,viRun,VI_SHORTCUT,voiceSort,voiceDefault,XV,xvParts,xvTranscribe,swOpen,ndFileEngine,ND_ENGINES,ND_VOICE_PART,tkPriority,tkFields,tkTaskLine,tkChecklistMd,tkBaseFile,tkBasesWrite,tkBasesDir,cvParse,cvCanvas,cvLayout,cvSize,cvWrite,cvFromEditor,CV_FORMATS,fdNotes,fdSafeName,rtTitles,rtPath,rtRename,rtPrompt,fdOrganizePrompt,fdPropose,fdWrite,fdRun,fdMenu,FD_ACTIONS,FD_EMOJI,aiTagsLinksPick,AI_FORMS,AI_FORM_BY,AI_FORM_SITES,AI_FORM_SITE_BY,AI_MARKET_SITES,AI_FORM_CATS,aiFormMode,aiFormProfile,aiFormRule,aiFormCite,aiFormGuessLang,aiFormSplit,aiFormLabel,aiFormDefault,aiFormBasisText,aiFormBasis,aiSiteItems,aiSiteName,aiSiteTogglePin,AI_PICKERS,cloudVoice,cloudTranscribe,ND_ENGINES,jaWikiUrl,jaWikiStrip,jaWikiClean,JA_WIKI_RULE,claudeGuard,ndSelClean,ndSelPage,ndSelPageText,ndSelView,ND_SEL_LATE,ND_SEL_WAIT,aiMenuActions,aiMenuIds,aiMenuLabel,AI_MENU_GROUPS,aiGroupActions,aiRunMenu,aiSavedPrompts,aiSavedName,aiSavedAdd,aiSavedSet,aiQuizCheck,aiQuizCards,aiQuizMarkdown,aiCardsMarkdown,aiQuizPrompt,aiQuizFinalize,aiQuizMenu,AI_QUIZ,gSvgThemeCss,G_COLORS,G_COLORS_DARK,aiHlColor,aiHlText,aiHlApply,AI_HL_DEFAULT,aiCodeBlockAt,aiDebugSplit,aiDebugJoin,aiDebugFinalize,aiDebugRun,AI_DEBUG_SCHEMA,aiLangAbout,aiDgForget,aiDocForget,aiSiteForget,aiCiteShort,AI_CITE_SITES,AI_CITE_CAT,aiCiteTitle,aiCiteStylesFor,aiCiteFieldRule,AI_DOC_JA_NOTATION,AI_CITE_STYLES,aiCiteResolve,aiCiteDefault,aiCiteOrder,AI_DOC_WEB_SCHEMA,aiEmptyTarget,aiTarget,aiHighlightMarks,aiHlQuote,aiHighlightFinalize,aiDocStylesFor,AI_DOC_STYLE_IDS,aiDocExecute,aiFootBefore,aiFootAt,AIDocModal,aiDocRows,aiDocSearch,aiDocCatsOf,aiDocRemember,aiDocTogglePin,aiDocRegister,AI_DOC_TYPES,AI_DOC_CATS,AI_DOC_KINDS,aiCodexSpec,aiCodexTierModel,aiCodexShown,aiDefaultModel,AI_CODEX_TIERS,aiEmbedSize,aiEmbedSizeSet,aiFrameStyle,aiSizeChoices,AI_EMBED_SIZES,aiImgSize,aiEffort,aiTuneSet,aiRunMenu,aiTuneDefaults,aiSumMenu,aiSumUnit,aiSumCount,aiSumOption,aiSumPrompt,aiSumRun,aiMigrate,tgParts,tgDir,tgSettings,TG_DIRS,aiDefaults,AI_PF_GENRES,AI_PF_BY,AI_PF_CHECKS,AI_ACTIONS_PF,aiPfDict,aiPfPrompt,aiPfFix,aiPfReviewFinalize,aiPfRewriteFinalize,aiPfNotationOn,aiMiStray,aiMiNumbers,aiMiFileName,aiMiStdin,aiMiSystem,aiCodexThread,aiCodexImageFile,aiDgPaletteApply,AIShopModal,aiShopSearch,aiShopFinalize,AI_SHOPS,aiShopRegion,aiShopOrder,aiShopCnOk,aiProductInfo,aiShopPrice,aiShopMarkdown,aiLinkCardInternal:aiLinkCard,AI_CODE_LANGS,AI_CODE_BY_ID,aiSameNews,AI_PICKERS,AI_WEB_SIZES,aiWebsiteBlock,aiWebsiteMarkdown,AI_EMBED_LABELS,AI_IMG_SIZES,aiImgAlt,aiBingImages,aiSo360Images,aiManualImage,aiImageWebSearch,AI_IMG_SOURCES,aiTvDirect,aiTvLookup,aiTvMarkdown,aiCommonsSearch,aiCommonsMarkdown,AI_EMBED_V4,AI_EMBED_KINDS,aiDecimalMark,aiReadNumber,aiNumberForms,aiNames,aiHtmlText,aiHtmlEntities,aiPageIndex,aiMatchSentence,aiDateOf,aiPublished,aiInPeriod,aiNormUrl,aiTitleKey,aiSameStory,aiStoryGroups,aiDocSystem,aiDocWeb,aiLatestCollect,aiLatestItem,aiNoteTarget,aiFileName,aiInFeed,chatBlocked,AI_ACTIONS_V3,aiSubscribe,aiStart,AIOptionModal,aiMermaidError,aiChecklist,aiTodayIso,AI_DG,AI_DG_BY,AI_DG_CATS,AI_DG_ALT,AI_DG_OUT,aiDgProbe,aiDgPlan,aiDgSearch,aiDgOutOfScope,aiDgNamedIn,aiDgNum,aiDgInputNumbers,aiDgUnknown,aiDgHasNumbers,aiDgHasDates,aiDgDate,aiDgDays,aiDgTable,aiDgFrames,aiDgBins,aiDgPareto,aiDgIdeal,aiDgPert,aiDgDecision,aiDgSchema,aiDgPrompt,aiDgBuild,aiDgRun,aiDgRows,aiDgTogglePin,aiDgRemember,aiDgHeader,aiDgCandidates,AIDiagramModal,AI_LINK_SITES,AI_LINK_BY_ID,aiOnHosts,aiLinkTargetPrompt,aiMenuLayout,aiMenuShown,AI_MENU_DEFAULT,aiTagName,aiWords,aiRetention,aiLineDiff,aiTopHeading,aiShiftHeadings,aiStructureTop,aiLinkify,aiNextFootnote,aiCiteText,aiDoi,aiIsbn,aiFooter,aiWholeNote,aiTagsLinksFinalize,aiCiteFinalize,aiStructureFinalize,AI_ACTIONS_V2,aiFrontmatterEnd,aiResolveTarget,aiAppendPlan,aiContext,aiCallout,aiFence,aiEscTitle,aiEscUrl,aiIsUrl,aiPrivateIp,aiBlockedHost,aiVideoId,aiMapMarkdown,aiVersionLess,aiCheckSchema,aiJudge,aiArgs,aiCallCli,aiStrictSchema,aiParseJson,aiCodexArgs,aiJudgeCodex,aiModelFor,aiModel,aiProvider,aiProbe,aiErrorText,aiNeeds,AI_CODEX_OFF,AIError,claudeModelNames,modelName,modelValue,answerModel,patchTurn,userName,noteText,i18n:{words,tips,extra,grantText,termText,blockedText,v2Text,voiceLabels},chatProviders:{claude,codex,router},aiQueue:AIQueue,aiRouteSystem,aiRoutable,aiVisible,aiAction,aiT,aiText,aiFetch,aiCardMarkdown,aiEditorExtension,aiKill,aiWrite,aiLive,aiHasTarget,AI_HERE,AI_LANGUAGES,AI_LANG_CATEGORIES,aiLangSearch,aiLangLabel,aiLangLabels,aiLangPrompt,aiAutoSource,aiAutoTarget,aiLangItems,aiLangOff,AITranslateModal,aiPairKey,aiPairTarget,aiPairSave,aiFold,aiInline,aiFitReplace,aiLinkCard,aiVideoSiteOf,aiVideoEmbed,aiVideoItems,aiVideoUse,AI_VIDEO_SITES,AISiteModal,AI_MAP_SITES,aiSiteItems,aiSiteUse,aiCoords,aiCardTitle,aiMdText,AILangModal,aiMigrate,aiEncFor,aiEncode,aiMorse,aiSpelling,aiBrailleJa,aiTrOpt,AI_ENCODINGS,aiBlockedFolder,aiLouisLoad,aiLouisTablesSize:()=>AI_LOUIS_TABLES.length};
 Object.assign(ClaudeNoteCli.aiInternals,{AI_ELABORATE,AI_TIDY,tdKeep,tdLost,tdPrompt,tdFinalize,elPrompt,elDrop,elFinalize,imCheckPrompt,imOrder,AI_MENU_DEFAULT,AI_MENU_EMOJI});
