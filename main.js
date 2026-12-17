@@ -3938,13 +3938,20 @@ function aiEffortChosen(p,a){
   const prov=aiProvider(p),v=p.s.ai?.actionEfforts?.[prov]?.[a.modelOf||a.id];
   return efforts[prov].includes(v)?v:'';
 }
+// 2.69.1: an action with keepEffort (Translate) keeps its own low effort with another model chosen for it too, with
+// Claude Code and with Codex signed in to its own service. A value that names a class of Codex brings its own effort.
+function aiKeptEffort(p,a,m){
+  const o=aiAction(a.modelOf||a.id)||a,prov=aiProvider(p);
+  if(!o.keepEffort||!aiOwnDefault(p,a))return '';
+  return prov==='claude'?o.effort||'':aiCodexSpec(m)?'':aiCodexSpec('@'+o.codex)?.effort||'';
+}
 // 2.43.0: what runs: the effort chosen for the action, or with the panel's model the panel's effort.
 function aiEffort(p,a){
   const v=aiEffortChosen(p,a);if(v)return v;
   const prov=aiProvider(p),m=aiUserModels(p)[a.modelOf||a.id];
   // 2.55.0: the action's own model (by default for Translate): with Claude its own effort, with Codex its class's.
   if(m==='action'||aiOwnModel(p,a))return prov==='claude'?aiAction(a.modelOf||a.id)?.effort||'':'';
-  if(m && m!=='panel')return '';
+  if(m && m!=='panel')return aiKeptEffort(p,a,m);
   const e=p.s.efforts?.[prov];
   return efforts[prov].includes(e)?e:'';
 }
@@ -6536,7 +6543,7 @@ const AI_ACTIONS=[
   // 2.12.8: in the menu it is Saved instructions (aiRunMenu), with running the selected instruction under them.
   {id:'ai-run-instruction',key:'run',labelKey:'run',menuLabelKey:'savedMenu',icon:'bookmark',category:'general',stage:1,applyMode:'append',tools:'none',model:'opus',codex:'strong:high',route:true,routable:false},
   {id:'ai-run-instruction-replace',key:'run-replace',labelKey:'runReplace',icon:'replace',category:'general',stage:1,applyMode:'replace',tools:'none',model:'opus',codex:'strong:high',route:true,routable:false,modelOf:'ai-run-instruction',fixedMode:true},
-  {id:'ai-translate',key:'translate',labelKey:'translate',icon:'languages',category:'text',stage:1,applyMode:'append',tools:'none',model:'haiku',effort:'low',codex:'standard:low',ownModel:true,routable:true,
+  {id:'ai-translate',key:'translate',labelKey:'translate',icon:'languages',category:'text',stage:1,applyMode:'append',tools:'none',model:'haiku',effort:'low',codex:'standard:low',ownModel:true,keepEffort:true,routable:true,
     langPicker:true,
     routeHint:'"translate": the instruction asks for a translation. Put the translation in "text" and the target language in "option".',
     outputSchema:option=>{
@@ -6962,7 +6969,7 @@ function aiTuneDefaults(p,a){
     :prov==='openrouter'?(d.model||(gwInfo(p.s).router?p.t('auto'):unset))
     :isDirect(prov)?(d.model||p.t('auto')):aiCodexShown(p,d.model);
   const own=m==='action'||aiOwnModel(p,a);
-  return {model,effort:effortName(p,own?(prov==='claude'?a.effort||'':d.effort):!m||m==='panel'?aiEffort(p,a):'')};
+  return {model,effort:effortName(p,own?(prov==='claude'?a.effort||'':d.effort):!m||m==='panel'?aiEffort(p,a):aiKeptEffort(p,a,m))};
 }
 function aiTuneSet(p,id,kind,v){
   const prov=aiProvider(p),s=p.s.ai;
@@ -6979,13 +6986,16 @@ function aiTuneRow(p,parent,id){
     const box=row.createEl('label',{cls:'nd-ai-tune-item'});box.createSpan({text:label});
     const x=box.createEl('select',{cls:'dropdown'});
     for(const [v,t] of list){const o=x.createEl('option',{text:t});o.value=v;}
-    x.value=cur;x.addEventListener('change',()=>aiTuneSet(p,id,kind,x.value));
+    x.value=cur;x.addEventListener('change',()=>{aiTuneSet(p,id,kind,x.value);if(kind==='model')showDefault();});
     return x;
   };
+  // The default effort depends on the model: its name follows the model chosen here (2.69.1).
+  let effortSel=null;
+  const showDefault=()=>{if(effortSel?.options?.[0] && !aiEffortChosen(p,a))effortSel.options[0].text=aiT(p,'tuneDefault',{name:aiTuneDefaults(p,a).effort});};
   let cur=aiUserModels(p)[id]||'';if(cur==='action' && aiOwnDefault(p,a))cur='';
   // 2.39.1: the provider the action runs on is named, as it may not be the panel's (Claude Code here, Local LLM there).
   sel(p.t('model')+(/^(ja|zh)/.test(aiUiLang(p))?'（'+aiProviderName(prov,p)+'）':' ('+aiProviderName(prov,p)+')'),aiModelOptions(p,d,cur,a),cur,'model');
-  sel(p.t('effort'),[['',aiT(p,'tuneDefault',{name:d.effort})],...efforts[prov].map(v=>[v,effortName(p,v)])],aiEffortChosen(p,a),'effort');
+  effortSel=sel(p.t('effort'),[['',aiT(p,'tuneDefault',{name:d.effort})],...efforts[prov].map(v=>[v,effortName(p,v)])],aiEffortChosen(p,a),'effort');
   return row;
 }
 // The name of an AI actions provider (for OpenRouter, the API gateway chosen), with the service Claude Code or Codex

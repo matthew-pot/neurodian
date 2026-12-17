@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.69.1
+
+- **Translate keeps its low thinking effort with another model too.** Its default is Haiku with a low effort (2.55.0), but choosing another model for it also dropped the low effort, and the default of Claude Code or Codex ran. Now, with no effort chosen, a low effort is used with any model chosen for Translate. “Same as the panel” still uses the panel’s effort, and an effort you choose comes first. This holds for Claude Code, and for Codex signed in to its own service.
+- In the windows of AI actions, the default shown under Thinking effort now follows the model when you change it there.
+
 ## 2.69.0
 
 - **💬 The chat goes with the note you open: a new chat, or the conversation you had.** A chat with a conversation kept its note, so after opening another note the panel still showed, and wrote to, the earlier one. The chat in front is now always the one for the note open, in the main area or a sidebar.
