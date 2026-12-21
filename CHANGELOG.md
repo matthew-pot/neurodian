@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.70.0
+
+- **The Neurodian icon can be at the bottom right or on the left.** Settings → “Neurodian icon”: the status bar (the default, as before) or the ribbon. It changes at once, without a restart. With “When minimized” set to the Neurodian icon, the bar folds into the icon wherever it is.
+- **The microphone can be hidden.** Settings → “Microphone icon” shows it at the bottom right (the default) or not at all. Voice input still works from the AI menu and commands, and the notice while recording keeps its Stop and Discard.
+- The microphone of the ribbon is gone: the one of the status bar does the same and also offers **Instruct by voice**.
+
 ## 2.69.1
 
 - **Translate keeps its low thinking effort with another model too.** Its default is Haiku with a low effort (2.55.0), but choosing another model for it also dropped the low effort, and the default of Claude Code or Codex ran. Now, with no effort chosen, a low effort is used with any model chosen for Translate. “Same as the panel” still uses the panel’s effort, and an effort you choose comes first. This holds for Claude Code, and for Codex signed in to its own service.

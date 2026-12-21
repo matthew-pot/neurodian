@@ -265,6 +265,9 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .status-bar-item.cnc-tab .cnc-glyph svg { width: 16px; height: 16px; }
 .status-bar-item.nd-vc-bar { font-size: calc(var(--font-ui-small) + 4px); line-height: 1; padding-inline: 10px; display: inline-flex; align-items: center; }
 .cnc-tab.is-active { color: var(--text-normal); }
+/* 2.70.0: the Neurodian icon in the ribbon, and an icon not shown (the place not chosen, or the microphone turned off). */
+.side-dock-ribbon-action.cnc-tab { display: flex; }
+.status-bar-item.nd-icon-off, .side-dock-ribbon-action.nd-icon-off { display: none; }
 .cnc-details { max-height: 48vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font-family: var(--font-monospace); font-size: var(--font-ui-smaller); }
 /* Approval dialog: Deny, Allow all requests (warning colour) and Allow in one row. */
 .cnc-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 14px; }
@@ -953,7 +956,7 @@ mark.nd-hl{background-color:var(--nd-hl-bg);color:var(--nd-hl-text);border-radiu
 .nd-mm-actions { display: flex; gap: var(--size-4-2); justify-content: flex-end; }
 
 /* 2.20.0: Write by voice and Instruct by voice: the microphone of the ribbon and of the status bar while recording, and the notice. */
-.side-dock-ribbon-action.nd-vc-live,.nd-vc-bar.nd-vc-live{color:var(--color-red)}
+.nd-vc-bar.nd-vc-live{color:var(--color-red)}
 .nd-vc-bar{cursor:pointer}
 .nd-vc-notice .nd-vc-buttons{display:flex;gap:8px;margin-top:8px}
 
