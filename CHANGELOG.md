@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.71.0
+
+- **Right-click the round button to hide it.** With the floating bar minimized to its round button, the right button (or Control-click) hides it. The Neurodian icon, or the command, opens the bar again in one click, with your draft and attachments; an answer on its way goes on.
+- **Fixed:** when the AI asked for approval while the floating bar was hidden, nothing was shown. The bar now appears, without taking the focus from the note.
+
 ## 2.70.0
 
 - **The Neurodian icon can be at the bottom right or on the left.** Settings → “Neurodian icon”: the status bar (the default, as before) or the ribbon. It changes at once, without a restart. With “When minimized” set to the Neurodian icon, the bar folds into the icon wherever it is.
