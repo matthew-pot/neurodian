@@ -2706,6 +2706,8 @@ const VIEW_TYPE='neurodian-chat';
 const LAYOUTS=['float','right','left','bottom','tab'];
 // Initial values of the floating bar (specification 3.3), in px; the input grows up to six lines.
 const FLOAT={gap:16,width:440,min:320,max:480,snap:24,step:16,big:64,lines:6};
+// The hint of the round button: how long after the pointer comes, and for how long (ms).
+const MINI_TIP={after:800,shown:1200};
 const floatDefaults=()=>({corner:'br',x:FLOAT.gap,y:FLOAT.gap,w:0,h:0,manual:false});
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 // rev. J 3.7.3: one tab of the chat opened as a tab of Obsidian (in the editor area, a split or another window).
@@ -2785,6 +2787,8 @@ class ClaudeNoteCli extends Plugin{
     try{this.registerEditorExtension(ndFlashExtension(this));}catch{this.flashEffect=null;}
     const root=this.root=el(this.app.workspace.containerEl,'section',null,'cnc-dock');
     root.remove();root.setAttribute('aria-label',APP);root.hidden=true;
+    // The hint of the round button, from the dock: the button itself is made again at each phase of an answer.
+    root.addEventListener('pointerenter',()=>this.miniTip(true));root.addEventListener('pointerleave',()=>this.miniTip(false));
     // Files dropped anywhere on the panel join the next message.
     ndDropZone(this,root);
     // Opens the panel, or moves the focus to its input when it is open (assign a hotkey to it).
@@ -2820,7 +2824,7 @@ class ClaudeNoteCli extends Plugin{
     const data={...this.raw,terminalV1:JSON.parse(JSON.stringify(this._s))};
     this.tail=this.tail.catch(()=>{}).then(()=>this.saveData(data));return this.tail;
   }
-  onunload(){this.dead=true;atSaveState(this);aiKill(this);for(const S of this.tabs||[])S.controller?.abort();this.chatQueue?.clear();this.voiceAbort?.abort();this.discovery?.abort();this.catalogAbort?.abort();this.dialog?.close();this.observer?.disconnect();clearTimeout(this.doneTimer);this.padNote(0);this.root?.remove();}
+  onunload(){this.dead=true;atSaveState(this);aiKill(this);for(const S of this.tabs||[])S.controller?.abort();this.chatQueue?.clear();this.voiceAbort?.abort();this.discovery?.abort();this.catalogAbort?.abort();this.dialog?.close();this.observer?.disconnect();clearTimeout(this.doneTimer);clearTimeout(this.tipTimer);this.padNote(0);this.root?.remove();}
   iconSetup(tab){
     tab.setAttribute('role','button');tab.tabIndex=0;tab.setAttribute('aria-label',APP);tab.setAttribute('aria-expanded','false');
     tab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.toggle(false);}};
@@ -3002,6 +3006,7 @@ class ClaudeNoteCli extends Plugin{
   // Hidden from the round button (2.71.0): no longer minimized, so that the Neurodian icon opens the bar itself, in one
   // click. The draft, the attachments and an answer on its way are kept.
   hideMini(){
+    this.miniTip(false);
     this.mini=false;this.s.floatMini=false;this.miniMoved=false;this.save();
     this.expanded=this.s.chatShown!==false;
     this.hideFloat();
@@ -3015,7 +3020,18 @@ class ClaudeNoteCli extends Plugin{
     const y=clamp(Math.round(bottom?a.bottom-(top+size):top-a.top),0,Math.max(0,a.height-size));
     Object.assign(this.s.float,{corner:(bottom?'b':'t')+(right?'r':'l'),x,y,manual:true});this.placeFloat();
   }
+  // "Right-click to hide" by the round button (2.71.3): shown for a moment when the pointer comes to it, and gone at once
+  // when the button is pressed, moved or left. Not a tooltip of Obsidian, which stays where the button was.
+  miniTip(on){
+    clearTimeout(this.tipTimer);this.root?.classList.remove('nd-tip-on');
+    if(!on||!this.mini||!this.isFloat()||this.miniInTab())return;
+    this.tipTimer=setTimeout(()=>{
+      if(this.dead||!this.mini)return;
+      this.root.classList.add('nd-tip-on');this.tipTimer=setTimeout(()=>this.root?.classList.remove('nd-tip-on'),MINI_TIP.shown);
+    },MINI_TIP.after);
+  }
   miniDrag(e){
+    this.miniTip(false);
     // Control-click is the right button of macOS: it hides the button and does not move it.
     if(e.button!==0||e.ctrlKey||!this.root)return;
     const b=e.currentTarget,r=this.root.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,x0=e.clientX,y0=e.clientY;
@@ -3051,7 +3067,10 @@ class ClaudeNoteCli extends Plugin{
     root.dataset.provider=p;root.dataset.phase=this.phase||'';
     root.classList.toggle('is-busy',busy);root.classList.toggle('is-float',float);root.classList.toggle('is-view',!float);
     root.classList.toggle('is-open',open);root.classList.toggle('nd-accent-obsidian',!!s.accentObsidian);
-    const mini=float && !!this.mini;root.classList.toggle('nd-mini',mini);if(!mini){root.classList.remove('nd-mini-tab');this.tab?.classList.remove('is-busy');}
+    const mini=float && !!this.mini;root.classList.toggle('nd-mini',mini);
+    // Minimized, the dock has no aria-label: Obsidian would show it as a tooltip over the round button, which has its own name.
+    if(mini)root.removeAttribute('aria-label');else root.setAttribute('aria-label',APP);
+    if(!mini){root.classList.remove('nd-mini-tab');this.tab?.classList.remove('is-busy');}
     if(mini){
       this.wasOpen=false;this.log=null;this.input=null;this.statusEl=null;
       const kept=!!(this.draft||this.files.length);
@@ -3059,9 +3078,8 @@ class ClaudeNoteCli extends Plugin{
       root.classList.toggle('nd-mini-tab',this.miniInTab());this.syncTab();this.tab?.classList.toggle('is-busy',!!busy && this.miniInTab());
       if(this.miniInTab()){this.placeFloat();return;}
       const b=iconButton(root,'message-square',aiT(this,'miniOpen'),null,'nd-mini-open');
-      // One short tooltip (2.71.1): Obsidian shows aria-label, and a title would be shown a second time by the system.
-      // The name for screen readers stays what a click does.
-      b.removeAttribute('title');b.setAttribute('aria-label',aiT(this,'miniHide'));
+      // Without aria-label, which Obsidian would show as a tooltip; the name for screen readers is what a click does.
+      b.removeAttribute('aria-label');el(b,'span',aiT(this,'miniHide'),'nd-mini-tip').setAttribute('aria-hidden','true');
       const name=el(b,'span',aiT(this,'miniOpen'),'nd-sr');name.id='nd-mini-name';b.setAttribute('aria-labelledby',name.id);
       b.setAttribute('aria-description',aiT(this,'miniMove')+'; '+aiT(this,'miniHide'));
       if(kept)b.classList.add('has-draft');

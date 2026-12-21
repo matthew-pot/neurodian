@@ -13,7 +13,7 @@ const Plugin = require('../main.js');
 const mk = (extra = {}) => {
   const p = Object.create(Plugin.prototype), host = { appendChild(x) { x.parentElement = host; } };
   Object.assign(p, { s: { layout: 'float', floatMini: true, chatShown: true, history: true }, app: { workspace: { containerEl: host } }, draft: 'kept', files: [],
-    root: { hidden: false, parentElement: host }, visible: true, mini: true, expanded: false, autoOpen: false, painted: 0, focused: 0, input: null,
+    root: { hidden: false, parentElement: host, classList: { add() {}, remove() {} } }, visible: true, mini: true, expanded: false, autoOpen: false, painted: 0, focused: 0, input: null,
     save() {}, padNote() {}, syncTab() {}, paint() { this.painted++; this.input = { focus: () => { this.focused++; } }; } }, extra);
   return p;
 };

@@ -488,6 +488,11 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 .cnc-dock.nd-mini .nd-mini-open:focus-visible { box-shadow: 0 0 0 2px var(--nd-accent); }
 .cnc-dock.nd-mini .nd-mini-open.has-draft::after { content: ""; position: absolute; top: 8px; inset-inline-end: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--nd-accent); }
 .cnc-dock.nd-mini.is-busy::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--nd-accent); opacity: .16; pointer-events: none; }
+/* The hint of the round button, on the side of the button away from the nearest edges. */
+.nd-mini-tip { position: absolute; bottom: calc(100% + 8px); inset-inline: auto; right: 0; padding: 4px 8px; border-radius: var(--radius-s); background: var(--background-modifier-message); color: var(--text-on-accent, #fff); font-size: var(--font-ui-smaller); line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.cnc-dock[data-corner^="t"] .nd-mini-tip { bottom: auto; top: calc(100% + 8px); }
+.cnc-dock[data-corner$="l"] .nd-mini-tip { right: auto; left: 0; }
+.cnc-dock.nd-tip-on .nd-mini-tip { opacity: 1; }
 @keyframes nd-mini-tint { 0%, 100% { opacity: .06; } 50% { opacity: .26; } }
 @keyframes nd-tab-calm { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
 @media (prefers-reduced-motion: no-preference) { .cnc-dock.nd-mini.is-busy::before { animation: nd-mini-tint 3.6s ease-in-out infinite; } }
