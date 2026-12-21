@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.71.1
+
+- **Fixed:** two tooltips were shown over the round button. There is now one, “Right-click to hide”.
+
 ## 2.71.0
 
 - **Right-click the round button to hide it.** With the floating bar minimized to its round button, the right button (or Control-click) hides it. The Neurodian icon, or the command, opens the bar again in one click, with your draft and attachments; an answer on its way goes on.
