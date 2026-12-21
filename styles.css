@@ -479,19 +479,23 @@ body.nd-float-pad .workspace-split.mod-root .markdown-preview-sizer::after { con
 /* 2.1.2: thinking effort shown as bars (the level is also in the tooltip and the accessible name), display, minimize. */
 .nd-row .nd-effort[data-level="high"], .nd-row .nd-effort[data-level="xhigh"], .nd-row .nd-effort[data-level="max"] { color: var(--nd-accent); }
 .nd-row .nd-effort[data-level="minimal"], .nd-row .nd-effort[data-level="low"] { color: var(--text-muted); }
-/* Minimized: a round button at the bar's corner. A ring turns while an answer is awaited; a dot marks a kept draft. */
+/* Minimized: a round button at the bar's corner. A dot marks a kept draft. While an answer is
+   awaited, the button is tinted with the accent, slowly deeper and lighter (2.71.2): nothing turns, moves or changes size.
+   The tint is on the dock, which stays when the button is made again, so that it does not start over at each phase. */
 .cnc-dock.is-float.nd-mini { width: auto; height: auto; padding: 0; border-radius: 50%; min-width: 0; min-height: 0; }
-.cnc-dock.nd-mini .nd-mini-open { width: 44px; height: 44px; border-radius: 50%; color: var(--nd-accent); position: relative; }
+.cnc-dock.nd-mini .nd-mini-open { width: 44px; height: 44px; border-radius: 50%; corner-shape: round; color: var(--nd-accent); position: relative; }
 .cnc-dock.nd-mini .nd-mini-open svg { width: 20px; height: 20px; }
 .cnc-dock.nd-mini .nd-mini-open:focus-visible { box-shadow: 0 0 0 2px var(--nd-accent); }
 .cnc-dock.nd-mini .nd-mini-open.has-draft::after { content: ""; position: absolute; top: 8px; inset-inline-end: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--nd-accent); }
-.cnc-dock.nd-mini.is-busy .nd-mini-open::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--nd-accent); }
-@media (prefers-reduced-motion: no-preference) { .cnc-dock.nd-mini.is-busy .nd-mini-open::before { animation: cnc-spin 1s linear infinite; } }
+.cnc-dock.nd-mini.is-busy::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--nd-accent); opacity: .16; pointer-events: none; }
+@keyframes nd-mini-tint { 0%, 100% { opacity: .06; } 50% { opacity: .26; } }
+@keyframes nd-tab-calm { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+@media (prefers-reduced-motion: no-preference) { .cnc-dock.nd-mini.is-busy::before { animation: nd-mini-tint 3.6s ease-in-out infinite; } }
 /* Minimized into the status bar tab: nothing floats; the tab is marked (accent, a dot for a kept draft, a pulse while waiting). */
 .cnc-dock.nd-mini.nd-mini-tab { display: none; }
 .cnc-tab.nd-tab-mini { color: var(--nd-accent, var(--interactive-accent)); position: relative; }
 .cnc-tab.nd-tab-mini.has-draft::after { content: ""; position: absolute; top: 2px; inset-inline-end: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--interactive-accent); }
-@media (prefers-reduced-motion: no-preference) { .cnc-tab.nd-tab-mini.is-busy { animation: cnc-breathe 1.6s ease-in-out infinite; } }
+@media (prefers-reduced-motion: no-preference) { .cnc-tab.nd-tab-mini.is-busy { animation: nd-tab-calm 3.6s ease-in-out infinite; } }
 .cnc-dock.nd-mini .nd-mini-open { cursor: pointer; touch-action: none; }
 .cnc-dock.nd-mini.is-dragging .nd-mini-open { cursor: grabbing; }
 /* Diagram or table…: "Use a tool" with a field for the tool's name, under the list. */

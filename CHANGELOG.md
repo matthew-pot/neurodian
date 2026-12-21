@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.71.2
+
+- **A calmer sign of waiting when minimized.** While an answer is awaited, the ring turning on the round button is replaced by a pale tint that slowly deepens and fades. With “When minimized” set to the Neurodian icon, its blinking is slower and fainter too. With reduced motion set in the system, the tint stays still.
+
 ## 2.71.1
 
 - **Fixed:** two tooltips were shown over the round button. There is now one, “Right-click to hide”.
