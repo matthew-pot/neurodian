@@ -2,6 +2,12 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.74.0
+
+- **The links Note Atlas suggests can be added automatically.** The notice of suggested links has a new button, "Add links automatically from now on": it writes the links suggested now, and from then on writes them once a day without asking and without a notice. Switch it at any time in Settings → Neurodian → Note Atlas (off by default).
+- **Fix:** the notice of suggested links could appear with nothing left to review. Suggestions whose notes are gone, are in a folder AI cannot access or are already linked are no longer counted, and with none left there is no notice and no button.
+- A pair whose link was written and later taken out is not suggested again. Links are not written into Excalidraw and Kanban notes, which keep their own data at the end.
+
 ## 2.73.0
 
 - **Pin to the top: pin several items at once.** It was a submenu, which closed at each click, so the menu had to be opened again for every item. It is now a window where you check as many items as you like, up to 12. You can search the items, and the arrow beside an item shows the actions of its submenu.

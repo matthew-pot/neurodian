@@ -1091,6 +1091,8 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-at-type { flex: none; color: var(--text-muted); min-width: 7em; }
 .nd-at-link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nd-at-remove { margin-left: auto; flex: none; padding: 0 var(--size-4-1); height: auto; }
+.nd-at-note-bar { display: flex; flex-wrap: wrap; gap: var(--size-4-2); margin-top: var(--size-4-2); }
+.nd-at-note-bar button { height: auto; min-height: var(--input-height); white-space: normal; }
 .nd-at-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); margin-top: var(--size-4-2); }
 .nd-at-used { margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
 .nd-at-used .nd-at-row { padding-left: var(--size-4-3); }
