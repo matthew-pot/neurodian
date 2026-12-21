@@ -139,25 +139,32 @@ test('Chat: the question is set off by seven - as the answer is by seven =; turn
   assert.match(done, /\n-------\n\n\*\*You\*\*\n\nQ\n\n=======\n\n\*\*AI\*\*\n\nA\n\n=======\n<!-- neurodian:n1:complete -->/);
 });
 
-test('Pin to the top, in the menu: a click on an item pins it, and again unpins it; actions of submenus under their item', () => {
-  const p = plugin();
-  const pinMenu = () => menuOf(p).items.find(x => x !== '|' && x.title === '📌 最上部にピン留め').sub;
-  let sub = pinMenu();
-  const quiz = sub.items.find(x => x !== '|' && bare(x.title) === 'クイズ・フラッシュカードを作る');
-  assert.equal(quiz.checked, false);
-  quiz.click();
-  assert.deepEqual(p.s.ai.menuPinned, ['ai-quiz']);
-  assert.ok(p.saved >= 1);
-  sub = pinMenu();
-  const again = sub.items.find(x => x !== '|' && x.title.includes('クイズ・フラッシュカードを作る'));
-  assert.equal(again.checked, true);
-  assert.match(again.title, /^📌 ❔ /);
-  again.click();
-  assert.deepEqual(p.s.ai.menuPinned, []);
-  // The same order and separators as the menu, then the items with actions of their own.
-  const explain = pinMenu().items.find(x => x !== '|' && bare(x.title) === '説明する' && x.sub);
-  const detail = explain.sub.items.find(x => x.title.includes('説明する（詳しく）'));
-  detail.click();
-  assert.deepEqual(p.s.ai.menuPinned, ['>ai-explain']);
-  assert.equal(bare(menuOf(p).items[0].title), '説明する（詳しく）');
+test('Pin to the top, in the menu, opens a window (2.73.0): a menu would close at each click', () => {
+  const it = menuOf(plugin()).items.find(x => x !== '|' && x.title === '📌 最上部にピン留め');
+  assert.equal(it.sub, null);
+  assert.equal(typeof it.click, 'function');
+  assert.equal(typeof ai.AIMenuPinModal, 'function');
+});
+
+test('Menu pins (2.73.0): a pin is moved to a place, and the menu follows', () => {
+  const p = plugin({ menuPinned: ['ai-quiz', 'ai-translate', '>ai-rewrite'] });
+  const keys = () => ai.aiMenuPins(p).map(x => x.key);
+  assert.ok(ai.aiMenuMovePin(p, '>ai-rewrite', 0));
+  assert.deepEqual(keys(), ['>ai-rewrite', 'ai-quiz', 'ai-translate']);
+  assert.equal(menuOf(p).titles()[0], '書き直しを提案…');
+  ai.aiMenuMovePin(p, '>ai-rewrite', 1);
+  assert.deepEqual(keys(), ['ai-quiz', '>ai-rewrite', 'ai-translate']);
+  ai.aiMenuMovePin(p, 'ai-quiz', 99);
+  assert.deepEqual(keys(), ['>ai-rewrite', 'ai-translate', 'ai-quiz']);
+  assert.equal(ai.aiMenuMovePin(p, 'ai-summarize', 0), false, 'not pinned');
+  // A pin that is not shown now keeps its place, and is not lost.
+  p.s.ai.menuPinned = ['ai-quiz', 'ai-gone', 'ai-translate', 'ai-quiz'];
+  ai.aiMenuMovePin(p, 'ai-translate', 0);
+  assert.deepEqual(p.s.ai.menuPinned, ['ai-translate', 'ai-gone', 'ai-quiz']);
+});
+
+test('Menu pins (2.73.0): the texts of the window are in every language', () => {
+  const t = require('../tools/text/aiTextMenuEdit.json');
+  for (const [lang, x] of Object.entries(t)) for (const k of ['menuPinned', 'menuPinnedDesc', 'menuPinnedNone', 'menuPinDesc', 'menuPinSearch']) assert.ok(x[k] && (lang === 'en' || x[k] !== t.en[k]), lang + ' ' + k);
+  for (const x of Object.values(t)) assert.match(x.menuPinDesc, new RegExp(ai.AI_MENU_PIN_MAX));
 });

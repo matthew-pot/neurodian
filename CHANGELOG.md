@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.73.0
+
+- **Pin to the top: pin several items at once.** It was a submenu, which closed at each click, so the menu had to be opened again for every item. It is now a window where you check as many items as you like, up to 12. You can search the items, and the arrow beside an item shows the actions of its submenu.
+- **Pinned items can be reordered**, by dragging or with the arrow buttons: in this window, in Edit menu and in the settings.
+
 ## 2.72.0
 
 - **Write code: Rattle is in the list of languages.** Rattle, the Rust-like language that Anthropic published in December 2026 to prove code correct, is under systems programming, next to Rust. The language is newer than what AI models have learned, so the AI is also given its main rules: contracts (`requires`, `ensures`), operators that need a proof, and types that need `Drop`. Its name in the list carries a note that it is not recommended for production use. Proofs are not written, and the code is not checked: use the Rattle compiler for that. The code block is coloured as Rust, since Obsidian does not know Rattle.
