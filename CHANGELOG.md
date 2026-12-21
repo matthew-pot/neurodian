@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.72.0
+
+- **Write code: Rattle is in the list of languages.** Rattle, the Rust-like language that Anthropic published in December 2026 to prove code correct, is under systems programming, next to Rust. The language is newer than what AI models have learned, so the AI is also given its main rules: contracts (`requires`, `ensures`), operators that need a proof, and types that need `Drop`. Its name in the list carries a note that it is not recommended for production use. Proofs are not written, and the code is not checked: use the Rattle compiler for that. The code block is coloured as Rust, since Obsidian does not know Rattle.
+
 ## 2.71.3
 
 - **“Right-click to hide” is shown only for a moment.** The hint of the round button stayed as long as the pointer was on it, and was left behind when the button was moved. It now comes a little later (0.8 s), disappears after about a second, and at once when you press or move the button.
