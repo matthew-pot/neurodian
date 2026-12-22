@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.77.0
+
+- **Fix: Let AI improve the note now suggests Retitle and Add tags and links when they would help.** They were among its actions, but the AI saw only the text of the note: not its title, not its tags in the properties, and not which notes of the vault it could link to, so it had nothing to suggest them for. It is now told the title (and whether it is the name Obsidian gives a new note), the tags, and the notes of the vault the text names without linking to them, found without AI as Add tags and links finds them, with when to suggest each of the two.
+
 ## 2.76.0
 
 - **Pinned items can be at the bottom of the menu.** The window of the pins has a new choice, "Where pinned items go": the top of the menu (as before, the default) or its bottom, after the other actions (and after More AI actions), just above Pin actions and Edit menu.
