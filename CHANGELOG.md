@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.79.0
+
+- **Choose the format of dates.** **Date format**, under the notes in the settings, writes dates as American (12/22/2026), British (22/12/2026), day first with dots (22.12.2026), dots and spaces (22. 12. 2026) or hyphens (22-12-2026), or ISO 8601 (2026-12-22), whatever Obsidian’s language. It applies to the date of each answer, to the dates in notes and windows, and to schedules (the period, the headings of the days and the axis of the Gantt chart). **Automatic**, the default, follows Obsidian’s language. Only dates change, not numbers, currencies or the first day of the week, and dates already written stay as they are.
+- **Dates with the separator of the language.** With Obsidian in Belarusian, Bulgarian, Danish, Finnish, Georgian, Hebrew, Latvian, Norwegian, Polish, Romanian or Albanian, dates in digits are written with dots (22.12.2026), in Czech and Slovak with dots and spaces (22. 12. 2026), in Serbian with a dot after the year too (22. 12. 2026.), and in Dutch with hyphens (22-12-2026), not with slashes. German, Turkish, Russian and Ukrainian already had dots. The separators are those of the Unicode CLDR.
+- **Fix: the headings of the days and the Gantt chart of a schedule put the month first in languages that write the day first.** They now follow the language: 22/12, 22.12, 22. 12., 22-12, or 12-22 where dates are ISO 8601.
+- **Swedish, Lithuanian, Hungarian and Persian: dates as ISO 8601.** With Obsidian set to one of these languages, dates are written with the year first (2026-12-03, with the time 2026-12-03 15:05), as for Mongolian, not day first. The calendar is the Gregorian one. The dates of last use in the menu editor follow this too.
+- **Fix: in Mongolian, schedules no longer take the week and the holidays of the United States by default.** The week starts on Monday and no country is chosen, until you choose. In the other languages without a translation, the country was “world”, which has no holidays: it is now none too.
+
 ## 2.78.0
 
 - **AI actions in the Web viewer.** On a web page open in Obsidian’s Web viewer, right-click for **✨ AI action** (on the text selected) or **✨ AI action on this page** (on its article, or all its text when it has none). The commands and the ✨ button of the chat work there too, and so does Obsidian’s reader view of a page. A page cannot be written to: as for a PDF, the result goes below a quote with a link to the page, in a memo note of that page that opens beside it (in the folder for new notes). Your saved instructions can be run there; Run selected instruction cannot, since it would do what the page says. Nothing is offered in a text field, and a page is read only when you choose an action.

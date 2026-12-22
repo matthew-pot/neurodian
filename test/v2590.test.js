@@ -92,6 +92,11 @@ test('2.59.0: periods, the week start and the calendar table', () => {
   assert.equal(S.schWeekStart({ lang: 'ja' }, 'auto'), 0);
   assert.equal(S.schWeekStart({ lang: 'de' }, 'auto'), 1);
   assert.equal(S.schWeekStart({ lang: 'de' }, '6'), 6);
+  // English words with ISO dates: not the week of the United States.
+  assert.equal(S.schWeekStart({ lang: 'en', locale: 'en-001-x-iso' }, 'auto'), 1);
+  assert.equal(S.schWeekStart({ lang: 'en', locale: 'en' }, 'auto'), 0);
+  // The first country of the holidays: none when the language names no country.
+  for (const [locale, region] of [['en', 'US'], ['en-GB', 'GB'], ['ja', 'JP'], ['ru-UA', 'UA'], ['en-001', ''], ['en-001-x-iso', '']]) assert.equal(S.schRegionOf({ lang: 'en', locale }), region, locale);
   // November 2026 starts on a Sunday: Monday first, six empty cells before it.
   const o = opt({ from: '2026-11-01', to: '2026-11-30', country: '' });
   const md = S.schCalendarMd(P('ja'), o, cal(o, new Map()), []);

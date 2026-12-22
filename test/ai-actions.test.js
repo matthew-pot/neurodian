@@ -2849,8 +2849,8 @@ test('2.26.1: commands and the note’s editor outside a Markdown view (Page Str
 });
 
 test('2.54.2: a language without a translation: English words, dates day first', () => {
-  assert.deepEqual(ai.language('nl'), ['en', 'en-001']);
-  assert.deepEqual(ai.language('pl_PL'), ['en', 'en-001']);
+  assert.deepEqual(ai.language('el'), ['en', 'en-001']);
+  assert.deepEqual(ai.language('ca_ES'), ['en', 'en-001']);
   assert.deepEqual(ai.language('ar'), ['en', 'en-001']);
   // English, British English and the languages translated are as before.
   assert.deepEqual(ai.language('en'), ['en', 'en']);
@@ -2864,9 +2864,10 @@ test('2.54.2: a language without a translation: English words, dates day first',
   assert.match(ai.dateLabel(d, 'en'), /^12\/03\/2026, 15:05 \(/);
 });
 
-test('2.54.2: Mongolian, an exception: English words, dates as ISO 8601', () => {
+test('2.54.2: Mongolian, Swedish, Lithuanian, Hungarian and Persian: English words, dates as ISO 8601', () => {
   assert.deepEqual(ai.language('mn'), ['en', ai.ISO_LOCALE]);
   assert.deepEqual(ai.language('mn-MN'), ['en', ai.ISO_LOCALE]);
+  for (const l of ['sv', 'lt', 'hu', 'fa', 'fa-IR', 'sv_SE']) assert.deepEqual(ai.language(l), ['en', ai.ISO_LOCALE], l);
   const d = new Date(2026, 11, 3, 15, 5);
   assert.equal(ai.isoDate(d), '2026-12-03');
   assert.equal(ai.isoDate(d, true), '2026-12-03 15:05');
