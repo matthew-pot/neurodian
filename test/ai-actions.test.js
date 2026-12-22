@@ -2671,7 +2671,7 @@ test('PDF (2.12.12): the actions on a right-click in a PDF, its menu late or not
   assert.match(setup, /x\.late\?ND_SEL_WAIT:500/);
   // Nothing selected: the page right-clicked, its text read when an action is chosen; no AI dictionary for a page.
   assert.match(setup, /const pg=ndSelPage\(p,e\.target\)/);
-  const items = src.slice(src.indexOf('function ndSelMenuItems('), src.indexOf('function ndSelSetup('));
+  const items = src.slice(src.indexOf('const ndSelActs='), src.indexOf('function ndSelSetup('));
   assert.match(items, /sel\.wholePage && a\.dictPanel/);
   // A page node of a PDF view found by its page number; any other node gives nothing.
   const pdfView = { file: { path: 'a.pdf', extension: 'pdf' }, getViewType: () => 'pdf', containerEl: { contains: () => true } };

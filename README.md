@@ -95,6 +95,7 @@ Also: a vertical preview for Japanese, Chinese and Mongolian writing.
 
 ## What’s new
 
+- **🌍 AI actions in the Web viewer and in reading view** (2.78.0): right-click a web page open in Obsidian’s Web viewer to translate, summarize, explain or check the text selected or the whole page; the result goes into a memo note beside it. In reading view, a right-click works on the paragraph, table or list item under it.
 - **📜 Collect related documents** (2.75.0): next to Collect the latest…, papers, reports and white papers on the topic, of any date. The plugin checks each one (its page or PDF responds, and its title matches the page’s citation data or Crossref), saves the PDFs in the vault and lists them in one note.
 - **🧷 Context** (2.64.0 to 2.66.0): write in the `Neurodian Context` folder what the AI should know in every conversation (who you are, how to answer, the words of your work), and it becomes a premise of every conversation of the chat. Everything in the folder is read: notes, text files, PDFs and images. What you tell the chat about yourself or how to answer you, and preferences recalled on many days, are suggested for the context (it never writes there by itself), and its lines kept up to date with them. Off by default; offered once you have used the chat for a while.
 - **📌 Pin what you use, hide what you don’t** (2.63.0): pin AI actions to the top or the bottom of the menu (2.76.0), even an action inside a submenu (Explain › Explain (in detail), Embed content from words › Video), from **📌 Pin actions** at the bottom of the menu, several at once and in the order you drag them into (2.73.0). **⚙️ Edit menu**, last in the menu, opens a window to pin, hide and order the items, and suggests hiding those you have not used for 60 days.
@@ -385,6 +386,7 @@ With Codex the plugin names no model of Codex itself, since Codex’s models are
 | The selected text and the note (without properties) | The chosen provider: `claude`’s provider (Anthropic by default, or the provider you configured), `codex`’s (OpenAI), or OpenRouter and the model’s provider | When an AI action runs |
 | Search keywords | The same (web search runs at the provider) | Link cards, videos, the AI dictionary and Explain › Briefly (unless turned off) and In detail, sources |
 | Names, aliases and tags of your notes (candidates) | The chosen provider | Add tags and links |
+| The text selected in a web page open in the Web viewer, or the text of the page (up to 200,000 characters) | The chosen provider | AI actions in the Web viewer, only when you choose one (text fields are never read) |
 | The text of each note in a folder (for Organize the folder: its name, tags and first 400 characters) | The chosen provider | AI actions on a folder (notes in folders AI cannot access and in the memory folder are never sent) |
 | DOI, ISBN, title and authors | Crossref, Open Library, NDL Search (国立国会図書館サーチ) | Add sources, Show related sources (checking a source) |
 | The URL of a suggested source | That URL’s server | Add sources, Show related sources |

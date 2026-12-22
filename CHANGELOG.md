@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.78.0
+
+- **AI actions in the Web viewer.** On a web page open in Obsidian’s Web viewer, right-click for **✨ AI action** (on the text selected) or **✨ AI action on this page** (on its article, or all its text when it has none). The commands and the ✨ button of the chat work there too, and so does Obsidian’s reader view of a page. A page cannot be written to: as for a PDF, the result goes below a quote with a link to the page, in a memo note of that page that opens beside it (in the folder for new notes). Your saved instructions can be run there; Run selected instruction cannot, since it would do what the page says. Nothing is offered in a text field, and a page is read only when you choose an action.
+- **In reading view, a right-click works on what is under it.** With nothing selected, most actions (Run with instruction…, Translate, Summarize, Explain…) were greyed out unless the right-click was on an empty place. They now work on the paragraph, heading, table, callout or list item right-clicked, as on the line with the cursor in editing view.
+- **In reading view, commands and the ✨ button work with nothing selected**, on the whole note. Actions that need a place in the note (a formula, a score, an embed) still ask for one.
+- The actions on text selected in a PDF show their emoji too, and choosing an action again after cancelling its window no longer repeats the quote in the memo note.
+
 ## 2.77.0
 
 - **Fix: Let AI improve the note now suggests Retitle and Add tags and links when they would help.** They were among its actions, but the AI saw only the text of the note: not its title, not its tags in the properties, and not which notes of the vault it could link to, so it had nothing to suggest them for. It is now told the title (and whether it is the name Obsidian gives a new note), the tags, and the notes of the vault the text names without linking to them, found without AI as Add tags and links finds them, with when to suggest each of the two.
