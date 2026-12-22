@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.76.0
+
+- **Pinned items can be at the bottom of the menu.** The window of the pins has a new choice, "Where pinned items go": the top of the menu (as before, the default) or its bottom, after the other actions (and after More AI actions), just above Pin actions and Edit menu.
+- **"Pin to the top" is now "Pin actions"**, since pins are no longer only at the top. The descriptions in Edit menu and in the settings say the same.
+
 ## 2.75.0
 
 - **New AI action: 📜 Collect related documents.** Next to Collect the latest… in the menu (and in the command palette). Where Collect the latest… gathers news and videos of a period, it gathers papers, reports and white papers on the topic, of any date, and saves their PDFs in the vault. A window asks for the topic (summed up from the selection, and editable), the folder, the kinds (papers and reports, papers only, reports only), the number (5 by default) and whether to save the PDFs.

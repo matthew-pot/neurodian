@@ -79,7 +79,7 @@ test('Edit menu is the last item of the menu, after a separator, with its emoji,
   const m = menuOf(plugin());
   const last = m.items[m.items.length - 1];
   assert.equal(m.items[m.items.length - 3], '|');
-  assert.equal(m.items[m.items.length - 2].title, '📌 最上部にピン留め');
+  assert.equal(m.items[m.items.length - 2].title, '📌 アクションをピン留め');
   assert.equal(last.title, '⚙️ メニューを編集');
   assert.ok(typeof last.click === 'function');
   for (const lang of Object.keys(ai.aiText)) {
@@ -140,7 +140,7 @@ test('Chat: the question is set off by seven - as the answer is by seven =; turn
 });
 
 test('Pin to the top, in the menu, opens a window (2.73.0): a menu would close at each click', () => {
-  const it = menuOf(plugin()).items.find(x => x !== '|' && x.title === '📌 最上部にピン留め');
+  const it = menuOf(plugin()).items.find(x => x !== '|' && x.title === '📌 アクションをピン留め');
   assert.equal(it.sub, null);
   assert.equal(typeof it.click, 'function');
   assert.equal(typeof ai.AIMenuPinModal, 'function');

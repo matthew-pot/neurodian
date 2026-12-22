@@ -2276,7 +2276,7 @@ test('Menu (2.12.8): Explain, Add or show sources and Import content are items w
   assert.ok(t.includes('コンテンツを言葉から埋め込む') && t.includes('楽譜を書く') && t.includes('保存した指示'));
   assert.deepEqual(m.find('クイズ・フラッシュカードを作る').sub.titles(), ['クイズ（選択式）', 'フラッシュカード']);
   // 2.63.0: Pin to the top and Edit menu are last, after a separator.
-  assert.deepEqual(t.slice(-4), ['クイズ・フラッシュカードを作る', '|', '最上部にピン留め', 'メニューを編集']);
+  assert.deepEqual(t.slice(-4), ['クイズ・フラッシュカードを作る', '|', 'アクションをピン留め', 'メニューを編集']);
   // The settings name the items as the menu does.
   assert.equal(ai.aiMenuLabel(p, ai.aiAction('ai-cite')), '出典を付ける・表示する');
   // Commands and the settings of each action keep a name that says what it does.
