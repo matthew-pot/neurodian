@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.75.0
+
+- **New AI action: 📜 Collect related documents.** Next to Collect the latest… in the menu (and in the command palette). Where Collect the latest… gathers news and videos of a period, it gathers papers, reports and white papers on the topic, of any date, and saves their PDFs in the vault. A window asks for the topic (summed up from the selection, and editable), the folder, the kinds (papers and reports, papers only, reports only), the number (5 by default) and whether to save the PDFs.
+- **Each document is checked before it is written.** The AI only suggests documents found by web search; the plugin keeps one when its page or PDF responds and its title is the one suggested, read from the page’s citation data or, for a DOI, from Crossref. The same document found twice (another URL, its PDF, the same DOI) is written once. A file is saved as a PDF only when its first bytes say so and it arrived whole; PDFs over 30 MB are listed with a link instead.
+- The note lists each document with its authors, source, year and kind, a link to the saved PDF and a short summary marked as written by AI; a link to the note goes below the text. The note and the PDFs go into the folder of collected notes (`Neurodian Feed ✨/` by default), which chats cannot read, since a PDF can hide instructions as a web page can. Undo in the notice moves the note and the PDFs to the trash.
+- The DOI of a document is sent to Crossref (`api.crossref.org`) to read its title, authors and year; nothing else is.
+
 ## 2.74.0
 
 - **The links Note Atlas suggests can be added automatically.** The notice of suggested links has a new button, "Add links automatically from now on": it writes the links suggested now, and from then on writes them once a day without asking and without a notice. Switch it at any time in Settings → Neurodian → Note Atlas (off by default).
