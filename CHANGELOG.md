@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.80.0
+
+- **Sort the files you have not put in a folder yet.** **📂 Sort files into folders** runs Organize the folder on the files at the top of the vault. AI proposes which of the folders at the top, or which new ones, each belongs in; only those you check are moved, and one undo puts them all back. Files already in a folder are left alone.
+  - It is under ✨ AI actions in the menu of any note at the top of the vault (in the file explorer or on its tab), and in the command palette. A right-click on the empty space of the file explorer, which offered it as Organize the folder, now shows it under this name.
+- **It works on a selection with files that are not notes.** With only PDFs, images, canvases or bases selected in the file explorer, by dragging or otherwise, ✨ AI actions was missing, and among notes those files were left out. Files of any kind selected in the same place can now be sorted into folders. Of a file that is not a note, only the name is sent to AI. The other actions are still for notes alone.
+- **Fix: Organize the folder could send AI the names of folders it cannot access, the memory folder and hidden folders, and propose moving notes there.** They are no longer sent or proposed.
+- **Fix: undoing Organize the folder or Move to a suitable folder left the folder it had made, empty, and said that 1 note had been edited since.** The empty folder is now removed, and the count is right.
+
 ## 2.79.0
 
 - **Choose the format of dates.** **Date format**, under the notes in the settings, writes dates as American (12/22/2026), British (22/12/2026), day first with dots (22.12.2026), dots and spaces (22. 12. 2026) or hyphens (22-12-2026), or ISO 8601 (2026-12-22), whatever Obsidian’s language. It applies to the date of each answer, to the dates in notes and windows, and to schedules (the period, the headings of the days and the axis of the Gantt chart). **Automatic**, the default, follows Obsidian’s language. Only dates change, not numbers, currencies or the first day of the week, and dates already written stay as they are.

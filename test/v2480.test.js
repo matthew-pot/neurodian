@@ -59,16 +59,16 @@ test('2.48.0: the menu of the selection, with the emoji and names of the folder 
   assert.match(titles[0], /^✨ /);
   assert.deepEqual(titles.slice(-ai.FD_ACTIONS.length).map(t => t.split(' ')[0]), ai.FD_ACTIONS.map(k => ai.FD_EMOJI[k]));
   assert.ok(titles.includes('🧹 フォルダをクリーンアップする'));
-  // No note selected: no menu.
+  // No file selected: no menu (2.80.0: files that are not notes have one, with Organize alone).
   const none = [];
-  ai.fsMenu(p, { addItem: fn => { none.push(fn); } }, [F['Notes/pic.png'], sub]);
+  ai.fsMenu(p, { addItem: fn => { none.push(fn); } }, [sub]);
   assert.equal(none.length, 0);
   assert.match(SRC, /on\('files-menu',\(menu,files,source\)=>\{if\(source==='file-explorer-context-menu'\)fsMenu\(p,menu,files\);\}\)\)/);
 });
 
 test('2.48.0: the start window names the selection, without the subfolder switch', () => {
   const m = SRC.slice(SRC.indexOf('class FDStartModal'), SRC.indexOf('// A notice with the progress'));
-  assert.match(m, /this\.chosen\?T\('fsChosen'\)/);
+  assert.match(m, /this\.chosen\?T\(this\.files\?'fsChosenFiles':'fsChosen'\)/);
   assert.match(m, /this\.chosen\?fdChosen\(P,this\.chosen\):fdNotes\(P,this\.folder,sub\)/);
   assert.match(m, /if\(k!=='organize' && !this\.chosen\)new Setting/);
   for (const lang of ['en', 'ja', 'de', 'es', 'fr', 'id', 'it', 'ko', 'pt-BR', 'tr', 'uk', 'ru', 'vi', 'zh-CN', 'zh-TW']) {

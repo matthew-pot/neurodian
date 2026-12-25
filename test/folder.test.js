@@ -114,8 +114,9 @@ test('Folder: a note is written only when unchanged since it was read; undo only
 });
 
 test('Organize the folder: the names, tags and beginnings of the notes, and the subfolders that exist', () => {
+  const { p } = vault({});
   const folder = new TFolder('Notes', [new TFolder('Notes/Work'), new TFile('Notes/a.md')]);
-  const r = ai.fdOrganizePrompt(folder, [{ name: 'a', tags: ['x'], head: 'Hello' }]);
+  const r = ai.fdOrganizePrompt(ai.fdSubfolders(p, folder), [{ name: 'a', tags: ['x'], head: 'Hello' }]);
   assert.match(r.stdin, /<existing>\nWork\n<\/existing>/);
   assert.match(r.stdin, /## a\ntags: x\nHello/);
   assert.match(r.system, /at most one/);

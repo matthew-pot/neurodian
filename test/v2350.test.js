@@ -35,7 +35,7 @@ function vault(paths) {
     vault: {
       getRoot: () => root, getAbstractFileByPath: get,
       createFolder: async p => folder(p),
-      delete: async f => { all.delete(f.path); f.parent.children = f.parent.children.filter(x => x !== f); },
+      adapter: { list: async () => ({ files: [], folders: [] }), rmdir: async p => { const f = all.get(p); all.delete(p); f.parent.children = f.parent.children.filter(x => x !== f); } },
     },
     fileManager: {
       renameFile: async (f, to) => {
