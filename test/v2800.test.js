@@ -123,8 +123,8 @@ test('2.80.0: a whole run: what is sent, only allowed folders proposed, notes mo
 
 test('2.80.0: several files selected: Organize for every kind, the other actions for notes', () => {
   const v = vault(), p = plugin(v), titles = files => menuTitles(m => ai.fsMenu(p, m, files)).map(i => i.title);
-  // No note among them: only Organize. Before, no menu at all.
-  assert.deepEqual(titles([v.get('photo.png'), v.get('Work')]), ['✨ AI actions', NAME]);
+  // No note among them: only Organize (2.81.0: and Clean up). Before, no menu at all.
+  assert.deepEqual(titles([v.get('photo.png'), v.get('Work')]), ['✨ AI actions', NAME, '🧹 Clean up files']);
   const mixed = titles([v.get('photo.png'), v.get('Budget.md')]);
   assert.ok(mixed.includes(NAME) && mixed.includes('✒️ Retitle the note'));
   // Files of two folders: not Organize; folders alone: nothing.

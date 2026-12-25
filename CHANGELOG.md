@@ -2,6 +2,13 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.81.0
+
+- **Clean up works on the files you have not put in a folder.** **🧹 Clean up files** looks for the empty and the unneeded among the files at the top of the vault. It is in the menu of any note there (in the file explorer or on its tab), in that of the empty space of the file explorer, and in the command palette.
+- **Clean up takes files that are not notes: PDFs, images, canvases…** Those at the top of the vault, and those selected in the file explorer, by dragging or otherwise. On a folder it is still for notes alone.
+  - Files with nothing in them, and canvases with nothing on them, are found without AI. Of the others, only the name is sent to AI, and those it judges unneeded are never ticked at first.
+  - As before, only what you tick goes to the trash; what notes link to and what is open is marked, and what changed meanwhile is kept.
+
 ## 2.80.0
 
 - **Sort the files you have not put in a folder yet.** **📂 Sort files into folders** runs Organize the folder on the files at the top of the vault. AI proposes which of the folders at the top, or which new ones, each belongs in; only those you check are moved, and one undo puts them all back. Files already in a folder are left alone.
