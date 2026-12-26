@@ -87,7 +87,7 @@ test('The new strings are in every language', () => {
   const { extra } = ai.i18n;
   for (const [lang, s] of Object.entries(extra)) {
     const a = s.split('|');
-    assert.ok(a.some(x => /\{name\}/.test(x) && /Responses[- ]API/.test(x) && /openai\/gpt-5\.1-codex/.test(x)), lang);
+    assert.ok(a.some(x => /\{name\}/.test(x) && /Responses[- ]API/.test(x) && /openai\/gpt-5\.6-sol/.test(x)), lang);
   }
   // The Japanese interface writes APIゲートウェイ as APIキー.
   assert.ok(!extra.ja.includes('API ゲートウェイ'));

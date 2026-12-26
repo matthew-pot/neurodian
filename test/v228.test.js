@@ -117,7 +117,7 @@ test('Make an image with OpenRouter: the model writes what to draw, the Image AP
     assert.equal(r.kind, 'write');
     assert.equal(r.markdown, '![[att/Torii.png|480]]');
     assert.equal(sent[0].url, 'https://openrouter.ai/api/v1/images');
-    assert.equal(sent[0].body.model, 'google/gemini-2.5-flash-image');
+    assert.equal(sent[0].body.model, 'google/gemini-3.1-flash-lite-image');
     assert.equal(sent[0].body.prompt, 'A red torii gate in snow');
     assert.equal(sent[0].body.aspect_ratio, '16:9');
     assert.equal(sent[0].auth, 'Bearer test-key');

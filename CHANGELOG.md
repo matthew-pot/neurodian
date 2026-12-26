@@ -2,6 +2,11 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.81.1
+
+- **Make an image… with OpenRouter: the default image model is now `google/gemini-3.1-flash-lite-image`.** Google shuts down the previous one, `google/gemini-2.5-flash-image`, on March 15, 2027. If you typed a model in the window yourself, it is kept: if it is the previous one, change it or empty the field before then.
+- The example of a Codex model in the settings is a current one (`openai/gpt-5.6-sol`).
+
 ## 2.81.0
 
 - **Clean up works on the files you have not put in a folder.** **🧹 Clean up files** looks for the empty and the unneeded among the files at the top of the vault. It is in the menu of any note there (in the file explorer or on its tab), in that of the empty space of the file explorer, and in the command palette.
