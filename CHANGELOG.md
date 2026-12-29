@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.82.0
+
+- **Note Atlas is no longer shown in the status bar by default.** Its progress appeared at the bottom right while there were notes to read. To show it again, turn on **Show in the status bar** under Note Atlas in the settings; it changes at once. The progress, and an error if there was one, are always in the settings under **State of Note Atlas**, and the side panel opens from the command palette. Note Atlas itself works as before.
+
 ## 2.81.1
 
 - **Make an image… with OpenRouter: the default image model is now `google/gemini-3.1-flash-lite-image`.** Google shuts down the previous one, `google/gemini-2.5-flash-image`, on March 15, 2027. If you typed a model in the window yourself, it is kept: if it is the previous one, change it or empty the field before then.

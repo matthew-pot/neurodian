@@ -21,6 +21,8 @@ const K = main.tasksInternals, ai = main.aiInternals;
 const plugin = (tasks = {}, lang = 'en') => ({ s: { ai: { tasks } }, lang, save() {} });
 const TODAY = new Date(2026, 11, 8); // a Tuesday
 const today = '2026-12-08';
+// The clock stands at noon of that day: what is reviewed or carried over takes the date from it.
+test.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, 8, 12) });
 
 // What AI returns, run through the plugin's checks (5.17.5).
 function made(p, id, material, items, extra = {}) {
