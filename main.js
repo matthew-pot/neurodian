@@ -29476,7 +29476,8 @@ async function atMakeEdges(p,A,todo,signal,call=aiCallCli){
     for(const [k,n] of Object.entries(res.rejected))A.rejected[k]=(A.rejected[k]||0)+n;
     // The relations judged before from a card made again give way to the new ones.
     for(const {c} of groups)for(const [k,e] of [...A.edges])if(e.by==='ai' && (e.from===c.path||e.to===c.path) && !atFresh(A,e))A.edges.delete(k);
-    for(const e of res.edges){A.edges.set(atKey(e.from,e.to),e);found++;}
+    // 2.83.1: one the user took off while AI was working stays off.
+    for(const e of res.edges){const k=atKey(e.from,e.to);if(A.edges.get(k)?.by==='user')continue;A.edges.set(k,e);found++;}
     atS(p).today.pairs+=pairs.length;
   }
   for(const {c,cands} of groups){c.paired=c.hash;c.pairs=cands.map(x=>[x,A.cards.get(x)?.hash||'']);}
@@ -30428,6 +30429,8 @@ async function atRelatedStart(p,editor,info,tg){
 async function atRelatedJudge(p,o,signal,call=aiCallCli){
   const {A,file,text,sel,picks}=o,out=new Map(),pairs=[];
   const own=file && !sel?A.cards.get(file.path):null,hash=atHash(atBody(text));
+  // 2.83.1: a relation the user took off (× in the side panel) is not judged again, nor written over; of a passage selected it says nothing.
+  const off=x=>!!file && !sel && A.edges.get(atKey(file.path,x))?.by==='user';
   // A whole note whose card is up to date: the relations judged before are used as they are.
   if(own && own.hash===hash)for(const x of picks){
     const e=A.edges.get(atKey(file.path,x.path));
@@ -30435,7 +30438,7 @@ async function atRelatedJudge(p,o,signal,call=aiCallCli){
   }
   const src={path:file?.path||'selection',title:(file?.basename||'')+(sel?' (selection)':''),summary:own?.summary||'',claims:atArr(own?.claims),norm:mmNorm(text),hash};
   for(const x of picks){
-    if(out.has(x.path))continue;
+    if(out.has(x.path)||off(x.path))continue;
     const f=p.app.vault.getAbstractFileByPath(x.path),body=f instanceof TFile?atBody(await p.app.vault.cachedRead(f)):'';
     const words=new Set(mmTokens(text)),back=new Set(mmTokens(body));
     pairs.push({i:pairs.length+1,a:{...src,paras:sel?[text.slice(0,1500)]:atParas(text,back)},b:{path:x.path,title:x.card.title,summary:x.card.summary,claims:atArr(x.card.claims),paras:atParas(body,words),norm:mmNorm(body),hash:x.card.hash}});
@@ -30443,6 +30446,7 @@ async function atRelatedJudge(p,o,signal,call=aiCallCli){
   if(pairs.length){
     const res=atEdgeValidate(await call(p,{model:'haiku',tools:'none',schema:AT_EDGE_SCHEMA,...atEdgePrompt(pairs)},signal),pairs);
     for(const e of res.edges){
+      if(off(e.to))continue; // taken off while AI was working
       out.set(e.to,{type:e.type,dir:e.dir,quote:e.quotes[1],weight:e.weight});
       // Of a whole note with an up-to-date card, the relation is kept in the atlas too.
       if(own && own.hash===hash){

@@ -714,3 +714,37 @@ test('Atlas: a card with far fewer of the words than the best is left out', () =
   const ranked = at.atWordRank(model(cards), '音声ファイルを変換するツールの設定', at.atBm25(at.atIndex(cards), mm.mmTokens('音声ファイルを変換するツールの設定'), 10));
   assert.deepEqual(ranked.map(x => x.path), ['Notes/音声ファイルの変換.md'], 'one common word of six is not enough');
 });
+
+test('2.83.1: a relation the user took off is neither judged again nor written over, also when taken off while AI is working', async () => {
+  const text = { 'A.md': 'Kyoto hotels are near the station.', 'B.md': 'The station of Kyoto has hotels.' }, k = at.atKey('A.md', 'B.md');
+  const mine = () => ({ from: 'A.md', to: 'B.md', type: 'none', dir: 0, weight: 0, quotes: [], by: 'user', hashes: [] });
+  const found = { edges: [{ pair: 1, type: 'same-topic', dir: 0, weight: 0.7, from_quote: 'near the station', to_quote: 'has hotels' }] };
+  const setup = () => {
+    const { p } = vault(text), A = at.atModel(p);
+    A.loaded = true;
+    for (const x of Object.keys(text)) A.cards.set(x, card(x, 'Kyoto hotels station', { hash: at.atHash(text[x]), entities: [{ name: 'Kyoto', type: 'place' }] }));
+    return { p, A };
+  };
+  const judge = (p, A, call, more = {}) => at.atRelatedJudge(p, { A, file: p.app.vault.getAbstractFileByPath('A.md'), text: text['A.md'], sel: false, picks: [{ path: 'B.md', card: A.cards.get('B.md') }], ...more }, null, call);
+  let { p, A } = setup(), calls = 0;
+  A.edges.set(k, mine());
+  assert.equal((await judge(p, A, async () => { calls++; return found; })).size, 0);
+  assert.equal(calls, 0, 'AI is not asked');
+  assert.equal(A.edges.get(k).by, 'user');
+  // A passage selected is judged by itself, and nothing is kept of it.
+  assert.equal((await judge(p, A, async () => found, { sel: true })).size, 1);
+  assert.equal(A.edges.get(k).by, 'user');
+  // Taken off during the request.
+  ({ p, A } = setup());
+  assert.equal((await judge(p, A, async () => { A.edges.set(k, mine()); return found; })).size, 0);
+  assert.equal(A.edges.get(k).by, 'user');
+  ({ p, A } = setup());
+  calls = 0;
+  await at.atMakeEdges(p, A, [A.cards.get('A.md')], null, async () => { calls++; A.edges.set(k, mine()); return found; });
+  assert.equal(calls, 1);
+  assert.equal(A.edges.get(k).by, 'user');
+  // Not taken off: found and kept as before.
+  ({ p, A } = setup());
+  assert.equal((await judge(p, A, async () => found)).size, 1);
+  assert.equal(A.edges.get(k).by, 'ai');
+});

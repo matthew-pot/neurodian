@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.83.1
+
+- **Note Atlas: a relation you took off with × no longer comes back.** **Find related notes** could judge the pair again and write its result over your choice. The same could happen if you took a relation off while AI was working on it. A relation that has already come back has to be taken off once more.
+
 ## 2.83.0
 
 - **Move the images and files embedded in a note, by dragging or with the arrow keys.** In editing view, drag an image itself; for audio, video, PDFs, notes and the rest, drag the grip shown at the left when the pointer is on them. A line shows where it will go. Until now, dragging an image inserted a link, and other embeds could not be dragged.
