@@ -2474,7 +2474,7 @@ class Preferences extends PluginSettingTab{
         s.gwAdded=[...gwAdded(s).map(g=>({id:g.id,name:g.name,url:g.url})),{id,name:n,url:u}];
         choose(id);p.save();p.paint?.();this.display();
       };
-      new Setting(h).setName(t('gwAdd')).setDesc(t('gwAddDesc'))
+      new Setting(h).setName(t('gwAdd')).setDesc(t('gwAddDesc')).setClass('nd-set-add')
         .addText(x=>{name=x;x.setPlaceholder(t('gwAddName'));})
         .addText(x=>{url=x;x.setPlaceholder('https://example.com/v1');x.inputEl.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.isComposing){e.preventDefault();add();}});})
         .addButton(b=>b.setButtonText(t('localAddBtn')).onClick(add));
@@ -2547,7 +2547,7 @@ class Preferences extends PluginSettingTab{
         const id='vadd-'+Date.now().toString(36);
         s.voiceAdded=[...voiceAdded(s),{id,name:n,url:u,model:m}];voiceSync(s);s.voiceEngine=id;p.save();this.display();
       };
-      new Setting(h).setName(t('voiceAdd')).setDesc(t('voiceAddDesc'))
+      new Setting(h).setName(t('voiceAdd')).setDesc(t('voiceAddDesc')).setClass('nd-set-add')
         .addText(x=>{name=x;x.setPlaceholder(t('gwAddName'));})
         .addText(x=>{url=x;x.setPlaceholder('https://example.com/v1');})
         .addText(x=>{model=x;x.setPlaceholder(t('model'));x.inputEl.addEventListener('keydown',e=>{if(e.key==='Enter' && !e.isComposing){e.preventDefault();add();}});})

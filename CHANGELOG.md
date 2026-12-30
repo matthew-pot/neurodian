@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.84.1
+
+- The settings row **Add a speech recognition service** is no longer stretched to a very tall one. Its fields left no room for its description; they are now below it. The same goes for **Add an API gateway**.
+
 ## 2.84.0
 
 - **Set how two notes relate: parent, child, previous, next or similar.** In the Note Atlas side panel, **Add a relation** asks for the other note (those already linked come first) and shows the five kinds as sentences; press 1 to 5 or click. The command **Add a relation to another note** does the same. It works without AI, and with Note Atlas off.
