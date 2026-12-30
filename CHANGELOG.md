@@ -2,6 +2,16 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.84.0
+
+- **Set how two notes relate: parent, child, previous, next or similar.** In the Note Atlas side panel, **Add a relation** asks for the other note (those already linked come first) and shows the five kinds as sentences; press 1 to 5 or click. The command **Add a relation to another note** does the same. It works without AI, and with Note Atlas off.
+  - A relation is kept as a link in a property of one of the two notes: `parent`, `previous` or `similar`. The other note shows it from its own side. The window says which note is written before you choose. Relations typed in the properties by hand are shown too, and the names of the properties can be changed in the settings.
+  - What would make a circle, a second relation between the same two notes, and **Similar** between a note and one above it are not offered, with the reason. × takes a relation out of the properties.
+- **Suggest relations with AI.** For the note open, or for the links of the whole vault (20 pairs at a time, the newest first), AI proposes a kind for linked notes that have no relation yet, with a short reason. The relations you have set go along as examples. Each pair is judged twice, the second time the other way round; when the two differ, no kind is filled in.
+  - Nothing is ticked at first, and only what you tick is written. **AI is often wrong here**: in a small trial (18 pairs, one person) it agreed with the person on 10 of the 16 pairs it judged alike both times.
+  - It runs only when you ask, and a window says first which service the notes go to. Notes in folders AI cannot access, and notes with what looks like a secret, are not sent. In the search of the whole vault, notes with more than 20 links are left out, and what you did not tick is not proposed again.
+- The side panel now opens with Note Atlas off as well, to show these relations. The relations found by AI are listed apart, under **Relations found by AI**.
+
 ## 2.83.1
 
 - **Note Atlas: a relation you took off with × no longer comes back.** **Find related notes** could judge the pair again and write its result over your choice. The same could happen if you took a relation off while AI was working on it. A relation that has already come back has to be taken off once more.

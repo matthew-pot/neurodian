@@ -1138,3 +1138,47 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-mv-grip[hidden], .nd-mv-line[hidden] { display: none; }
 .nd-mv-line { position: absolute; z-index: 6; height: 2px; margin-top: -1px; border-radius: 1px; background-color: var(--interactive-accent); pointer-events: none; }
 .nd-mv-picked { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: var(--radius-s); }
+
+/* 2.84.0: relations between notes set by hand */
+.nd-an-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.nd-an-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.nd-an-list button.nd-an-kind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-2-1);
+  height: auto;
+  padding: var(--size-4-2) var(--size-4-3);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.nd-an-list button.nd-an-kind:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nd-an-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.nd-an-kind small {
+  color: var(--text-muted);
+}
+
+.nd-an-kind small.nd-at-warn {
+  color: var(--color-orange);
+}
