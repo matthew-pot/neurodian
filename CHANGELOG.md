@@ -2,6 +2,14 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.83.0
+
+- **Move the images and files embedded in a note, by dragging or with the arrow keys.** In editing view, drag an image itself; for audio, video, PDFs, notes and the rest, drag the grip shown at the left when the pointer is on them. A line shows where it will go. Until now, dragging an image inserted a link, and other embeds could not be dragged.
+  - Click the image or the grip to outline it, then press ↑ or ↓ to move it past the paragraph before or after; Esc ends it. Alt+↑ and Alt+↓ (⌥ on a Mac) work with the cursor on the embed. There are also the commands **Move the embedded file up** and **Move the embedded file down**.
+  - It never goes into a table, a callout or code. Between two items of a list it is indented, so that the list stays one list. One undo takes a move back. The file itself stays where it is in the vault.
+  - Embeds inside a table or a callout are not covered. Dropped in another note, it still inserts a link, and dropped on the chat, it is attached.
+  - Turn it off with **Move embedded files in a note** in the settings.
+
 ## 2.82.0
 
 - **Note Atlas is no longer shown in the status bar by default.** Its progress appeared at the bottom right while there were notes to read. To show it again, turn on **Show in the status bar** under Note Atlas in the settings; it changes at once. The progress, and an error if there was one, are always in the settings under **State of Note Atlas**, and the side panel opens from the command palette. Note Atlas itself works as before.

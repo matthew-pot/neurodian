@@ -1131,3 +1131,10 @@ span[style^="color: var(--color-pink)"],span[style*="; color: var(--color-pink)"
 .nd-cx-suggest { display: flex; align-items: center; gap: var(--size-4-2); flex-wrap: wrap; margin-top: var(--size-4-2); font-size: var(--font-ui-small); }
 .nd-cx-suggest-line { color: var(--text-muted); }
 .nd-cx-suggest-text { width: 100%; resize: vertical; }
+
+/* 2.83.0: move an embedded file in its note: the grip beside it, the line where it would go, the one ↑ and ↓ move */
+.nd-mv-grip { position: absolute; z-index: 5; padding: 2px; cursor: grab; color: var(--text-faint); }
+.nd-mv-grip:hover { color: var(--text-normal); }
+.nd-mv-grip[hidden], .nd-mv-line[hidden] { display: none; }
+.nd-mv-line { position: absolute; z-index: 6; height: 2px; margin-top: -1px; border-radius: 1px; background-color: var(--interactive-accent); pointer-events: none; }
+.nd-mv-picked { outline: 2px solid var(--interactive-accent); outline-offset: 2px; border-radius: var(--radius-s); }
