@@ -2,6 +2,10 @@
 
 All notable changes to Neurodian (formerly Claude Note CLI). The plugin ID is `note-cli`. For the current documentation, see the [README](README.md).
 
+## 2.84.2
+
+- **A note no longer turns blank when AI writes in it while you type in Japanese, Chinese or another language with an input method.** The text was never lost, only not drawn: a table in the replaced text could cover the whole note. This could happen above all with **Let AI improve the note**, which writes several times. A result now waits until the word being typed is confirmed, and a note left in that state is drawn again by itself.
+
 ## 2.84.1
 
 - The settings row **Add a speech recognition service** is no longer stretched to a very tall one. Its fields left no room for its description; they are now below it. The same goes for **Add an API gateway**.
